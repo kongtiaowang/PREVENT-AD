@@ -1,0 +1,380 @@
+<?php
+
+require_once('RequiredIf.inc');
+
+
+class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
+{
+    var $ValidityEnabled = false;
+    var $ValidityRequired = false;
+    var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+
+    var	$scoreLabels = array("9_drug_reaction", "9_sinusitis", "9_loss_smell", "9_pruritis", "9_urticaria", "9_pigmentation_changes", "9_erythema_rash", "9_bruising", "9_petechiae_purpura", "9_epistaxis", "9_hemoptysis", "9_hematemesis", "9_melena", "9_rectal_bleeding", "9_hematochezia", "9_vaginal_bleeding", "9_hematuria", "9_anemia", "9_hemorrhage", "9_urinary_output_reduction", "9_incontinence", "9_shortness_breath", "9_peripheral_oedema", "9_weight_gain", "9_weight_loss", "9_dysphagia", "9_dyspepsia", "9_nausea", "9_acid_reflux", "9_abdominal_pain", "9_stomatitis_pharyngitis", "9_vomiting", "9_diarrhea", "9_costovertebral_tenderness", "9_lower_back_pain", "9_tinnitus", "9_dizziness_vertigo", "9_insomnia", "9_headache", "9_numbness", "9_tremor", "9_falls", "9_fainting", "9_other_1");
+
+
+/*
+	var $education_choices = array(null => "", "not_answered" => "Not Answered", "j_high" => "Junior High", "some_hs" => "Some Highschool", "some_college_12yr_degree" => "Some College 12yr Degree", "college_degree" => "College Degree", "some_grad_level" => "Some Graduate Level", "grad_degree" => "Graduate Degree");
+*/	
+	/*
+	INSERT INTO test_names VALUES ('', 'general_physical', 'Demographics', '0', '1');
+
+	INSERT INTO instrument_subtests VALUES('', 'general_physical', 'general_physical_page1', 'Exclusionary Factors', 1);
+	INSERT INTO instrument_subtests VALUES('', 'general_physical', 'general_physical_page2', 'Medical History or MRI/Sedation', 2);
+
+	INSERT INTO test_battery VALUES ('', 'general_physical', '150', '210', 'Y', 'Screening', '1');
+	INSERT INTO test_battery VALUES ('', 'general_physical', '300', '420', 'Y', 'Screening', '2');
+	
+	*/
+
+	/**
+	 * Array of column names to be ignored by the double data entry conflict detector.
+	 */
+	/**
+	 * sets up basic data, such as the HTML_Quickform object, and so on.
+	 *
+	 * @param string $commentID  the CommentID identifying the data to load
+	 * @param string $page       if a multipage form, the page to show
+	 * @return void
+	 * @access public
+	 */
+
+	function setup($commentID, $page){
+		$this->formType="XIN";
+		$this->form = new HTML_Quickform('test_form');
+		$this->page = $page;            // page label (number or
+		// string - used by
+		// user-defined child classes)
+
+		// set the object properties
+		$this->testName = "general_physical";           // test_names.Test_name
+		$this->table = 'general_physical';              // name of database table corresponding to instrument
+		// data keyed by commentID
+		$this->commentID = $commentID;
+
+		//The array of dates/timestamps to convert to database dates/timestamps
+		//Any HTML_Quickform date elements must be listed here
+		$this->dateTimeFields=array("Date_taken");
+
+		//The array of selects with multiple answers allowed
+		//Any HTML_Quickform multiple selects must be listed here
+		$this->_selectMultipleElements = array("");
+
+		// required fields for data entry completion status
+		$this->_requiredElements = array('Examiner', '1_blood_pressure', '10_physical_exam', 'cranial_II');
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID'); 
+		
+                $config =& NDB_Config::singleton();
+                $this->dateOptions = array(
+                'language' => 'en',
+                'format'   => 'YMd',
+                'minYear'  => $config->getSetting('startYear'),
+                'maxYear'  => $config->getSetting('endYear'),
+                'addEmptyOption' => true,
+                'emptyOptionValue' => null
+                );
+
+	  //   $this->localDefaults = array_merge($this->localDefaults, array("family_member_header"=>"Family member:", "age_death_header"=>"Age at death:", "cause_death_header"=>"Cause of death:", "memory_problems_header"=>"Memory problems:", "health_concerns_header"=>"Health concerns"));
+
+		// setup the form
+		$this->_setupForm();
+
+	}
+
+	/**
+    * method to build the HTML_Quickform object into a paged form
+    *
+    * @return void
+    * @access private
+    */
+	function _setupForm(){
+		if(ereg("general_physical(_page[0-9]+)",$this->page,$matches)){
+			call_user_method($matches[1], &$this);
+		} else {
+			$this->_main();
+		}
+
+		//Defines the call back function for HTML Quickform to use when validating the form.
+		$this->form->addFormRule(array(&$this,'XINValidate'));
+	}
+
+	/**
+    * generates the main page of the form.
+    *
+    * @return void
+    * @access private
+    *
+    */
+	function _main(){
+		// display test name
+		$this->form->addElement('header', 'instrument_title', "General Physical Assessment");
+        	$this->form->addElement("static", null, "</br>");
+
+                $config =& NDB_Config::singleton();
+                $this->dateOptions = array(
+                'language' => 'en',
+                'format'   => 'YMd',
+                'minYear'  => $config->getSetting('startYear'),
+                'maxYear'  => $config->getSetting('endYear'),
+                'addEmptyOption' => true,
+                'emptyOptionValue' => null
+                );
+
+
+		// automatically adds examiner & date of administration
+		$this->_addMetadataFields();
+        	$this->form->addElement("static", null, "</br>");
+
+/*
+        $nonAskedQuestions = array("<br>Parent's Telephone:",
+		"Parent's Address:",
+		"$this->indent a) Older sibling",
+		"$this->indent b) other siblings:",
+		"Nature of Referral:",
+		"SUBJECT  Ever been a patient at UNC?");
+		foreach ($nonAskedQuestions as $field) {
+			$this->form->addElement('static', null, $field);
+		}*/
+	}
+
+	function _page1(){
+
+        	$this->form->addElement("header", null, "General Physical Assessment 1");
+        	$this->form->addElement("static", null, "</br>");
+        	$this->form->addElement("static", null, "</br>");
+		$this->addTextAreaElement("1_blood_pressure", "1. Blood pressure: ");
+		$this->form->addElement("select", "2_blood_pressure_range", "2. Are the values recorded for BP considered in the normal range?", $this->yesNo); 
+		$this->form->addElement("static", null, $this->indent . "<i>Out of range if: Systolic BP > 160mmHg, Diastolic BP > 100</i>");
+		$this->form->addElement("static", null, $this->indent . "<b>If no, not eligible at the moment. Stop.</b>");
+        	$this->form->addElement("static", null, "</br>");
+		$this->addTextElement("3_pulse", "3. Pulse:");
+		$this->form->addElement("select", "3_pulse_regularity", $this->indent . "Regular/Irregular:", array(null=>NULL, "regular"=>"Regular", "irregular"=>"Irregular", "not_answered"=>"Not Answered"));
+
+
+                $group[] =&$this->form->createElement("text","4_weight");
+                $group[] =&$this->form->createElement("select", "4_weight_units","Kg/Lb", array(null=>"", "kg"=>"Kg", "lb"=>"Lb", "not_answered"=>"Not Answered")); 
+                $this->form->addGroup($group, "4_weight_gr", "4. Weight:", $this->_GUIDelimiter, false);
+                unset($group);
+                $group[] =&$this->form->createElement("text","5_height");
+                $group[] =&$this->form->createElement("select", "5_height_units","Cm/In", array(null=>"", "cm"=>"Cm", "in"=>"In", "not_answered"=>"Not Answered")); 
+                $this->form->addGroup($group, "5_height_gr", "5. Height:", $this->_GUIDelimiter, false);
+                unset($group);
+                $this->XINRegisterRule("4_weight", array("4_weight{@}=={@}"), "Weight and units are both required", "4_weight_gr");
+                $this->XINRegisterRule("4_weight_units", array("4_weight_units{@}=={@}"), "Weight and units are both required", "4_weight_gr");
+                $this->XINRegisterRule("5_height", array("5_height{@}=={@}"), "Height and units are both required", "5_height_gr");
+                $this->XINRegisterRule("5_height_units", array("5_height_units{@}=={@}"), "Height and units are both required", "5_height_gr");
+	
+	
+//		$this->addTextElement("4_weight", "4. Weight"); 
+//		$this->form->addElement("select", "4_weight_units", $this->indent . "Kg/Lb", array(null=>"", "kg"=>"Kg", "lb"=>"Lb", "not_answered"=>"Not Answered")); 
+//		$this->addTextElement("5_height", "5. Height"); 
+//		$this->form->addElement("select", "5_height_units", $this->indent . "Cm/In", array(null=>"", "cm"=>"Cm", "in"=>"In", "not_answered"=>"Not Answered")); 
+
+		$this->form->addElement("select", "6_blood_collection", "6. Blood collection: Was blood collected for eligibility screening visit?", $this->yesNo);
+		$this->addTextAreaElement("6_blood_collection_reason", $this->indent . "If no, reason:", array("6_blood_collection{@}=={@}no"), "Required if specified 'no'");
+
+		$this->form->addElement("select", "7_urinalysis", "7. Urinalysis by Chemstrip: Was a urine specimen collected at the visit?", $this->yesNo);
+		$this->addTextAreaElement("7_urinalysis_reason", $this->indent . "If no, reason:", array("7_urinalysis{@}=={@}no"), "Required if specified 'no'");
+		$this->form->addElement("select", "7_glucose", $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "250"=>"250mg/dl", "500"=>"500mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "7_protein", $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "trace"=>"Trace", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "8_resting_ekg", "8. Resting EKG interpretation:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
+		$this->addTextAreaElement("8_resting_ekg_specify", $this->indent . "If abnormal, specify:", array("8_resting_ekg{@}=={@}abnormal"), "Required if you specified 'abnormal'");
+		$this->form->addElement("static", null, "9. Does the participant currently have or has the participant had in the past 28 days, any of the following symptoms?");
+		$this->form->addElement("select", "9_no_symptoms", " </br><i> Check only one in each sub-item. If the answer for all items is 'None' specify here:</i>", array(null=>"", "none"=>"None of the below", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", null, "</br>");
+
+                //$db = Database::singleton();
+		//$q9 = $db->selectOne("SELECT 9_no_symptoms from $this->table where CommentID = '$this->commentID'");
+
+
+		$symptoms = array("drug_reaction"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "loss_smell"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_output_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "weight_gain"=>"Unexplained weight gain", "weight_loss"=>"Unexplained weight loss", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "acid_reflux"=>"Acid reflux", "abdominal_pain"=>"Other abdominal pain", "stomatitis_pharyngitis"=>"Stomatitis/pharyngitis", "vomiting"=>"Vomiting", "diarrhea"=>"Diarrhea", "costovertebral_tenderness"=>"Costovertebral angle tenderness in back", "lower_back_pain"=>"Lower back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness"=>"Numbness/tingling", "tremor"=>"Tremor/shakiness", "falls"=>"Falls", "fainting"=>"Fainting", "other_1"=>"Other symptom");
+
+		foreach ($symptoms as $field=>$value)
+		{
+			$this->form->addElement("select", "9_$field", $this->indent . "$value:", array(null=>"", "none"=>"None", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "not_answered"=>"Not Answered"));
+			$this->XINRegisterRule("9_$field", array("9_no_symptoms{@}=={@}|not_answered"), "Required");
+
+			if (preg_match("/other\w\d/", $field)) 
+				$this->XINRegisterRule("9_$field", array("9_$field{@}=={@}NEVER_REQUIRED"));
+		//	elseif ($q9 == 'none')
+		//		$db->update($this->table, array("9_$field"=>'none'), array("CommentID"=>$this->commentID));	
+		
+		}
+
+		$this->addTextAreaElement("9_other_1_specify", $this->indent . "Other symptom (specify):", array("9_other_1{@}=={@}mild|moderate|severe"), "Required if had another symptom");
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+
+	function _page2()
+	{
+        	$this->form->addElement("header", null, "General Physical Assessment 2");
+        	$this->form->addElement("static", null, "</br>");
+        	$this->form->addElement("static", null, "</br>");
+
+
+		$this->form->addElement("select", "10_physical_exam", "10. Physical examination: was a physical examination completed at this visit?", $this->yesNo);
+		$this->addTextAreaElement("10_no_reason", $this->indent . $this->indent . "If no, reason:", array("11_physical_exam{@}=={@}no"), "Required if specified 'no'");
+		$this->addTextAreaElement("10_yes_summary",  $this->indent . $this->indent . "If yes, summary:", array("11_physical_exam{@}=={@}yes"), "Required if specified 'yes'");
+	
+		$physical = array("general_appearance"=>"General appearance (hygiene, mobility, cooperation, speech quality, mood)", "skin"=>"Skin (rashed, lesion, colour, scars)", "eyes"=>"Eyes (vision test result, visual aids)", "mouth"=>"Mouth (dentures, tongue, gum hygiene)", "head_neck"=>"Head and neck (inspection, lymph nodes, thyroid)", "heart"=>"Heart (rate, rhythm, murmur, pulses)", "lung"=>"Lung (auscultation, rales, wheezes, rhonchies)", "abdomen"=>"Abdomen (inspection, bowel sounds, tenderness, liver, mass)", "musculoskeletal"=>"Musculoskeletal (edema, deformities, colour, varicosities, strength, mass)");
+
+		foreach ($physical as $field=>$value)
+		{
+
+			$this->form->addElement("select", "10_$field", $this->indent . "$value:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("10_{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("11_$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
+		}
+
+	
+		$this->form->addElement("select", "11_rectal_exam", "11. Was a rectal examination done at this visit?", $this->yesNo);
+		$this->form->addElement("select", "12_genital_exam", "12. Was a genital examination done at this visit?", $this->yesNo);
+		$this->form->addElement("select", "13_exclusionary_conditions", "13. At this point, does the participant have any condition (s) that makes it medically inappropriate to enrol in the PREVENT-AD program?", $this->yesNo);
+        	$this->form->addElement("static", null, "</br>");
+		$this->form->addElement("static", null, $this->indent . "<b>If yes, stop.</b>");
+        	$this->form->addElement("static", null, "</br>");
+//		$this->addTextAreaElement("14_exclusionary_specify", $this->indent . "If yes, specify:", array("14_exclusionary_conditions{@}=={@}yes"), "Required if specified 'yes'");
+		$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page3()
+	{
+		$this->form->addElement("static", null, "</br>");
+		$this->form->addElement("header", null, "Neurological Examination");
+		$this->form->addElement("static", null, "</br>");
+
+		$normAbnorm = array(null=>"", "1_normal"=>"1 Normal", "2_abnormal"=>"2 Abnormal", "not_answered"=>"Not Answered");
+
+		$cranial_nerves = array("II"=>"II", "perral"=>"Perral", "visual_fields"=>"Visual fields", "III_IV_VI"=>"III IV VI", "EOM"=>"EOMs", "nystagmus"=>"Nystagmus", "V"=>"V", "VII"=>"VII", "VIII"=>"VIII", "IX_X"=>"IX X", "XI"=>"XI", "XII"=>"XII");
+		$this->form->addElement("static", null, "<b>1. Cranial nerves</b>");
+
+		foreach ($cranial_nerves as $field=>$value)
+		{			
+			$this->form->addElement("select", "cranial_$field", $this->indent . "$value:", $normAbnorm); 
+			$this->addTextAreaElement("cranial_{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("cranial_$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+		}
+		
+		$this->form->addElement("static", null, "<b>2. Motor</b>");
+
+		$motor = array("motor_arms_proximal"=>"Arms - proximal:", "motor_arms_distal"=>"Arms - distal:", "motor_legs_proximal"=>"Legs - proximal:", "motor_legs_distal"=>"Legs - distal:", "motor_tone"=>"Tone:", "motor_bulk"=>"Bulk:");
+
+		foreach ($motor as $field => $value)
+		{
+			$this->form->addElement("select", "$field", $this->indent . "$value", $normAbnorm);
+			$this->addTextAreaElement("{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+		}
+
+		$sensory = array("pinprick"=>"Pinprick", "fine_touch"=>"Fine touch", "position"=>"Position", "vibration"=>"Vibration");
+		$this->form->addElement("static", null, "<b>3. Sensory</b>");
+		
+		foreach ($sensory as $field=>$value)
+		{
+			$this->form->addElement("select", "sensory_$field", $this->indent . "$value:", $normAbnorm);
+			$this->addTextAreaElement("sensory_{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("sensory_$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+		}	
+
+		$this->form->addElement("static", null, "<b>4. Cerebellar</b>");
+		$this->form->addElement("select", "cerebellar_finger_nose", $this->indent . "Finger to nose:", $normAbnorm);
+		$this->addTextAreaElement("cerebellar_finger_nose_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("cerebellar_finger_nose{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+		$this->form->addElement("select", "cerebellar_heel_shin", $this->indent . "Heel to shin:", $normAbnorm); 
+		$this->addTextAreaElement("cerebellar_heel_shin_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("cerebellar_heel_shin{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+
+		$this->form->addElement("static", null, "<b>5. Frontal Lobe</b>");
+		$frontal_lobe = array("suck"=>"Suck", "snout"=>"Snout", "grasp"=>"Grasp", "palmo_mental"=>"Palmo mental", "glabellar"=>"Glabellar");
+
+		foreach ($frontal_lobe as $field=>$value)
+		{
+			$this->form->addElement("select", "frontal_lobe_$field", $this->indent . "$value:", $normAbnorm); 
+			$this->addTextAreaElement("frontal_lobe_{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("frontal_lobe_$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+		}	
+
+		
+		$this->form->addElement("static", null, "<b>6. Gait</b>");
+		$this->form->addElement("select", "gait_standard", $this->indent . "Standard:", $normAbnorm);
+		$this->addTextAreaElement("gait_standard_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("gait_standard{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+		$this->form->addElement("select", "gait_tandem", $this->indent . "Tandem:", $normAbnorm);
+		$this->addTextAreaElement("gait_tandem_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("gait_tandem{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+		$this->form->addElement("select", "gait_rhomberg", $this->indent . "Rhomberg:", $normAbnorm);
+		$this->addTextAreaElement("gait_rhomberg_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("gait_rhomberg{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+        	$this->form->addElement("static", null, "</br>");
+
+		$normAbnorm = array(null=>"", "0_absent"=>"0 Absent", "1_decrease"=>"1 Decrease", "2_normal"=>"2 Normal", "3_increase"=>"3 Increase", "4_hyperactive"=>"4 Hyperactive", "not_answered"=>"Not Answered");
+	
+		$this->form->addElement("static", null, "<b>7.</b>");
+		
+		$bodyPart = array("biceps_right"=>"Biceps - right", "biceps_left"=>"Biceps - left", "triceps_right"=>"Triceps - right", "triiceps_left"=>"Triceps - left", "brachioradialis_right"=>"Brachioradialis - right", "brachioradialis_left"=>"Brachioradialis - left", "knee_right"=>"Knee - right", "knee_left"=>"Knee - left", "ankle_right"=>"Ankle - right", "ankle_left"=>"Ankle - left", "plantar_response_right"=>"Plantar response- right", "plantar_response_left"=>"Plantar response - left");
+
+		foreach($bodyPart as $field=>$value)
+		{
+
+			$this->form->addElement("select", "$field", $this->indent . "$value:", $normAbnorm);
+			$this->addTextAreaElement("{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("{$field}_abnormalities{@}=={@}NEVER_REQUIRED"));
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+		$neurological = array("cranial_nerve"=>"Cranial nerve functions", "tendon_reflexes"=>"Deep tendon reflexes (including Babinski)", "motor_exam"=>"Motor examination, including muscle tone, tremor or cog-wheeling", "gait_station"=>"Gait and station (including Rombe procedure)", "primitive_reflexes"=>"Primitive reflexes (snout, visual or tactile suck, grasp, glabellar Palmomental)", "sensorium"=>"Sensorium", "range_affect"=>"Range or affect", "expressive_speech"=>"Expressive speech");
+	
+		$this->form->addElement("static", null, "14. Summary of neurological findings:");
+        	$this->form->addElement("static", null, "</br>");
+
+		foreach ($neurological as $field=>$value)
+		{
+			$this->form->addElement("select", "14_$field", $this->indent . "$value:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("14_{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("10_$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
+		}
+        	$this->form->addElement("static", null, "</br>");
+	}
+	
+	function score()
+	{
+
+	$db =& Database::singleton();
+        if(PEAR::isError($db)) {
+                        return PEAR::raiseError ("Could not connect to database".$db->getMessage());
+        }
+
+        $this->_nullScores($this->scoreLabels);
+
+        $query = "SELECT * FROM $this->table WHERE CommentID = '$this->commentID'";
+        $record = array();
+        $db->selectRow($query, $record);
+        if (PEAR::isError($record)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+//	$q9 = $db->selectOne("SELECT 9_no_symptoms from $this->table where CommentID = '$this->commentID'");
+
+	if ($record["9_no_symptoms"] == "none")
+	{
+		$symptoms = array("drug_reaction"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "loss_smell"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_output_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "weight_gain"=>"Unexplained weight gain", "weight_loss"=>"Unexplained weight loss", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "acid_reflux"=>"Acid reflux", "abdominal_pain"=>"Other abdominal pain", "stomatitis_pharyngitis"=>"Stomatitis/pharyngitis", "vomiting"=>"Vomiting", "diarrhea"=>"Diarrhea", "costovertebral_tenderness"=>"Costovertebral angle tenderness in back", "lower_back_pain"=>"Lower back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness"=>"Numbness/tingling", "tremor"=>"Tremor/shakiness", "falls"=>"Falls", "fainting"=>"Fainting", "other_1"=>"Other symptom");
+
+		foreach ($symptoms as $field=>$value)
+			$scores["9_$field"] = 'none';
+	}
+
+//	print_r($scores);
+
+        // save scores
+        $result = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
+        if($db->isError($result)) {
+                return PEAR::raiseError("Could not save total score: ". $result->getMessage());
+        }
+
+	}
+
+        function nextPage()
+        {
+                $db =& Database::singleton();
+                $record = $db->select("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'");
+                $thisPage = substr($_REQUEST['subtest'], -1);
+                $nextPage = $thisPage + 1;
+                $size = sizeof($record);
+
+                if ($thisPage < $size)
+                {
+                        $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$this->commentID."&subtest=".$this->testName."_page".$nextPage;
+                        $this->form->addElement("link", null, "", $url, $this->indent . $this->indent . $this->indent . $this->indent .$this->indent .$this->indent .$this->indent . "Next Page (is this page saved?)");
+                }
+        }
+}
+?>

@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<config>
+
+    <study>
+        <title>Prevent-AD</title>
+        <useEDC>false</useEDC>
+        <ageMin>59</ageMin>
+        <ageMax>90</ageMax>
+        <multipleSites>false</multipleSites>
+        <!-- true/false - use family ID? -->
+        <useFamilyID>false</useFamilyID>
+        <startYear>2011</startYear>
+        <endYear>2020</endYear>
+        
+        <PSCID>
+          <generation>sequential</generation>
+          <structure>
+	    <seq type="siteAbbrev"/>
+            <seq type="numeric" length="4"/>
+	  </structure>
+        </PSCID>
+
+        <visits>4</visits>
+        <objectives>3</objectives>
+        <subprojects>
+            <subproject>
+                <id>1</id>
+		<title>Recruit</title>
+		 <options>
+                    <useEDC>false</useEDC>
+                </options>
+            </subproject>
+
+          <subproject>
+                <id>2</id>
+                <title>Control</title>
+                <options>
+                    <useEDC>false</useEDC>
+                </options>
+            </subproject>
+
+       </subprojects>
+
+       <visitLabel subprojectID="1">
+            <generation>sequence</generation>
+            <regex>/^[A-Z0-90-9]{3}$/i</regex>
+            <suggest>V%value%</suggest> 
+            <length>3</length>
+            <labelSet>
+                <item value="VEligibility">VEligibility</item>
+                <item value="VEnrollment">VEnrollment</item>
+                <item value="V00">V0</item>
+                <item value="V03">V1</item>
+                <item value="V06">V2</item>
+                <item value="V12">V3</item>
+                <item value="V18">V4</item>
+                <item value="V24">V5</item>
+                <item value="VU1">VUnscheduled1</item>
+                <item value="VU2">VUnscheduled2</item>
+                <item value="VU3">VUnscheduled3</item>
+                <item value="VU4">VUnscheduled4</item>
+            </labelSet>
+        </visitLabel>
+           
+        <visitLabel subprojectID="2">
+               <generation>sequence</generation>
+               <regex>/^[A-Z0-90-9]{3}$/i</regex>
+               <suggest>V%value%</suggest>
+               <length>3</length>
+            <labelSet>
+                <item value="VEligibility">VEligibility</item>
+                <item value="VEnrollment">VEnrollment</item>
+                <item value="V00">V0</item>
+                <item value="V03">V1</item>
+                <item value="V06">V2</item>
+                <item value="V12">V3</item>
+                <item value="V18">V4</item>
+                <item value="V24">V5</item>
+                <item value="VU1">VUnscheduled1</item>
+                <item value="VU2">VUnscheduled2</item>
+                <item value="VU3">VUnscheduled3</item>
+                <item value="VU4">VUnscheduled4</item>
+            </labelSet>
+        </visitLabel>
+
+
+
+        <useScreening>false</useScreening>
+        <screeningAfterVisit>false</screeningAfterVisit>
+        <doubleDataEntry>1</doubleDataEntry>
+
+<DoubleDataEntryInstruments>cdr</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>current_med_use</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>general_information</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>general_physical</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>inclusion_exclusion</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>MOCA</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>neuropsych</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>general_medical_history</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>AD8</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>adverse_events</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>enrollment</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>squire</DoubleDataEntryInstruments>
+
+<DoubleDataEntryInstruments>ados_module1</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>ados_module2</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>aosi</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>audiology</DoubleDataEntryInstruments>
+<DoubleDataEntryInstruments>csbs</DoubleDataEntryInstruments>
+
+
+    </study>
+
+    <main_menu_tabs>
+        <tab>
+            <link>new_profile</link>
+            <label>New Profile</label>
+            <access>all</access>
+            <permissions>
+            </permissions>
+            <visible>1</visible>
+        </tab>
+        <tab>
+            <link>candidate_list</link>
+            <label>Access Profile</label>
+            <access>all</access>
+            <permissions></permissions>
+            <visible>1</visible>
+        </tab>
+        <tab>
+            <link>final_radiological_review</link>
+            <label>Radiological Reviews</label>
+            <access>all</access>
+            <permissions>
+               
+                           </permissions>
+            <visible>1</visible>
+        </tab>
+ <!--      <tab>
+            <link>reliability</link>
+            <label>Reliability</label>
+            <access>all</access>
+            <permissions>
+            </permissions>
+            <visible>1</visible>
+        </tab>-->
+        <tab>
+            <link>user_accounts</link>
+            <label>User Accounts</label>
+            <access>all</access>
+            <permissions>
+                <perm>user_accounts</perm>
+            </permissions>
+            <visible>1</visible>
+        </tab>
+	      <tab>
+            <link>statistics</link>
+            <label>Database Statistics</label>
+            <access>all</access>
+           <permissions>
+            </permissions>
+            <visible>1</visible>
+        </tab>
+        <tab>
+            <link>document_repository</link>
+            <label>Document Repository</label>
+            <access>all</access>
+           <permissions>
+            </permissions>
+            <visible>1</visible>
+        </tab>
+        <tab>
+            <link>certification</link>
+            <label>Certification</label>
+            <access>all</access>
+            <permissions>
+                <perm>certification</perm>
+                <perm>certification_multisite</perm>
+            </permissions>
+            <visible>0</visible>
+        </tab>
+	
+        <tab>
+          <link>conflicts_resolve</link>
+          <label>Conflict Resolver</label>
+          <access>all</access>
+          <permissions>
+          </permissions>
+          <visible>1</visible>
+        </tab>
+
+	</main_menu_tabs>
+
+        <links>
+		<link url='dicom_archive.php?'>DICOM Archive</link>
+		<link url='https://132.216.67.69:1443/mantis'>Report a Bug (Mantis)</link>
+        <!--        <link url='https://nihpd.bic.mni.mcgill.ca/mri_stats.php'>Database Statistics</link>
+		<link url='https://nihace.bic.mni.mcgill.ca/owl-0.94/'>Document repository (OWL)</link>-->
+	<!--	<link url='http://nihace.net'>NIHACE Web Site</link>-->
+                <link url='query_gui.php'>Query GUI</link>                 
+		<link url='context_help_popup.php'>Help</link>
+	</links>
+
+        <multiSiteEnabledCenters>
+	    <a>1</a>
+	</multiSiteEnabledCenters>
+
+        <paths>
+	    <base>/var/www/neurodb/</base>
+	    <!-- need to get space to store data-->
+	    <data>/export-01/nihace/mri-data/</data>
+	    <imagePath>/export-01/nihace/mri-data/</imagePath>
+	</paths>
+  
+	<database>
+            <host>localhost</host>
+	    <username>dbuser</username>
+	    <password>lorisdb123</password>
+	    <database>stopad</database>
+	    <name>Local Development Database</name>
+        </database>
+    
+        <gui>
+	    <rowsPerPage>25</rowsPerPage>
+	    <showTiming>0</showTiming>
+	    <showPearErrors>1</showPearErrors>
+	    <showDatabaseQueries>0</showDatabaseQueries>
+	    <css>main.css</css>
+	    <PopUpFeedbackBVL>true</PopUpFeedbackBVL>
+
+        </gui>
+    
+        <mri>
+        <!-- ignore this section if not using Efax -->
+        <efax>
+            <backup_dir>[PATH TO BACKUP DIR]</backup_dir>
+            <new_dir>[PATH TO NEW-FILES DIR]</new_dir>
+            <assigned_dir>[PATH TO ASSIGNED DIR]</assigned_dir>
+            <!-- sometimes the same as the new_dir -->
+            <unassigned_dir>[PATH TO UNASSIGNED DIR]</unassigned_dir>
+        </efax>
+    </mri>
+
+    <!-- Get Jonathan to tell me about this-->
+    <mail>
+        <headers>
+            <From>user@example.com</From>
+            <Reply-to>user@example.com</Reply-to>
+            <X-MimeOLE>Produced by MRDB</X-MimeOLE>
+        </headers>
+    </mail>
+
+<!-- Group to own uploaded files and directory to store it -->
+    <UploadSettings>
+        <FileGroup>nihace</FileGroup>
+        <UploadDir>/var/www/neurodb/htdocs</UploadDir>
+    </UploadSettings>
+
+    <www>
+        <host>huia.bic.mni.mcgill.ca</host>
+        <url>http://nihace-dev.cbrain.mcgill.ca</url>
+        <mantis_url>https://nihace.bic.mni.mcgill.ca/mantis</mantis_url>
+    </www>
+</config>

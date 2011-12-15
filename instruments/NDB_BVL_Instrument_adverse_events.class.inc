@@ -1,0 +1,166 @@
+<?php
+require_once('RequiredIf.inc');
+
+
+class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
+{
+    var $ValidityEnabled = false;
+    var $ValidityRequired = false;
+
+
+	var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+/*
+	var $education_choices = array(null => "", "not_answered" => "Not Answered", "j_high" => "Junior High", "some_hs" => "Some Highschool", "some_college_12yr_degree" => "Some College 12yr Degree", "college_degree" => "College Degree", "some_grad_level" => "Some Graduate Level", "grad_degree" => "Graduate Degree");
+*/	
+	/*
+	INSERT INTO test_names VALUES ('', 'adverse_events', 'Adverse Events Form', '0', '1', NULL);
+
+	INSERT INTO instrument_subtests VALUES('', 'adverse_events', 'adverse_events_page1', 'Adverse Events', 1);
+
+	INSERT INTO test_battery VALUES ('', 'inclusion_exclusion', '150', '210', 'Y', 'Screening', '1');
+	INSERT INTO test_battery VALUES ('', 'inclusion_exclusion', '300', '420', 'Y', 'Screening', '2');
+	
+	*/
+
+	/**
+	 * Array of column names to be ignored by the double data entry conflict detector.
+	 */
+	/**
+	 * sets up basic data, such as the HTML_Quickform object, and so on.
+	 *
+	 * @param string $commentID  the CommentID identifying the data to load
+	 * @param string $page       if a multipage form, the page to show
+	 * @return void
+	 * @access public
+	 */
+
+	function setup($commentID, $page){
+		$this->formType="XIN";
+		$this->form = new HTML_Quickform('test_form');
+		$this->page = $page;            // page label (number or
+		// string - used by
+		// user-defined child classes)
+
+		// set the object properties
+		$this->testName = "adverse_events";           // test_names.Test_name
+		$this->table = 'adverse_events';              // name of database table corresponding to instrument
+		// data keyed by commentID
+		$this->commentID = $commentID;
+
+		//The array of dates/timestamps to convert to database dates/timestamps
+		//Any HTML_Quickform date elements must be listed here
+		$this->dateTimeFields=array("Date_taken");
+
+		//The array of selects with multiple answers allowed
+		//Any HTML_Quickform multiple selects must be listed here
+		$this->_selectMultipleElements = array();
+
+		// required fields for data entry completion status
+		$this->_requiredElements = array('Examiner', '1_event');
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID'); 
+		
+	     $this->localDefaults = array_merge($this->localDefaults, array());
+
+		$config =& NDB_Config::singleton();
+	        $this->dateOptions = array(
+        	'language' => 'en',
+        	'format'   => 'YMd',
+        	'minYear'  => $config->getSetting('startYear'),
+        	'maxYear'  => $config->getSetting('endYear'),
+        	'addEmptyOption' => true,
+        	'emptyOptionValue' => null
+	    	);
+
+		// setup the form
+		$this->_setupForm();
+
+	}
+
+	/**
+    * method to build the HTML_Quickform object into a paged form
+    *
+    * @return void
+    * @access private
+    */
+	function _setupForm(){
+		if(ereg("adverse_events(_page[0-9]+)",$this->page,$matches)){
+			call_user_method($matches[1], &$this);
+		} else {
+			$this->_main();
+		}
+
+		//Defines the call back function for HTML Quickform to use when validating the form.
+		$this->form->addFormRule(array(&$this,'XINValidate'));
+	}
+
+	/**
+    * generates the main page of the form.
+    *
+    * @return void
+    * @access private
+    *
+    */
+	function _main(){
+		// display test name
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log");
+        	$this->form->addElement("static", null, "</br>");
+
+
+		// automatically adds examiner & date of administration
+		$this->_addMetadataFields();
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page1(){
+
+
+		for ($i = 1; $i<11; $i++)
+		{
+			$this->form->addElement("header",null, "Adverse Event $i");
+			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date");
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date");
+			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
+			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
+			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
+			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable");
+        		$this->form->addElement("static", null, "</br>");
+		
+			if ($i > 1)
+			{
+				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
+				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
+				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
+				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
+				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_date_reported_date_group");	
+			}
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+        function nextPage()
+        {
+                $db =& Database::singleton();
+                $record = $db->select("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'");
+                $thisPage = substr($_REQUEST['subtest'], -1);
+                $nextPage = $thisPage + 1;
+                $size = sizeof($record);
+
+                if ($thisPage < $size)
+                {
+                        $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$this->commentID."&subtest=".$this->testName."_page".$nextPage;
+                        $this->form->addElement("link", null, "", $url, $this->indent . $this->indent . $this->indent . $this->indent .$this->indent .$this->indent .$this->indent . "Next Page (is this page saved?)");
+                }
+        }	
+
+}
+?>
