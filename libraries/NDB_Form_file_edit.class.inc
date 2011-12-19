@@ -53,8 +53,9 @@ class NDB_Form_file_edit extends NDB_Form
             if($values['hide_video'] && $values['hide_video_confirm']) {
                 $DB =& Database::singleton();
                 $DB->update("videos", array('hide_video' => true), array('record_id' => $this->identifier));
-                $this->tpl_data['message'] = "File successfully deleted";
-		print "HIDE";
+//		$this->tpl_data['success'] = true;
+                $this->tpl_data['message'][] = "File successfully deleted";
+//		print "HIDE";
             }
         }
         // set up the arguments to Candidate::createNew
