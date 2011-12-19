@@ -1,3 +1,12 @@
+{if $message != ""}
+<p>Delete Successful<br /></p>
+<a href='main.php?test_name=document_repository'> Back to Document Repository Page</a>
+<br>
+
+<br />
+{/if}
+
+
 {if $success}
 
 <p>Update Successful<br /></p>
@@ -8,11 +17,11 @@
 <form method="post" name="file_edit" id="file_edit" enctype="multipart/form-data">
 <table class="std">
     <!-- table title -->
-    <tr><th colspan="2">File Edited</th></tr>
+    <tr><th colspan="3">File Successfully Edited</th></tr>
 
     {foreach from=$form.errors item=error}
         <tr>
-        <td nowrap="nowrap" colspan="2" class="error">{$error}</td>
+        <td nowrap="nowrap" colspan="3" class="error">{$error}</td>
     </tr>
     {/foreach}
     <td nowrap="nowrap">{$form.File_category.label}</td>
