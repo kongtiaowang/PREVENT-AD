@@ -172,16 +172,16 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->form->addElement("select", "15_ulcer_complications", "15. Does the participant have any history of peptic ulcer disease complicated by perforation, hemorrhage, or obstruction?", $this->yesNo); 
 		$this->form->addElement("select", "16_uncomplicated_ulcer", "16. Does the participant have history of uncomplicated peptic ulcer disease with symptoms in the last 28 days?", $this->yesNo); 
 		$this->form->addElement("select", "17_clinically_significant_condition", "17. Does the participant have a clinically significant hypertension, anemia, liver disease, or kidney disease in opinion of a study physician?", $this->yesNo); 
-		$this->form->addElement("select", "18_corticosteroids", "18. Does the participant use systemic or inhalation corticosteroids?", $this->yesNo); 
+		$this->form->addElement("select", "18_corticosteroids", "18. Does the participant regularly use systemic or inhalation corticosteroids 4 or more times a week?", $this->yesNo); 
 		$this->form->addElement("select", "19_anticoagulant", "19. Does the participant use warfarine, ticlopidine, clopidrogel, or similar anticoagulant?", $this->yesNo); 
 		$this->form->addElement("select", "20_allergies", "20. Does the participant have any history of hypersensitivity or allergic response to sulphonamide antibiotics like Bactrim, Septra or to aspirin or other NSAIDs like ibuprofen, diclofenac, naproxen, celecoxib or to probucol, imipramine or trimipramine?", $this->yesNo); 
 		$this->form->addElement("select", "21_pain_opiates", "21. Does the participant suffer from any inflammatory or chronic pain condition that necessitates regular use of opiates like oxycodone, hydrocodone, tramadol, meperidine, hydromorphone, NSAIDs or aspirin (>325 mg per day)?", $this->yesNo); 
-		$this->form->addElement("select", "22_insulin", "22. Is the participant taking insulin or following a regimen of regular physical exercise or a modified prepared dietary formulation?", $this->yesNo); 
+		$this->form->addElement("select", "22_insulin", "22. Is the participant taking insulin or a modified prepared dietary formulation?", $this->yesNo); 
 		$this->form->addElement("select", "23_trial_interference", "23. Is the participant in another trial that interferes with PREVENT-AD or any of its derivative protocols?", $this->yesNo); 
 		$this->form->addElement("select", "24_plasma_creatinine", "24. Is current plasma Creatinine> 1.5 mg/dl (132 mmol/l)?", $this->yesNo); 
 		$this->form->addElement("select", "25_substance_dependence", "25. Is the participant on current alcohol, barbiturate or benzodiazepine use or dependence (in the opinion of the study physician)?", $this->yesNo); 
 		$this->form->addElement("select", "26_other_condition_drug", "26. Is there any other medical condition that, in the opinion of the study physician, makes it inadvisable for the participant to be assigned a regular dosage of probucol or another drug chosen to be administered as an apoE inducer?", $this->yesNo); 
-		$this->form->addElement("select", "27_other_condition_intra_nasal", "27. Is there any other medical condition, that in the opinion of the study physician, makes it inadvisable for the participant to be assigned regular insufflations of intra-nasal?", $this->yesNo); 
+		$this->form->addElement("select", "27_other_condition_intra_nasal", "27. Is there any other medical condition, that in the opinion of the study physician, makes it inadvisable for the participant to be assigned regular insufflations of intra-nasal insulin?", $this->yesNo); 
 		$this->form->addElement("select", "28_other_condition", "28. Is there any other condition that, in the opinion of the study physician, makes it medically inappropriate for the participant to enrol in the program?", $this->yesNo);  
         	$this->form->addElement("static", null, "</br>");
 		$this->form->addElement("static", null, $this->indent . "<b>All exclusion criteria should be answered 'no'.");
@@ -189,8 +189,13 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->form->addElement("static", null, "</br>");
 		$this->form->addElement("select", "29_eligibility", "29. After revision of lab results, neuropsychological evaluation, and physical examination, does the participant meet all eligibility criteria for admisssion to the PREVENT-AD COHORT?", $this->yesNo); 
 
-		$this->addDateElement("eligibility_date", $this->indent . "If yes, date of eligibility:", array("29_eligibility{@}=={@}yes"), "Required if specified 'yes'");
-		$this->form->addElement("select", "enroll_agreement", "Does participant agree to enroll?", $this->yesNo, array("29_eligibility{@}=={@}yes"), "Required if specified 'yes'"); 
+		$this->addDateElement("eligibility_date", $this->indent . "<b>If yes</b>, date of eligibility:", array("29_eligibility{@}=={@}yes"), "Required if specified 'yes'");
+		$this->form->addElement("select", "enroll_agreement", $this->indent . "Does participant agree to enroll?", $this->yesNo, array("29_eligibility{@}=={@}yes"), "Required if specified 'yes'"); 
+//		$this->XINRegisterRule("enroll_agreement", array("29_eligibility{@}=={@}yes"), "Required if specified yes");
+		$this->form->addElement("static", null, $this->indent . "<b>If no</b>"); 
+		$this->form->addElement("select", "dna_collected", $this->indent . "Was DNA collected at Eligibility visit?", $this->yesNo); 
+		$this->XINRegisterRule("dna_collected", array("29_eligibility{@}=={@}no"), "Required if specified no");
+		$this->addDateElement("dna_destroyed", $this->indent . "<b>If yes</b>, date DNA samples destroyed", array("dna_collected{@}=={@}yes"), "Required if DNA collected");
         	$this->form->addElement("static", null, "</br>");
 
 	}

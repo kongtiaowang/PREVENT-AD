@@ -61,7 +61,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 		$this->_requiredElements = array('Examiner', '1_age', '11_appetite_habits');
 		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID'); 
 		
-	     $this->localDefaults = array_merge($this->localDefaults, array("family_member_header"=>"Family member:", "age_death_header"=>"Age at death:", "cause_death_header"=>"Cause of death:", "memory_problems_header"=>"Memory problems:", "health_concerns_header"=>"Health concerns:"));
+	     $this->localDefaults = array_merge($this->localDefaults, array("family_member_header"=>"Family member:", "age_death_header"=>"Age at death:", "age_onset_header"=>"Age of onset (appr. if known):"));
 
 		// setup the form
 		$this->_setupForm();
@@ -160,46 +160,41 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 
 		for ($i = 1; $i<6; $i++)
 		{
-			$this->form->addElement("select", "family_member_{$i}", $this->indent . "Family member $i:", array(NULL=>"", "mother"=>"Mother", "father"=>"Father", "sibling"=>"Sibling", "not_answered"=>"Not Answered"));
+/*			$this->form->addElement("select", "family_member_{$i}", $this->indent . "Family member $i:", array(NULL=>"", "mother"=>"Mother", "father"=>"Father", "sibling"=>"Sibling", "not_answered"=>"Not Answered"));
 			if ($i == 1)
 				$this->XINRegisterRule("family_member_{$i}", array("10_family_history_alzheimer{@}=={@}yes"), "Required if specified 'yes'");
 			else	
 				$this->XINRegisterRule("family_member_{$i}", array("family_member_{$i}{@}=={@}NEVER_REQUIRED"));
-//		$group[] =&$this->form->createElement("static", "family_member_header", null);
+*/		$group[] =&$this->form->createElement("static", "family_member_header", null);
                 $group[] =&$this->form->createElement("static", "age_death_header", null);
-                $group[] =&$this->form->createElement("static", "cause_death_header", null);
+                $group[] =&$this->form->createElement("static", "age_onset_header", null);
                 $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
                 unset($group);
 
 
+
+		$group[] = &$this->form->createElement("select", "family_member_{$i}", null, array(NULL=>"", "mother"=>"Mother", "father"=>"Father", "sibling"=>"Sibling", "not_answered"=>"Not Answered"));
                 $group[] = &$this->form->createElement("select", "family_member_death_age_{$i}", null, $agesNA);
                 $group[] = &$this->form->createElement('text', "family_member_death_cause_{$i}");
                 $this->form->addGroup($group, "family_member_death_{$i}", null, $this->_GUIDelimiter, false);
                 unset($group);
 			
+		if ($i == 1)
+                                $this->XINRegisterRule("family_member_{$i}", array("10_family_history_alzheimer{@}=={@}yes"), "Required if specified 'yes'", "family_member_{$i}");
+                        else
+                                $this->XINRegisterRule("family_member_{$i}", array("family_member_{$i}{@}=={@}NEVER_REQUIRED"), "family_member_{$i}");
 		$this->XINRegisterRule("family_member_death_age_{$i}", array("family_member_{$i}{@}!={@}"), "Age, cause, memory/health problems required if you specified a family member", "family_member_death_{$i}");
 		$this->XINRegisterRule("family_member_death_cause_{$i}", array("family_member_{$i}{@}!={@}"), "Age, cause, memory/health problems required if you specified a family member", "family_member_death_{$i}");
 
 		$this->XINRegisterRule("family_member_death_age_{$i}", array("family_member_{$i}{@}!={@}"), "Age, cause, memory/health problems required if you specified a family member", "family_member_death_{$i}");
 		$this->XINRegisterRule("family_member_death_cause_{$i}", array("family_member_{$i}{@}!={@}"), "Age, cause, memory/health problems required if you specified a family member", "family_member_death_{$i}");
-
-                $group[] =&$this->form->createElement("static", "memory_problems_header", null);
-                $group[] =&$this->form->createElement("static", "health_concerns_header", null);
-                $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
-                unset($group);
-
-                $group[] = &$this->form->createElement('select', "family_member_memory_problems_{$i}", null, $this->yesNo);
-                $group[] = &$this->form->createElement('textarea', "family_member_health_concerns_{$i}", null);
-                $this->form->addGroup($group, "family_member_health_{$i}", null, $this->_GUIDelimiter, false);
-                unset($group);
-		$this->XINRegisterRule("family_member_memory_problems_{$i}", array("family_member_memory_problems{$i}{@}=={@}NEVER_REQUIRED"), "family_member_health_{$i}");
-		$this->XINRegisterRule("family_member_health_concerns_{$i}", array("family_member_health_concerns{$i}{@}=={@}NEVER_REQUIRED"), "family_member_health_{$i}");
 
         	$this->form->addElement("static", null, "</br>");
         	$this->form->addElement("static", null, "</br>");
 		}
 
-		$this->form->addElement("select", "11_other_family_dementia_history", "11. Do any other family members have a history of memory problems? Select all that apply:", array(null=>"", "no"=>"No", "aunt"=>"Aunt", "uncle"=>"Uncle", "grandparents"=>"Grandparents", "cousin"=>"Cousin", "other"=>"Other", "not_answered"=>"Not Answered"), "multiple size = '5'");
+		$this->form->addElement("select", "10a_number_siblings", "10a. Number of siblings including participant:", array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9", "9", "10"=>"10", "11"=>"11", "12"=>"12", "13"=>"13", "14"=>"14", "15"=>"15", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "10b_other_family_dementia_history", "10b. Do any other family members have a history of memory problems? Select all that apply:", array(null=>"", "no"=>"No", "aunt"=>"Aunt", "uncle"=>"Uncle", "grandparents"=>"Grandparents", "cousin"=>"Cousin", "other"=>"Other", "not_answered"=>"Not Answered"), "multiple size = '5'");
 		$this->XINRegisterRule("11_other_family_dementia_history", array("10_family_history_alzheimer{@}!={@}no"), "Required if had family history of Alzheimer-like dementia");
 		$this->addTextAreaElement("other_family", $this->indent . "If 'other', specify:", array("11_other_family_dementia_history{@}=={@}other"), "Required if you specified 'other'"); 
         	$this->form->addElement("static", null, "</br>");
