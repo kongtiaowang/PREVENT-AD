@@ -50,12 +50,12 @@
             <labelSet>
                 <item value="VEligibility">VEligibility</item>
                 <item value="VEnrollment">VEnrollment</item>
-                <item value="V00">V0</item>
-                <item value="V03">V1</item>
-                <item value="V06">V2</item>
-                <item value="V12">V3</item>
-                <item value="V18">V4</item>
-                <item value="V24">V5</item>
+                <item value="Baseline">Baseline</item>
+                <item value="F3">F3</item>
+                <item value="F6">F6</item>
+                <item value="F12">F12</item>
+                <item value="F18">F18</item>
+                <item value="F24">F24</item>
                 <item value="VU1">VUnscheduled1</item>
                 <item value="VU2">VUnscheduled2</item>
                 <item value="VU3">VUnscheduled3</item>
@@ -71,12 +71,12 @@
             <labelSet>
                 <item value="VEligibility">VEligibility</item>
                 <item value="VEnrollment">VEnrollment</item>
-                <item value="V00">V0</item>
-                <item value="V03">V1</item>
-                <item value="V06">V2</item>
-                <item value="V12">V3</item>
-                <item value="V18">V4</item>
-                <item value="V24">V5</item>
+                <item value="Baseline">Baseline</item>
+                <item value="F3">F3</item>
+                <item value="F6">F6</item>
+                <item value="F12">F12</item>
+                <item value="F18">F18</item>
+                <item value="F24">F24</item>
                 <item value="VU1">VUnscheduled1</item>
                 <item value="VU2">VUnscheduled2</item>
                 <item value="VU3">VUnscheduled3</item>
@@ -194,6 +194,7 @@
 
         <links>
 		<link url='dicom_archive.php?'>DICOM Archive</link>
+		<link url='http://132.216.67.69:7080/mri_browser?'>MRI Browser</link>
 		<link url='https://132.216.67.69:1443/mantis'>Report a Bug (Mantis)</link>
         <!--        <link url='https://nihpd.bic.mni.mcgill.ca/mri_stats.php'>Database Statistics</link>
 		<link url='https://nihace.bic.mni.mcgill.ca/owl-0.94/'>Document repository (OWL)</link>-->
@@ -209,22 +210,22 @@
         <paths>
 	    <base>/var/www/neurodb/</base>
 	    <!-- need to get space to store data-->
-	    <data>/export-01/nihace/mri-data/</data>
-	    <imagePath>/export-01/nihace/mri-data/</imagePath>
+	    <data>/data/preventAD/data/</data>
+	    <imagePath>data/preventAD/data/</imagePath>
 	</paths>
   
 	<database>
             <host>localhost</host>
-	    <username>dbuser</username>
-	    <password>lorisdb123</password>
-	    <database>stopad</database>
+	    <username>root</username>
+	    <password>abc123!</password>
+	    <database>preventAD</database>
 	    <name>Local Development Database</name>
         </database>
     
         <gui>
 	    <rowsPerPage>25</rowsPerPage>
 	    <showTiming>0</showTiming>
-	    <showPearErrors>1</showPearErrors>
+	    <showPearErrors>0</showPearErrors>
 	    <showDatabaseQueries>0</showDatabaseQueries>
 	    <css>main.css</css>
 	    <PopUpFeedbackBVL>true</PopUpFeedbackBVL>
