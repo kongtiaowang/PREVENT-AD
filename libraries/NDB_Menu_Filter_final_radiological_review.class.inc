@@ -89,7 +89,14 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
 
     function _setFilterForm()
     {
-        $list_of_visit_labels = array(null => 'Any', 'VEligibility'=>'VEligibility', 'VEnrollment'=>'VEnrollment', 'V0' => 'V0', 'V1' => 'V1', 'V2' => 'V2', 'V3'=>'V3', 'V4'=>'V4', 'V5'=>'V5');
+
+// $config =& NDB_Config::singleton();
+//$visitLabelSettings = $config->getSetting('visitLabel');
+//print "VISITS: \n";
+//print_r($visitLabelSettings);
+
+
+//        $list_of_visit_labels = array(null => 'Any', 'VEligibility'=>'VEligibility', 'VEnrollment'=>'VEnrollment', 'V0' => 'V0', 'V1' => 'V1', 'V2' => 'V2', 'V3'=>'V3', 'V4'=>'V4', 'V5'=>'V5');
         $options_boolean= array(null => 'Any', True => 'Yes', False => 'No');
         $conflict_options1 = array(null => 'Any', True => 'Yes', False => 'No', );
         $conflict_options2 = array(null => 'Any', 'prim_second' => 'Yes', False => 'No');
@@ -102,7 +109,8 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
         $this->form->addElement('text', 'dicomid', 'DICOM ID:', array("size"=>9, "maxlength"=>20));
         $this->form->addElement('text', 'pscid', 'PSCID:', array("size"=>9, "maxlength"=>11));
         $this->form->addElement('text', 'dccid', 'DCCID:', array("size"=>9, "maxlength"=>6));
-        $this->form->addElement('select', 'Visit_label', 'Visit Label:', $list_of_visit_labels);
+	$visits = array_merge(array('' => 'Any') + Utility::getVisitList());
+        $this->form->addElement('select', 'Visit_label', 'Visit Label:', $visits);
 	$sites = array_merge(array('' => 'Any') + Utility::getSiteList(true, false));
         $this->form->addElement('select', 'site', 'Site', $sites); //array('' => 'Any', '2' => 'SEA', '3' => 'PHI', '4' => 'STL', '5' => 'UNC'));
         $this->form->addElement('select', 'Review_done', 'Review Done:', $options_boolean);

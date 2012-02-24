@@ -163,7 +163,8 @@ class NDB_Menu_statistics extends NDB_Menu
             }
         }
         $this->tpl_data['Subprojects'] = Utility::getSubprojectList(); //array('1' => '6 Month Recruit', '2' => '12 Month Recruit', '3' => 'Control');
-        $Visits = array ('VEligibility' => 'VEligibility', 'VEnrollment' => 'VEnrollment', 'V0' => 'V0', 'V1' => 'V1', 'V2' => 'V2', 'V3'=>'V3', 'V4'=>'V4', 'V5'=>'V5', 'V6'=>'V6');
+        $Visits = Utility::getVisitList();
+	//array ('VEligibility' => 'VEligibility', 'VEnrollment' => 'VEnrollment', 'V0' => 'V0', 'V1' => 'V1', 'V2' => 'V2', 'V3'=>'V3', 'V4'=>'V4', 'V5'=>'V5', 'V6'=>'V6');
         $this->tpl_data['Visits'] = $Visits;
 
         $instruments  = array_merge(
