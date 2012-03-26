@@ -217,7 +217,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		$this->addTextAreaElement("10_no_reason", $this->indent . $this->indent . "If no, reason:", array("11_physical_exam{@}=={@}no"), "Required if specified 'no'");
 		$this->addTextAreaElement("10_yes_summary",  $this->indent . $this->indent . "If yes, summary:", array("11_physical_exam{@}=={@}yes"), "Required if specified 'yes'");
 	
-		$physical = array("general_appearance"=>"General appearance (hygiene, mobility, cooperation, speech quality, mood)", "skin"=>"Skin (rashed, lesion, colour, scars)", "eyes"=>"Eyes (vision test result, visual aids)", "mouth"=>"Mouth (dentures, tongue, gum hygiene)", "head_neck"=>"Head and neck (inspection, lymph nodes, thyroid)", "heart"=>"Heart (rate, rhythm, murmur, pulses)", "lung"=>"Lung (auscultation, rales, wheezes, rhonchies)", "abdomen"=>"Abdomen (inspection, bowel sounds, tenderness, liver, mass)", "musculoskeletal"=>"Musculoskeletal (edema, deformities, colour, varicosities, strength, mass)");
+		$physical = array("general_appearance"=>"General appearance (hygiene, mobility, cooperation, speech quality, mood)", "skin"=>"Skin (rashed, lesion, colour, scars)", "eyes"=>"Eyes (vision test result, visual aids)", "ears"=>"Ears (hearing aids, otoscopic exam)", "mouth"=>"Mouth (dentures, tongue, gum hygiene)", "head_neck"=>"Head and neck (inspection, lymph nodes, thyroid)", "heart"=>"Heart (rate, rhythm, murmur, pulses)", "lung"=>"Lung (auscultation, rales, wheezes, rhonchies)", "abdomen"=>"Abdomen (inspection, bowel sounds, tenderness, liver, mass)", "musculoskeletal"=>"Musculoskeletal (edema, deformities, colour, varicosities, strength, mass)");
 
 		foreach ($physical as $field=>$value)
 		{
