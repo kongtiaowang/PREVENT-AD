@@ -236,7 +236,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 
 		$this->form->addElement("select", "19_glasses_contacts", "19. Wear glasses/contact lenses?", $this->yesNo); 
 		$this->form->addElement("select", "20_dentures", "20. Wear dentures?", $this->yesNo); 
-		$this->form->addElement("select", "dentures_types", $this->indent . "If yes, please specify:", array(NULL=>"", "upper"=>"Upper", "lower"=>"Lower", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "dentures_types", $this->indent . "If yes, please specify:", array(NULL=>"", "upper"=>"Upper", "lower"=>"Lower", "both"=>"Upper and Lower", "not_answered"=>"Not Answered"));
 		$this->XINRegisterRule("dentures_types", array("20_dentures{@}=={@}yes"), "Required if you specified 'yes'"); 
 		$this->addTextAreaElement("21_hobbies", "21. Description of hobbies:"); 
 		$this->form->addElement("static", null, "22. Description of physical activities:"); 
