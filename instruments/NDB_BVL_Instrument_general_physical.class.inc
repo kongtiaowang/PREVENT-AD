@@ -9,7 +9,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
     var $ValidityRequired = false;
     var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
 
-    var	$scoreLabels = array("9_drug_reaction", "9_sinusitis", "9_loss_smell", "9_pruritis", "9_urticaria", "9_pigmentation_changes", "9_erythema_rash", "9_bruising", "9_petechiae_purpura", "9_epistaxis", "9_hemoptysis", "9_hematemesis", "9_melena", "9_rectal_bleeding", "9_hematochezia", "9_vaginal_bleeding", "9_hematuria", "9_anemia", "9_hemorrhage", "9_urinary_output_reduction", "9_incontinence", "9_shortness_breath", "9_peripheral_oedema", "9_weight_gain", "9_weight_loss", "9_dysphagia", "9_dyspepsia", "9_nausea", "9_acid_reflux", "9_abdominal_pain", "9_stomatitis_pharyngitis", "9_vomiting", "9_diarrhea", "9_costovertebral_tenderness", "9_lower_back_pain", "9_tinnitus", "9_dizziness_vertigo", "9_insomnia", "9_headache", "9_numbness", "9_tremor", "9_falls", "9_fainting", "9_other_1");
+//    var	$scoreLabels = array("9_drug_reaction", "9_sinusitis", "9_loss_smell", "9_pruritis", "9_urticaria", "9_pigmentation_changes", "9_erythema_rash", "9_bruising", "9_petechiae_purpura", "9_epistaxis", "9_hemoptysis", "9_hematemesis", "9_melena", "9_rectal_bleeding", "9_hematochezia", "9_vaginal_bleeding", "9_hematuria", "9_anemia", "9_hemorrhage", "9_urinary_output_reduction", "9_incontinence", "9_shortness_breath", "9_peripheral_oedema", "9_weight_gain", "9_weight_loss", "9_dysphagia", "9_dyspepsia", "9_nausea", "9_acid_reflux", "9_abdominal_pain", "9_stomatitis_pharyngitis", "9_vomiting", "9_diarrhea", "9_costovertebral_tenderness", "9_lower_back_pain", "9_tinnitus", "9_dizziness_vertigo", "9_insomnia", "9_headache", "9_numbness", "9_tremor", "9_falls", "9_fainting", "9_other_1");
 
 
 /*
@@ -176,14 +176,12 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		$this->addTextAreaElement("7_urinalysis_reason", $this->indent . "If no, reason:", array("7_urinalysis{@}=={@}no"), "Required if specified 'no'");
 		$this->form->addElement("select", "7_glucose", $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "250"=>"250mg/dl", "500"=>"500mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "7_protein", $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "trace"=>"Trace", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "8_resting_ekg", "8. Resting EKG interpretation:", $this->yesNo);
+		$this->form->addElement("select", "8_resting_ekg", "8. Resting EKG done at this visit?", $this->yesNo);
 //		$this->addTextAreaElement("8_resting_ekg_specify", $this->indent . "If abnormal, specify:", array("8_resting_ekg{@}=={@}abnormal"), "Required if you specified 'abnormal'");
 		$this->form->addElement("static", null, "9. Does the participant currently have or has the participant had in the past 28 days, any of the following symptoms?");
 		$this->form->addElement("select", "9_no_symptoms", " </br><i> Check only one in each sub-item. If the answer for all items is 'None' specify here:</i>", array(null=>"", "none"=>"None of the below", "not_answered"=>"Not Answered"));
+		$this->XINRegisterRule("9_no_symptoms", array("9_no_symptoms{@}=={@}NEVER_REQUIRED"));
 		$this->form->addElement("static", null, "</br>");
-
-                //$db = Database::singleton();
-		//$q9 = $db->selectOne("SELECT 9_no_symptoms from $this->table where CommentID = '$this->commentID'");
 
 
 		$symptoms = array("drug_reaction"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "loss_smell"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_output_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "weight_gain"=>"Unexplained weight gain", "weight_loss"=>"Unexplained weight loss", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "acid_reflux"=>"Acid reflux", "abdominal_pain"=>"Other abdominal pain", "stomatitis_pharyngitis"=>"Stomatitis/pharyngitis", "vomiting"=>"Vomiting", "diarrhea"=>"Diarrhea", "costovertebral_tenderness"=>"Costovertebral angle tenderness in back", "lower_back_pain"=>"Lower back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness"=>"Numbness/tingling", "tremor"=>"Tremor/shakiness", "falls"=>"Falls", "fainting"=>"Fainting", "other_1"=>"Other symptom");
@@ -198,6 +196,18 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		//	elseif ($q9 == 'none')
 		//		$db->update($this->table, array("9_$field"=>'none'), array("CommentID"=>$this->commentID));	
 		
+		}
+
+                $db = Database::singleton();
+		$q9 = $db->selectOne("SELECT 9_no_symptoms from $this->table where CommentID = '$this->commentID'");
+		if ($q9 == 'none')
+		{
+			foreach ($symptoms as $field=>$value)
+			{	
+				$q9_symptoms = $db->selectOne("SELECT 9_$field from $this->table where CommentID = '$this->commentID'");
+				if ($q9_symptoms == "")
+					$db->update($this->table, array("9_$field"=>'none'), array("CommentID"=>$this->commentID));
+			}	
 		}
 
 		$this->addTextAreaElement("9_other_1_specify", $this->indent . "Other symptom (specify):", array("9_other_1{@}=={@}mild|moderate|severe"), "Required if had another symptom");
@@ -325,7 +335,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		}
         	$this->form->addElement("static", null, "</br>");
 	}
-	
+/*	
 	function score()
 	{
 
@@ -361,7 +371,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
         }
 
 	}
-
+*/
         function nextPage()
         {
                 $db =& Database::singleton();
