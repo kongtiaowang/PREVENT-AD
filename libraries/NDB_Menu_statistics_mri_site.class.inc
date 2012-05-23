@@ -50,8 +50,7 @@ class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
                     LEFT JOIN session s ON (s.ID=f.SessionID)
                     LEFT JOIN files fi ON (fi.SessionID=f.SessionID)
                     LEFT JOIN candidate c ON (c.CandID=s.CandID)
-                    WHERE (m.DTI_Scan_done <> 'No'
-                        OR m.T2_Scan_done <> 'No'
+                    WHERE (m.DTI64_Scan_done <> 'No'
                         OR m.T1_Scan_done <> 'No')
                         AND fi.FileID IS NULL
                         AND f.Data_entry= 'Complete'
@@ -60,6 +59,7 @@ class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
                         AND s.CenterID=" .  $DB->quote($_REQUEST['CenterID'])
                     . "ORDER BY c.PSCID";
                 break;
+                       // OR m.T2_Scan_done <> 'No'
             case 'PF_Missing': $query =
                 "SELECT DISTINCT c.PSCID, s.ID as SessionID,
                         lower(s.Visit_label) as Visit_label

@@ -7,54 +7,29 @@ require_once 'NDB_Menu.class.inc';
  */
 class NDB_Menu_statistics_site extends NDB_Menu
 {
-    var $instruments = array(
-	"cdr",
-	"general_information",
-	"general_physical",
-	"moca"
 
-/*            //      "EARLI_interview",
+
+//    var $DB =& Database::singleton();
+//    var $instruments = $DB->selectRow("SELECT Test_name FROM test_names");
+    var $instruments = array(
+    "AD8",
+    "adverse_events",
+	"cdr",
+    "current_med_use",
+	"general_information",
+    "general_medical_history",
+	"general_physical",
+    "inclusion_exclusion",
+	"MOCA",
+    "neuropsych",
+    "squire",
+    "tsi",
+
+
+//      "EARLI_interview",
             //"ace_medical_history",
-            "adi_r_proband",
-            "adi_r_subject",
-            "ados_module1",
-            "ados_module2",
-            "ados_module3",
-            "aosi",
-            "csbs", 
-            "DSMIV_checklist",
-            "edi",
-            "figs_year3",
-            "figs_year3_relatives",
-            "fyi",
-            "head_measurements_proband",
-            "head_measurements_subject",
-            "i3",
-            "ibq_r",
-            "m_chat_proband",
-            "m_chat_subject",
-            //    "macarthur_cdi",
-            "macarthur_words_gestures",
-            //    "med_extract_new_recruit",
-            "med_psych_hist",
-            "med_records_24",
-            "med_records_recruit",
-            "med_records_proband",
-            "mri_parameter_form",
-            "mullen",
-            "neuro_screen",
-            "prefrontal_task",
-            "radiology_review",
-            "rbs_r",
-            "RSMS",
-            "scq_proband",
-            "scq_subject",
-            "seq",
-            "tsi",
-            "tsi_followup",
-            "vineland_proband",
-            "vineland_subject" 
-   */ );
+   //         "adi_r_proband",
+    );
 
     // Helper function to get a friendlier version of the instrument name.
     // This is mostly used for the MRI site statistics, which uses 
@@ -126,9 +101,9 @@ class NDB_Menu_statistics_site extends NDB_Menu
             $results = $this->_GetResults($id, $instrument);
 
             $test_url = $instrument;
-            if(substr($test_url, 0, 10) == "figs_year3"){
+         /*   if(substr($test_url, 0, 10) == "figs_year3"){
                 $test_url = "figs_year3";
-            }
+            }*/
             foreach($results as $row) {
                 if(!in_array($row['Visit_label'], $visits)) {
                     $visits[] = $row['Visit_label'];

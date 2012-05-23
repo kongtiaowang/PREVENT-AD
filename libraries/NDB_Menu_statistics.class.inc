@@ -89,12 +89,13 @@ class NDB_Menu_statistics extends NDB_Menu
             $this->tpl_data['registered']['visittotal'] += $row['val'];
         }
 
-        $DB->select("SELECT s.subprojectid as rowid, count(DISTINCT(c.PSCID)) as val from candidate as c left join session s ON (s.CandID=c.CandID) WHERE coalesce(s.active, 'Y')='Y' and coalesce(s.Cancelled,'N')='N' AND c.CenterID <> '1' and c.PSCID <> 'scanner' and coalesce(s.Visit_label, 'v06') in ('v06', 'v12', 'v18', 'v24', 'v36') AND c.Active='Y' AND c.Cancelled='N'
+        $DB->select("SELECT s.subprojectid as rowid, count(DISTINCT(c.PSCID)) as val from candidate as c left join session s ON (s.CandID=c.CandID) WHERE coalesce(s.active, 'Y')='Y' and coalesce(s.Cancelled,'N')='N' AND c.CenterID <> '1' and c.PSCID <> 'scanner' and coalesce(s.Visit_label, 'BL') in ('BL', 'F3', 'F12', 'F24') AND c.Active='Y' AND c.Cancelled='N' 
         $ExtraSite_Criteria group by s.subprojectid", $result);
         foreach($result as $row) {
             $this->tpl_data['registered'][$row['rowid']]['total'] = $row['val'];
             $this->tpl_data['registered']['total'] += $row['val'];
         }
+        //'v06') in ('v06', 'v12', 'v18', 'v24', 'v36') AND c.Active='Y' AND c.Cancelled='N'
 
 	// Total, explicitly calculated instead of added in the loop to ensure there's no one double registered in 2 different cohorts
         $DB->select("SELECT count(distinct(c.PSCID)) from candidate as c WHERE c.PSCID<>'scanner' AND c.CenterID<>'1' AND c.Active='Y' AND c.Cancelled='N' 
@@ -182,8 +183,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 s.SubprojectID as SubprojectID,
                                 CASE s.Visit_label
                                     WHEN 'VEligibility' THEN 'VEligibility'
-                                    WHEN 'VEnrollment' THEN 'VEnrollment'
-                                ELSE lower(s.Visit_label) END as VLabel
+                                ELSE s.Visit_label END as VLabel
                         FROM session s JOIN candidate c ON (s.CandID=c.CandID)
                             JOIN flag f ON (f.SessionID=s.ID)
                             JOIN $_REQUEST[instrument] i USING(CommentID)
@@ -197,16 +197,14 @@ class NDB_Menu_statistics extends NDB_Menu
                             c.CenterID as CenterID, 
                             s.SubprojectID as SubprojectID,
                                 CASE s.Visit_label
-				     WHEN 'VEligibility' THEN 'VEligibility'
-                                    WHEN 'VEnrollment' THEN 'VEnrollment'
-                                ELSE lower(s.Visit_label) END as VLabel
+				                    WHEN 'VEligibility' THEN 'VEligibility'
+                                ELSE s.Visit_label END as VLabel
                     FROM session s JOIN candidate c USING(CandID) 
                         JOIN flag f ON (f.SessionID=s.ID) 
                         JOIN $_REQUEST[instrument] i USING(CommentID)
                     WHERE s.Cancelled='N' AND s.Active='Y' and s.CenterID <> 1
                     AND f.CommentID NOT LIKE 'DDE%' AND (f.Data_entry IS NULL OR f.Data_entry <> 'Complete')
-                    GROUP BY c.CenterID, SubprojectID, VLabel, Subcat
-            ", &$result);
+                    GROUP BY c.CenterID, SubprojectID, VLabel, Subcat", &$result);
             $this->tpl_data['RecruitsTable'] = $this->render_stats_table("Data Entry Completion Status for $_REQUEST[instrument]", $Subcategories, $Visits, "instrument", $instruments, $_REQUEST['instrument'], $centers, $result, "demographics");
         } else {
             $Subcategories = array('Male', 'Female');
@@ -254,7 +252,7 @@ class NDB_Menu_statistics extends NDB_Menu
             // be a reference since we'll be modifying it.
             $center = $row['CenterID'];
             $vl = $row['VLabel'];
-  //          $c =& $this->tpl_data['behaviour']['C' . $center];
+            $c =& $this->tpl_data['behaviour']['C' . $center];
 
             $c[$vl]['total'] += $row['val'];
             $c['all']['total'] += $row['val'];
@@ -310,17 +308,17 @@ class NDB_Menu_statistics extends NDB_Menu
         $MRISubcategories = array('Complete', 'Partial Run', 'No Scan'); 
         $MRIOptions = array('T1' => 'T1', 
             'T2' => 'T2', 
-            'T1T2' => 'T1 and T2',
+      //      'T1T2' => 'T1 and T2',
             'DTI' => 'DTI',
             'BOLD' => 'BOLD',
-            'Spectroscopy' => 'Spectroscopy'
+        //    'Spectroscopy' => 'Spectroscopy'
         );
         if($_REQUEST['mri_type']) {
             $MRI_Type = $_REQUEST['mri_type'];
             $MRI_Type_Field = $_REQUEST['mri_type'] . "_Scan_Done";
             $MRIHeader = "$MRI_Type Breakdown";
             if($_REQUEST['mri_type'] == 'T1T2') {
-                $MRI_Type_Field = "T1_Scan_Done='Complete' and T2_Scan_Done='Complete'";
+                $MRI_Type_Field = "T1_Scan_Done='Complete'";// and T2_Scan_Done='Complete'";
                 $MRIHeader = "T1 and T2 Complete Breakdown";
                 $CaseStatement = "
                          CASE($MRI_Type_Field)
@@ -363,7 +361,7 @@ class NDB_Menu_statistics extends NDB_Menu
                         AND c.Cancelled='N'
                         AND c.Active='Y'
                   GROUP BY Subcat, s.SubprojectID, c.CenterID, s.Visit_label", &$result);
-        $M_Visits = array ('6 Month' => 'v06', '12 Month' => 'v12', '24 Month' => 'v24');
+        $M_Visits = Utility::getVisitList(); //array ('6 Month' => 'v06', '12 Month' => 'v12', '24 Month' => 'v24');
         $this->tpl_data['MRI_Done_Table'] = $this->render_stats_table($MRIHeader, $MRISubcategories, $M_Visits, "mri_type", $MRIOptions, $MRI_Type, $centers, $result, "mri");
 /*
         $DB->select("SELECT s.SubprojectID, 
@@ -422,13 +420,13 @@ class NDB_Menu_statistics extends NDB_Menu
                      FROM mri_parameter_form m LEFT JOIN flag f ON (f.CommentID=m.CommentID)
                         LEFT JOIN session s ON (s.ID=f.SessionID) 
                         LEFT JOIN files fi ON (fi.SessionID=f.SessionID) 
-                     WHERE (m.DTI_Scan_done <> 'No' 
-                            OR m.T2_Scan_done <> 'No' 
+                     WHERE (m.DTI64_Scan_done <> 'No' 
                             OR m.T1_Scan_done <> 'No') 
                            AND fi.FileID IS NULL 
                            AND f.Data_entry = 'Complete'
                            AND s.Active='Y' AND s.Cancelled = 'N'
                      GROUP by s.CenterID;", $result);
+        //OR m.T2_Scan_done <> 'No' 
         foreach($result as $row) {
             $this->tpl_data['mri_errors'][$row['CenterID']]['no_browser'] = $row['val'];
         }
@@ -502,17 +500,13 @@ class NDB_Menu_statistics extends NDB_Menu
                                     COUNT(DISTINCT CASE (COALESCE(mpf12.T1_Scan_done, 'No')='Complete' AND COALESCE(mpf06.T1_Scan_done, 'No')='Complete' ) WHEN true THEN c.CandID ELSE null END) as Two_Done, 
                                     COUNT(DISTINCT CASE (COALESCE(mpf12.T1_Scan_done, 'No')='Complete' AND COALESCE(mpf06.T1_Scan_done, 'No')='Complete' 
                                                 AND COALESCE(mpf24.T1_Scan_done, 'No')='Complete') WHEN true THEN c.CandID ELSE null END) as Three_done, 
-                                    COUNT(DISTINCT CASE (COALESCE(mpf12.T2_Scan_done, 'No')='Complete' AND COALESCE(mpf06.T2_Scan_done, 'No')='Complete' 
-                                                AND COALESCE(mpf24.T2_Scan_done, 'No')='Complete') WHEN true THEN c.CandID ELSE null END) as Three_T2_done, 
-                                    COUNT(DISTINCT CASE (COALESCE(mpf12.DTI_Scan_done, 'No')='Complete' AND COALESCE(mpf06.DTI_Scan_done, 'No')='Complete' 
-                                                AND COALESCE(mpf24.DTI_Scan_done, 'No')='Complete') WHEN true THEN c.CandID ELSE null END) as Three_DTI_done,
+                                    COUNT(DISTINCT CASE (COALESCE(mpf12.DTI64_Scan_done, 'No')='Complete' AND COALESCE(mpf06.DTI64_Scan_done, 'No')='Complete' 
+                                                AND COALESCE(mpf24.DTI64_Scan_done, 'No')='Complete') WHEN true THEN c.CandID ELSE null END) as Three_DTI_done,
                                     COUNT(DISTINCT 
                                             CASE (COALESCE(mpf12.T1_Scan_done, 'No')='Complete' AND COALESCE(mpf06.T1_Scan_done, 'No')='Complete' 
                                                 AND COALESCE(mpf24.T1_Scan_done, 'No')='Complete' 
-                                                AND COALESCE(mpf12.T2_Scan_done, 'No')='Complete' AND COALESCE(mpf06.T2_Scan_done, 'No')='Complete' 
-                                                AND COALESCE(mpf24.T2_Scan_done, 'No')='Complete' 
-                                                AND COALESCE(mpf12.DTI_Scan_done, 'No')='Complete' AND COALESCE(mpf06.DTI_Scan_done, 'No')='Complete' 
-                                                AND COALESCE(mpf24.DTI_Scan_done, 'No')='Complete') WHEN true THEN c.CandID ELSE null END) as Three_All_done
+                                                AND COALESCE(mpf12.DTI64_Scan_done, 'No')='Complete' AND COALESCE(mpf06.DTI64_Scan_done, 'No')='Complete' 
+                                                AND COALESCE(mpf24.DTI64_Scan_done, 'No')='Complete') WHEN true THEN c.CandID ELSE null END) as Three_All_done
                                 FROM candidate c JOIN session v06 ON (c.CandID=v06.CandID AND v06.Visit_label='v06' and v06.Active='Y' and v06.Current_stage <> 'Recycling Bin') 
                                     JOIN flag f06 ON (f06.SessionID=v06.ID and f06.Test_name='mri_parameter_form' AND f06.CommentID NOT LIKE 'DDE%') 
                                     JOIN mri_parameter_form mpf06 ON (f06.CommentID=mpf06.CommentID) 
@@ -524,17 +518,22 @@ class NDB_Menu_statistics extends NDB_Menu
                                     LEFT JOIN mri_parameter_form mpf24 ON (mpf24.CommentID=f24.CommentID) WHERE 
                                             c.Active='Y' and c.Cancelled='N' AND c.PSCID  not like 'dcc%'  and c.PSCID <> 'scanner' 
                             GROUP BY c.CenterID) breakdown JOIN psc ON (breakdown.CenterID=psc.CenterID) WHERE psc.CenterID <> 1 GROUP BY psc.Name ORDER BY psc.CenterID", array());
+        
+                                   // COUNT(DISTINCT CASE (COALESCE(mpf12.T2_Scan_done, 'No')='Complete' AND COALESCE(mpf06.T2_Scan_done, 'No')='Complete' 
+                                     //           AND COALESCE(mpf24.T2_Scan_done, 'No')='Complete') WHEN true THEN c.CandID ELSE null END) as Three_T2_done, 
+                                               // AND COALESCE(mpf12.T2_Scan_done, 'No')='Complete' AND COALESCE(mpf06.T2_Scan_done, 'No')='Complete' 
+                                              //  AND COALESCE(mpf24.T2_Scan_done, 'No')='Complete' 
         $total = array('Name' => 'Total', 'T1' => 0, 'T2' => 0, 'DTI' => 0, 'All' => 0);
         foreach ($MultiTimepoint as $row) {
             $this->tpl_data['mri_all_scans_done'][] = array(
                 'Name' => $row['Center'],
                 'T1' => $row['T1'],
-                'T2' => $row['T2'],
+             //   'T2' => $row['T2'],
                 'DTI' => $row['DTI'],
                 'All' => $row['Three_All_done']
             );
             $total['T1'] += $row['T1'];
-            $total['T2'] += $row['T2'];
+         //   $total['T2'] += $row['T2'];
             $total['DTI'] += $row['DTI'];
             $total['All'] += $row['Three_All_done'];
         }
