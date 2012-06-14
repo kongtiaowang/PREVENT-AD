@@ -149,7 +149,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->form->addElement('static', null, "<b>Inclusion Criteria</b>");
 
 		$this->form->addElement("select", "1_age", "1. Is the participant 60 years and older?", $this->yesNo);
-		$this->form->addElement("select", "2_education", "2. Has the participant had 6 years of formal education or more?", $this->yesNo);
+		$this->form->addElement("select", "2_education", "2. Does the participant have 6 years of formal education or more?", $this->yesNo);
 		$this->form->addElement("select", "3_language", "3. Can the participant read or write French or English fluently enough to participate in written testing?", $this->yesNo);
 		$this->form->addElement("select", "4_alzheimer_family_history", "4. Does the participant have a positive family of Alzheimer-like dementia?", $this->yesNo);
 		$this->form->addElement("select", "5_collateral_respondent", "5. Does the participant have a collateral respondent who is available to provide information on the cognitive and health status of the participant and willing to come to each follow-up visit?", $this->yesNo); 
