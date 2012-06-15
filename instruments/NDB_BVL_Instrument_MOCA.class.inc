@@ -332,7 +332,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
         $scores["orientation_score"] = $this->countScores($record_orientation);
         $scores["total_score"] =  $scores["visuospatial_score"] + $scores["naming_score"] + $scores["attention_numbers_score"] + $scores["attention_letters_score"] + $scores["attention_subtractions_score"] + $scores["language_repeat_score"] + $scores["language_fluency_score"] + $scores["abstraction_score"] + $scores["delayed_recall_score"] + $scores["orientation_score"]; 
 	
-	if ($education <= '12')
+	if ($education <= '12' && $scores["total_score"] < 30)
 		$scores["total_score"] += 1;
 
 
