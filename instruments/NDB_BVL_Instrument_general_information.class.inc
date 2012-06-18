@@ -55,7 +55,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 
 		//The array of selects with multiple answers allowed
 		//Any HTML_Quickform multiple selects must be listed here
-		$this->_selectMultipleElements = array("7_language", "11_other_family_dementia_history");
+		$this->_selectMultipleElements = array("7_language", "10b_other_family_dementia_history");
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_age', '11_appetite_habits');
@@ -194,7 +194,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 		}
 
 		$this->form->addElement("select", "10a_number_siblings", "10a. Number of siblings including participant:", array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9", "9", "10"=>"10", "11"=>"11", "12"=>"12", "13"=>"13", "14"=>"14", "15"=>"15", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "10b_other_family_dementia_history", "10b. Do any other family members have a history of memory problems? Select all that apply:", array(NULL=>"", "no"=>"No", "aunt"=>"Aunt", "uncle"=>"Uncle", "grandparents"=>"Grandparents", "cousin"=>"Cousin", "other"=>"Other", "not_answered"=>"Not Answered"), "multiple size = '5'");
+		$this->form->addElement("select", "10b_other_family_dementia_history", "10b. Do any other family members have a history of memory problems? Select all that apply:", array(null=>"", "no"=>"No", "aunt"=>"Aunt", "uncle"=>"Uncle", "grandparents"=>"Grandparents", "cousin"=>"Cousin", "other"=>"Other", "not_answered"=>"Not Answered"), "multiple size = '5'");
 //		$this->XINRegisterRule("10b_other_family_dementia_history", array("10_family_history_alzheimer{@}!={@}no"), "Required if had family history of Alzheimer-like dementia");
 		$this->addTextAreaElement("other_family", $this->indent . $this->indent . "If 'other', specify:", array("10_b_other_family_dementia_history{@}=={@}other"), "Required if you specified 'other'"); 
 		$this->form->addElement("select", "other_preventad_family", $this->indent . "Do you have a family member who is also a participant in this Prevent-AD study?", $this->yesNo);
