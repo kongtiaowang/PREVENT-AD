@@ -37,7 +37,6 @@ class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
                             AND f.Administration <> 'None'
                             AND t.TarchiveID IS NULL
                             AND s.Active='Y'
-                            AND s.Cancelled='N'
                             AND f.Data_entry='Complete'
                             AND s.CenterID=" . $DB->quote($_REQUEST['CenterID']) . "
                             AND (m.T1_Scan_done IS NULL OR m.T1_Scan_done <> 'No')
@@ -55,7 +54,6 @@ class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
                         AND fi.FileID IS NULL
                         AND f.Data_entry= 'Complete'
                         AND s.Active='Y'
-                        AND s.Cancelled='N'
                         AND s.CenterID=" .  $DB->quote($_REQUEST['CenterID'])
                     . "ORDER BY c.PSCID";
                 break;
@@ -67,7 +65,7 @@ class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
                         LEFT JOIN flag f on (f.SessionID=s.ID AND f.Test_name='mri_parameter_form' AND f.CommentID NOT LIKE 'DDE%')
                         LEFT JOIN mri_parameter_form mpf ON (mpf.CommentID=f.CommentID)
                         LEFT JOIN candidate c ON (c.CandID=s.CandID)
-                        WHERE s.Active='Y' and s.Cancelled='N'
+                        WHERE s.Active='Y' 
                            AND c.PSCID <> 'scanner'
                            AND (f.ID IS NULL OR
                            f.Data_entry <> 'Complete' OR

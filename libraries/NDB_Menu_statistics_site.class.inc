@@ -44,7 +44,7 @@ class NDB_Menu_statistics_site extends NDB_Menu
                 candidate as c, flag as f, {$instrument} as i 
                 WHERE s.ID=f.SessionID AND f.CommentID=i.CommentID 
                 AND s.CandID=c.CandID  
-                AND s.Cancelled='N' AND s.Active='Y' 
+                AND s.Active='Y' 
                 AND s.CenterID={$id} AND f.Data_entry='Complete' 
                 AND s.Current_stage <> 'Recycling Bin'
                 AND f.Administration='All' 
@@ -63,7 +63,7 @@ class NDB_Menu_statistics_site extends NDB_Menu
                 {$instrument} as i 
                 WHERE s.ID=f.SessionID AND f.CommentID=i.CommentID 
                 AND s.CandID=c.CandID  
-                AND s.Cancelled='N' AND s.Active='Y' 
+                AND s.Active='Y' 
                 AND s.Current_stage <> 'Recycling Bin'
                 AND s.CenterID={$id} 
                 AND (f.Data_entry is NULL OR f.Data_entry<>'Complete') 
