@@ -183,7 +183,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 c.CenterID as CenterID, 
                                 s.SubprojectID as SubprojectID,
                                 CASE s.Visit_label
-                                    WHEN 'VEligibility' THEN 'VEligibility'
+                                    WHEN 'EL' THEN 'EL'
                                 ELSE s.Visit_label END as VLabel
                         FROM session s JOIN candidate c ON (s.CandID=c.CandID)
                             JOIN flag f ON (f.SessionID=s.ID)
@@ -198,7 +198,7 @@ class NDB_Menu_statistics extends NDB_Menu
                             c.CenterID as CenterID, 
                             s.SubprojectID as SubprojectID,
                                 CASE s.Visit_label
-				                    WHEN 'VEligibility' THEN 'VEligibility'
+				                    WHEN 'EL' THEN 'EL'
                                 ELSE s.Visit_label END as VLabel
                     FROM session s JOIN candidate c USING(CandID) 
                         JOIN flag f ON (f.SessionID=s.ID) 
@@ -473,7 +473,7 @@ class NDB_Menu_statistics extends NDB_Menu
                   }
                   list(,$result25)=each($result25[0]);
                   $forms_count = $result25;
-                $three_scans = $DB->selectOne("SELECT count(distinct CandID) FROM session EN join flag fEN ON (fEL.SessionID=vEN.ID and Test_name='mri_parameter_form' AND CommentID NOT LIKE 'DDE%') join mri_parameter_form mEN ON (fEN.CommentID=mEN.CommentID) 
+                $three_scans = $DB->selectOne("SELECT count(distinct CandID) FROM session vEN join flag fEN ON (fEL.SessionID=vEN.ID and Test_name='mri_parameter_form' AND CommentID NOT LIKE 'DDE%') join mri_parameter_form mEN ON (fEN.CommentID=mEN.CommentID) 
                         WHERE vEN.Active='Y' AND vEN.Cancelled='N' AND vEN.Visit_label='vEN' and mEN.T1_Scan_Done='Complete'
                             AND vEN.CenterID='{$id}'");
               
