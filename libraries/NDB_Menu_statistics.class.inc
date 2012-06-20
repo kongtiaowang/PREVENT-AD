@@ -77,7 +77,8 @@ class NDB_Menu_statistics extends NDB_Menu
         $DB->select("SELECT s.subprojectid as rowid, 
                             COUNT(DISTINCT(c.PSCID)) as val 
                      FROM candidate as c LEFT JOIN session s ON (s.CandID=c.CandID) 
-                     WHERE s.active='Y' and AND s.CenterID <> '1'        
+                     WHERE s.active='Y' 
+                        AND s.CenterID <> '1'        
                         AND c.Active='Y' 
                         AND (s.Current_stage IN ('Visit', 'Screening')) 
         AND COALESCE(s.Screening,'') NOT IN ('Failure', 'Withdrawal')
