@@ -138,8 +138,8 @@ class NDB_BVL_Instrument_cdr extends NDB_BVL_Instrument
 		$this->form->addElement("select", "1_memory_problems_informant", "1. Does he/she have a problem with his/her memory or thinking: ", $this->yesNo);
 		$this->form->addElement("select", "1a_consistent", "1a. If yes, is this a consistent problem (as opposed to inconsistent)?", $this->yesNo); 
 		$this->XINRegisterRule("1a_consistent", array("1_memory_problems_informant{@}=={@}yes"), "Required if you specified 'yes'");
-		$this->form->addElement("select", "2_recent_events", "2. Can he/she recall recent events?", $this->yesNo); 
-		$this->form->addElement("select", "3_items_list", "3. Can he/she remember a short list of items (shopping)?", $this->yesNo); 
+		$this->form->addElement("select", "2_recent_events", "2. Can he/she recall recent events?", $this->usSoRa); 
+		$this->form->addElement("select", "3_items_list", "3. Can he/she remember a short list of items (shopping)?", $this->usSoRa); 
 		$this->form->addElement("select", "4_memory_decline", "4. Has there been some decline in memory during the past year?", $this->yesNo); 
 		$this->form->addElement("select", "5_memory_interference", "5. Is his/her memory impaired to such a degree that it would have interfered with his/her activities of daily life a few years ago (or pre-retirement activities)? (informant)", $this->yesNo); 
 		$this->form->addElement("select", "6_major_event", "6. Does he/she completely forget a major event (e.g. trip, party, family wedding) within a few weeks of the event?", $this->usSoRaNa);
