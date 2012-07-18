@@ -117,23 +117,28 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
     	$education = array_combine(range(0, 30), range(0, 30));
     	$education = array(null=>'') + $education + array("not_answered"=>"Not Answered");
 
-		$this->form->addElement("header", null, "Medical History");
+        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("header", null, "Enrollment Visit");
+        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("link", null, "<i>If applicable, fill out AE and/or SAE form here after filling out this form and saving your data.</i>", $url, "AE/SAE form");
+        $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("select", "1_hospitalization", "1. Since the date of the last visit, has the participant been hospitalized?", $this->yesNo);
 	
 		$url = "main.php?test_name=adverse_events&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$this->commentID;
-		$this->form->addElement("link", null, $this->indent . "<i>If yes, fill out AE and/or SAE form here >>> </i>", $url, "AE/SAE form");
+		//$this->form->addElement("link", null, $this->indent . "<i>If yes, fill out AE and/or SAE form here >>> </i>", $url, "AE/SAE form");
+		$this->form->addElement("static", null, $this->indent . "<i>If yes, fill out AE and/or SAE form</i>");
 
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("static", null, "2. Since the date of the last visit, has the participant:"); 
         $this->form->addElement("select", "2_new_symptoms", $this->indent . "a. Experienced new symptom(s)?", $this->yesNo); 
         $this->form->addElement("select", "2_new_conditions", $this->indent . "b. Been diagnosed with new disease(s)/condition(s)?", $this->yesNo);
         $this->form->addElement("select", "2_worsened_condition", $this->indent . "c. Had a pre-existing disease/condition worsened?", $this->yesNo);
-		$this->form->addElement("link", null, $this->indent . "<i>If yes, fill out AE and/or SAE form here >>> </i>", $url, "AE/SAE form");
+		$this->form->addElement("static", null, $this->indent . "<i>If yes, fill out AE and/or SAE form</i>");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement("select", "3_medication_changes", "3. Since the date of the last visit, have there been changes in the participant's current medication?", $this->yesNo);
-		$this->form->addElement("link", null, $this->indent . "<i>If yes, fill out AE and/or SAE form (if required) here and/or indicate changes below>>> </i>", $url, "AE/SAE form");
+		$this->form->addElement("static", null, $this->indent . "<i>If yes, fill out AE and/or SAE form (if required) and/or indicate changes below.</i>");
 
         for ($i=1; $i<6; $i++)
         {
@@ -148,14 +153,22 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
         }
 
         $this->form->addElement("static", null, "</br>");
-		$this->form->addElement("select", "4_blood", "4. Was blood collected at this visit?", $this->yesNo);
+        $this->form->addElement("static", null, "4. Blood collection");
+		$this->form->addElement("select", "4_a_blood_labs", $this->indent . "a. Was blood collected for routine labs at this visit?", $this->yesNo);
+        $this->addTextAreaElement("4_blood_labs_specify", $this->indent . $this->indent . "If no, reason: ", array("4_a_blood_labs{@}=={@}no"), "Required if not collected");
+		$this->form->addElement("select", "4_b_blood_biosamples", $this->indent . "b. Was blood collected for biosamples at this visit?", $this->yesNo);
+        $this->addTextAreaElement("4_blood_biosamples_specify", $this->indent . $this->indent . "If no, reason: ", array("4_b_blood_biosamples{@}=={@}no"), "Required if not collected");
         $this->form->addElement("static", null, "</br>");
 
-		$this->form->addElement("select", "5_urinalysis", "5. Was urine specimen (urinalysis by Chemstrip) collected at this visit?", $this->yesNo);
-		$this->form->addElement("select", "5_glucose", $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "250"=>"250mg/dl", "500"=>"500mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "5_protein", $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "trace"=>"Trace", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
-		$this->XINRegisterRule("5_glucose", array("5_urinalysis{@}=={@}yes"), "Required if urinalysis done");
-		$this->XINRegisterRule("5_protein", array("5_urinalysis{@}=={@}yes"), "Required if urinalysis done");
+        $this->form->addElement("static", null, "5. Urine collection");
+		$this->form->addElement("select", "5_a_urinalysis_chemstrip", $this->indent . "a. Was urinalysis by Chemstrip done at this visit?", $this->yesNo);
+        $this->addTextAreaElement("5_a_urinalysis_chemstrip_specify", $this->indent . $this->indent . "If no, reason: ", array("5_a_urinalysis_chemstrip{@}=={@}no"), "Required if not collected");
+		$this->form->addElement("select", "5_b_urinalysis_biosamples", $this->indent . "b. Was urine collected for biosamples at this visit?", $this->yesNo);
+        $this->addTextAreaElement("5_b_urinalysis_biosamples_specify", $this->indent . $this->indent . "If no, reason: ", array("5_b_urinalysis_biosamples_specify{@}=={@}no"), "Required if not collected");
+		$this->form->addElement("select", "5_glucose", $this->indent . $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "250"=>"250mg/dl", "500"=>"500mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "5_protein", $this->indent . $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "trace"=>"Trace", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+		$this->XINRegisterRule("5_glucose", array("5_urinalysis_chemstrip{@}=={@}yes"), "Required if urinalysis done");
+		$this->XINRegisterRule("5_protein", array("5_urinalysis_chemstrip{@}=={@}yes"), "Required if urinalysis done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement("select", "6_EKG", "6. Was resting EKG done at this visit?", $this->yesNo);
@@ -163,58 +176,64 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
 		$this->form->addElement("select", "6_EKG_result", $this->indent . "If yes, is resting EKG:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered")); 
 		$this->XINRegisterRule("6_EKG_result", array("6_EKG{@}=={@}yes"), "Required if EKG done");
 		$this->addTextAreaElement("6_EKG_abnormal", $this->indent . "If abnormal, interpretation:", array("6_EKG_result{@}=={@}abnormal"), "Required if abnormal result"); 
-/*
-		$this->form->addElement("select", "6_neuropsych", "5. Was Neuropsych testing performed at this visit?", $this->yesNo);
-		$this->addTextAreaElement("5_RBANS", $this->indent . "RBANS score:", array("5_neuropsych{@}=={@}yes"), "Required if you specified 'yes'");
-		$this->addTextAreaElement("5_AD8", $this->indent . "AD8 score:", array("5_neuropsych{@}=={@}yes"), "Required if you specified 'yes'");
-		$this->addTextAreaElement("5_no_reason", $this->indent . "If no, reason", array("5_neuropsych{@}=={@}no"), "Required if you specified 'no'");
+        
+        $this->form->addElement("static", null, "7. Blood pressure");
+		$this->addTextElement("bp_systolic", $this->indent . "Systolic:");
+		$this->addTextElement("bp_diastolic", $this->indent . "Diastolic:");
         $this->form->addElement("static", null, "</br>");
-*/
-		$this->form->addElement("header", null, "Neuroimaging Study");
+		$this->form->addElement("select", "8_bp_normal", "8. Are the BP values recorded considred to be in the normal range?", $this->yesNo); 
+        $this->form->addElement("static", null, $this->indent . "<i>If no, report as an AE.</i>");
         $this->form->addElement("static", null, "</br>");
-		$this->form->addElement("select", "7_neuroimaging_a", "7. A. Is participant willing to participate in the imaging study?", $this->yesNo);
-		$this->form->addElement("select", "7_neuroimaging_b", $this->indent . "B. Has participant signed consent for the imaging study?", $this->yesNo);
-		$this->form->addElement("select", "7_neuroimaging_c", $this->indent . "C. Did participant complete the first MRI Scan?", $this->yesNo);
+		$this->addTextElement("9_pulse", "9. Pulse (?/min):"); 
+		$this->form->addElement("select", "9_pulse_regularity", $this->indent . "Is pulse regular or irregular?", array(null=>"", "regular"=>"Regular", "irregular"=>"Irregular", "not_answered"=>"Not Answered"));
+
+		$this->form->addElement("header", null, "<b>10. Neuroimaging Study</b>");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("select", "10_neuroimaging_a", "10. A. Is participant willing to participate in the imaging study?", $this->yesNo);
+        $this->form->addElement("select", "10_neuroimaging_b", $this->indent . "B. Has participant signed consent for the imaging study?", $this->yesNo);
+        $this->form->addElement("select", "10_neuroimaging_c", $this->indent . "C. Did participant complete the first MRI Scan?", $this->yesNo);
         $this->form->addElement("static", null, $this->indent . "If yes, appointment to be scheduled for second MRI");
-        $this->XINRegisterRule("7_neuroimaging_b", array("7_neuroimaging_a{@}!={@}no"), "Required if willing to participate");
-        $this->XINRegisterRule("7_neuroimaging_c", array("7_neuroimaging_a{@}!={@}no"), "Required if willing to participate");
-        $this->addTextAreaElement("no_MRI_reason", $this->indent . $this->indent . "If no, reason:", array("7_neuroimaging_c{@}=={@}no"), "Required if no MRI"); 
+        $this->XINRegisterRule("10_neuroimaging_b", array("10_neuroimaging_a{@}!={@}no"), "Required if willing to participate");
+        $this->XINRegisterRule("10_neuroimaging_c", array("10_neuroimaging_a{@}!={@}no"), "Required if willing to participate");
+        $this->addTextAreaElement("10_no_MRI_reason", $this->indent . $this->indent . "If no, reason:", array("10_neuroimaging_c{@}=={@}no"), "Required if no MRI");
         $this->form->addElement("static", null, $this->indent . $this->indent . "If no, first MRI to be rescheduled");
         $this->form->addElement("static", null, "</br>");
 
+
 		$this->form->addElement("header", null, "Lumbar Puncture Study");
         $this->form->addElement("static", null, "</br>");
-		$this->form->addElement("select", "8_LP_a", "8. A. Has participant viewed the LP video?", $this->yesNo);
-		$this->addTextAreaElement("8_LP_a_no_reason", $this->indent . $this->indent . "If no, reason", array("8_LP_a{@}=={@}no"), "Required if you specified 'no'");
-		$this->form->addElement("select", "8_LP_b", $this->indent . "B. Is participant willing to participate in the lumbar puncture study?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_applicable"=>"Not Applicable", "not_answered"=>"Not Answered"));
-		$this->form->addElement("static", null, $this->indent . $this->indent . "If Not Applicable, go to Question 9");
-		$this->form->addElement("select", "8_LP_c", $this->indent . "C. Has participant signed consent for the lumbar puncture study?", $this->yesNo);
-        $this->XINRegisterRule("8_LP_c", array("8_LP_b{@}=={@}yes"), "Required if willing to participate");
-        $this->form->addElement("static", null, $this->indent . $this->indent . "If yes, appointment to be scheduled for Lumbar Puncture");
+		$this->form->addElement("select", "11_LP_a", "11. A. Has participant viewed the LP video?", $this->yesNo);
+		$this->addTextAreaElement("11_LP_a_no_reason", $this->indent . $this->indent . "If no, reason:", array("11_LP_a{@}=={@}no"), "Required if you specified 'no'");
+		$this->form->addElement("select", "11_LP_b", $this->indent . "B. Is participant willing to participate in the lumbar puncture study?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_applicable"=>"Not Applicable", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", null, $this->indent . $this->indent . "<i>If Not Applicable, go to Question 12</i>");
+        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("select", "11_LP_c", $this->indent . "C. Has participant signed consent for the lumbar puncture study?", $this->yesNo);
+        $this->XINRegisterRule("11_LP_c", array("11_LP_b{@}=={@}yes"), "Required if willing to participate");
+        $this->form->addElement("static", null, $this->indent . $this->indent . "<i>If yes, appointment to be scheduled for Lumbar Puncture</i>");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement("header", null, "Naproxen Prevention Trial");
         $this->form->addElement("static", null, "</br>");
-		$this->form->addElement("select", "9_naproxen_a", "9. A. Is participant willing to participate in the naproxen pilot trial?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_applicable"=>"Not Applicable", "not_answered"=>"Not Answered"));
-		$this->form->addElement("static", null, $this->indent . $this->indent . "If Not Applicable, go to Question 10");
-		$this->form->addElement("select", "9_naproxen_b", $this->indent . "B. Has participant has signed consent for the naproxen pilot trial?", $this->yesNo);
-        $this->XINRegisterRule("9_naproxen_b", array("9_naproxen_a{@}=={@}yes"), "Required if willing to participate");
-        $this->form->addElement("static", null, $this->indent . $this->indent . "If yes, appointment to be scheduled for Naproxen Pilot Trial");
+		$this->form->addElement("select", "12_naproxen_a", "12. A. Is participant willing to participate in the naproxen pilot trial?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_applicable"=>"Not Applicable", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", null, $this->indent . $this->indent . "<i>If Not Applicable, go to Question 13</i>");
+        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("select", "12_naproxen_b", $this->indent . "B. Has participant has signed consent for the naproxen pilot trial?", $this->yesNo);
+        $this->XINRegisterRule("12_naproxen_b", array("12_naproxen_a{@}=={@}yes"), "Required if willing to participate");
+        $this->form->addElement("static", null, $this->indent . $this->indent . "<i>If yes, appointment to be scheduled for Naproxen Pilot Trial</i>");
         $this->form->addElement("static", null, "</br>");
 
 
 		$this->form->addElement("header", null, "Olfaction Testing");
         $this->form->addElement("static", null, "</br>");
-		$this->form->addElement("select", "10_olfaction_a", "10. A. Is participant willing to undergo the olfaction testing?", $this->yesNo); 
-		$this->form->addElement("select", "10_olfaction_b", $this->indent . "B. Has participant given signed consent for the olfaction testing?", $this->yesNo);
-        $this->XINRegisterRule("10_olfaction_b", array("10_olfaction_a{@}=={@}yes"), "Required if willing to participate");
-        $this->form->addElement("static", null, $this->indent . $this->indent . "If yes, appointment to be scheduled for Naproxen Pilot Trial");
+		$this->form->addElement("select", "13_olfaction_a", "13. A. Is participant willing to undergo the olfaction testing?", $this->yesNo); 
+		$this->form->addElement("select", "13_olfaction_b", $this->indent . "B. Has participant given signed consent for the olfaction testing?", $this->yesNo);
+        $this->XINRegisterRule("13_olfaction_b", array("13_olfaction_a{@}=={@}yes"), "Required if willing to participate");
+        $this->form->addElement("static", null, $this->indent . $this->indent . "<i>If yes, appointment to be scheduled for the olfaction BL visit (same as second MRI)</i>");
 
         $this->form->addElement("static", null, "</br>");
-		$this->form->addElement("select", "11_risk_conditions", "11. Any condition that, in the opinion of the study physician, makes it medically inappropriate or risky for the participant to enroll in the trial?", $this->yesNo);
-		$this->addTextAreaElement("11_risk_reason", $this->indent . "If yes, reason:", array("11_risk_conditions{@}=={@}yes"), "Required if you specified 'yes'");
-//		$this->addDateElement("date_coordinator_review", $this->indent . "Date form reviewed by coordinator:");
-//		$this->addDateElement("date_physician_review", $this->indent . "Date form reviewed by study physician");
+        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("select", "14_risk_conditions", "14. Is there any condition that, in the opinion of the study physician, makes it medically inappropriate or risky for the participant to enroll in the trial?", $this->yesNo);
+		$this->addTextAreaElement("14_risk_reason", $this->indent . "If yes, reason:", array("14_risk_conditions{@}=={@}yes"), "Required if you specified 'yes'");
         $this->form->addElement("static", null, "</br>");
 
 		$url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
