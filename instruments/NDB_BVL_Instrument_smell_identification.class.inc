@@ -57,7 +57,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'q1');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'total_score'); //, 'visuospatial_score', 'naming_score', 'attention_numbers_score', 'attention_letters_score', 'attention_subtractions_score', 'language_repeat_score', 'language_fluency_score', 'abstraction_score', 'delayed_recall_score', 'orientation_score', 'total_score');
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'total_score'); 
 		
 		// setup the form
 		$this->_setupForm();
@@ -179,7 +179,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement("select", "q31", "31. $question", array(null=>"", "a_watermelon"=>"a. watermelon", "b_peanut"=>"b. peanut", "c_rose"=>"c. rose", "d_paint_thinner"=>"d. paint thinner", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q32", "32. $question", array(null=>"", "a_mint"=>"a. mint", "b_gingerbread"=>"b. gingerbread", "c_grass"=>"c. grass", "d_strawberry"=>"d. strawberry", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "q32", "32. $question", array(null=>"", "a_chocolate"=>"a. chocolate", "b_gingerbread"=>"b. gingerbread", "c_grass"=>"c. grass", "d_strawberry"=>"d. strawberry", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q33", "33. $question", array(null=>"", "a_dill_pickle"=>"a. dill pickle", "b_grass"=>"b. grass", "c_smoke"=>"c. smoke", "d_peach"=>"d. peach", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q34", "34. $question", array(null=>"", "a_pine"=>"a. pine", "b_smoke"=>"b. smoke", "c_lilac"=>"c. lilac", "d_orange"=>"d. orange", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q35", "35. $question", array(null=>"", "a_pizza"=>"a. pizza", "b_turpentine"=>"b. turpentine", "c_clove"=>"c. clove", "d_grape"=>"d. grape", "not_answered"=>"Not Answered"));
@@ -190,13 +190,11 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 		$this->form->addElement("select", "q40", "40. $question", array(null=>"", "a_peanut"=>"a. peanut", "b_lemon"=>"b. lemon", "c_apple"=>"c. apple", "d_root_beer"=>"d. root beer", "not_answered"=>"Not Answered"));
 
         $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("static", "total_score", "<b>Total score:</b>");
         $this->form->addElement("static", null, "</br>");
-            /*
-        	$this->form->addElement("static", null, $this->indent . "<i>Added 1pt if education <= 12yrs</i>");
-        	$this->form->addElement("static", null, $this->indent . "<i>Normal: >= 26/30</i>");
-        	$this->form->addElement("static", null, "</br>");
-            */
+        $this->form->addElement("static", null, "</br>");
+
 	}
 
         function nextPage()
