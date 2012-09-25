@@ -11,7 +11,8 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
            "total",
            "difference",
            "cumulative_total",
-           "result"
+           "result", 
+           "interpretation"
            );
 
 	/*
@@ -136,6 +137,10 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
         $this->form->addElement("static", "difference", "<b>Difference</b>");
         $this->form->addElement("static", "cumulative_total", "<b>Cumulative Total</b>");
         $this->form->addElement("static", "result", "<b>Result</b>");
+        $this->form->addElement("static", "interpretation", "<b>Interpretation based on Result (x) :</b>");
+        $this->form->addElement("static", null, $this->indent . "x < -40: Left-handed");
+        $this->form->addElement("static", null, $this->indent . "-40 < x < 40: Ambidextrous");
+        $this->form->addElement("static", null, $this->indent . "40 < x: Right-handed");
         $this->form->addElement("static", null, "</br>");
 
 	}
@@ -165,13 +170,23 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
                 $left += 1;
                 $scores['cumulative_total'] += 1;
             }
-            if ($answer == "R"){
+            if ($answer == "R") {
                 $right += 1;
                 $scores['cumulative_total'] += 1;
             }
-            elseif ($answer == "LL" || $answer == "RR" || $answer == "LR")
+            if ($answer == "LL") {
+                $left += 2;
                 $scores['cumulative_total'] += 2;    
-
+            }
+            if ($answer == "RR") {
+                $right += 2;
+                $scores['cumulative_total'] += 2; 
+            }
+            if ($answer == "LR") {
+                $left += 1;
+                $right += 1;
+                $scores['cumulative_total'] += 2;    
+            }
         }
 
         /* $total = $db->selectOne("SELECT total FROM $this->table WHERE CommentID = '$this->commentID'");
@@ -183,6 +198,12 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
          $scores['right_total'] = $right;
          $scores['difference'] = $right - $left;
          $scores['result'] = round(($scores['difference'] / $scores['cumulative_total'] ) * 100, 2);
+         if ($scores['result'] < - 40)
+            $scores['interpretation'] = 'Left-handed';
+         elseif ($scores['result'] > -40 && $result < 40)
+            $scores['interpretation'] = 'Ambidextrous';
+         else
+            $scores['interpretation'] = 'Right-handed';
 
          // save scores
          $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
