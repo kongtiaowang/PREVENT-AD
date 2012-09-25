@@ -153,7 +153,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Fieldmap for DTI');
         $this->form->addElement('static', null, 'SIEMENS: ep2d_diff');
         $this->form->addElement('select', 'Fieldmap_DTI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel != "EN") {
+        if ($this->visitLabel == "EN") {
             $this->XINRegisterRule("Fieldmap_DTI_Scan_done", array("Fieldmap_DTI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_DTI_number_attempts", array("Fieldmap_DTI_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -188,7 +188,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Fieldmap for BOLD');
         $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
         $this->form->addElement('select', 'Fieldmap_BOLD_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if ($this->visitLabel != "EN") {
             $this->XINRegisterRule("Fieldmap_BOLD_Scan_done", array("Fieldmap_BOLD_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_BOLD_number_attempts", array("Fieldmap_BOLD_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -256,7 +256,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Resting BOLD');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Resting_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if ($this->visitLabel != "EN") {
             $this->XINRegisterRule("BOLD_Resting_Scan_done", array("BOLD_Resting_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Resting_number_attempts", array("BOLD_Resting_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
