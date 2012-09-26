@@ -153,7 +153,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Fieldmap for DTI');
         $this->form->addElement('static', null, 'SIEMENS: ep2d_diff');
         $this->form->addElement('select', 'Fieldmap_DTI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if ($this->visitLabel != "EN") {
             $this->XINRegisterRule("Fieldmap_DTI_Scan_done", array("Fieldmap_DTI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_DTI_number_attempts", array("Fieldmap_DTI_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -188,7 +188,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Fieldmap for BOLD');
         $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
         $this->form->addElement('select', 'Fieldmap_BOLD_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel != "EN") {
+        if ($this->visitLabel == "EN") {
             $this->XINRegisterRule("Fieldmap_BOLD_Scan_done", array("Fieldmap_BOLD_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_BOLD_number_attempts", array("Fieldmap_BOLD_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -197,7 +197,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('Fieldmap_BOLD_Scan_done_date_status', array('Fieldmap_BOLD_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_BOLD_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_BOLD_Scan_done_date_group');
         $this->form->addElement('select', "Fieldmap_BOLD_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
         $this->form->addElement('select', "Fieldmap_BOLD_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
-        $this->form->addElement('select', "Fieldmap_BOLD_3_number_attempts", "Number of attempts forscan 3:", $this->oneToTen);
+        $this->form->addElement('select', "Fieldmap_BOLD_3_number_attempts", "Number of attempts for scan 3:", $this->oneToTen);
         $this->form->addElement('select', 'Fieldmap_BOLD_number_complete_scans', 'Number of complete scans:', array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3", "not_answered"=>"Not Answered")); 
         $this->XINRegisterRule('Fieldmap_BOLD_number_complete_scans', array('Fieldmap_BOLD_Scan_done{@}=={@}yes'), "Required if this sequence was acquired");
         $this->form->addElement('select', 'Fieldmap_BOLD1_order', 'When was the first sequence acquired?', array(null=>"", "before_resting_BOLD"=>"Before the first resting BOLD", "before_encoding_BOLD"=>"Before the encoding BOLD", "before_retrieval_BOLD"=>"Before the retrieval BOLD", "not_answered"=>"Not Answered"));
@@ -256,7 +256,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Resting BOLD');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Resting_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel != "EN") {
+        if ($this->visitLabel == "EN") {
             $this->XINRegisterRule("BOLD_Resting_Scan_done", array("BOLD_Resting_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Resting_number_attempts", array("BOLD_Resting_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
