@@ -120,12 +120,13 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("header", null, "Enrollment Visit");
         $this->form->addElement("static", null, "</br>");
-		$this->form->addElement("link", null, "<i>If applicable, fill out AE and/or SAE form here after filling out this form and saving your data.</i>", $url, "AE/SAE form");
+        $AECommentID = $this->getAE();
+		$AEurl = "main.php?test_name=adverse_events&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$AECommentID;//$this->commentID;
+		$this->form->addElement("link", null, "<i>If applicable, fill out AE and/or SAE form here after filling out this form and saving your data.</i>", $AEurl, "AE/SAE form");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("select", "1_hospitalization", "1. Since the date of the last visit, has the participant been hospitalized?", $this->yesNo);
 	
-		$url = "main.php?test_name=adverse_events&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$this->commentID;
 		//$this->form->addElement("link", null, $this->indent . "<i>If yes, fill out AE and/or SAE form here >>> </i>", $url, "AE/SAE form");
 		$this->form->addElement("static", null, $this->indent . "<i>If yes, fill out AE and/or SAE form</i>");
 
@@ -236,7 +237,7 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
 		$this->addTextAreaElement("14_risk_reason", $this->indent . "If yes, reason:", array("14_risk_conditions{@}=={@}yes"), "Required if you specified 'yes'");
         $this->form->addElement("static", null, "</br>");
 
-		$url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
+	//	$url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
 	//	$this->form->addElement("link", null, "Next", $url, 'Click here to verify or enter this data in the TSI');
 
 	}
@@ -255,6 +256,14 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
                         $this->form->addElement("link", null, "", $url, $this->indent . $this->indent . $this->indent . $this->indent .$this->indent .$this->indent .$this->indent . "Next Page (is this page saved?)");
                 }
         }
-	
+
+        function getAE()
+        {
+
+           $db =& Database::singleton();
+           $AECommentID = $db->selectOne("Select CommentID from flag where Test_name = 'adverse_events' and SessionID = '".$_REQUEST['sessionID']."'");
+           return $AECommentID;
+        }
+
 }
 ?>
