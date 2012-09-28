@@ -190,7 +190,9 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', 'Fieldmap_BOLD_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         if ($this->visitLabel == "EN") {
             $this->XINRegisterRule("Fieldmap_BOLD_Scan_done", array("Fieldmap_BOLD_Scan_done{@}=={@}NEVER_REQUIRED"));
-            $this->XINRegisterRule("Fieldmap_BOLD_number_attempts", array("Fieldmap_BOLD_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_BOLD_1_number_attempts", array("Fieldmap_BOLD_1_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_BOLD_2_number_attempts", array("Fieldmap_BOLD_2_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_BOLD_3_number_attempts", array("Fieldmap_BOLD_3_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
         $this->addDateElement('Fieldmap_BOLD_Scan_done', 'If so, when?');
         $this->XINRegisterRule('Fieldmap_BOLD_Scan_done_date', array('Fieldmap_BOLD_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_BOLD_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_BOLD_Scan_done_date_group');
