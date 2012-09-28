@@ -155,7 +155,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', 'Fieldmap_DTI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         if ($this->visitLabel != "EN") {
             $this->XINRegisterRule("Fieldmap_DTI_Scan_done", array("Fieldmap_DTI_Scan_done{@}=={@}NEVER_REQUIRED"));
-            $this->XINRegisterRule("Fieldmap_DTI_number_attempts", array("Fieldmap_DTI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_DTI_1_number_attempts", array("Fieldmap_DTI_1_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_DTI_2_number_attempts", array("Fieldmap_DTI_2_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
         $this->addDateElement('Fieldmap_DTI_Scan_done', 'If so, when?');
         $this->XINRegisterRule('Fieldmap_DTI_Scan_done_date', array('Fieldmap_DTI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_DTI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_DTI_Scan_done_date_group');
@@ -211,7 +212,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->addTextAreaElement('Fieldmap_BOLD_Comments', 'Comments', array('Fieldmap_BOLD_Comments{@}=={@}NEVER_REQUIRED'));
 
 
-        $this->form->addElement('header', null, 'Encoding BOLD (Enrollment)');
+        $this->form->addElement('header', null, 'Encoding BOLD (Enrolment)');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Encoding_Enrollment_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         if ($this->visitLabel != "EN") {
@@ -233,7 +234,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('static', 'BOLD_Encoding_Enrollment_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
 
 
-        $this->form->addElement('header', null, 'Retrieval BOLD (Enrollment)');
+        $this->form->addElement('header', null, 'Retrieval BOLD (Enrolment)');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Retrieval_Enrollment_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         if ($this->visitLabel != "EN") {
@@ -260,7 +261,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', 'BOLD_Resting_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         if ($this->visitLabel == "EN") {
             $this->XINRegisterRule("BOLD_Resting_Scan_done", array("BOLD_Resting_Scan_done{@}=={@}NEVER_REQUIRED"));
-            $this->XINRegisterRule("BOLD_Resting_number_attempts", array("BOLD_Resting_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Resting_1_number_attempts", array("BOLD_Resting_1_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Resting_2_number_attempts", array("BOLD_Resting_2_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
         $this->addDateElement('BOLD_Resting_Scan_done', 'If so, when?');
         $this->XINRegisterRule('BOLD_Resting_Scan_done_date', array('BOLD_Resting_Scan_done{@}=={@}Complete|Partial', 'BOLD_Resting_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Resting_Scan_done_date_group');
@@ -281,7 +283,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 
 
-        $this->form->addElement('header', null, 'Encoding BOLD (Not Enrollment)');
+        $this->form->addElement('header', null, 'Encoding BOLD (Not Enrolment)');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Encoding_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         if ($this->visitLabel == "EN") {
@@ -345,7 +347,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->addTextAreaElement('High_res_T1W_Comments', 'Comments', array('High_res_T1W_Comments{@}=={@}NEVER_REQUIRED'));
 
 
-        $this->form->addElement('header', null, 'Retrieval BOLD (Not Enrollment)');
+        $this->form->addElement('header', null, 'Retrieval BOLD (Not Enrolment)');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Retrieval_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         if ($this->visitLabel == "EN") {
@@ -381,7 +383,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->addTextAreaElement('ASL_Comments', 'Comments', array('ASL_Comments{@}=={@}NEVER_REQUIRED'));
 
 
-        $this->form->addElement('header', null, 'Direction File');
+        $this->form->addElement('header', null, 'Directions File');
         $this->form->addElement('static', 'coordinate_system', 'Coordinate system:');
         $this->form->addElement('static', 'normalization', 'Normalization:');
         
