@@ -57,7 +57,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'q1');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', "comments", 'total_score'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', "comments", 'total_score'); 
 		
 		// setup the form
 		$this->_setupForm();

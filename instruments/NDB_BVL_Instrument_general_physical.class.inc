@@ -61,7 +61,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_blood_pressure', '10_physical_exam', 'cranial_II');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 		
                 $config =& NDB_Config::singleton();
                 $this->dateOptions = array(
