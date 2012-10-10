@@ -71,6 +71,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
        
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
 
+        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'T1_Comments', 'FLAIR_Comments', 'Fieldmap_DTI_Comments', 'DTI64_Comments', 'Fieldmap_BOLD_Comments', 'BOLD_Encoding_Enrollment_Comments', 'BOLD_Retrieval_Enrollment_Comments', 'BOLD_Resting_Comments', 'BOLD_Encoding_Comments', 'GRE_T2_star_Comments', 'High_res_T1W_TI_Comments', 'High_res_T1W_Comments', 'BOLD_Retrieval_Comments', 'ASL_Comments');
         // setup the form
         $this->_setupForm();
     }

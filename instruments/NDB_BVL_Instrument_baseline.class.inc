@@ -55,7 +55,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_hospitalization');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
 		
 	     $this->localDefaults = array_merge($this->localDefaults, array());
 
@@ -204,7 +204,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
         $this->XINRegisterRule("11_neuroimaging_c", array("11_neuroimaging_a{@}!={@}no"), "Required if willing to participate");
         $this->form->addElement("select", "11_neuroimaging_c", $this->indent . "C. Is participant willing to have an MRI at F3?", $this->yesNoNA);
 		$this->form->addElement("static", null, $this->indent . $this->indent . "<i>If yes, appointment to be scheduled for F3 MRI</i>");
-		$this->form->addElement("static", null, $this->indent . $this->indent . "<i>If NA, skip the remainder of this question</i>");
+		$this->form->addElement("static", null, $this->indent . $this->indent . "<i>If NA, skip to question 13.</i>");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("select", "11_neuroimaging_d", $this->indent . "D. Has participant given signed consent for the imaging study at F3?", $this->yesNoNA);
         $this->addTextAreaElement("11_neuroimaging_d_reason", $this->indent . $this->indent . "If no, reason:", array("11_neuroimaging_d{@}=={@}no"), "Required if no signed consent for F3");
@@ -222,7 +222,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
 		$this->form->addElement("header", null, "Lumbar Puncture Study");
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("select", "14_LP_a", "14. A. Has participant viewed the LP video at enrollment?", $this->yesNoNA);
-		$this->form->addElement("static", null, $this->indent . $this->indent . "<i>If NA, skip the remainder of this question</i>");
+		$this->form->addElement("static", null, $this->indent . $this->indent . "<i>If NA, skip to question 15.</i>");
 		$this->addTextAreaElement("14_LP_a_no_reason", $this->indent . $this->indent . "If no, reason:", array("14_LP_a{@}=={@}no"), "Required if you specified 'no'");
 		$this->form->addElement("select", "14_LP_b", $this->indent . "B. Is participant willing to participate in the lumbar puncture study?", $this->yesNo);
 		$this->form->addElement("select", "14_LP_c", $this->indent . "C. Has participant signed consent for the lumbar puncture study at enrollment?", $this->yesNo);

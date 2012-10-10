@@ -54,7 +54,7 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_hospitalization');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
 		
 	     $this->localDefaults = array_merge($this->localDefaults, array());
 
@@ -213,7 +213,7 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
         $this->form->addElement("static", null, $this->indent . $this->indent . "<i>If yes, appointment to be scheduled for Lumbar Puncture</i>");
         $this->form->addElement("static", null, "</br>");
 
-		$this->form->addElement("header", null, "Naproxen Prevention Trial");
+		$this->form->addElement("header", null, "Naproxen Trial");
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("select", "12_naproxen_a", "12. A. Is participant willing to participate in the naproxen pilot trial?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_applicable"=>"Not Applicable", "not_answered"=>"Not Answered"));
 		$this->form->addElement("static", null, $this->indent . $this->indent . "<i>If Not Applicable, go to Question 13</i>");

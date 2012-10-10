@@ -61,7 +61,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_writing');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
 		
 	    $this->localDefaults = array_merge($this->localDefaults, array());
 
