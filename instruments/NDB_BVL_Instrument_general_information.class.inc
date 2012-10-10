@@ -59,7 +59,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_age', '11_appetite_habits');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 		
 	     $this->localDefaults = array_merge($this->localDefaults, array("family_member_header"=>"Family member:", "age_death_header"=>"Age at death:", "age_onset_header"=>"Age of onset (appr. if known):"));
 
