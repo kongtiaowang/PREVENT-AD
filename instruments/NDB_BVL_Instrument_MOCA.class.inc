@@ -68,7 +68,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'education');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', "7_memory", "15_recall_comments", 'visuospatial_score', 'naming_score', 'attention_numbers_score', 'attention_letters_score', 'attention_subtractions_score', 'language_repeat_score', 'language_fluency_score', 'abstraction_score', 'delayed_recall_score', 'orientation_score', 'total_score');
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', "7_memory", "15_recall_comments", 'visuospatial_score', 'naming_score', 'attention_numbers_score', 'attention_letters_score', 'attention_subtractions_score', 'language_repeat_score', 'language_fluency_score', 'abstraction_score', 'delayed_recall_score', 'orientation_score', 'total_score');
 		
 		// setup the form
 		$this->_setupForm();

@@ -63,7 +63,7 @@ class NDB_BVL_Instrument_cdr extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_memory_problems_informant', '1_still_working', '1_memory_problems_subject', '1_date_subject_correct');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', "6_independent_shopping_comments"); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', "6_independent_shopping_comments"); 
 		
 	  //   $this->localDefaults = array_merge($this->localDefaults, array("family_member_header"=>"Family member:", "age_death_header"=>"Age at death:", "cause_death_header"=>"Cause of death:", "memory_problems_header"=>"Memory problems:", "health_concerns_header"=>"Health concerns"));
 
