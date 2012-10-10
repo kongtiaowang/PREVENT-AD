@@ -58,7 +58,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_pain_relievers');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
 		
 	  //   $this->localDefaults = array_merge($this->localDefaults, array("family_member_header"=>"Family member:", "age_death_header"=>"Age at death:", "cause_death_header"=>"Cause of death:", "memory_problems_header"=>"Memory problems:", "health_concerns_header"=>"Health concerns"));
 
