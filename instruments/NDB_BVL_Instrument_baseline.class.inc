@@ -168,8 +168,8 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
         $this->addTextAreaElement("5_a_urinalysis_chemstrip_specify", $this->indent . $this->indent . "If no, reason: ", array("5_a_urinalysis_chemstrip{@}=={@}no"), "Required if not collected");
 		$this->form->addElement("select", "5_b_urinalysis_biosamples", $this->indent . "b. Was urine collected for biosamples at this visit?", $this->yesNo);
         $this->addTextAreaElement("5_b_urinalysis_biosamples_specify", $this->indent . $this->indent . "If no, reason: ", array("5_b_urinalysis_biosamples_specify{@}=={@}no"), "Required if not collected");
-		$this->form->addElement("select", "5_glucose", $this->indent . $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "250"=>"250mg/dl", "500"=>"500mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "5_protein", $this->indent . $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "trace"=>"Trace", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "5_glucose", $this->indent . $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "300"=>"300mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "5_protein", $this->indent . $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
 		$this->XINRegisterRule("5_glucose", array("5_urinalysis_chemstrip{@}=={@}yes"), "Required if urinalysis done");
 		$this->XINRegisterRule("5_protein", array("5_urinalysis_chemstrip{@}=={@}yes"), "Required if urinalysis done");
         $this->form->addElement("static", null, "</br>");
