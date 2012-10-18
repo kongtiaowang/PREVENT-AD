@@ -7,7 +7,6 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
 
-
 	var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
 	var $yesNoNA = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_applicable"=>"Not Applicable", "not_answered"=>"Not Answered");
 
