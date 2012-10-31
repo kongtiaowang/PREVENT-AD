@@ -22,7 +22,7 @@ function _makePretty($key, $val)
         // Make the enum columns prettier by changing _ into a space and capitalizing
         return ucwords(str_replace('_', ' ', $val));
     }
-    else if ($key == 'SAS' or $key == 'PVS')
+ /*   else if ($key == 'SAS' or $key == 'PVS')
     {
         switch($val)
         {
@@ -33,7 +33,7 @@ function _makePretty($key, $val)
             case '4': return 'Marked';
             default: return 'Not Answered';
         }
-    }
+    }*/
     else
     {
         return $val;
@@ -53,22 +53,29 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
 
     function _setupVariables()
     {
-        $conflict_condition1 = "(case when orig.review_results <> r.final_review_results then True when orig.abnormal_atypical_exculsionary <>  r.final_exclusionary THEN True WHEN r.Final_Review_Results <> r.Final_Review_Results2 THEN True WHEN r.Final_Exclusionary <> r.Final_Exclusionary2 THEN True WHEN r.SAS <> r.SAS2 THEN True WHEN r.PVS <> r.PVS2 THEN True ELSE False end)";
-        $conflict_condition2 = "(case when r.Final_Review_Results <> r.Final_Review_Results2 THEN 'prim_second' WHEN r.Final_Exclusionary <> r.Final_Exclusionary2 THEN 'prim_second' WHEN r.SAS <> r.SAS2 THEN 'prim_second' WHEN r.PVS <> r.PVS2 THEN 'prim_second' ELSE False end)";
+//          $conflict_condition1 = "(case when orig.findings_exclusionary <> r.final_review_results then True WHEN r.Final_Review_Results <> r.Final_Review_Results2 THEN True WHEN r.Final_Exclusionary <> r.Final_Exclusionary2 THEN True ELSE False end)";
+//        $conflict_condition1 = "(case when orig.review_results <> r.final_review_results then True when orig.exclusionary <>  r.final_exclusionary THEN True WHEN r.Final_Review_Results <> r.Final_Review_Results2 THEN True WHEN r.Final_Exclusionary <> r.Final_Exclusionary2 THEN True ELSE False end)";
+       // $conflict_condition1 = "(case when orig.review_results <> r.final_review_results then True when orig.exclusionary <>  r.final_exclusionary THEN True WHEN r.Final_Review_Results <> r.Final_Review_Results2 THEN True WHEN r.Final_Exclusionary <> r.Final_Exclusionary2 THEN True WHEN r.SAS <> r.SAS2 THEN True WHEN r.PVS <> r.PVS2 THEN True ELSE False end)";
+          $conflict_condition2 = "(case when r.Final_Review_Results <> r.Final_Review_Results2 THEN 'prim_second' WHEN r.Final_Exclusionary <> r.Final_Exclusionary2 THEN 'prim_second' ELSE False end)";
+       // $conflict_condition2 = "(case when r.Final_Review_Results <> r.Final_Review_Results2 THEN 'prim_second' WHEN r.Final_Exclusionary <> r.Final_Exclusionary2 THEN 'prim_second' WHEN r.SAS <> r.SAS2 THEN 'prim_second' WHEN r.PVS <> r.PVS2 THEN 'prim_second' ELSE False end)";
 
-        $this->query = " FROM radiology_review orig LEFT JOIN final_radiological_review r ON (r.CommentID=orig.CommentID) JOIN flag f on (f.CommentID=orig.CommentID) JOIN session s on (s.ID=f.SessionID) JOIN candidate c ON (c.CandID=s.CandID) WHERE orig.commentid NOT LIKE 'DDE_%' AND orig.commentid IS NOT NULL AND s.active='Y' AND NOT (f.Administration='None') AND f.Data_entry='Complete' AND (orig.Scan_done IS NULL OR orig.Scan_done <> 'no')";
-        $this->columns = array('c.PSCID as PSCID', 'c.CandID as DCCID', 's.visit_label as Visit_Label', 'c.CenterID as Site', 'c.DOB as Birth_Date', 'COALESCE(r.Review_Done, False) as Review_Done', 'r.Final_Review_Results as Results', 'r.Final_Exclusionary as Exclusionary_Status', 'r.sas as SAS', 'r.pvs as PVS', 'orig.CommentID as CommentID', "$conflict_condition1 as Conflict, $conflict_condition2 as Conflict2", 'r.Finalized as Finalized', 'r.Final_Incidental_Findings as Comments' );
+//        $this->query = " FROM final_radiological_review r JOIN flag f on (f.CommentID=r.CommentID) JOIN session s on (s.ID=f.SessionID) JOIN files fi on (s.ID=fi.SessionID) JOIN candidate c ON (c.CandID=s.CandID) WHERE r.commentid NOT LIKE 'DDE_%' AND r.commentid IS NOT NULL AND s.active='Y'"; // AND NOT (f.Administration='None') AND f.Data_entry='Complete'";  //AND (orig.Scan_done IS NULL OR orig.Scan_done <> 'no')";
+        $this->query = " FROM radiology_review orig LEFT JOIN final_radiological_review r ON (r.CommentID=orig.CommentID) JOIN flag f on (f.CommentID=orig.CommentID) JOIN session s on (s.ID=f.SessionID) JOIN files fi on (s.ID=fi.SessionID) JOIN candidate c ON (c.CandID=s.CandID) WHERE orig.commentid NOT LIKE 'DDE_%' AND orig.commentid IS NOT NULL AND s.active='Y'"; // AND NOT (f.Administration='None') AND f.Data_entry='Complete'";  //AND (orig.Scan_done IS NULL OR orig.Scan_done <> 'no')";
+       // $this->query = " FROM radiology_review orig LEFT JOIN final_radiological_review r ON (r.CommentID=orig.CommentID) JOIN flag f on (f.CommentID=orig.CommentID) JOIN session s on (s.ID=f.SessionID) JOIN files fi on (s.ID=fi.SessionID) JOIN candidate c ON (c.CandID=s.CandID) WHERE orig.commentid NOT LIKE 'DDE_%' AND orig.commentid IS NOT NULL AND s.active='Y'"; // AND NOT (f.Administration='None') AND f.Data_entry='Complete'";  //AND (orig.Scan_done IS NULL OR orig.Scan_done <> 'no')";
+        $this->columns = array('c.PSCID as PSCID', 'c.CandID as DCCID', 's.visit_label as Visit_Label', 'c.CenterID as Site', 'c.DOB as Birth_Date', 'COALESCE(r.Review_Done, False) as Review_Done', 'r.Final_Review_Results as Results', 'r.Final_Exclusionary as Exclusionary_Status', 'orig.CommentID as CommentID', "$conflict_condition2 as Conflict2", 'r.Finalized as Finalized', 'r.Final_Incidental_Findings as Comments' );
+   //     $this->columns = array('c.PSCID as PSCID', 'c.CandID as DCCID', 's.visit_label as Visit_Label', 'c.CenterID as Site', 'c.DOB as Birth_Date', 'COALESCE(r.Review_Done, False) as Review_Done', 'r.Final_Review_Results as Results', 'r.Final_Exclusionary as Exclusionary_Status', 'r.CommentID as CommentID', "$conflict_condition1 as Conflict, $conflict_condition2 as Conflict2", 'r.Finalized as Finalized', 'r.Final_Incidental_Findings as Comments' );
+      //  $this->columns = array('c.PSCID as PSCID', 'c.CandID as DCCID', 's.visit_label as Visit_Label', 'c.CenterID as Site', 'c.DOB as Birth_Date', 'COALESCE(r.Review_Done, False) as Review_Done', 'r.Final_Review_Results as Results', 'r.Final_Exclusionary as Exclusionary_Status', 'r.sas as SAS', 'r.pvs as PVS', 'orig.CommentID as CommentID', "$conflict_condition1 as Conflict, $conflict_condition2 as Conflict2", 'r.Finalized as Finalized', 'r.Final_Incidental_Findings as Comments' );
         $this->order_by = 'PSCID';
         $this->headers = array('PSCID',
                                'DCCID', 'Visit_Label', 
                                'Birth_Date', 'Review_Done', 
                                'Results', 
-                               'Exclusionary_Status', 'SAS', 'PVS', 
+                               'Exclusionary_Status', //'SAS', 'PVS', 
                                'Conflict',
                                'Finalized',
                                'Comments'
         );
-        $this->validFilters = array('c.CandID', 'r.DICOM_ID', 's.visit_label', 'c.PSCID', 'r.Final_Review_Results', 'COALESCE(r.Review_Done, False)', 'r.sas', 'r.pvs', 'r.Final_Exclusionary', $conflict_condition1, $conflict_condition2, 'r.Finalized', 'c.CenterID');
+        $this->validFilters = array('c.CandID', 'r.DICOM_ID', 's.visit_label', 'c.PSCID', 'r.Final_Review_Results', 'COALESCE(r.Review_Done, False)', /*'r.sas', 'r.pvs',*/ 'r.Final_Exclusionary', /*$conflict_condition1,*/ $conflict_condition2, 'r.Finalized', 'c.CenterID');
         $this->formToFilter = array (
                                     //'folder' => 'substring_index(t.sourcelocation, \'/\', -1)',
                                     'dccid' => 'c.CandID',
@@ -79,9 +86,9 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
                                     'Results' => 'r.Final_Review_Results',
                                     'Final_Review_Results' => 'r.Final_Review_Results',
                                     'Exclusionary_Status' => 'r.Final_Exclusionary',
-                                    'PVS' => 'r.pvs',
-                                    'SAS' => 'r.sas',
-                                    'Conflict' => $conflict_condition1,
+                                   // 'PVS' => 'r.pvs',
+                                   // 'SAS' => 'r.sas',
+        //                            'Conflict' => $conflict_condition1,
                                     'Conflict2' => $conflict_condition2,
                                     'Finalized' =>  'r.Finalized'
         );
@@ -105,25 +112,25 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
         $abnormal_atypical = array(null => 'Any', 'abnormal' => 'Abnormal', 'atypical' => 'Atypical', 'normal' => 'Normal');
         $exclude = array(null => 'Any', 'exclusionary' => 'Exclusionary', 'non_exclusionary' => 'Non Exclusionary');
 
-        //$this->form->addElement('text', 'folder', 'DICOM Folder Name:', array("size"=>20, "maxlength"=>30));
-        $this->form->addElement('text', 'dicomid', 'DICOM ID:', array("size"=>9, "maxlength"=>20));
+//        $this->form->addElement('text', 'folder', 'DICOM Folder Name:', array("size"=>20, "maxlength"=>30));
+//        $this->form->addElement('text', 'dicomid', 'DICOM ID:', array("size"=>9, "maxlength"=>20));
         $this->form->addElement('text', 'pscid', 'PSCID:', array("size"=>9, "maxlength"=>11));
         $this->form->addElement('text', 'dccid', 'DCCID:', array("size"=>9, "maxlength"=>6));
-	$visits = array_merge(array('' => 'Any') + Utility::getVisitList());
+    	$visits = array_merge(array('' => 'Any') + Utility::getVisitList());
         $this->form->addElement('select', 'Visit_label', 'Visit Label:', $visits);
-	$sites = array_merge(array('' => 'Any') + Utility::getSiteList(true, false));
-        $this->form->addElement('select', 'site', 'Site', $sites); //array('' => 'Any', '2' => 'SEA', '3' => 'PHI', '4' => 'STL', '5' => 'UNC'));
+	    $sites = array_merge(array('' => 'Any') + Utility::getSiteList(true, false));
+        $this->form->addElement('select', 'site', 'Site:', $sites); //array('' => 'Any', '2' => 'SEA', '3' => 'PHI', '4' => 'STL', '5' => 'UNC'));
         $this->form->addElement('select', 'Review_done', 'Review Done:', $options_boolean);
-        $this->form->addElement('select', 'Conflict1', 'Conflict between any reviews:', $conflict_options1);
-        $this->form->addElement('select', 'Conflict2', 'Conflict between final and extra reviews:', $conflict_options2);
+//        $this->form->addElement('select', 'Conflict1', 'Conflict between any reviews:', $conflict_options1);
+        $this->form->addElement('select', 'Conflict2', 'Conflict between reviews:', $conflict_options2);
 
-        $this->form->addElement('select', 'SAS', 'SAS (Subarachnoid Spaces):', $bob_score);
-        $this->form->addElement('select', 'PVS', 'PVS (Perivascular Spaces):', $bob_score);
+     //   $this->form->addElement('select', 'SAS', 'SAS (Subarachnoid Spaces):', $bob_score);
+    //    $this->form->addElement('select', 'PVS', 'PVS (Perivascular Spaces):', $bob_score);
 
-        $this->form->addElement('select', 'Final_Review_Results', 'Results', $abnormal_atypical);
-        $this->form->addElement('select', 'Exclusionary_Status', 'Exclusionary Status', $exclude);
+        $this->form->addElement('select', 'Final_Review_Results', 'Results:', $abnormal_atypical);
+        $this->form->addElement('select', 'Exclusionary_Status', 'Exclusionary Status:', $exclude);
 
-        $this->form->addElement('select', 'Finalized', 'Finalized', $options_boolean);
+        $this->form->addElement('select', 'Finalized', 'Finalized:', $options_boolean);
 
 
     }

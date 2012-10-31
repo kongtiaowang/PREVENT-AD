@@ -5,6 +5,10 @@ require_once "NDB_Menu_Filter_final_radiological_review.class.inc";
 class NDB_Form_final_radiological_review extends NDB_Form
 {
     var $__table = 'final_radiological_review';
+    var $yesNo = array(NULL=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+//    var $columnHeaders = array("certain_header", "uncertain_header", "left_header", "right_header");
+//    var $headers = array("certain_header"=>"Certain", "uncertain_header"=>"Uncertain", "right_header"=>"<b>Right</b>", "left_header"=>"<b>Left</b>"); 
+    var $sessionID = '';
 
     function _hasAccess() 
     {
@@ -28,8 +32,8 @@ class NDB_Form_final_radiological_review extends NDB_Form
         );
         $results = array('' => '', 
                          'normal' => 'Normal', 
-                         'abnormal' => 'Abnormal', 
-                         'atypical' => 'Atypical');
+                         'abnormal' => 'Abnormal');  
+        //                 'atypical' => 'Atypical');
         $abnormality = array('' => '',
                             '0' => 'None',
                             '1' => 'Minimal',
@@ -49,6 +53,8 @@ class NDB_Form_final_radiological_review extends NDB_Form
         $this->form->addElement('select', 'Final_Examiner', 'Radiologist/Reviewer:', $radiologists);
         $this->form->addElement('static', 'CandID', 'DCCID:', 'Unknown');
         $this->form->addElement('static', 'PSCID', 'PSCID:', 'Unknown');
+        $this->form->addElement('static', 'Gender', 'Gender:', 'Unknown');
+        $this->form->addElement('static', 'Age', 'Age at BL:', 'Unknown');
         $this->form->addElement('static', 'SessionID', 'Session ID:', '');
         $this->form->addElement('static', 'CommentID', 'Comment ID:', '');
         $this->form->addElement('static', 'Visit_label', 'Visit Label:', '');
@@ -59,8 +65,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
         $this->form->addElement('select', 'Review_Done', 'Review Done:', $yes_no);
         $this->form->addElement('select', 'Final_Review_Results', 'Results of Radiology Review:', $results);
         $this->form->addElement('select', 'Final_Exclusionary', 'Exclusionary Status:', $exclusionary);
-        $this->form->addElement('select', 'SAS', 'SAS Score:', $abnormality);
-        $this->form->addElement('select', 'PVS', 'PVS Score:', $abnormality);
         $this->form->addElement('textarea', 'Final_Incidental_Findings', 'Description of Incidental Findings (Comments):');
         $this->form->addElement('select', 'Finalized', 'Is review finalized?', $yes_no);
 
@@ -68,22 +72,234 @@ class NDB_Form_final_radiological_review extends NDB_Form
         $this->form->addElement('select', 'Review_Done2', 'Review Done:', $yes_no);
         $this->form->addElement('select', 'Final_Review_Results2', 'Results of Radiology Review:', $results);
         $this->form->addElement('select', 'Final_Exclusionary2', 'Exclusionary Status:', $exclusionary);
-        $this->form->addElement('select', 'SAS2', 'SAS Score:', $abnormality);
-        $this->form->addElement('select', 'PVS2', 'PVS Score:', $abnormality);
         $this->form->addElement('textarea', 'Final_Incidental_Findings2', 'Description of Incidental Findings (Comments):');
-        // Original review, this might move
-        $this->form->addElement('static', 'Original_Scan_Done', 'Original Scan Done:', 'Unknown');
-        $this->form->addElement('static', 'Original_Review_Results', 'Original Results:', 'Unknown');
-        $this->form->addElement('static', 'Original_Exclusionary', 'Original Exclusionary Results:', '');
-        $this->form->addElement('static', 'Original_Incidental_Findings', 'Original Incidental Findings:', '');
-        $this->form->addElement('static', 'Original_Examiner', 'Original Radiologist/Reviewer:', 'Unknown');
 
         $this->form->addElement('static', 'history', '', '');
+        $yes_no_option= array(NULL=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+        $normal_option= array(NULL=>"", "normal"=>"Normal","abnormal"=>"Abnormal", "atypical"=>"Atypical", "not_answered"=>"Not Answered");
+        $exclusionaryOrNot = array(NULL=>"", "exclusionary"=>"Exclusionary", "non_exclusionary"=>"Non-Exclusionary", "not_answered"=>"Not Answered");
+        $BMBs = array("0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "11"=>"11", "12"=>"12", "13"=>"13", "14"=>"14", "15"=>"15", "16"=>"16", "17"=>"17", "18"=>"18", "19"=>"19", "20"=>"20", "not_answered"=>"Not Answered");
+
+        //These date fields were first not added to $this->dateTimeFields so they weren't saving.
+        $this->form->addElement('static', null, '</br>');
+        $this->form->addElement('static', null, '</br>');
+
+        $this->form->addElement("select", "T1_review", "Is there any incidental finding in the T1 scan?", $this->yesNo);
+        $this->form->addElement('textarea', "T1_findings", $this->indent . "If yes, please describe:", array("T1_review{@}=={@}yes"), "Required if 'Yes' above");
+        $this->form->addElement("select", "FLAIR_review", "Is there any incidental finding in the FLAIR scan?", $this->yesNo);
+        $this->form->addElement('textarea', "FLAIR_findings", $this->indent . "If yes, please describe:", array("FLAIR_review{@}=={@}yes"), "Required if 'Yes' above");
+        $this->form->addElement("select", "GRE_T2_star_review", "Is there any incidental finding in the GRE T2* scan?", $this->yesNo);
+        $this->form->addElement('textarea', "GRE_T2_star_findings", $this->indent . "If yes, please describe:", array("GRE_T2_star_review{@}=={@}yes"), "Required if 'Yes' above");
+        $this->form->addElement("select", "DTI64_review", "Is there any incidental finding in the 64-direction DTI scan?", $this->yesNo);
+        $this->form->addElement('textarea', "DTI64_findings", $this->indent . "If yes, please describe:", array("DTI64_review{@}=={@}yes"), "Required if 'Yes' above");
+        $this->form->addElement('static', null, '</br>');
+
+        $this->form->addElement('header', null, 'Rotterdam Scan Study (RSS) Scale for White Matter Lesions (WML) Rating');
+        $this->form->addElement('static', null, '</br>');
+        $this->form->addElement('static', 'flair_desc', '<i>The following section pertains to the FLAIR</i>');
+        $this->form->addElement('static', null, '</br>');
+        $this->form->addElement("select", "any_WML", "Are there any WMLs?", $yes_no_option);
+        $this->form->addElement('static', null, '</br>');
+
+
+    
+        $this->form->addElement("static", "frontal_subcortical", "<b>Frontal subcortical white matter regions</b>");
+        $frontal_subcortical = array("Number of WMLs <3mm"=>array("frontal_white_right_lt3"=>$BMBs, "frontal_white_left_lt3"=>$BMBs),
+                                     "Number of WMLs 3-10mm"=>array("frontal_white_right_3_10"=>$BMBs, "frontal_white_left_3_10"=>$BMBs),
+                                     "Number of WMLs >10mm"=>array("frontal_white_right_gt10"=>$BMBs, "frontal_white_left_gt10"=>$BMBs));
+        $x=1;
+        foreach ($frontal_subcortical as $label => $question) {
+            $this->form->addElement("static", "frontal_subcortical_h$x", $label);
+            $this->tpl_data["questions$x"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $x++;
+        }
+       
+        $this->form->addElement("static", "parietal_subcortical", "<b>Parietal subcortical white matter regions</b>");
+        $parietal_subcortical = array("Number of WMLs <3mm"=>array("parietal_white_right_lt3"=>$BMBs, "parietal_white_left_lt3"=>$BMBs),
+                                     "Number of WMLs 3-10mm"=>array("parietal_white_right_3_10"=>$BMBs, "parietal_white_left_3_10"=>$BMBs),
+                                     "Number of WMLs >10mm"=>array("parietal_white_right_gt10"=>$BMBs, "parietal_white_left_gt10"=>$BMBs));
+        foreach ($parietal_subcortical as $label => $question) {
+            $this->form->addElement("static", "parietal_subcortical_h$x", $label);
+            $this->tpl_data["questions$x"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $x++;
+        }
+        
+        $this->form->addElement("static", "occipital_subcortical", "<b>Occipital subcortical white matter regions</b>");
+        $occipital_subcortical = array("Number of WMLs <3mm"=>array("occipital_white_right_lt3"=>$BMBs, "occipital_white_left_lt3"=>$BMBs),
+                                     "Number of WMLs 3-10mm"=>array("occipital_white_right_3_10"=>$BMBs, "occipital_white_left_3_10"=>$BMBs),
+                                     "Number of WMLs >10mm"=>array("occipital_white_right_gt10"=>$BMBs, "occipital_white_left_gt10"=>$BMBs));
+        foreach ($occipital_subcortical as $label => $question) {
+            $this->form->addElement("static", "occipital_subcortical_h$x", $label);
+            $this->tpl_data["questions$x"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $x++;
+        }
+        
+        $this->form->addElement("static", "temporal_subcortical", "<b>Temporal subcortical white matter regions</b>");
+        $temporal_subcortical = array("Number of WMLs <3mm"=>array("temporal_white_right_lt3"=>$BMBs, "temporal_white_left_lt3"=>$BMBs),
+                                     "Number of WMLs 3-10mm"=>array("temporal_white_right_3_10"=>$BMBs, "temporal_white_left_3_10"=>$BMBs),
+                                     "Number of WMLs >10mm"=>array("temporal_white_right_gt10"=>$BMBs, "temporal_white_left_gt10"=>$BMBs));
+        foreach ($temporal_subcortical as $label => $question) {
+            $this->form->addElement("static", "temporal_subcortical_h$x", $label);
+            $this->tpl_data["questions$x"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $x++;
+        }
+        
+        $this->form->addElement("static", "whole_brain_subcortical", "<b>Whole brain subcortical white matter regions</b>");
+        $whole_brain_subcortical = array("Number of WMLs <3mm"=>array("whole_brain_white_right_lt3"=>$BMBs, "whole_brain_white_left_lt3"=>$BMBs),
+                                     "Number of WMLs 3-10mm"=>array("whole_brain_white_right_3_10"=>$BMBs, "whole_brain_white_left_3_10"=>$BMBs),
+                                     "Number of WMLs >10mm"=>array("whole_brain_white_right_gt10"=>$BMBs, "whole_brain_white_left_gt10"=>$BMBs));
+        foreach ($whole_brain_subcortical as $label => $question) {
+            $this->form->addElement("static", "whole_brain_subcortical_h$x", $label);
+            $this->tpl_data["questions$x"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $x++;
+        }
+        
+        
+        $this->form->addElement("static", "periventricular", "<b>Periventricular white matter regions</b>");
+        $periventricular = array("Adjacent to lateral horn (frontal capping)"=>array("periventricular_frontal_capping_right"=>$BMBs, "periventricular_frontal_capping_left"=>$BMBs),
+                                     "Adjacent to lateral wall of lateral ventricles (bands)"=>array("periventricular_bands_right"=>$BMBs, "periventricular_bands_left"=>$BMBs),
+                                     "Adjacent to occipital horn (occipital capping)"=>array("periventricular_occipital_capping_right"=>$BMBs, "periventricular_occipital_capping_left"=>$BMBs),
+                                     "<i>Overal degree of WM periventricular lesions</i>"=>array("WM_periventricular_lesions_right"=>$BMBs, "WM_periventricular_lesions_left"=>$BMBs));
+        foreach ($periventricular as $label => $question) {
+            $this->form->addElement("static", "periventricular_h$x", $label);
+            $this->tpl_data["questions$x"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $x++;
+        }
+
+
+        $this->form->addElement('static', null, '</br>');
+        $this->form->addElement('static', 't2_desc', '<i>The following section pertains to the GRE T2*</i>');
+        $this->form->addElement('static', null, '</br>');
+
+        $this->form->addElement("select", "any_BMBs", "Are there any BMBs?", $yes_no_option);
+        $this->form->addElement("select", "1_2_BMBs", "Are there 1-2 BMBs?", $yes_no_option);
+        $this->form->addElement("select", "uncertain_BMBs", "Uncertain about any BMBs?", $yes_no_option);
+        $this->form->addElement('static', null, '</br>');
+
+        $this->form->addElement("static", "cortex", "<b>Cortex/grey-white junction</b>");
+        $cortex = array("Number of BMBs <5mm"=>array("cortex_right_lt5_certain"=>$BMBs, "cortex_right_lt5_uncertain"=>$BMBs, "cortex_left_lt5_certain"=>$BMBs, "cortex_left_lt5_uncertain"=>$BMBs),
+                        "Number of BMBs 5-10mm"=>array("cortex_right_5_10_certain"=>$BMBs, "cortex_right_5_10_uncertain"=>$BMBs, "cortex_left_5_10_certain"=>$BMBs, "cortex_left_5_10_uncertain"=>$BMBs)); 
+        $y=1;
+        foreach ($cortex as $label => $question) {
+            $this->form->addElement("static", "cortex_h$y", $label);
+            $this->tpl_data["qs$y"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $y++;
+        }
+
+
+        $this->form->addElement("static", "subcortical", "<b>Subcortical white matter</b>");
+        $subcortical = array("Number of BMBs <5mm"=>array("subcortical_white_matter_right_lt5_certain"=>$BMBs, "subcortical_white_matter_right_lt5_uncertain"=>$BMBs, "subcortical_white_matter_left_lt5_certain"=>$BMBs, "subcortical_white_matter_left_lt5_uncertain"=>$BMBs),
+                             "Number of BMBs 5-10mm"=>array("subcortical_white_matter_right_5_10_certain"=>$BMBs, "subcortical_white_matter_right_5_10_uncertain"=>$BMBs, "subcortical_white_matter_left_5_10_certain"=>$BMBs, "subcortical_white_matter_left_5_10_uncertain"=>$BMBs)); 
+        foreach ($subcortical as $label => $question) {
+            $this->form->addElement("static", "subcortical_h$y", $label);
+            $this->tpl_data["qs$y"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $y++;
+        }
+
+        $this->form->addElement("static", "basal", "<b>Basal ganglia grey  matter</b>");
+        $basal = array("Number of BMBs <5mm"=>array("basal_ganglia_grey_matter_right_lt5_certain"=>$BMBs, "basal_ganglia_grey_matter_right_lt5_uncertain"=>$BMBs, "basal_ganglia_grey_matter_left_lt5_certain"=>$BMBs, "basal_ganglia_grey_matter_left_lt5_uncertain"=>$BMBs),
+                       "Number of BMBs 5-10mm"=>array("basal_ganglia_grey_matter_right_5_10_certain"=>$BMBs, "basal_ganglia_grey_matter_right_5_10_uncertain"=>$BMBs, "basal_ganglia_grey_matter_left_5_10_certain"=>$BMBs, "basal_ganglia_grey_matter_left_5_10_uncertain"=>$BMBs)); 
+
+        foreach ($basal as $label => $question) {
+            $this->form->addElement("static", "basal_h$y", $label);
+            $this->tpl_data["qs$y"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $y++;
+        }
+
+        $this->form->addElement("static", "internal_external", "<b>Internal and external capsule</b>");
+        $internal_external = array("Number of BMBs <5mm"=>array("internal_external_capsule_right_lt5_certain"=>$BMBs, "internal_external_capsule_right_lt5_uncertain"=>$BMBs, "internal_external_capsule_left_lt5_certain"=>$BMBs, "internal_external_capsule_left_lt5_uncertain"=>$BMBs),
+                             "Number of BMBs 5-10mm"=>array("internal_external_capsule_right_5_10_certain"=>$BMBs, "internal_external_capsule_right_5_10_uncertain"=>$BMBs, "internal_external_capsule_left_5_10_certain"=>$BMBs, "internal_external_capsule_left_5_10_uncertain"=>$BMBs)); 
+
+        foreach ($internal_external as $label => $question) {
+            $this->form->addElement("static", "internal_external_h$y", $label);
+            $this->tpl_data["qs$y"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $y++;
+        }
+
+        $this->form->addElement("static", "thalamus", "<b>Thalamus</b>");
+        $thalamus = array("Number of BMBs <5mm"=>array("thalamus_right_lt5_certain"=>$BMBs, "thalamus_right_lt5_uncertain"=>$BMBs, "thalamus_left_lt5_certain"=>$BMBs, "thalamus_left_lt5_uncertain"=>$BMBs),
+                          "Number of BMBs 5-10mm"=>array("thalamus_right_5_10_certain"=>$BMBs, "thalamus_right_5_10_uncertain"=>$BMBs, "thalamus_left_5_10_certain"=>$BMBs, "thalamus_left_5_10_uncertain"=>$BMBs)); 
+
+        foreach ($thalamus as $label => $question) {
+            $this->form->addElement("static", "thalamus_h$y", $label);
+            $this->tpl_data["qs$y"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $y++;
+        }
+
+        $this->form->addElement("static", "brainstem", "<b>Brainstem</b>");
+        $brainstem = array("Number of BMBs <5mm"=>array("brainstem_right_lt5_certain"=>$BMBs, "brainstem_right_lt5_uncertain"=>$BMBs, "brainstem_left_lt5_certain"=>$BMBs, "brainstem_left_lt5_uncertain"=>$BMBs),
+                           "Number of BMBs 5-10mm"=>array("brainstem_right_5_10_certain"=>$BMBs, "brainstem_right_5_10_uncertain"=>$BMBs, "brainstem_left_5_10_certain"=>$BMBs, "brainstem_left_5_10_uncertain"=>$BMBs)); 
+
+        foreach ($brainstem as $label => $question) {
+            $this->form->addElement("static", "brainstem_h$y", $label);
+            $this->tpl_data["qs$y"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $y++;
+        }
+
+        $this->form->addElement("static", "cerebellum", "<b>Cerebellum</b>");
+        $cerebellum = array("Number of BMBs <5mm"=>array("cerebellum_right_lt5_certain"=>$BMBs, "cerebellum_right_lt5_uncertain"=>$BMBs, "cerebellum_left_lt5_certain"=>$BMBs, "cerebellum_left_lt5_uncertain"=>$BMBs),
+                            "Number of BMBs 5-10mm"=>array("cerebellum_right_5_10_certain"=>$BMBs, "cerebellum_right_5_10_uncertain"=>$BMBs, "cerebellum_left_5_10_certain"=>$BMBs, "cerebellum_left_5_10_uncertain"=>$BMBs)); 
+
+        foreach ($cerebellum as $label => $question) {
+            $this->form->addElement("static", "cerebellum_h$y", $label);
+            $this->tpl_data["qs$y"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("select", $field, "", $values);
+            }
+            $y++;
+        }
+
+        $this->form->addElement('static', null, '</br>');
+        $this->form->addElement('static', null, '</br>');
+
+        $this->form->addElement('select', 'findings_exclusionary', "If there are incidental findings, are they exclusionary?", $exclusionaryOrNot);
+        $this->form->addElement('static', null, '</br>');
+
+
 
         if($this->_has_perm('edit_final_radiological_review') == False)
         {
             $this->form->freeze();
         }
+
+
+
 
     }
 
@@ -95,10 +311,20 @@ class NDB_Form_final_radiological_review extends NDB_Form
             // Get the basics for the final radiological review
             $DB->selectRow("SELECT * FROM $this->__table WHERE CommentID=" . $DB->quote($this->identifier), &$final_review);
 
-            $DB->selectRow("SELECT r.Scan_done as Original_Scan_Done, r.review_results as Original_Review_Results, r.abnormal_atypical_exculsionary as Original_Exclusionary, r.Incidental_findings as Original_Incidental_Findings, e.full_name as Original_Examiner, c.PSCID as PSCID, c.CandID as CandID, s.Visit_Label as Visit_label, GROUP_CONCAT(substring_index(t.sourcelocation, '/', -1)) as DICOM_Folder_Name, f.SessionID as SessionID, f.CommentID as CommentID FROM radiology_review r LEFT JOIN examiners e on (e.ExaminerID=r.Examiner) LEFT JOIN flag f ON (f.CommentID=r.CommentID) LEFT JOIN session s ON (s.ID=f.SessionID) LEFT JOIN candidate c ON (c.CandID=s.CandID) LEFT JOIN tarchive t ON (upper(t.PatientName) LIKE CONCAT(upper(c.PSCID), '_', upper(s.CandID), '_', upper(s.visit_label), '%')) WHERE r.CommentID=" . $DB->quote($this->identifier) . " GROUP by CandID, PSCID, Visit_label, SessionID, CommentID", &$original_review);
+            $DB->selectRow("SELECT r.findings_exclusionary as Original_Review_Results, e.full_name as Original_Examiner, c.PSCID as PSCID, c.Gender as Gender, c.CandID as CandID, s.Visit_Label as Visit_label, substring_index(t.sourcelocation, '/', -1) as DICOM_Folder_Name, f.SessionID as SessionID, f.CommentID as CommentID FROM radiology_review r LEFT JOIN examiners e on (e.ExaminerID=r.Examiner) LEFT JOIN flag f ON (f.CommentID=r.CommentID) LEFT JOIN session s ON (s.ID=f.SessionID) LEFT JOIN candidate c ON (c.CandID=s.CandID) LEFT JOIN tarchive t ON (upper(t.PatientName) LIKE CONCAT(upper(c.PSCID), '_', upper(s.CandID), '_', upper(s.visit_label), '%')) WHERE r.CommentID=" . $DB->quote($this->identifier) . " GROUP by CandID, PSCID, Visit_label, SessionID, CommentID", &$original_review);
+         //   $DB->selectRow("SELECT r.Scan_done as Original_Scan_Done, r.review_results as Original_Review_Results, r.exclusionary as Original_Exclusionary, r.Incidental_findings as Original_Incidental_Findings, e.full_name as Original_Examiner, c.PSCID as PSCID, c.CandID as CandID, s.Visit_Label as Visit_label, GROUP_CONCAT(substring_index(t.sourcelocation, '/', -1)) as DICOM_Folder_Name, f.SessionID as SessionID, f.CommentID as CommentID FROM radiology_review r LEFT JOIN examiners e on (e.ExaminerID=r.Examiner) LEFT JOIN flag f ON (f.CommentID=r.CommentID) LEFT JOIN session s ON (s.ID=f.SessionID) LEFT JOIN candidate c ON (c.CandID=s.CandID) LEFT JOIN tarchive t ON (upper(t.PatientName) LIKE CONCAT(upper(c.PSCID), '_', upper(s.CandID), '_', upper(s.visit_label), '%')) WHERE r.CommentID=" . $DB->quote($this->identifier) . " GROUP by CandID, PSCID, Visit_label, SessionID, CommentID", &$original_review);
+            $this->sessionID = $original_review['SessionID'];
 
+            $CommentID_mri = $DB->selectOne("SELECT CommentID from flag where Test_name = 'mri_parameter_form' and SessionID = ".$this->sessionID); 
+            $this->tpl_data['mri_comment_id'] = $CommentID_mri;
+            $candage = $DB->selectOne("SELECT Candidate_Age as Age from mri_parameter_form where CommentID = '".$CommentID_mri."'"); 
+            $original_review['Age'] = floor($candage/12);
 
-            $DB->select('SELECT userID, changeDate, col, old, new FROM history WHERE tbl=\'' . $this->__table . '\' AND primaryVals=' . $DB->quote($this->identifier) . 'ORDER BY changeDate DESC', &$history );
+            $sessionID_gen = $DB->selectOne("SELECT ID from session where CandID = '".$original_review['CandID']."' and Visit_label like '%EL%'");
+            $CommentID_gen = $DB->selectOne("SELECT CommentID from flag where Test_name = 'general_medical_history' and SessionID = ".$sessionID_gen); 
+            $this->tpl_data['gen_med_comment_id'] = $CommentID_gen;
+
+            $DB->select('SELECT userID, changeDate, col, old, new FROM history WHERE tbl=\'' . $this->__table . '\' AND primaryVals=' . $DB->quote($this->identifier) . ' AND old IS NOT NULL AND old !=\'\' ORDER BY changeDate DESC', &$history );
 
             foreach($history as &$history_item)
             {
@@ -106,7 +332,7 @@ class NDB_Form_final_radiological_review extends NDB_Form
             }
             $defaults = array_merge((array)$final_review, (array)$original_review, array( 'history' => $history_display));
 
-            if($defaults['Final_Review_Results'] !=  $defaults['Final_Review_Results2'] || $defaults['Final_Exclusionary'] != $defaults['Final_Exclusionary2'] || $defaults['SAS'] != $defaults['SAS2'] || $defaults ['PVS'] != $defaults['PVS2']) {
+            if($defaults['Final_Review_Results'] !=  $defaults['Final_Review_Results2'] || $defaults['Final_Exclusionary'] != $defaults['Final_Exclusionary2']) { // || $defaults['SAS'] != $defaults['SAS2'] || $defaults ['PVS'] != $defaults['PVS2']) {
                 $this->tpl_data['conflicts'][] = "Conflict between final and extra review";
             }
             if($defaults['Final_Review_Results'] != $defaults['Original_Review_Results'] || $defaults['Original_Exclusionary'] != $defaults['Final_Exclusionary']) {
@@ -134,10 +360,12 @@ class NDB_Form_final_radiological_review extends NDB_Form
             {
                 $insert_values = array_merge(array('CommentID' => $this->identifier), $values);
                 $DB->insert($this->__table, $insert_values);
+                $DB->insert('radiology_review', $insert_values);
             }
             else
             {
                 $DB->update($this->__table, $values, array('CommentID' => $this->identifier));
+                $DB->update('radiology_review', $values, array('CommentID' => $this->identifier));
             }
 
         }
