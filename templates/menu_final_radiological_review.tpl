@@ -7,14 +7,8 @@
     <tr>
         <td nowrap="nowrap">{$form.site.label}</td>
         <td nowrap="nowrap">{$form.site.html}</td>
-        <td nowrap="nowrap">&nbsp;</td>
-        <td nowrap="nowrap">&nbsp;</td>
-    </tr>
-    <tr>
-        <td nowrap="nowrap">{$form.Conflict1.label}</td>
-        <td nowrap="nowrap">{$form.Conflict1.html}</td>
-        <td nowrap="nowrap">{$form.Conflict2.label}</td>
-        <td nowrap="nowrap">{$form.Conflict2.html}</td>
+        <td nowrap="nowrap">{$form.Visit_label.label}</td>
+        <td nowrap="nowrap">{$form.Visit_label.html}</td>
     </tr>
     <tr>
         <td nowrap="nowrap">{$form.pscid.label}</td>
@@ -23,10 +17,10 @@
         <td nowrap="nowrap">{$form.dccid.html}</td>
     </tr>
     <tr>
-        <td nowrap="nowrap">{$form.Visit_label.label}</td>
-        <td nowrap="nowrap">{$form.Visit_label.html}</td>
         <td nowrap="nowrap">{$form.Review_done.label}</td>
         <td nowrap="nowrap">{$form.Review_done.html}</td>
+        <td nowrap="nowrap">{$form.Finalized.label}</td>
+        <td nowrap="nowrap">{$form.Finalized.html}</td>
     </tr>
     <tr>
         <td nowrap="nowrap">{$form.SAS.label}</td>
@@ -41,12 +35,18 @@
         <td nowrap="nowrap">{$form.Exclusionary_Status.html}</td>
     </tr>
     <tr>
-        <td nowrap="nowrap">{$form.Finalized.label}</td>
-        <td nowrap="nowrap">{$form.Finalized.html}</td>
-        <td nowrap="nowrap" colspan="2">&nbsp;</td>
+    <!--    <td nowrap="nowrap">{$form.Conflict1.label}</td>
+        <td nowrap="nowrap">{$form.Conflict1.html}</td>-->
+        <td nowrap="nowrap">{$form.Conflict2.label}</td>
+        <td nowrap="nowrap">{$form.Conflict2.html}</td>
     </tr>
+<!--    <tr>
+        <td nowrap="nowrap" colspan="2">&nbsp;</td>
+    </tr>-->
     <tr>
-        <td nowrap="nowrap">Actions:</td>
+        <td nowrap="nowrap"></td>
+        <td nowrap="nowrap"></td>
+        <td nowrap="nowrap"></td>
         <td colspan="3"><input type="submit" name="filter" value="Show Data" class="button" />&nbsp;<input type="button" name="reset" value="Clear Form" class="button" onclick="location.href='main.php?test_name=final_radiological_review&reset=true'">
     </tr>
 
