@@ -315,14 +315,15 @@ class NDB_Form_final_radiological_review extends NDB_Form
          //   $DB->selectRow("SELECT r.Scan_done as Original_Scan_Done, r.review_results as Original_Review_Results, r.exclusionary as Original_Exclusionary, r.Incidental_findings as Original_Incidental_Findings, e.full_name as Original_Examiner, c.PSCID as PSCID, c.CandID as CandID, s.Visit_Label as Visit_label, GROUP_CONCAT(substring_index(t.sourcelocation, '/', -1)) as DICOM_Folder_Name, f.SessionID as SessionID, f.CommentID as CommentID FROM radiology_review r LEFT JOIN examiners e on (e.ExaminerID=r.Examiner) LEFT JOIN flag f ON (f.CommentID=r.CommentID) LEFT JOIN session s ON (s.ID=f.SessionID) LEFT JOIN candidate c ON (c.CandID=s.CandID) LEFT JOIN tarchive t ON (upper(t.PatientName) LIKE CONCAT(upper(c.PSCID), '_', upper(s.CandID), '_', upper(s.visit_label), '%')) WHERE r.CommentID=" . $DB->quote($this->identifier) . " GROUP by CandID, PSCID, Visit_label, SessionID, CommentID", &$original_review);
             $this->sessionID = $original_review['SessionID'];
 
-            $CommentID_mri = $DB->selectOne("SELECT CommentID from flag where Test_name = 'mri_parameter_form' and SessionID = ".$this->sessionID); 
-            $this->tpl_data['mri_comment_id'] = $CommentID_mri;
-            $candage = $DB->selectOne("SELECT Candidate_Age as Age from mri_parameter_form where CommentID = '".$CommentID_mri."'"); 
-            $original_review['Age'] = floor($candage/12);
-
             $sessionID_gen = $DB->selectOne("SELECT ID from session where CandID = '".$original_review['CandID']."' and Visit_label like '%EL%'");
             $CommentID_gen = $DB->selectOne("SELECT CommentID from flag where Test_name = 'general_medical_history' and SessionID = ".$sessionID_gen); 
             $this->tpl_data['gen_med_comment_id'] = $CommentID_gen;
+
+	    $CommentID_cdr = $DB->selectOne("SELECT CommentID from flag where Test_name = 'cdr' and SessionID = ".$sessionID_gen);
+            $this->tpl_data['mri_comment_id'] = $CommentID_cdr;
+            $candage = $DB->selectOne("SELECT Candidate_Age as Age from cdr where CommentID = '".$CommentID_cdr."'"); 
+            $original_review['Age'] = floor($candage/12);
+
 
             $DB->select('SELECT userID, changeDate, col, old, new FROM history WHERE tbl=\'' . $this->__table . '\' AND primaryVals=' . $DB->quote($this->identifier) . ' AND old IS NOT NULL AND old !=\'\' ORDER BY changeDate DESC', &$history );
 
