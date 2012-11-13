@@ -6,8 +6,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
 {
     var $__table = 'final_radiological_review';
     var $yesNo = array(NULL=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
-//    var $columnHeaders = array("certain_header", "uncertain_header", "left_header", "right_header");
-//    var $headers = array("certain_header"=>"Certain", "uncertain_header"=>"Uncertain", "right_header"=>"<b>Right</b>", "left_header"=>"<b>Left</b>"); 
     var $sessionID = '';
 
     function _hasAccess() 
@@ -333,12 +331,10 @@ class NDB_Form_final_radiological_review extends NDB_Form
             }
             $defaults = array_merge((array)$final_review, (array)$original_review, array( 'history' => $history_display));
 
-            if($defaults['Final_Review_Results'] !=  $defaults['Final_Review_Results2'] || $defaults['Final_Exclusionary'] != $defaults['Final_Exclusionary2']) { // || $defaults['SAS'] != $defaults['SAS2'] || $defaults ['PVS'] != $defaults['PVS2']) {
-                $this->tpl_data['conflicts'][] = "Conflict between final and extra review";
+            
+            if(($defaults['Final_Review_Results'] !=  $defaults['Final_Review_Results2'] && !empty($defaults['Final_Review_Results2'])) || ($defaults['Final_Exclusionary'] != $defaults['Final_Exclusionary2'] && !empty($defaults['Final_Exclusionary2']))) { 
+                $this->tpl_data['conflicts'][] = "Conflict between original and extra review";
             }
-//            if($defaults['Final_Review_Results'] != $defaults['Original_Review_Results'] || $defaults['Original_Exclusionary'] != $defaults['Final_Exclusionary']) {
- //               $this->tpl_data['conflicts'][] = "Conflict between original and final review";
- //           }
 
             return $defaults;
         }
