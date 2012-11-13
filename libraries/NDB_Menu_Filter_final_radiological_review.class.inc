@@ -149,7 +149,7 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
                 if ($key == 'CommentID') continue;
                 if ($key == 'SessionID') continue;
                 if ($key == 'Site') continue;
-                if ($key == 'Conflict2') continue;
+//                if ($key == 'Conflict2') continue;
 
 
                 $this->tpl_data['items'][$x][$i]['value'] = _makePretty($key, $val);
