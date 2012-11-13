@@ -7,7 +7,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
     var $scoreOptions = array(null=>"", "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "not_answered"=>"Not Answered");
-//    var $columnHeaders = array("certain_header", "uncertain_header", "left_header", "right_header");
 
 
     var $scoreLabels = array(
@@ -160,45 +159,48 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         unset($group);
         $this->form->addElement("static", null, "</br>");
 */
+        $perc = array_combine(range(0, 100), range(0, 100));
+        $percentages = array(null=>"") + $perc + array("not_answered"=>"Not Answered");
+
 		$this->form->addElement('static', null, "<b>1. List Learning, 1st trial</b>");
-		$this->form->addElement("select", "1_list_learning_prim_effect", $this->indent . "List learning primacy effect:", $this->scoreOptions);
-		$this->form->addElement("select", "1_list_learning_middle", $this->indent . "List learning middle:", $this->scoreOptions);
-		$this->form->addElement("select", "1_list_learning_recency", $this->indent . "List learning recency:", $this->scoreOptions);
+		$this->form->addElement("select", "1_list_learning_prim_effect", $this->indent . "List learning primacy effect:", $percentages);
+		$this->form->addElement("select", "1_list_learning_middle", $this->indent . "List learning middle:", $percentages);
+		$this->form->addElement("select", "1_list_learning_recency", $this->indent . "List learning recency:", $percentages);
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>1. List Learning, total</b>");
-		$this->form->addElement("select", "1_list_learning_prim_effect_total", $this->indent . "List learning primacy effect:", $this->scoreOptions);
-		$this->form->addElement("select", "1_list_learning_middle_total", $this->indent . "List learning middle:", $this->scoreOptions);
-		$this->form->addElement("select", "1_list_learning_recency_total", $this->indent . "List learning recency:", $this->scoreOptions);
+		$this->form->addElement("select", "1_list_learning_prim_effect_total", $this->indent . "List learning primacy effect:", $percentages);
+		$this->form->addElement("select", "1_list_learning_middle_total", $this->indent . "List learning middle:", $percentages);
+		$this->form->addElement("select", "1_list_learning_recency_total", $this->indent . "List learning recency:", $percentages);
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>2. Story Memory, 1st trial</b>");
-		$this->form->addElement("select", "2_story_memory_prim_effect", $this->indent . "Story memory primacy effect:", $this->scoreOptions);
-		$this->form->addElement("select", "2_story_memory_middle", $this->indent . "Story memory middle:", $this->scoreOptions);
-		$this->form->addElement("select", "2_story_memory_recency", $this->indent . "Story memory recency:", $this->scoreOptions);
+		$this->form->addElement("select", "2_story_memory_prim_effect", $this->indent . "Story memory primacy effect:", $percentages);
+		$this->form->addElement("select", "2_story_memory_middle", $this->indent . "Story memory middle:", $percentages);
+		$this->form->addElement("select", "2_story_memory_recency", $this->indent . "Story memory recency:", $percentages);
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>2. Story Memory, total</b>");
-		$this->form->addElement("select", "2_story_memory_prim_effect_total", $this->indent . "Story memory primacy effect:", $this->scoreOptions);
-		$this->form->addElement("select", "2_story_memory_middle_total", $this->indent . "Story memory middle:", $this->scoreOptions);
-		$this->form->addElement("select", "2_story_memory_recency_total", $this->indent . "Story memory recency:", $this->scoreOptions);
+		$this->form->addElement("select", "2_story_memory_prim_effect_total", $this->indent . "Story memory primacy effect:", $percentages);
+		$this->form->addElement("select", "2_story_memory_middle_total", $this->indent . "Story memory middle:", $percentages);
+		$this->form->addElement("select", "2_story_memory_recency_total", $this->indent . "Story memory recency:", $percentages);
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>9. List Recall, total</b>");
-		$this->form->addElement("select", "9_list_recall_prim_effect", $this->indent . "List recall primacy effect:", $this->scoreOptions);
-		$this->form->addElement("select", "9_list_recall_middle", $this->indent . "List recall middle:", $this->scoreOptions);
-		$this->form->addElement("select", "9_list_recall_recency", $this->indent . "List recall recency:", $this->scoreOptions);
+		$this->form->addElement("select", "9_list_recall_prim_effect", $this->indent . "List recall primacy effect:", $percentages);
+		$this->form->addElement("select", "9_list_recall_middle", $this->indent . "List recall middle:", $percentages);
+		$this->form->addElement("select", "9_list_recall_recency", $this->indent . "List recall recency:", $percentages);
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>10. List Recognition</b>");
-		$this->form->addElement("select", "10_list_recognition_target", $this->indent . "List recognition target:", $this->scoreOptions);
-		$this->form->addElement("select", "10_list_recognition_n_target", $this->indent . "List recognition n-target:", $this->scoreOptions);
+		$this->form->addElement("select", "10_list_recognition_target", $this->indent . "List recognition target:", $percentages);
+		$this->form->addElement("select", "10_list_recognition_n_target", $this->indent . "List recognition n-target:", $percentages);
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>11. Story Recall, total</b>");
-		$this->form->addElement("select", "11_story_recall_prim_effect_total", $this->indent . "Story recall primacy effect:", $this->scoreOptions);
-		$this->form->addElement("select", "11_story_recall_middle_total", $this->indent . "Story recall middle:", $this->scoreOptions);
-		$this->form->addElement("select", "11_story_recall_recency_total", $this->indent . "Story recall recency:", $this->scoreOptions);
+		$this->form->addElement("select", "11_story_recall_prim_effect_total", $this->indent . "Story recall primacy effect:", $percentages);
+		$this->form->addElement("select", "11_story_recall_middle_total", $this->indent . "Story recall middle:", $percentages);
+		$this->form->addElement("select", "11_story_recall_recency_total", $this->indent . "Story recall recency:", $percentages);
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>From working memory to long term memory</b>");
