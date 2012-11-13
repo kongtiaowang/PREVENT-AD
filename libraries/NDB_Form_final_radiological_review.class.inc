@@ -92,6 +92,7 @@ class NDB_Form_final_radiological_review extends NDB_Form
         $this->form->addElement('textarea', "GRE_T2_star_findings", $this->indent . "If yes, please describe:", array("GRE_T2_star_review{@}=={@}yes"), "Required if 'Yes' above");
         $this->form->addElement("select", "DTI64_review", "Is there any incidental finding in the 64-direction DTI scan?", $this->yesNo);
         $this->form->addElement('textarea', "DTI64_findings", $this->indent . "If yes, please describe:", array("DTI64_review{@}=={@}yes"), "Required if 'Yes' above");
+        $this->form->addElement('textarea', "general_comments", $this->indent . "General comments:", array("general_comments{@}=={@}NEVER_REQUIRED"));
         $this->form->addElement('static', null, '</br>');
 
         $this->form->addElement('header', null, 'Rotterdam Scan Study (RSS) Scale for White Matter Lesions (WML) Rating');
@@ -335,9 +336,9 @@ class NDB_Form_final_radiological_review extends NDB_Form
             if($defaults['Final_Review_Results'] !=  $defaults['Final_Review_Results2'] || $defaults['Final_Exclusionary'] != $defaults['Final_Exclusionary2']) { // || $defaults['SAS'] != $defaults['SAS2'] || $defaults ['PVS'] != $defaults['PVS2']) {
                 $this->tpl_data['conflicts'][] = "Conflict between final and extra review";
             }
-            if($defaults['Final_Review_Results'] != $defaults['Original_Review_Results'] || $defaults['Original_Exclusionary'] != $defaults['Final_Exclusionary']) {
-                $this->tpl_data['conflicts'][] = "Conflict between original and final review";
-            }
+//            if($defaults['Final_Review_Results'] != $defaults['Original_Review_Results'] || $defaults['Original_Exclusionary'] != $defaults['Final_Exclusionary']) {
+ //               $this->tpl_data['conflicts'][] = "Conflict between original and final review";
+ //           }
 
             return $defaults;
         }

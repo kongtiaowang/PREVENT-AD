@@ -138,6 +138,11 @@
     <td>{$form.DTI64_findings.label}</td>
     <td>{$form.DTI64_findings.html}</td>
 </tr>
+<tr>
+    <td>{$form.general_comments.label}</td>
+    <td>&nbsp;</td>
+    <td>{$form.general_comments.html}</td>
+</tr>
 <th colspan='6'>Rotterdam Scan Study (RSS) Scale for White Matter Lesions (WML) Rating</th>
 <tr>
     <td>{$form.flair_desc.label}</td>
