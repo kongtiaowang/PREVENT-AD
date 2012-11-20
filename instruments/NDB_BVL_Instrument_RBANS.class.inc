@@ -6,7 +6,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 {
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
-    var $scoreOptions = array(null=>"", "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "not_answered"=>"Not Answered");
+    var $toTen = array(null=>"", "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "not_answered"=>"Not Answered");
+    var $toTwelve = array(null=>"", "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "11"=>"11", "12"=>"12", "not_answered"=>"Not Answered");
 
 
     var $scoreLabels = array(
@@ -193,8 +194,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>10. List Recognition</b>");
-		$this->form->addElement("select", "10_list_recognition_target", $this->indent . "List recognition target:", $percentages);
-		$this->form->addElement("select", "10_list_recognition_n_target", $this->indent . "List recognition n-target:", $percentages);
+		$this->form->addElement("select", "10_list_recognition_target", $this->indent . "List recognition target:", $this->toTen);
+		$this->form->addElement("select", "10_list_recognition_n_target", $this->indent . "List recognition n-target:", $this->toTen);
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>11. Story Recall, total</b>");
@@ -205,19 +206,19 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 		$this->form->addElement('static', null, "<b>From working memory to long term memory</b>");
 		$this->form->addElement('static', null, "<i>Specify number of words</i>");
-		$this->form->addElement("select", "9_failure_recall", $this->indent . "Failure to recall (subtest 9) words repeated at least twice in the learning (subtest 1)", $this->scoreOptions);
-		$this->form->addElement("select", "10_failure_recognize", $this->indent . "Failure to recognize (subtest 10) words repeated at least twice in the learning (subtest 1)", $this->scoreOptions);
-		$this->form->addElement("select", "11_failure_recall", $this->indent . "Failure to recall (subtest 11) words repeated twice in the learning (subtest 2)", $this->scoreOptions);
+		$this->form->addElement("select", "9_failure_recall", $this->indent . "Failure to recall (subtest 9) words repeated at least twice in the learning (subtest 1)", $this->toTen);
+		$this->form->addElement("select", "10_failure_recognize", $this->indent . "Failure to recognize (subtest 10) words repeated at least twice in the learning (subtest 1)", $this->toTen);
+		$this->form->addElement("select", "11_failure_recall", $this->indent . "Failure to recall (subtest 11) words repeated twice in the learning (subtest 2)", $this->toTwelve);
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>6. Semantic Fluency Intrusions and Repetitions</b>");
-		$this->form->addElement("select", "6_semantic_fluency_num_intrusions", $this->indent . "Semantic fluency # intrusions:", $this->scoreOptions);
-		$this->form->addElement("select", "6_semantic_fluency_num_repetitions", $this->indent . "Semantic fluency # repetitions:", $this->scoreOptions);
+		$this->form->addElement("select", "6_semantic_fluency_num_intrusions", $this->indent . "Semantic fluency # intrusions:", $percentages);
+		$this->form->addElement("select", "6_semantic_fluency_num_repetitions", $this->indent . "Semantic fluency # repetitions:", $percentages);
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions</b>");
-		$this->form->addElement("select", "total_verbal_num_intrusions", $this->indent . "Total verbal # intrusions:", $this->scoreOptions);
-		$this->form->addElement("select", "total_verbal_num_repetitions", $this->indent . "Total verbal # repetitions:", $this->scoreOptions);
+		$this->form->addElement("select", "total_verbal_num_intrusions", $this->indent . "Total verbal # intrusions:", $percentages);
+		$this->form->addElement("select", "total_verbal_num_repetitions", $this->indent . "Total verbal # repetitions:", $percentages);
         $this->form->addElement("static", null, "</br>");
 
 /*
