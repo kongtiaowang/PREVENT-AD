@@ -190,7 +190,6 @@ class MRIMenuPage {
             // override to allow for comma separated list 
             // if input contains a comma.
             if(!ereg(",", $this->filter[$fname])) {
-                //return ' AND ' . $this->formToFilter[$fname] . ' LIKE ' . $this->DB->quote($this->filter[$fname] . '%');
                   return ' AND ' . $this->formToFilter[$fname] . " LIKE '%" . $this->filter[$fname] . '%\'';
             }
             return ' AND '.  $this->formToFilter[$fname] . ' IN (' . $this->filter[$fname] .')';
