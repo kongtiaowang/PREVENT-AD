@@ -110,10 +110,9 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->oneToTen = array(null=>"") + ($range) + array("not_answered" => "Not Answered");
 
         $this->form->addElement("static", null, "<i>Enter data only for the scans acquired at this visit as indicated below (leave the remainder blank):</i>");
-        if ($this->visitLabel == 'EN') {
+        if (preg_match('/EN/', $this->visitLabel)) {
              $this->form->addElement("static", null, "1. T1W ADNI</br>2. FLAIR</br>3. Fieldmap for DTI</br>4. DTI</br>5. Encoding (enrolment)</br>6. Retrieval (enrolment)</br></br>");
-        }
-        elseif ($this->visitLabel != "EN") {
+        } else {
              $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900)</br>9. High res. T1W (no TI)</br></br>");
         }
 
@@ -140,7 +139,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'FLAIR');
         $this->form->addElement('static', null, 'SIEMENS: tse');
         $this->form->addElement('select', 'FLAIR_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel != "EN") {
+        if (!preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("FLAIR_Scan_done", array("FLAIR_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("FLAIR_number_attempts", array("FLAIR_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -154,7 +153,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Fieldmap for DTI');
         $this->form->addElement('static', null, 'SIEMENS: ep2d_diff');
         $this->form->addElement('select', 'Fieldmap_DTI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel != "EN") {
+        if (!preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("Fieldmap_DTI_Scan_done", array("Fieldmap_DTI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_DTI_1_number_attempts", array("Fieldmap_DTI_1_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_DTI_2_number_attempts", array("Fieldmap_DTI_2_number_attempts{@}=={@}NEVER_REQUIRED"));
@@ -176,7 +175,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, '64 Direction DTI');
         $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
         $this->form->addElement('select', 'DTI64_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel != "EN") {
+        if (!preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("DTI64_Scan_done", array("DTI64_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("DTI64_number_attempts", array("DTI64_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -190,7 +189,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Fieldmap for BOLD');
         $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
         $this->form->addElement('select', 'Fieldmap_BOLD_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if (preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("Fieldmap_BOLD_Scan_done", array("Fieldmap_BOLD_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_BOLD_1_number_attempts", array("Fieldmap_BOLD_1_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_BOLD_2_number_attempts", array("Fieldmap_BOLD_2_number_attempts{@}=={@}NEVER_REQUIRED"));
@@ -216,7 +215,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Encoding BOLD (Enrolment)');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Encoding_Enrollment_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel != "EN") {
+        if (!preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("BOLD_Encoding_Enrollment_Scan_done", array("BOLD_Encoding_Enrollment_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Encoding_Enrollment_number_attempts", array("BOLD_Encoding_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -238,7 +237,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Retrieval BOLD (Enrolment)');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Retrieval_Enrollment_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel != "EN") {
+        if (!preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("BOLD_Retrieval_Enrollment_Scan_done", array("BOLD_Retrieval_Enrollment_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Enrollment_number_attempts", array("BOLD_Retrieval_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -260,7 +259,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Resting BOLD');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Resting_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if (preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("BOLD_Resting_Scan_done", array("BOLD_Resting_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Resting_1_number_attempts", array("BOLD_Resting_1_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Resting_2_number_attempts", array("BOLD_Resting_2_number_attempts{@}=={@}NEVER_REQUIRED"));
@@ -287,7 +286,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Encoding BOLD (Not Enrolment)');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Encoding_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if (preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("BOLD_Encoding_Scan_done", array("BOLD_Encoding_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Encoding_number_attempts", array("BOLD_Encoding_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -309,7 +308,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'GRE T2 star');
         $this->form->addElement('static', null, 'SIEMENS: gre');
         $this->form->addElement('select', 'GRE_T2_star_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if (preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("GRE_T2_star_Scan_done", array("GRE_T2_star_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("GRE_T2_star_number_attempts", array("GRE_T2_star_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -323,7 +322,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'High res. T1W (TI 900)');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
         $this->form->addElement('select', 'High_res_T1W_TI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if (preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("High_res_T1W_TI_Scan_done", array("High_res_T1W_TI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("High_res_T1W_TI_number_attempts", array("High_res_T1W_TI_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -337,7 +336,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'High res. T1W (no TI)');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
         $this->form->addElement('select', 'High_res_T1W_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if (preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("High_res_T1W_Scan_done", array("High_res_T1W_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("High_res_T1W_number_attempts", array("High_res_T1W_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -351,7 +350,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Retrieval BOLD (Not Enrolment)');
         $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
         $this->form->addElement('select', 'BOLD_Retrieval_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if (preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("BOLD_Retrieval_Scan_done", array("BOLD_Retrieval_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -373,7 +372,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'ASL');
         $this->form->addElement('static', null, 'USER: ep2d_pcasl_UI_PHC');
         $this->form->addElement('select', 'ASL_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if ($this->visitLabel == "EN") {
+        if (preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("ASL_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("ASL_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
