@@ -8,11 +8,11 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
     var $ValidityRequired = false;
 
 
-	var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+	var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered", "not_applicable"=>"Not Applicable");
 	var $lowHigh = array(null=>"", "low"=>"Low", "high"=>"High", "panic"=>"Panic", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
 
 	/*
-	INSERT INTO test_names VALUES ('', 'lab', 'Enrollment Visit', '0', '1', NULL);
+	INSERT INTO test_names VALUES ('', 'lab', 'Lab Visit', '0', '1', NULL);
 
 	INSERT INTO instrument_subtests VALUES('', 'lab', 'lab_page1', 'Enrollment Visit', 1);
 
@@ -57,7 +57,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 		$this->_requiredElements = array('Examiner', '1_wbc');
 		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID'); 
 		
-         $this->localDefaults = array_merge($this->localDefaults, array("test_done_header"=>"Test done:", "test_result_header"=>"Result:", "normal_range_header"=>"Normal Range:"));
+         $this->localDefaults = array_merge($this->localDefaults, array("test_done_header"=>"Test done", "test_result_header"=>"Result", "units_header"=>"Units", "normal_range_header"=>"Normal Range"));
 
 
 		$config =& NDB_Config::singleton();
@@ -125,47 +125,75 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
         $this->form->addElement("header", null, "<b>CBC:</b>");
 
         $questions_CBC = array("1_hb"=>"1. HB", "2_ht"=>"2. HT", "3_wbc"=>"3. WBC", "4_rbc"=>"4. RBC", "5_platelet"=>"5. Platelet");
-        $questions_biochemistry = array("6_sodium"=>"6. Sodium", "7_potassium"=>"7. Potassium", "8_chloride"=>"8. Chloride", "9_urea"=>"9. Urea", "10_creatinine"=>"10. Creatinine", "11_protein_tot"=>"11. Protein total", "12_bilirubin_tot"=>"12. Bilirubine total", "13_alk_phosph"=>"13. Phosphatase Alkalin", "14_alt"=>"14. ALT", "15_ast"=>"15. AST", "16_albumin"=>"16. Albumin", "17_ggt"=>"17. GGT", "18_hba1c"=>"18. HBA1C", "19_tsh"=>"19. TSH", "20_ptppt"=>"20. PT-PPT", "other"=>"Other");
+        $questions_biochemistry = array("6_sodium"=>"6. Sodium", "7_potassium"=>"7. Potassium", "8_chloride"=>"8. Chloride", "9_urea"=>"9. Urea", "10_creatinine"=>"10. Creatinine", "11_protein_tot"=>"11. Protein total", "12_bilirubin_tot"=>"12. Bilirubine total", "13_alk_phosph"=>"13. Phosphatase Alkalin", "14_alt"=>"14. ALT", "15_ast"=>"15. AST", "16_albumin"=>"16. Albumin", "17_ggt"=>"17. GGT", "18_hba1c"=>"18. HBA1C", "19_tsh"=>"19. TSH", "20_ptppt"=>"20. PT-PPT", "21_other"=>"21. Other");
 
+        $group[] =&$this->form->createElement("static", "", null);
+        $group[] =&$this->form->createElement("static", "test_done_header", null);
+        $group[] =&$this->form->createElement("static", "test_result_header", null);
+        $group[] =&$this->form->createElement("static", "units_header", null);
+        $group[] =&$this->form->createElement("static", "normal_range_header", null);
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
 
         foreach ($questions_CBC as $field=>$value)
         {
             $group[] =&$this->form->createElement("static", "", "", $value);
+            $group[] =&$this->form->createElement("select", $field, "", $this->yesNo);
             $group[] =&$this->form->createElement("text", "{$field}_result");
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "x10_9"=>"x10^9/L", "x10_12"=>"x10^12/L", "g/L"=>"g/L", "fl"=>"fL", "pg"=>"pg", "not_answered"=>"Not Answered"));
+            $group[] =&$this->form->createElement("text", "{$field}_normal_range");
+            $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
             unset($group);
+            $this->XINRegisterRule("$field", array("$field{@}=={@}"), "Required", "{$field}_gr");
+            $this->XINRegisterRule("{$field}_result", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+            $this->XINRegisterRule("{$field}_result_units", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+            $this->XINRegisterRule("{$field}_normal_range", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
         }
 
         $this->form->addElement("header", null, "<b>Biochemistry:</b>");
-            $group[] =&$this->form->createElement("static", "", null);
-            $group[] =&$this->form->createElement("static", "test_done_header", null);
-            $group[] =&$this->form->createElement("static", "test_result_header", null);
-            $group[] =&$this->form->createElement("static", "", null);
-            $group[] =&$this->form->createElement("static", "normal_range_header", null);
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
-            unset($group);
+        $group[] =&$this->form->createElement("static", "", null);
+        $group[] =&$this->form->createElement("static", "test_done_header", null);
+        $group[] =&$this->form->createElement("static", "test_result_header", null);
+        $group[] =&$this->form->createElement("static", "units_header", null);
+        $group[] =&$this->form->createElement("static", "normal_range_header", null);
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
 
 
         foreach ($questions_biochemistry as $field=>$value)
         {
-            $group[] =&$this->form->createElement("static", "", "", $value);
-            $group[] =&$this->form->createElement("select", $field, "", $this->yesNo);
-            $group[] =&$this->form->createElement("text", "{$field}_result");
-            $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "millimole"=>"mmol/L", "grams"=>"g/L", "international_units"=>"IU", "not_answered"=>"Not Answered"));
-            $group[] =&$this->form->createElement("text", "{$field}_normal_range");
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
-            unset($group);
-                                                                                           //$this->XINRegisterRule("4_weight", array("4_weight{@}=={@}"), "Weight and units are both required", "4_weight_gr");
-                                                                                             //              $this->XINRegisterRule("4_weight_units", array("4_weight_units{@}=={@}"), "Weight and units are both required", "4_weight_gr");
+            if ($field != "21_other") {
+                $group[] =&$this->form->createElement("static", "", "", $value);
+                $group[] =&$this->form->createElement("select", $field, "", $this->yesNo);
+                $group[] =&$this->form->createElement("text", "{$field}_result");
+                $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "millimole"=>"mmol/L", "grams"=>"g/L", "international_units"=>"IU", "not_answered"=>"Not Answered"));
+                $group[] =&$this->form->createElement("text", "{$field}_normal_range");
+                $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
+                unset($group);
+                $this->XINRegisterRule("$field", array("$field{@}=={@}"), "Required", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result_units", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_normal_range", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+            } else {
+                $group[] =&$this->form->createElement("static", "", "", $value);
+                $group[] =&$this->form->createElement("text", "$field");
+                $group[] =&$this->form->createElement("text", "{$field}_result");
+                $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "millimole"=>"mmol/L", "grams"=>"g/L", "international_units"=>"IU", "not_answered"=>"Not Answered"));
+                $group[] =&$this->form->createElement("text", "{$field}_normal_range");
+                $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
+                unset($group);
+                $this->XINRegisterRule("$field", array("$field{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result", array("{$field}{@}!={@}"), "All fields are required if test was done", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result_units", array("{$field}{@}!={@}"), "All fields are required if test was done", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_normal_range", array("{$field}{@}!={@}"), "All fields are required if test was done", "{$field}_gr");
+            }
 
         }
 
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("static", null, "</br>");
 
 		$url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
-	//	$this->form->addElement("link", null, "Next", $url, 'Click here to verify or enter this data in the TSI');
 
 	}
 
