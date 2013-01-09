@@ -197,14 +197,13 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->XINRegisterRule("eligibility_date_date_status", array("29_eligibility{@}=={@}yes", "eligibility_date_date{@}=={@}"), "Date or Not Answered required if specified 'yes'", "eligibility_date_date_group");
 		$this->form->addElement("select", "enroll_agreement", $this->indent . $this->indent . "Does participant agree to enroll?", $this->yesNo);
 		$this->XINRegisterRule("enroll_agreement",  array("29_eligibility{@}=={@}yes"), "Required if specified 'yes'"); 
-//		$this->XINRegisterRule("enroll_agreement", array("29_eligibility{@}=={@}yes"), "Required if specified yes");
-//		$this->form->addElement("static", null, $this->indent . "<b>If no</b>"); 
 		$this->form->addElement("select", "dna_collected", $this->indent . "<b>If no</b>, was DNA collected at Eligibility visit?", $this->yesNo); 
 		$this->XINRegisterRule("dna_collected", array("29_eligibility{@}=={@}no"), "Required if specified no");
 		$this->addDateElement("dna_destroyed", $this->indent . $this->indent . "<b>If yes</b>, date DNA samples destroyed:"); //, array("dna_collected{@}=={@}yes"), "Required if specified 'yes'");
 		$this->XINRegisterRule('dna_destroyed_date', array("dna_collected{@}=={@}yes", "dna_destroyed_date_status{@}=={@}"), "Date or Not Answered required if DNA collected", 'dna_destroyed_date_group');
 		$this->XINRegisterRule('dna_destroyed_date_status', array("dna_collected{@}=={@}yes", "dna_destroyed_date{@}=={@}"), "Date or Not Answered required if DNA collected", 'dna_destroyed_date_group');
-        	$this->form->addElement("static", null, "</br>");
+		$this->addTextAreaElement("comments", "30. Comments:", array('comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement("static", null, "</br>");
 
 	}
 
