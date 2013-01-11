@@ -113,7 +113,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         if (preg_match('/EN/', $this->visitLabel)) {
              $this->form->addElement("static", null, "1. T1W ADNI</br>2. FLAIR</br>3. Fieldmap for DTI</br>4. DTI</br>5. Encoding (enrolment)</br>6. Retrieval (enrolment)</br></br>");
         } else {
-             $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900)</br>9. High res. T1W (no TI)</br></br>");
+             $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900) (if done)</br>9. High res. T1W (no TI)</br></br> (if done)");
         }
 
         $this->form->addElement("static", null, "</br>");
@@ -322,10 +322,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'High res. T1W (TI 900)');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
         $this->form->addElement('select', 'High_res_T1W_TI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (preg_match('/EN/', $this->visitLabel)) {
-            $this->XINRegisterRule("High_res_T1W_TI_Scan_done", array("High_res_T1W_TI_Scan_done{@}=={@}NEVER_REQUIRED"));
-            $this->XINRegisterRule("High_res_T1W_TI_number_attempts", array("High_res_T1W_TI_number_attempts{@}=={@}NEVER_REQUIRED"));
-        }
+        $this->XINRegisterRule("High_res_T1W_TI_Scan_done", array("High_res_T1W_TI_Scan_done{@}=={@}NEVER_REQUIRED"));
+        $this->XINRegisterRule("High_res_T1W_TI_number_attempts", array("High_res_T1W_TI_number_attempts{@}=={@}NEVER_REQUIRED"));
         $this->addDateElement('High_res_T1W_TI_Scan_done', 'If so, when?');
         $this->XINRegisterRule('High_res_T1W_TI_Scan_done_date', array('High_res_T1W_TI_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_TI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_TI_Scan_done_date_group');
         $this->XINRegisterRule('High_res_T1W_TI_Scan_done_date_status', array('High_res_T1W_TI_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_TI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_TI_Scan_done_date_group');
@@ -336,10 +334,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'High res. T1W (no TI)');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
         $this->form->addElement('select', 'High_res_T1W_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (preg_match('/EN/', $this->visitLabel)) {
-            $this->XINRegisterRule("High_res_T1W_Scan_done", array("High_res_T1W_Scan_done{@}=={@}NEVER_REQUIRED"));
-            $this->XINRegisterRule("High_res_T1W_number_attempts", array("High_res_T1W_number_attempts{@}=={@}NEVER_REQUIRED"));
-        }
+        $this->XINRegisterRule("High_res_T1W_Scan_done", array("High_res_T1W_Scan_done{@}=={@}NEVER_REQUIRED"));
+        $this->XINRegisterRule("High_res_T1W_number_attempts", array("High_res_T1W_number_attempts{@}=={@}NEVER_REQUIRED"));
         $this->addDateElement('High_res_T1W_Scan_done', 'If so, when?');
         $this->XINRegisterRule('High_res_T1W_Scan_done_date', array('High_res_T1W_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_Scan_done_date_group');
         $this->XINRegisterRule('High_res_T1W_Scan_done_date_status', array('High_res_T1W_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_Scan_done_date_group');
