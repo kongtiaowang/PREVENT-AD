@@ -59,7 +59,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->_selectMultipleElements = array();
 
 		// required fields for data entry completion status
-		$this->_requiredElements = array('Examiner');
+		$this->_requiredElements = array('Examiner', '1_age');
 		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'UserID', 'Testdate', 'Examiner', 'Window_Difference', 'Candidate_Age'); 
 		
                 $config =& NDB_Config::singleton();
@@ -202,7 +202,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->addDateElement("dna_destroyed", $this->indent . $this->indent . "<b>If yes</b>, date DNA samples destroyed:"); //, array("dna_collected{@}=={@}yes"), "Required if specified 'yes'");
 		$this->XINRegisterRule('dna_destroyed_date', array("dna_collected{@}=={@}yes", "dna_destroyed_date_status{@}=={@}"), "Date or Not Answered required if DNA collected", 'dna_destroyed_date_group');
 		$this->XINRegisterRule('dna_destroyed_date_status', array("dna_collected{@}=={@}yes", "dna_destroyed_date{@}=={@}"), "Date or Not Answered required if DNA collected", 'dna_destroyed_date_group');
-		$this->addTextAreaElement("comments", "30. Comments:", array('comments{@}=={@}NEVER_REQUIRED'));
+	    $this->addTextAreaElement("comments", "30. Comments:", array('comments{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
 	}
