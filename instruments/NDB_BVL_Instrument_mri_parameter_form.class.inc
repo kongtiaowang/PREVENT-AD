@@ -8,16 +8,16 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
     var $yes_no = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
     var $yes_no_partial = array(""=>NULL, "No"=>"No", "Complete"=>"Yes, Complete Acquisition", "Partial"=>"Yes, Partial Acquisition", "not_answered"=>"Not Answered");
     var $oneToTen = array();
-    var $uploadFiles = array('BOLD_Encoding_Enrollment_physiological_data1', 'BOLD_Encoding_Enrollment_physiological_data2', 'BOLD_Encoding_Enrollment_task1', 'BOLD_Encoding_Enrollment_task2', 'BOLD_Retrieval_Enrollment_physiological_data1', 'BOLD_Retrieval_Enrollment_physiological_data2', 'BOLD_Retrieval_Enrollment_task1', 'BOLD_Retrieval_Enrollment_task2', 'BOLD_Resting_physiological_data1', 'BOLD_Resting_physiological_data2', 'BOLD_Resting_physiological_data3', 'BOLD_Resting_physiological_data4', 'BOLD_Encoding_physiological_data1', 'BOLD_Encoding_physiological_data2', 'BOLD_Encoding_task1', 'BOLD_Encoding_task2', 'BOLD_Retrieval_physiological_data1', 'BOLD_Retrieval_physiological_data2', 'BOLD_Retrieval_task1', 'BOLD_Retrieval_task2', 'directions_file');
+    var $uploadFiles = array('BOLD_Encoding_Enrollment_physiological_data1', 'BOLD_Encoding_Enrollment_physiological_data2', 'BOLD_Encoding_Enrollment_task1', 'BOLD_Encoding_Enrollment_task2', 'BOLD_Retrieval_Enrollment_physiological_data1', 'BOLD_Retrieval_Enrollment_physiological_data2', 'BOLD_Retrieval_Enrollment_task1', 'BOLD_Retrieval_Enrollment_task2', 'BOLD_Resting_physiological_data1', 'BOLD_Resting_physiological_data2', 'BOLD_Resting_physiological_data3', 'BOLD_Resting_physiological_data4', 'BOLD_Encoding_physiological_data1', 'BOLD_Encoding_physiological_data2', 'BOLD_Encoding_task1', 'BOLD_Encoding_task2', 'BOLD_Retrieval_physiological_data1', 'BOLD_Retrieval_physiological_data2', 'BOLD_Retrieval_task1', 'BOLD_Retrieval_task2', 'ASL_physiological_data1', 'directions_file');
     var $visitLabel;
     /**
-    * sets up basic data, such as the HTML_Quickform object, and so on.
-    *
-    * @param string $commentID  the CommentID identifying the data to load
-    * @param string $page       if a multipage form, the page to show
-    * @return void
-    * @access public
-    */
+     * sets up basic data, such as the HTML_Quickform object, and so on.
+     *
+     * @param string $commentID  the CommentID identifying the data to load
+     * @param string $page       if a multipage form, the page to show
+     * @return void
+     * @access public
+     */
     function setup($commentID, $page){
 
         $this->formType="XIN";
@@ -41,26 +41,26 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
         $config =& NDB_Config::singleton();
         $this->dateOptions = array(
-        'language' => 'en',
-        'format'   => 'YMd',
-        'minYear'  => $config->getSetting('startYear'),
-        'maxYear'  => $config->getSetting('endYear'),
-        'addEmptyOption' => true,
-        'emptyOptionValue' => null
-        );
-        
+                'language' => 'en',
+                'format'   => 'YMd',
+                'minYear'  => $config->getSetting('startYear'),
+                'maxYear'  => $config->getSetting('endYear'),
+                'addEmptyOption' => true,
+                'emptyOptionValue' => null
+                );
+
         $db =& Database::singleton();
         if(PEAR::isError($db)) {
             return PEAR::raiseError ("Could not connect to database: ".$db->getMessage());
         }
-        
+
         $query = "SELECT * FROM ".$this->table." WHERE CommentID='".$this->getCommentID()."'";
         $db->selectRow($query, $record);
-        
+
         if (PEAR::isError($record)) {
-           $record = array();
+            $record = array();
         }
-        
+
         for($i=0; $i < 65; $i++){
             $vector_x = number_format($record["vector{$i}_x"], 5);
             $vector_y = number_format($record["vector{$i}_y"], 5);
@@ -68,20 +68,20 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
             $this->localDefaults["vector{$i}"] = "({$vector_x}, {$vector_y}, {$vector_z})";
         }
-       
+
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
 
-        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'T1_Comments', 'FLAIR_Comments', 'Fieldmap_DTI_Comments', 'DTI64_Comments', 'Fieldmap_BOLD_Comments', 'BOLD_Encoding_Enrollment_Comments', 'BOLD_Retrieval_Enrollment_Comments', 'BOLD_Resting_Comments', 'BOLD_Encoding_Comments', 'GRE_T2_star_Comments', 'High_res_T1W_TI_Comments', 'High_res_T1W_Comments', 'BOLD_Retrieval_Comments', 'ASL_Comments');
+        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'T1_Comments', 'FLAIR_Comments', 'Fieldmap_DTI_Comments', 'DTI64_Comments', 'Fieldmap_BOLD_Comments', 'BOLD_Encoding_Enrollment_Comments', 'BOLD_Retrieval_Enrollment_Comments', 'BOLD_Resting_Comments', 'BOLD_Encoding_Comments', 'GRE_T2_star_Comments', 'High_res_T1W_TI_Comments', 'High_res_T1W_Comments', 'BOLD_Retrieval_Comments', 'ASL_Comments', 'BOLD_Encoding_Enrollment_physiological_data1', 'BOLD_Encoding_Enrollment_physiological_data2', 'BOLD_Encoding_Enrollment_task1', 'BOLD_Encoding_Enrollment_task2', 'BOLD_Retrieval_Enrollment_physiological_data1', 'BOLD_Retrieval_Enrollment_physiological_data2', 'BOLD_Retrieval_Enrollment_task1', 'BOLD_Retrieval_Enrollment_task2', 'BOLD_Resting_physiological_data1', 'BOLD_Resting_physiological_data2', 'BOLD_Resting_physiological_data3', 'BOLD_Resting_physiological_data4', 'BOLD_Encoding_physiological_data1', 'BOLD_Encoding_physiological_data2', 'BOLD_Encoding_task1', 'BOLD_Encoding_task2', 'BOLD_Retrieval_physiological_data1', 'BOLD_Retrieval_physiological_data2', 'BOLD_Retrieval_task1', 'BOLD_Retrieval_task2', 'ASL_physiological_data1', 'directions_file');
         // setup the form
         $this->_setupForm();
     }
 
     /**
-    * method to build the HTML_Quickform object into a paged form
-    *
-    * @return void
-    * @access private
-    */
+     * method to build the HTML_Quickform object into a paged form
+     *
+     * @return void
+     * @access private
+     */
     function _setupForm(){
         if(ereg("mri_parameter_form(_page[0-9]+)",$this->page,$matches)){
             call_user_method($matches[1], &$this);
@@ -111,9 +111,9 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "<i>Enter data only for the scans acquired at this visit as indicated below (leave the remainder blank):</i>");
         if (preg_match('/EN/', $this->visitLabel)) {
-             $this->form->addElement("static", null, "1. T1W ADNI</br>2. FLAIR</br>3. Fieldmap for DTI</br>4. DTI</br>5. Encoding (enrolment)</br>6. Retrieval (enrolment)</br></br>");
+            $this->form->addElement("static", null, "1. T1W ADNI</br>2. FLAIR</br>3. Fieldmap for DTI</br>4. DTI</br>5. Encoding (enrolment)</br>6. Retrieval (enrolment)</br></br>");
         } else {
-             $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900) (if done)</br>9. High res. T1W (no TI) (if done)</br></br>");
+            $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900) (if done)</br>9. High res. T1W (no TI) (if done)</br></br>");
         }
 
         $this->form->addElement("static", null, "</br>");
@@ -377,135 +377,137 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('ASL_Scan_done_date_status', array('ASL_Scan_done{@}=={@}Complete|Partial', 'ASL_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'ASL_Scan_done_date_group');
         $this->form->addElement('select', "ASL_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('ASL_Comments', 'Comments', array('ASL_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'ASL_physiological_data1', 'Upload the physiological data file 1 (.txt file) (optional)');
+        $this->form->addElement('static', 'ASL_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
 
 
         $this->form->addElement('header', null, 'Directions File');
         $this->form->addElement('static', 'coordinate_system', 'Coordinate system:');
         $this->form->addElement('static', 'normalization', 'Normalization:');
-        
+
         for($i=0; $i < 65; $i++){
-          $this->form->addElement('static', "vector{$i}", "Vector {$i}:");
+            $this->form->addElement('static', "vector{$i}", "Vector {$i}:");
         }
 
         $this->form->addElement('file', 'directions_file', 'Upload the directions file (optional)');
         $this->form->addElement("static", null, "</br>");
-    
+
     } // End setupForm
 
 
-         // methods available to all children
-          /**
-           * preprocesses the array of values to be saved into the database
-           * (such as to rearrange date fields)
-           *
-           * @param array $values      the array of values ready to be passed to
-           * an Database::update call as the set array
-           * @return void
-           * @access private
-           */
-           
-          function _saveValues($values)
-          {
-              $timepoint =& TimePoint::singleton($this->getSessionID());
-              $candidate =& Candidate::singleton($timepoint->getCandID());
-              $this->_nullStatus(&$values);
+    // methods available to all children
+    /**
+     * preprocesses the array of values to be saved into the database
+     * (such as to rearrange date fields)
+     *
+     * @param array $values      the array of values ready to be passed to
+     * an Database::update call as the set array
+     * @return void
+     * @access private
+     */
 
-              if(isset($values['Date_taken'])) {
-                  $date = $values['Date_taken'];
-                  $values['Date_taken'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-                  $this->_saveCandidateAge(&$values);
-              }
-              
-              if(isset($values['T1_Scan_done_date'])) {
-                  $date = $values['T1_Scan_done_date'];
-                  $values['T1_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
-              
-              if(isset($values['FLAIR_Scan_done_date'])) {
-                  $date = $values['FLAIR_Scan_done_date'];
-                  $values['FLAIR_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
-              
-              if(isset($values['Fieldmap_DTI_Scan_done_date'])) {
-                  $date = $values['Fieldmap_DTI_Scan_done_date'];
-                  $values['Fieldmap_DTI_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+    function _saveValues($values)
+    {
+        $timepoint =& TimePoint::singleton($this->getSessionID());
+        $candidate =& Candidate::singleton($timepoint->getCandID());
+        $this->_nullStatus(&$values);
 
-              if(isset($values['DTI64_Scan_done_date'])) {
-                  $date = $values['DTI64_Scan_done_date'];
-                  $values['DTI64_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+        if(isset($values['Date_taken'])) {
+            $date = $values['Date_taken'];
+            $values['Date_taken'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+            $this->_saveCandidateAge(&$values);
+        }
 
-              if(isset($values['Fieldmap_BOLD_Scan_done_date'])) {
-                  $date = $values['Fieldmap_BOLD_Scan_done_date'];
-                  $values['Fieldmap_BOLD_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+        if(isset($values['T1_Scan_done_date'])) {
+            $date = $values['T1_Scan_done_date'];
+            $values['T1_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
 
-              if(isset($values['BOLD_Encoding_Enrollment_Scan_done_date'])) {
-                  $date = $values['BOLD_Encoding_Enrollment_Scan_done_date'];
-                  $values['BOLD_Encoding_Enrollment_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+        if(isset($values['FLAIR_Scan_done_date'])) {
+            $date = $values['FLAIR_Scan_done_date'];
+            $values['FLAIR_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
 
-              if(isset($values['BOLD_Retrieval_Enrollment_Scan_done_date'])) {
-                  $date = $values['BOLD_Retrieval_Enrollment_Scan_done_date'];
-                  $values['BOLD_Retrieval_Enrollment_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+        if(isset($values['Fieldmap_DTI_Scan_done_date'])) {
+            $date = $values['Fieldmap_DTI_Scan_done_date'];
+            $values['Fieldmap_DTI_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
 
-              if(isset($values['BOLD_Resting_Scan_done_date'])) {
-                  $date = $values['BOLD_Resting_Scan_done_date'];
-                  $values['BOLD_Resting_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+        if(isset($values['DTI64_Scan_done_date'])) {
+            $date = $values['DTI64_Scan_done_date'];
+            $values['DTI64_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
 
-              if(isset($values['BOLD_Encoding_Scan_done_date'])) {
-                  $date = $values['BOLD_Encoding_Scan_done_date'];
-                  $values['BOLD_Encoding_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+        if(isset($values['Fieldmap_BOLD_Scan_done_date'])) {
+            $date = $values['Fieldmap_BOLD_Scan_done_date'];
+            $values['Fieldmap_BOLD_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
 
-              if(isset($values['GRE_T2_star_Scan_done_date'])) {
-                  $date = $values['GRE_T2_star_Scan_done_date'];
-                  $values['GRE_T2_star_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+        if(isset($values['BOLD_Encoding_Enrollment_Scan_done_date'])) {
+            $date = $values['BOLD_Encoding_Enrollment_Scan_done_date'];
+            $values['BOLD_Encoding_Enrollment_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
 
-              if(isset($values['High_res_T1W_TI_Scan_done_date'])) {
-                  $date = $values['High_res_T1W_TI_Scan_done_date'];
-                  $values['High_res_T1W_TI_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+        if(isset($values['BOLD_Retrieval_Enrollment_Scan_done_date'])) {
+            $date = $values['BOLD_Retrieval_Enrollment_Scan_done_date'];
+            $values['BOLD_Retrieval_Enrollment_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
 
-              if(isset($values['High_res_T1W_Scan_done_date'])) {
-                  $date = $values['High_res_T1W_Scan_done_date'];
-                  $values['High_res_T1W_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+        if(isset($values['BOLD_Resting_Scan_done_date'])) {
+            $date = $values['BOLD_Resting_Scan_done_date'];
+            $values['BOLD_Resting_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
 
-              if(isset($values['BOLD_Retrieval_Scan_done_date'])) {
-                  $date = $values['BOLD_Retrieval_Scan_done_date'];
-                  $values['BOLD_Retrieval_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
-              
-              if(isset($values['ASL_Scan_done_date'])) {
-                  $date = $values['ASL_Scan_done_date'];
-                  $values['ASL_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
-              }
+        if(isset($values['BOLD_Encoding_Scan_done_date'])) {
+            $date = $values['BOLD_Encoding_Scan_done_date'];
+            $values['BOLD_Encoding_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
 
-              if(isset($values['wait_time'])) {
-                  $time = $values['wait_time'];
-                  $values['wait_time'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
-              }
-              
-              if(isset($values['total_duration'])) {
-                  $time = $values['total_duration'];
-                  $values['total_duration'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
-              }
-              
-              $uploadFiles = array('1'=>'BOLD_Encoding_Enrollment_physiological_data1', '2'=>'BOLD_Encoding_Enrollment_physiological_data2', '3'=>'BOLD_Encoding_Enrollment_task1', '4'=>"BOLD_Encoding_Enrollment_task2", '5'=>'BOLD_Retrieval_Enrollment_physiological_data1', '6'=>'BOLD_Retrieval_Enrollment_physiological_data2', '7'=>'BOLD_Retrieval_Enrollment_task1', '8'=>"BOLD_Retrieval_Enrollment_task2", '9'=>'BOLD_Resting_physiological_data1', '10'=>'BOLD_Resting_physiological_data2', '11'=>'BOLD_Resting_physiological_data3', '12'=>"BOLD_Resting_physiological_data4", '13'=>'BOLD_Encoding_physiological_data1', '14'=>'BOLD_Encoding_physiological_data2', '15'=>'BOLD_Encoding_task1', '16'=>"BOLD_Encoding_task2", '17'=>'BOLD_Retrieval_physiological_data1', '18'=>'BOLD_Retrieval_physiological_data2', '19'=>'BOLD_Retrieval_task1', '20'=>"BOLD_Retrieval_task2", '21'=>'directions_file');
-              foreach ($uploadFiles as $f=>$v) {
-                if(isset($values["{$v}"]) && !empty($values["{$v}"]['name'])) {
+        if(isset($values['GRE_T2_star_Scan_done_date'])) {
+            $date = $values['GRE_T2_star_Scan_done_date'];
+            $values['GRE_T2_star_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['High_res_T1W_TI_Scan_done_date'])) {
+            $date = $values['High_res_T1W_TI_Scan_done_date'];
+            $values['High_res_T1W_TI_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['High_res_T1W_Scan_done_date'])) {
+            $date = $values['High_res_T1W_Scan_done_date'];
+            $values['High_res_T1W_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['BOLD_Retrieval_Scan_done_date'])) {
+            $date = $values['BOLD_Retrieval_Scan_done_date'];
+            $values['BOLD_Retrieval_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['ASL_Scan_done_date'])) {
+            $date = $values['ASL_Scan_done_date'];
+            $values['ASL_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['wait_time'])) {
+            $time = $values['wait_time'];
+            $values['wait_time'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
+        }
+
+        if(isset($values['total_duration'])) {
+            $time = $values['total_duration'];
+            $values['total_duration'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
+        }
+
+        $uploadFiles = array('1'=>'BOLD_Encoding_Enrollment_physiological_data1', '2'=>'BOLD_Encoding_Enrollment_physiological_data2', '3'=>'BOLD_Encoding_Enrollment_task1', '4'=>"BOLD_Encoding_Enrollment_task2", '5'=>'BOLD_Retrieval_Enrollment_physiological_data1', '6'=>'BOLD_Retrieval_Enrollment_physiological_data2', '7'=>'BOLD_Retrieval_Enrollment_task1', '8'=>"BOLD_Retrieval_Enrollment_task2", '9'=>'BOLD_Resting_physiological_data1', '10'=>'BOLD_Resting_physiological_data2', '11'=>'BOLD_Resting_physiological_data3', '12'=>"BOLD_Resting_physiological_data4", '13'=>'BOLD_Encoding_physiological_data1', '14'=>'BOLD_Encoding_physiological_data2', '15'=>'BOLD_Encoding_task1', '16'=>"BOLD_Encoding_task2", '17'=>'BOLD_Retrieval_physiological_data1', '18'=>'BOLD_Retrieval_physiological_data2', '19'=>'BOLD_Retrieval_task1', '20'=>"BOLD_Retrieval_task2", '21'=>'ASL_physiological_data1', '22'=>'directions_file');
+        foreach ($uploadFiles as $f=>$v) {
+            if(isset($values["{$v}"]) && !empty($values["{$v}"]['name'])) {
 
                 require_once "File_Upload.class.inc";
                 $file=new File_Upload;
 
                 //pass the existing form ($form) by reference to File_Upload, and register the file_upload field names being used.
                 $file->registerForm($this->form);
-            
+
                 //Tell File_Upload what file handlers to use.
                 $file->setFileHandler($v, &$this);
 
@@ -517,7 +519,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
                 if(empty($dir)) {
                     $dir = ".";
                 }
-                
+
                 $file->setBaseUploadDirectory($dir . "/mri_parameter_directions");
 
                 //Set the prefix to prepend to the filenames
@@ -525,177 +527,184 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
                 //set the the IDs to the handler functions.
                 $file->setHandlerArgs(array("CommentID"=>$this->getCommentID(),
-                                            "candID"=>$candidate->getCandID(),
-                                            "PSCID"=>$candidate->getPSCID(),
-                                            "visitLabel"=>$timepoint->getVisitLabel(),
-                                            "username"=>$_SESSION['State']->getUsername(),
-                                            "values"=>$values)
-                                     );
+                            "candID"=>$candidate->getCandID(),
+                            "PSCID"=>$candidate->getPSCID(),
+                            "visitLabel"=>$timepoint->getVisitLabel(),
+                            "username"=>$_SESSION['State']->getUsername(),
+                            "values"=>$values)
+                        );
 
                 //If the form is validated, call File_Upload::processFiles() which loops through the files and 
                 //proccesses them (including verify, move, and import steps)
-               
-                 $file->processFiles();
-               }
-       
 
-              //echo error messages
-              if(!empty($file->errorLog)){
-                 while(list($fileType,$fileErrors)=each($file->errorLog)){
-                     foreach($fileErrors AS $error){
-                          echo "<span style='color:red'><b>Upload Error</b> $fileType: $error</span><br>";
-                     }
-                 }
-              } 
-                unset($values['candID'], $values['sessionID'], $values['commentID'], $values['test_name'], $values['page'], $values['fire_away'], $values['subtest'], $values['MAX_FILE_SIZE'], $values["{$v}"]); 
-              $this->_save($values);
-         } 
-          }
+                $file->processFiles();
+            }
 
-          /**
-          * isValid checks the validity of the file.
-          *
-          * @param     string  $file    The full filename including directory.
-          *
-          * @return    bool    $success		if operation succeeded
-          * @access    public
-          */
-          function isValid(&$file, $args){
-               $fp=fopen($file->fileInfo['tmp_name'], "r");
-               $contents=fread($fp,filesize($file->fileInfo['tmp_name']));
-               $fieldname = $file->getFieldName();
-               if(preg_match("/directions/", $fieldname))
-                   $fileType = "directions";
-               fclose($fp);
 
-               if ($fileType == "directions") {
-               $lines=explode("\n",$contents);
-
-               $i = 0;
-               $size = count($lines);
-               while(!preg_match("/\[directions\s*\=\s*65\]/", $lines[$i++])){
-                  if($i > $size){
-                     echo("<font color='red'>Improper format: Can't find entry with 65 directions.</font><BR>");
-                     return false;
-                  }
-               }
-               if(!preg_match("/CoordinateSystem\s*=\s*.+/", $lines[$i++])){
-                  echo("<font color='red'>Improper format: Can't find coordinate system.</font><BR>");
-                  return false;
-               }
-               if(!preg_match("/Normalisation\s*=\s*.+/", $lines[$i++])){
-                   echo("<font color='red'>Improper format: Can't find normalization.</font><BR>");
-                   return false;
+            //echo error messages
+            if(!empty($file->errorLog)){
+                while(list($fileType,$fileErrors)=each($file->errorLog)){
+                    foreach($fileErrors AS $error){
+                        echo "<span style='color:red'><b>Upload Error</b> $fileType: $error</span><br>";
+                    }
                 }
-               
-               for($j = 0; $j < 65; $j++){
-                 if(!preg_match("/Vector\[{$j}\]\s*=\s*\(\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*\)/", $lines[$i++])){
-                   echo("<font color='red'>Improper format: Can't find entry for vector {$j}.</font><BR>");
-                   return false;
-                 }
-               } 
-               }
-              return true;
+            } 
 
-          }
+            //Make copy of values array so you can modify/unset all file upload fields
+            $values2 = $values;
+            unset($values2['candID'], $values2['sessionID'], $values2['commentID'], $values2['test_name'], $values2['page'], $values2['fire_away'], $values2['subtest'], $values2['MAX_FILE_SIZE']); //, $values["{$v}"]); 
+            foreach ($uploadFiles as $a=>$b) {
+                unset($values2[$b]);
+            }
 
-          /**
-          * importFile imports the vineland file into the database.
-          *
-          * @param     object       $file    A reference to the file object (passed automatically by callFileHandler)
-          * @param     assoc_array  $args    The arguments passed to the function they must be:
-          *   -
-          *
-          * @return    bool    $success		if operation succeeded
-          * @access    public
-          */
-          function importFile(&$file, $args){
-              $fp=fopen($file->fileInfo['tmp_name'], "r");
-              $contents=fread($fp,filesize($file->fileInfo['tmp_name']));
-              $fieldname = $file->getFieldName();
-              if(preg_match("/physiological/", $fieldname))
-                   $fileType = "physiological";
-              elseif(preg_match("/task/", $fieldname))
-                   $fileType = "task";
-              else
-                   $fileType = "directions";
-              fclose($fp);
+            $this->_save($values2);
+        } 
+    }
 
-              $values=array(
-                  'UserID'    =>$args['username'],
-                  "{$fieldname}_file_name" => $file->getDestinationFilename(),
-                  "{$fieldname}_file_type" => $fileType,
-                  "{$fieldname}_data_dir" => $file->getDestinationDirectory()
-              );
+    /**
+     * isValid checks the validity of the file.
+     *
+     * @param     string  $file    The full filename including directory.
+     *
+     * @return    bool    $success		if operation succeeded
+     * @access    public
+     */
+    function isValid(&$file, $args){
+        $fp=fopen($file->fileInfo['tmp_name'], "r");
+        $contents=fread($fp,filesize($file->fileInfo['tmp_name']));
+        $fieldname = $file->getFieldName();
+        if(preg_match("/directions/", $fieldname))
+            $fileType = "directions";
+        fclose($fp);
 
-              if ($fileType == "directions") {
-              //Cycle through the lines and extract the data
-              $lines=explode("\n",$contents);
-              
-              $i = 0;
-              $size = count($lines);
-              
-              while(!preg_match("/\[directions\s*\=\s*65\]/", $lines[$i++]) && $i < $size);
-              $result = preg_split("/\s*\=\s*/", $lines[$i++]);
-              $values["coordinate_system"] = trim($result[1]);
-              $result = preg_split("/\s*\=\s*/", $lines[$i++]);
-              $values["normalization"] = trim($result[1]);
-              
-              for($j = 0; $j < 65; $j++){
-                  $matches = array();
-                  if(preg_match("/Vector\[{$j}\]\s*=\s*\(\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*\)/", $lines[$i++], $matches)){
-                  $values["vector{$j}_x"] = $matches[1];
-                  $values["vector{$j}_y"] = $matches[2];
-                  $values["vector{$j}_z"] = $matches[3];
-                  
-                  $vector_x = number_format($values["vector{$j}_x"], 5);
-                  $vector_y = number_format($values["vector{$j}_y"], 5);
-                  $vector_z = number_format($values["vector{$j}_z"], 5);
-                  
-                  $this->localDefaults["vector{$j}"] = "({$vector_x}, {$vector_y}, {$vector_z})";
+        if ($fileType == "directions") {
+            $lines=explode("\n",$contents);
+
+            $i = 0;
+            $size = count($lines);
+            while(!preg_match("/\[directions\s*\=\s*65\]/", $lines[$i++])){
+                if($i > $size){
+                    echo("<font color='red'>Improper format: Can't find entry with 65 directions.</font><BR>");
+                    return false;
+                }
+            }
+            if(!preg_match("/CoordinateSystem\s*=\s*.+/", $lines[$i++])){
+                echo("<font color='red'>Improper format: Can't find coordinate system.</font><BR>");
+                return false;
+            }
+            if(!preg_match("/Normalisation\s*=\s*.+/", $lines[$i++])){
+                echo("<font color='red'>Improper format: Can't find normalization.</font><BR>");
+                return false;
+            }
+
+            for($j = 0; $j < 65; $j++){
+                if(!preg_match("/Vector\[{$j}\]\s*=\s*\(\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*\)/", $lines[$i++])){
+                    echo("<font color='red'>Improper format: Can't find entry for vector {$j}.</font><BR>");
+                    return false;
+                }
+            } 
+        }
+        return true;
+
+    }
+
+    /**
+     * importFile imports the vineland file into the database.
+     *
+     * @param     object       $file    A reference to the file object (passed automatically by callFileHandler)
+     * @param     assoc_array  $args    The arguments passed to the function they must be:
+     *   -
+     *
+     * @return    bool    $success		if operation succeeded
+     * @access    public
+     */
+    function importFile(&$file, $args){
+        $fp=fopen($file->fileInfo['tmp_name'], "r");
+        $contents=fread($fp,filesize($file->fileInfo['tmp_name']));
+        $fieldname = $file->getFieldName();
+        if(preg_match("/physiological/", $fieldname))
+            $fileType = "physiological";
+        elseif(preg_match("/task/", $fieldname))
+            $fileType = "task";
+        else
+            $fileType = "directions";
+        fclose($fp);
+
+        $values=array(
+                'UserID'    =>$args['username'],
+                "{$fieldname}_file_name" => $file->getDestinationFilename(),
+                "{$fieldname}_file_type" => $fileType,
+                "{$fieldname}_data_dir" => $file->getDestinationDirectory()
+                );
+
+        if ($fileType == "directions") {
+            //Cycle through the lines and extract the data
+            $lines=explode("\n",$contents);
+
+            $i = 0;
+            $size = count($lines);
+
+            while(!preg_match("/\[directions\s*\=\s*65\]/", $lines[$i++]) && $i < $size);
+            $result = preg_split("/\s*\=\s*/", $lines[$i++]);
+            $values["coordinate_system"] = trim($result[1]);
+            $result = preg_split("/\s*\=\s*/", $lines[$i++]);
+            $values["normalization"] = trim($result[1]);
+
+            for($j = 0; $j < 65; $j++){
+                $matches = array();
+                if(preg_match("/Vector\[{$j}\]\s*=\s*\(\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*\)/", $lines[$i++], $matches)){
+                    $values["vector{$j}_x"] = $matches[1];
+                    $values["vector{$j}_y"] = $matches[2];
+                    $values["vector{$j}_z"] = $matches[3];
+
+                    $vector_x = number_format($values["vector{$j}_x"], 5);
+                    $vector_y = number_format($values["vector{$j}_y"], 5);
+                    $vector_z = number_format($values["vector{$j}_z"], 5);
+
+                    $this->localDefaults["vector{$j}"] = "({$vector_x}, {$vector_y}, {$vector_z})";
                 }else{
-                  return false;
+                    return false;
                 }
-              }
-              }
+            }
+        }
 
-              $db=& Database::singleton();
+        $db=& Database::singleton();
 
-    ///Setting trackchanges to false because getting error messages
-    $db->_trackChanges = false;
-    ////////////////////////////////////////////////////////////////
+        ///Setting trackchanges to false because getting error messages
+        $db->_trackChanges = false;
+        ////////////////////////////////////////////////////////////////
 
-              $result = $db->update($this->testName, $values, array('CommentID'=>$args['CommentID']));
-              if($this->isError($result)) {
-                  print $result->getMessage();
-                  return $this->raiseError('Could not save to database');
-              }
-              return true;
-          }
+        $result = $db->update($this->testName, $values, array('CommentID'=>$args['CommentID']));
+        if($this->isError($result)) {
+            print $result->getMessage();
+            return $this->raiseError('Could not save to database');
+        }
+        return true;
+    }
 
-          function formatDate($date){
-             if(empty($date)){
-                return null;
-             }
-             $dateBits = explode('/', $date);
-             return sprintf("%04d-%02d-%02d", $dateBits[2], $dateBits[0], $dateBits[1]); 
-          }
+    function formatDate($date){
+        if(empty($date)){
+            return null;
+        }
+        $dateBits = explode('/', $date);
+        return sprintf("%04d-%02d-%02d", $dateBits[2], $dateBits[0], $dateBits[1]); 
+    }
 
-          /**
-          * getTargetDirectory retrieves info about where the file should be stored.
-          *
-          * The returned directory is ADDED to the baseUploadDirectory proprety.  It should have a trailing slash.
-          *
-          * @param     string  $file    The full filename including directory.
-          *
-          * @return    bool    $success		if operation succeeded
-          * @access    public
-          */
-          function getTargetDirectory(&$file, $args){
-              $db =& Database::singleton();
-              $visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
-              $output=$args['candID'] . "_" . $visitLabel . "/";
-              return $output;
-          }
+    /**
+     * getTargetDirectory retrieves info about where the file should be stored.
+     *
+     * The returned directory is ADDED to the baseUploadDirectory proprety.  It should have a trailing slash.
+     *
+     * @param     string  $file    The full filename including directory.
+     *
+     * @return    bool    $success		if operation succeeded
+     * @access    public
+     */
+    function getTargetDirectory(&$file, $args){
+        $db =& Database::singleton();
+        $visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
+        $output=$args['candID'] . "_" . $visitLabel . "/";
+        return $output;
+    }
 }
 ?>
