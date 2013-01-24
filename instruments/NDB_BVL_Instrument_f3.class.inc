@@ -168,7 +168,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 		$this->form->addElement("select", "6_blood_labs", "6. Was blood collected for routine labs at this visit?", $this->yesNo);
 		$this->addTextAreaElement("6_blood_labs_reason", $this->indent . "If no, reason:", array("6_blood_labs{@}=={@}no"), "Please specify a reason");
 		$this->form->addElement("6_blood_biosamples", "Was blood collected for biosamples at this visit?", $this->yesNo);
-		$this->addTextAreaElement("6_blood_labs_reason", $this->indent . "If no, reason:", array("6_blood_biosamples{@}=={@}no"), "Please Specify a reason");
+		$this->addTextAreaElement("6_blood_biosamples_reason", $this->indent . "If no, reason:", array("6_blood_biosamples{@}=={@}no"), "Please Specify a reason");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement("select", "7_urinalysis_chemstrip", "7. Was urinialysis by Chemstrip done at this visit?", $this->yesNo);
