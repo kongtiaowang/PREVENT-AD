@@ -29,7 +29,7 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         // data keyed by commentID
         $this->commentID = $commentID;
 
-        //$this->_requiredElements = array('Date_taken', 'Examiner');
+        $this->_requiredElements = array('T1_review');
         
         $this->dateTimeFields=array("Date_taken");
         
@@ -76,6 +76,7 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         $this->form->addElement("static",  "GRE_T2_star_findings", $this->indent . "If yes, please describe:"); //, array("GRE_T2_star_review{@}=={@}yes"), "Required if 'Yes' above");
         $this->form->addElement("static", "DTI64_review", "Is there any incidental finding in the 64-direction DTI scan?"); //, $this->yesNo);
         $this->form->addElement("static",  "DTI64_findings", $this->indent . "If yes, please describe:"); //, array("DTI64_review{@}=={@}yes"), "Required if 'Yes' above");
+        $this->form->addElement("static", "general_comments", "General comments:");
         $this->form->addElement('static', null, '</br>');
 
         $this->form->addElement('header', null, 'Rotterdam Scan Study (RSS) Scale for White Matter Lesions (WML) Rating');
