@@ -125,7 +125,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
         $this->form->addElement("header", null, "<b>CBC:</b>");
 
         $questions_CBC = array("1_hb"=>"1. HB", "2_ht"=>"2. HT", "3_wbc"=>"3. WBC", "4_rbc"=>"4. RBC", "5_platelet"=>"5. Platelet");
-        $questions_biochemistry = array("6_sodium"=>"6. Sodium", "7_potassium"=>"7. Potassium", "8_chloride"=>"8. Chloride", "9_urea"=>"9. Urea", "10_creatinine"=>"10. Creatinine", "11_protein_tot"=>"11. Protein total", "12_bilirubin_tot"=>"12. Bilirubine total", "13_alk_phosph"=>"13. Phosphatase Alkalin", "14_alt"=>"14. ALT", "15_ast"=>"15. AST", "16_albumin"=>"16. Albumin", "17_ggt"=>"17. GGT", "18_hba1c"=>"18. HBA1C", "19_tsh"=>"19. TSH", "20_ptppt"=>"20. PT-PPT", "21_other"=>"21. Other");
+        $questions_biochemistry = array("6_sodium"=>"6. Sodium", "7_potassium"=>"7. Potassium", "8_chloride"=>"8. Chloride", "9_urea"=>"9. Urea", "10_creatinine"=>"10. Creatinine", "11_protein_tot"=>"11. Protein total", "12_bilirubin_tot"=>"12. Bilirubine total", "13_alk_phosph"=>"13. Phosphatase Alkalin", "14_alt"=>"14. ALT", "15_ast"=>"15. AST", "16_albumin"=>"16. Albumin", "17_ggt"=>"17. GGT", "18_hba1c"=>"18. HBA1C", "19_tsh"=>"19. TSH", "20_pt"=>"20. PT", "21_ptt"=>"PPT", "22_inr"=>"22. INR", "23_other"=>"23. Other");
 
         $group[] =&$this->form->createElement("static", "", null);
         $group[] =&$this->form->createElement("static", "test_done_header", null);
@@ -146,7 +146,11 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             unset($group);
             $this->XINRegisterRule("$field", array("$field{@}=={@}"), "Required", "{$field}_gr");
             $this->XINRegisterRule("{$field}_result", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
-            $this->XINRegisterRule("{$field}_result_units", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+            if ($field == "2_ht") { 
+                $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+            } else{
+                $this->XINRegisterRule("{$field}_result_units", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+            }
             $this->XINRegisterRule("{$field}_normal_range", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
         }
 
@@ -162,16 +166,21 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 
         foreach ($questions_biochemistry as $field=>$value)
         {
-            if ($field != "21_other") {
+            if ($field != "23_other") {
                 $group[] =&$this->form->createElement("static", "", "", $value);
                 $group[] =&$this->form->createElement("select", $field, "", $this->yesNo);
                 $group[] =&$this->form->createElement("text", "{$field}_result");
-                $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "millimole"=>"mmol/L", "grams"=>"g/L", "international_units"=>"IU", "not_answered"=>"Not Answered"));
+                $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "millimole"=>"mmol/L", "milliunits"=>"mU/L", "grams"=>"g/L", "international_units"=>"IU", "micromoles"=>"umol/L", "not_answered"=>"Not Answered"));
                 $group[] =&$this->form->createElement("text", "{$field}_normal_range");
                 $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
                 unset($group);
                 $this->XINRegisterRule("$field", array("$field{@}=={@}"), "Required", "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+                if ($field == '18_hba1c' || $field == "22_inr") {
+                    $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+                } else {
+                    $this->XINRegisterRule("{$field}_result_units", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+                }
                 $this->XINRegisterRule("{$field}_result_units", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
                 $this->XINRegisterRule("{$field}_normal_range", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
             } else {
@@ -184,7 +193,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                 unset($group);
                 $this->XINRegisterRule("$field", array("$field{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result", array("{$field}{@}!={@}"), "All fields are required if test was done", "{$field}_gr");
-                $this->XINRegisterRule("{$field}_result_units", array("{$field}{@}!={@}"), "All fields are required if test was done", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
                 $this->XINRegisterRule("{$field}_normal_range", array("{$field}{@}!={@}"), "All fields are required if test was done", "{$field}_gr");
             }
 
