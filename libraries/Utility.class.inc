@@ -694,5 +694,17 @@ class Utility extends PEAR
         }
         //$DB->run("delete from session_status WHERE SessionID IN ($IDs_string) AND Name='Grant Status'");
     }
+    function getProjectList() {
+        $config =& NDB_Config::singleton();
+
+        // get the list of Subprojects
+        $projectSettings= $config->getSetting('Projects');
+        foreach(Utility::toArray($projectSettings['project']) AS $project){
+
+            $list[$project['id']]=$project['title'];
+        }
+        return $list;
+    }
+    
 }
 ?>
