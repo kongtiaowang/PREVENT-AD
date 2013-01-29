@@ -122,42 +122,54 @@ function CreateScatterplot() {
         <thead>
             <tr>
                 <th></th>
-                <th>Undefined Yet</th>
+                <!--<th>Undefined Yet</th> -->
                 {foreach from=$Subprojects item=name key=proj}
                     <th>{$name}</th>
                 {/foreach}
-                <th class="data">Total</th>
+                <th colspan="4" class="data">Total</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>Registered candidates</td>
-                <td>{$registered[NULL].total}</td>
+            <tr>
+                <td colspan="5"></td>
+                {foreach from=$Subprojects item=proj key=keyid}
+                <!--<td>{$registered[$keyid].visit}</td>-->
+                {/foreach}
+                <th>Pass</th>
+                <th>In Progress</th>
+                <th>Fail/Withdraw</th>
+                <th>Total</th>
+                </tr>
+                <td>Registered candidates at EL</td>
+                <td colspan="4"></td>
+
+                <td class="total">{$registered.EL_pass}</td>
+                <td class="total">{$registered.EL_progress}</td>
+                <td class="total">{$registered.EL_fail}</td>
+                <td class="total">{$registered.EL_total}</td>
+            </tr>
+            <tr>
+                <td>Registered candidates at EN</td>
+                <!--<td>{$registered[NULL].total}</td>-->
                 {foreach from=$Subprojects item=proj key=keyid}
                 <td>{$registered[$keyid].total}</td>
                 {/foreach}
-                <td class="total">{$registered.total}{if $registered.total-$Total_candidates neq 0} ({$registered.total-$Total_candidates} require DCC review){/if}</td>
+                <td colspan="4" class="total">{$registered.total}</td> <!--{if $registered.total-$Total_candidates neq 0} ({$registered.total-$Total_candidates} require DCC review){/if}</td>-->
             </tr>
             <tr>
-                <td colspan="2">Registered candidates currently in or passed screening</td>
-                {foreach from=$Subprojects item=proj key=keyid}
-                <td>{$registered[$keyid].visit}</td>
-                {/foreach}
-                <td class="total">{$registered.visittotal}</td>
-            </tr>
-            <tr>
-                <td colspan="2">Registered candidates who have come in for a visit</td>
-                {foreach from=$Subprojects item=proj key=keyid}
-                <td>{$edi[$keyid].complete}</td>
-                {/foreach}
-                <td class="total">{$edi.complete}</td>
-            </tr>
-            <tr>
-                <td colspan="2">Registered candidates with T1 acquired</td>
+                <td>Registered candidates with MRI session</td>
                 {foreach from=$Subprojects item=proj key=keyid}
                 <td>{$scanned[$keyid].complete}</td>
                 {/foreach}
-                <td class="total">{$scanned.complete}</td>
+                <td colspan="4" class="total">{$scanned.complete}</td>
+            </tr>
+            <tr>
+                <td>Registered candidates with LP session</td>
+                {foreach from=$Subprojects item=proj key=keyid}
+                <td>{$LP[$keyid].complete}</td>
+                {/foreach}
+                <td colspan="4" class="total">{$LP.complete}</td>
             </tr>
 
         </tbody>
@@ -176,8 +188,8 @@ function CreateScatterplot() {
 	</tr>
 	<tr>
 	<th></th>
-            <th>Completed</th>
-             <th>Created</th>
+             <th>Forms Created</th>
+            <th>Forms Completed</th>
              <th>% Completion</th>
 	</tr>
 	{/foreach}
@@ -185,15 +197,15 @@ function CreateScatterplot() {
         {foreach from=$Visits item=visit}
            <tr>
 		<td>{$visit}</td>
-		<td>{$behaviour[$center.ID][$visit].complete|default:"0"}</td>
 		<td>{$behaviour[$center.ID][$visit].total|default:"0"}</td>
+		<td>{$behaviour[$center.ID][$visit].complete|default:"0"}</td>
 		<td>{$behaviour[$center.ID][$visit].percent|default:"0"}%</td>
            <!-- <th colspan="3">{$visit|upper}</th>-->
     	</tr>
          {/foreach}
     	</tr>
         <tr>
-	<td><b>Total</b></td>
+	<td class = "total">Total</td>
 	<td class="total">{$behaviour[$center.ID].all.complete|default:"0"}</td>
 	<td class="total">{$behaviour[$center.ID].all.total|default:"0"}</td>
 	<td class="total">{$behaviour[$center.ID].all.percent|default:"0"}%</td>
@@ -241,8 +253,8 @@ function CreateScatterplot() {
         </tr>
         <tr>
         <th></th>
-            <th>Completed</th>
-             <th>Created</th>
+             <th>Forms Created</th>
+            <th>Forms Completed</th>
              <th>% Completion</th>
         </tr>
         {/foreach}
@@ -250,15 +262,15 @@ function CreateScatterplot() {
         {foreach from=$Visits item=visit}
            <tr>
                 <td>{$visit}</td>
-                <td>{$behaviour[$center.ID][$visit].complete|default:"0"}</td>
                 <td>{$behaviour[$center.ID][$visit].total|default:"0"}</td>
+                <td>{$behaviour[$center.ID][$visit].complete|default:"0"}</td>
                 <td>{$behaviour[$center.ID][$visit].percent|default:"0"}%</td>
            <!-- <th colspan="3">{$visit|upper}</th>-->
         </tr>
          {/foreach}
         </tr>
         <tr>
-        <td><b>Total</b></td>
+        <td class = "total">Total</td>
         <td class="total">{$dde[$center.ID].all.complete|default:"0"}</td>
         <td class="total">{$dde[$center.ID].all.total|default:"0"}</td>
         <td class="total">{$dde[$center.ID].all.percent|default:"0"}%</td>
@@ -343,8 +355,6 @@ function CreateScatterplot() {
 	<thead>
          <tr>
             <th>Site</th>
-            <th>Scans on the Workstations</th>
-            <th>Scans Claimed</th>
             <th>Scans Claimed at All Visits</th>
             <th>Parameter Forms Completed</th>
          </tr>
@@ -353,10 +363,8 @@ function CreateScatterplot() {
          {section name=item loop=$mri_data}
          <tr>
             <td>{$mri_data[item].name}</td>
-            <td>{$mri_data[item].work_station_count}</td>
             <td>{$mri_data[item].claimed_count}</td>
             <td>{$mri_data[item].forms_count}</td>
-
          </tr>
          {/section}
 	</tbody>
@@ -367,20 +375,52 @@ function CreateScatterplot() {
 	<thead>
         <tr>
             <th>Site</th>
-            <th>T1 Complete</th>
-            <th>T2 Complete</th>
-            <th>DTI Complete</th>
-            <th>T1, T2, and DTI all Complete</th>
+            <th></th>
+            <th>T1</th>
+            <th>FLAIR</th>
+            <th>64 DTI</th>
+            <th>DTI Fieldmap</th>
+            <th>BOLD Fieldmap</th>
+    <!--        <th>BOLD Encoding (EN) Complete</th>-->
+<!--            <th>BOLD Retrieval (EN) Complete</th>-->
+            <th>Resting BOLD</th>
+ <!--           <th>BOLD Encoding (Not EN) Complete</th>-->
+<!--            <th>BOLD Retrieval (Not EN) Complete</th>-->
+            <th>GRE T2*</th>
+            <th>ASL</th>
+            <th>All Complete</th>
         </tr>
     </thead>
     <tbody>
         {section name=item loop=$mri_all_scans_done}
         <tr>
-            <td>{$mri_all_scans_done[item].Name}</td>
+            <td rowspan ="2">{$mri_all_scans_done[item].Name}</td>
+            </tr>
+            <tr>
+            <td>Claimed in MRI parameter form</td>
             <td>{$mri_all_scans_done[item].T1}</td>
-            <td>{$mri_all_scans_done[item].T2}</td>
-            <td>{$mri_all_scans_done[item].DTI}</td>
+            <td>{$mri_all_scans_done[item].FLAIR}</td>
+            <td>{$mri_all_scans_done[item].DTI64}</td>
+            <td>{$mri_all_scans_done[item].Fieldmap_DTI}</td>
+            <td>{$mri_all_scans_done[item].Fieldmap_BOLD}</td>
+            <td>{$mri_all_scans_done[item].BOLD_Resting}</td>
+            <td>{$mri_all_scans_done[item].GRE_T2_star}</td>
+            <td>{$mri_all_scans_done[item].ASL}</td>
             <td>{$mri_all_scans_done[item].All}</td>
+            </tr>
+            <tr><td></td>
+            <td>Scans inserted</td>
+            <td>{$mri_all_scans_done[item].T1}</td>
+            <td>{$mri_all_scans_done[item].FLAIR}</td>
+            <td>{$mri_all_scans_done[item].DTI64}</td>
+            <td>{$mri_all_scans_done[item].Fieldmap_DTI}</td>
+            <td>{$mri_all_scans_done[item].Fieldmap_BOLD}</td>
+            <td>{$mri_all_scans_done[item].BOLD_Resting}</td>
+            <td>{$mri_all_scans_done[item].GRE_T2_star}</td>
+            <td>{$mri_all_scans_done[item].ASL}</td>
+            <td>{$mri_all_scans_done[item].All}</td>
+            </tr>
+            </tr>
 
         </tr>
         {/section}
