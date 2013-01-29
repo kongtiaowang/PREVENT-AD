@@ -202,7 +202,10 @@ class NDB_BVL_Instrument_cdr extends NDB_BVL_Instrument
         $this->form->addElement("select", "5_risks_now", "5. If he/she is still driving, are there problems or risks because of poor thinking?", $this->yesNo);
 		$this->XINRegisterRule("5_risks_now", array("4_drive_now{@}=={@}yes"), "Required if driving now");
         $this->form->addElement("select", "6_independent_shopping", "6. Is he/she able to independently shop for needs?", array(null=>"", "rarely_never"=>"Rarely or never", "sometimes"=>"Sometimes", "usually"=>"Usually", "dont_know"=>"Don't know", "not_answered"=>"Not answered"));
-		$this->addTextAreaElement("6_independent_shopping_comments", $this->indent . "Additional notes:", array("6_independent_shopping_comments{@}=={@}NEVER_REQUIRED"));
+//		$this->addTextAreaElement("6_independent_shopping_comments", $this->indent . "Additional notes:", array("6_independent_shopping_comments{@}=={@}NEVER_REQUIRED"));
+               $this->addTextAreaElement("6_independent_shopping_comments", $this->indent . "Additional notes:");
+                               $this->XINRegisterRule("6_independent_shopping_comments", array("6_independent_shopping_comments{@}=={@}NEVER_REQUIRED"));
+
         $this->form->addElement("select", "7_independent_activities", "7. Is he/she able to independently carry out activities outside the home?", array(null=>"", "rarely_never"=>"Rarely or never", "sometimes"=>"Sometimes", "usually"=>"Usually", "dont_know"=>"Don't know", "not_answered"=>"Not answered"));
         $this->form->addElement("select", "8_social_functions", "8. Is he/she taken to social functions outside a family home?", $this->yesNo);
 		$this->addTextAreaElement("8_social_functions_specify", $this->indent . "If no, why not?", array("8_social_functions{@}=={@}no"), "Required if specified 'no'");
