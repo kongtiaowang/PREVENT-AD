@@ -102,18 +102,25 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
     */
 	function _main(){
 		// display test name
-		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log");
-        	$this->form->addElement("static", null, "</br>");
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
 
 
 		// automatically adds examiner & date of administration
 		$this->_addMetadataFields();
-        	$this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
 
 	}
 
 	function _page1(){
 
+
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+        $this->addTextAreaElement('event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static", null, "</br>");
 
 		for ($i = 1; $i<11; $i++)
 		{
