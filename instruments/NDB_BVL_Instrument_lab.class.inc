@@ -170,7 +170,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                 $group[] =&$this->form->createElement("static", "", "", $value);
                 $group[] =&$this->form->createElement("select", $field, "", $this->yesNo);
                 $group[] =&$this->form->createElement("text", "{$field}_result");
-                $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "micromoles"=>"umol/L", "millimole"=>"mmol/L", "milliunits"=>"mU/L", "grams"=>"g/L", "international_units"=>"IU", "sec"=>"sec", "not_answered"=>"Not Answered"));
+                $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "micromoles"=>"umol/L", "millimole"=>"mmol/L", "milliunits"=>"mU/L", "grams"=>"g/L", "international_units"=>"IU/L", "sec"=>"sec", "not_answered"=>"Not Answered"));
                 $group[] =&$this->form->createElement("text", "{$field}_normal_range");
                 $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
                 unset($group);
