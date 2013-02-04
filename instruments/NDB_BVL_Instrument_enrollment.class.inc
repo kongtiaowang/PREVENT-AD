@@ -121,8 +121,9 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
 		$this->form->addElement("header", null, "Enrollment Visit");
         $this->form->addElement("static", null, "</br>");
         $AECommentID = $this->getAE();
+        /*
 		$AEurl = "main.php?test_name=adverse_events&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$AECommentID;//$this->commentID;
-		$this->form->addElement("link", null, "<i>If applicable, fill out AE and/or SAE form here after filling out this form and saving your data.</i>", $AEurl, "AE/SAE form");
+		$this->form->addElement("link", null, "<i>If applicable, fill out AE and/or SAE form here after filling out this form and saving your data.</i>", $AEurl, "AE/SAE form"); */
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("select", "1_hospitalization", "1. Since the date of the last visit, has the participant been hospitalized?", $this->yesNo);
@@ -235,6 +236,8 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("select", "14_risk_conditions", "14. Is there any condition that, in the opinion of the study physician, makes it medically inappropriate or risky for the participant to enroll in the trial?", $this->yesNo);
 		$this->addTextAreaElement("14_risk_reason", $this->indent . "If yes, reason:", array("14_risk_conditions{@}=={@}yes"), "Required if you specified 'yes'");
+        $this->form->addElement("static", null, "</br>");
+		$this->addTextAreaElement("comments", $this->indent . "Comments:", array("comments{@}=={@}NEVER_REQUIRED")); 
         $this->form->addElement("static", null, "</br>");
 
 	//	$url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
