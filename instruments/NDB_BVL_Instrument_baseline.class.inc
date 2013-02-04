@@ -120,9 +120,9 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("header", null, "Baseline Visit");
         $this->form->addElement("static", null, "</br>");
-        $AECommentID = $this->getAE();
+        /*$AECommentID = $this->getAE();
         $AEurl = "main.php?test_name=adverse_events&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$AECommentID;//$this->commentID;
-        $this->form->addElement("link", null, "<i>If applicable, fill out AE and/or SAE form here after filling out this form and saving your data.</i>", $AEurl, "AE/SAE form");
+        $this->form->addElement("link", null, "<i>If applicable, fill out AE and/or SAE form here after filling out this form and saving your data.</i>", $AEurl, "AE/SAE form");*/
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("select", "1_hospitalization", "1. Since the date of the last visit, has the participant been hospitalized?", $this->yesNo);
@@ -239,6 +239,8 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
         $this->XINRegisterRule("15_naproxen_b", array("15_naproxen_a{@}=={@}yes"), "Required if willing to participate");
         $this->form->addElement("static", null, $this->indent . $this->indent . "<i>If yes, appointment to be scheduled for Naproxen Pilot Trial</i>");
 		$this->addTextAreaElement("15_naproxen_b_no_reason", $this->indent . $this->indent . "If no, reason:", array("12_naproxen_b{@}=={@}no"), "Required if you specified 'no'");
+        $this->form->addElement("static", null, "</br>");
+		$this->addTextAreaElement("comments", "Comments:", array("comments{@}=={@}NEVER_REQUIRED"));
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
