@@ -173,7 +173,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
 		$this->XINRegisterRule("5_protein", array("5_urinalysis_chemstrip{@}=={@}yes"), "Required if urinalysis done");
         $this->form->addElement("static", null, "</br>");
 
-		$this->form->addElement("select", "6_EKG", "6. Was resting EKG done at this visit?", $this->yesNo);
+		$this->form->addElement("select", "6_EKG", "6. Was resting EKG done at this visit? (Answer only if done)", $this->yesNo);
         $this->XINRegisterRule("6_EKG", array("6_EKG{@}=={@}NEVER_REQUIRED"));
 		$this->addTextAreaElement("6_EKG_no_reason", $this->indent . "If no, reason:", array("6_EKG{@}=={@}no"), "Required if you specified 'no'"); 
 		$this->form->addElement("select", "6_EKG_result", $this->indent . "If yes, is resting EKG:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered")); 
