@@ -193,8 +193,9 @@ class NDB_BVL_Instrument_tsi extends NDB_BVL_Instrument
 		$this->form->addElement("select", "family_trouble_doctor", "Did your relative ever see a doctor about his/her memory trouble?", $this->yesNo);
 		$this->addTextAreaElement("family_trouble_reason", $this->indent . "If yes, what did the doctor say was the cause of the trouble?", array("family_trouble_doctor{@}=={@}yes"), "Required if specified 'yes'");
 		$this->form->addElement("select", "family_deceased_autopsy", "If deceased, was an autopsy performed?", $this->yesNo);
+		$this->XINRegisterRule("family_deceased_autopsy", array("family_deceased_autopsy{@}=={@}NEVER_REQUIRED"));
 		$this->addTextAreaElement("family_autopsy_diagnosis", $this->indent . "If yes, what was the autopsy diagnosis?", array("family_deceased_autopsy{@}=={@}yes"), "Required if specified 'yes'");
-        	$this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
 		$this->addTextAreaElement("participant_health", "Participant health status:"); 
 		$this->addTextAreaElement("medication_list", "Medication list:"); 
 		$this->form->addElement("select", "collateral_respondent", "Does participant have a collateral respondent?", $this->yesNo);
