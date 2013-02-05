@@ -122,6 +122,8 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 		$this->form->addElement("header", null, "Lab Visit");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("select", "lab_source", "Was this lab done at the Stop-AD Centre or at an external laboratory?", array(null=>"", "stopad"=>"Stop-AD Centre", "external_lab"=>"External laboratory", "not_answered"=>"Not Answered"));
+        $this->XINRegisterRule("lab_source", array("lab_source{@}=={@}NEVER_REQUIRED"));
         $this->form->addElement("header", null, "<b>CBC:</b>");
 
         $questions_CBC = array("1_hb"=>"1. HB", "2_ht"=>"2. HT", "3_wbc"=>"3. WBC", "4_rbc"=>"4. RBC", "5_platelet"=>"5. Platelet");
