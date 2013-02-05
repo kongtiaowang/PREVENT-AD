@@ -155,17 +155,21 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
         }
 
         $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("static", null, "4. Blood collection");
+        $this->form->addElement("static", null, "4. Blood collection (fill out only if collected)");
 		$this->form->addElement("select", "4_a_blood_labs", $this->indent . "a. Was blood collected for routine labs at this visit?", $this->yesNo);
+        $this->XINRegisterRule("4_a_blood_labs", array("4_a_blood_labs{@}=={@}NEVER_REQUIRED"));
         $this->addTextAreaElement("4_blood_labs_specify", $this->indent . $this->indent . "If no, reason: ", array("4_a_blood_labs{@}=={@}no"), "Required if not collected");
 		$this->form->addElement("select", "4_b_blood_biosamples", $this->indent . "b. Was blood collected for biosamples at this visit?", $this->yesNo);
+        $this->XINRegisterRule("4_a_blood_biosamples", array("4_a_blood_biosamples{@}=={@}NEVER_REQUIRED"));
         $this->addTextAreaElement("4_blood_biosamples_specify", $this->indent . $this->indent . "If no, reason: ", array("4_b_blood_biosamples{@}=={@}no"), "Required if not collected");
         $this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement("static", null, "5. Urine collection");
+        $this->form->addElement("static", null, "5. Urine collection (fill out only if collected)");
 		$this->form->addElement("select", "5_a_urinalysis_chemstrip", $this->indent . "a. Was urinalysis by Chemstrip done at this visit?", $this->yesNo);
+        $this->XINRegisterRule("5_a_urinalysis_chemstrip", array("5_a_urinalysis_chemstrip{@}=={@}NEVER_REQUIRED"));
         $this->addTextAreaElement("5_a_urinalysis_chemstrip_specify", $this->indent . $this->indent . "If no, reason: ", array("5_a_urinalysis_chemstrip{@}=={@}no"), "Required if not collected");
 		$this->form->addElement("select", "5_b_urinalysis_biosamples", $this->indent . "b. Was urine collected for biosamples at this visit?", $this->yesNo);
+        $this->XINRegisterRule("5_a_urinalysis_biosamples", array("5_a_urinalysis_biosamples{@}=={@}NEVER_REQUIRED"));
         $this->addTextAreaElement("5_b_urinalysis_biosamples_specify", $this->indent . $this->indent . "If no, reason: ", array("5_b_urinalysis_biosamples_specify{@}=={@}no"), "Required if not collected");
 		$this->form->addElement("select", "5_glucose", $this->indent . $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "300"=>"300mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "5_protein", $this->indent . $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
