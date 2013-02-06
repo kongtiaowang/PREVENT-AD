@@ -251,7 +251,6 @@ class NDB_BVL_Battery extends PEAR
 
 	if (strlen($visit_label) > 2)
 		$visit_label = substr($visit_label, 3, 2);
-print "------------" . $visit_label;
         if(!is_null($stage)) {
             if(!is_null($visit_label)) {
                 $query .= " AND b.Visit_label = '$visit_label'";
