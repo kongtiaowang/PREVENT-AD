@@ -251,6 +251,7 @@ class NDB_BVL_Battery extends PEAR
 
 	if (strlen($visit_label) > 2)
 		$visit_label = substr($visit_label, 3, 2);
+print "------------" . $visit_label;
         if(!is_null($stage)) {
             if(!is_null($visit_label)) {
                 $query .= " AND b.Visit_label = '$visit_label'";
@@ -362,12 +363,12 @@ class NDB_BVL_Battery extends PEAR
     {
         if(empty($this->age)) $this->age = $age;
         // The query to lookup the battery uses the min/max age ranges if they are not 0 
-        	$query = "SELECT t.Test_name FROM test_battery AS b, test_names AS t WHERE t.Test_name=b.Test_name AND ((b.AgeMinDays=0 AND b.AgeMaxDays=0) OR (b.AgeMinDays<='$this->age' AND b.AgeMaxDays>='$this->age')) AND b.Active='Y' ";
-	if (!is_null($SubprojectID)) {
-		$query .= " AND SubprojectID='$SubprojectID'";
-	} else {
-		$query .= " AND (SubprojectID='$SubprojectID' OR SubprojectID IS NULL)'";
-	}
+        	$query = "SELECT t.Test_name FROM test_battery AS b, test_names AS t WHERE t.Test_name=b.Test_name AND ((b.AgeMinDays=0 AND b.AgeMaxDays=0) OR (b.AgeMinDays<='$this->age' AND b.AgeMaxDays>='$this->age')) AND b.Active='Y' AND (SubprojectID='$SubprojectID' OR SubprojectID IS NULL) ";
+//	if (!is_null($SubprojectID)) {
+//		$query .= " AND SubprojectID='$SubprojectID'";
+//	} else {
+//		$query .= " AND (SubprojectID='$SubprojectID' OR SubprojectID IS NULL)";
+//	}
 	if (strlen($visit_label) > 2)
         	$visit_label = substr($visit_label, 3, 2);
         if(!is_null($visit_label)) {
