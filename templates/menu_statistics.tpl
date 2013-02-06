@@ -23,6 +23,22 @@ function changeFieldOptions(axis) {
         jQuery('#field' + axis).change();
     });
 }
+/*
+function changeFieldOptions(axis) {
+    dropdown = document.getElementById("field" + axis);
+    instrument = document.getElementById("instrument2" + axis);
+    dropdown.options.length = 0;
+    $.get("GetScoreLabels.php?instrument=" + instrument2.value, function(data) {
+        options = data.split("\n");
+        dropdown.options.length = 0;
+        for(i = 0; i < options.length; i++) {
+            if(options[i] != '') {
+                dropdown.options[i] = new Option(options[i], options[i]);
+            }
+        }
+        jQuery('#field' + axis).change();
+    });
+}*/
 
 /*function updateGraph() {
     // Trigger the jQuery.change() closure created in CreateScatterplot by faking an administration change
@@ -170,8 +186,16 @@ function CreateScatterplot() {
                 <td>{$LP[$keyid].complete}</td>
                 {/foreach}
                 <td colspan="4" class="total">{$LP.complete}</td>
+            <tr>
+                <td>Min age</td>
+                <td colspan="4"></td>
+                <td colspan="4" class="total">{$min_age}</td>
             </tr>
-
+            <tr>
+                <td>Max age</td>
+                <td colspan="4"></td>
+                <td colspan="4" class="total">{$max_age}</td>
+            </tr>
         </tbody>
         </table>
 
@@ -316,6 +340,7 @@ function CreateScatterplot() {
 -->
       </table>
 <br />
+        {$InstrumentsTable}
 </div>
 <!--
 <div id="reliability">
@@ -410,15 +435,15 @@ function CreateScatterplot() {
             </tr>
             <tr><td></td>
             <td>Scans inserted</td>
-            <td>{$mri_all_scans_done[item].T1}</td>
-            <td>{$mri_all_scans_done[item].FLAIR}</td>
-            <td>{$mri_all_scans_done[item].DTI64}</td>
-            <td>{$mri_all_scans_done[item].Fieldmap_DTI}</td>
-            <td>{$mri_all_scans_done[item].Fieldmap_BOLD}</td>
-            <td>{$mri_all_scans_done[item].BOLD_Resting}</td>
-            <td>{$mri_all_scans_done[item].GRE_T2_star}</td>
-            <td>{$mri_all_scans_done[item].ASL}</td>
-            <td>{$mri_all_scans_done[item].All}</td>
+            <td>{$mri_all_scans_inserted[item].T1}</td>
+            <td>{$mri_all_scans_inserted[item].FLAIR}</td>
+            <td>{$mri_all_scans_inserted[item].DTI64}</td>
+            <td>{$mri_all_scans_inserted[item].Fieldmap_DTI}</td>
+            <td>{$mri_all_scans_inserted[item].Fieldmap_BOLD}</td>
+            <td>{$mri_all_scans_inserted[item].BOLD_Resting}</td>
+            <td>{$mri_all_scans_inserted[item].GRE_T2_star}</td>
+            <td>{$mri_all_scans_inserted[item].ASL}</td>
+            <td>{$mri_all_scans_inserted[item].All}</td>
             </tr>
             </tr>
 
