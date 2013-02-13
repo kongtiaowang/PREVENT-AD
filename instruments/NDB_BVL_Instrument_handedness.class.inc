@@ -60,7 +60,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
 		$this->_selectMultipleElements = array();
 
 		// required fields for data entry completion status
-		$this->_requiredElements = array('Examiner', '1_writing');
+		$this->_requiredElements = array('Examiner', 'test_done');
 		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 		
 	    $this->localDefaults = array_merge($this->localDefaults, array());
@@ -121,17 +121,30 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
 
 		$this->form->addElement("header", null, "Edinburgh Handedness Inventory");
         $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("select", "test_done", "Was this test done at this visit?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
+        $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
 		$this->form->addElement("select", "1_writing", "1. Writing", $options);
+        $this->XINRegisterRule("1_writing", array("test_done{@}!={@}no"), "Required if test done");
 		$this->form->addElement("select", "2_drawing", "2. Drawing", $options);
+        $this->XINRegisterRule("2_drawing", array("test_done{@}!={@}no"), "Required if test done");
 		$this->form->addElement("select", "3_throwing", "3. Throwing", $options);
+        $this->XINRegisterRule("3_throwing", array("test_done{@}!={@}no"), "Required if test done");
         $this->form->addElement("select", "4_scissors", "4. Scissors", $options);
+        $this->XINRegisterRule("4_scissors", array("test_done{@}!={@}no"), "Required if test done");
 		$this->form->addElement("select", "5_toothbrush", "5. Toothbrush", $options);
+        $this->XINRegisterRule("5_toothbrush", array("test_done{@}!={@}no"), "Required if test done");
 		$this->form->addElement("select", "6_knife", "6. Knife (without fork)", $options);
+        $this->XINRegisterRule("6_knife", array("test_done{@}!={@}no"), "Required if test done");
 		$this->form->addElement('select', "7_spoon", "7. Spoon", $options);
+        $this->XINRegisterRule("7_spoon", array("test_done{@}!={@}no"), "Required if test done");
 		$this->form->addElement("select", "8_broom", "8. Broom (upper hand)", $options);
+        $this->XINRegisterRule("8_broom", array("test_done{@}!={@}no"), "Required if test done");
 		$this->form->addElement("select", "9_match", "9. Striking match (match)", $options);
+        $this->XINRegisterRule("9_match", array("test_done{@}!={@}no"), "Required if test done");
 		$this->form->addElement("select", "10_box", "10. Opening box (lid)", $options);
+        $this->XINRegisterRule("10_box", array("test_done{@}!={@}no"), "Required if test done");
         $this->form->addElement("static", null, "</br>");
+
         $this->form->addElement("static", "left_total", "<b>Left Total</b>");
         $this->form->addElement("static", "right_total", "<b>Right Total</b>");
         $this->form->addElement("static", "difference", "<b>Difference</b>");

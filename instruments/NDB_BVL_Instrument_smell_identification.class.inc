@@ -109,7 +109,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 		$this->form->addElement('header', 'instrument_title', "The Smell Identification Test");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("select", "test_done", "Was this test done at this visit", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered")); 
+        $this->form->addElement("select", "test_done", "Was this test done at this visit?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered")); 
         $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
 
         $this->form->addElement("select", "test_language", "Was this test done in English or French?", array(null=>"", "english"=>"English", "french"=>"French", "not_answered"=>"Not Answered"));
