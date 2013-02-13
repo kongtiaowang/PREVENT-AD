@@ -49,7 +49,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 
 		//The array of dates/timestamps to convert to database dates/timestamps
 		//Any HTML_Quickform date elements must be listed here
-		$this->dateTimeFields=array("Date_taken");
+		$this->dateTimeFields=array("Date_taken", '1_start_date', '1_end_date', '2_start_date', '2_end_date', '3_start_date', '3_end_date', '4_start_date', '4_end_date', '5_start_date', '5_end_date', '6_start_date', '6_end_date', '7_start_date', '7_end_date', '8_start_date', '8_end_date', '9_start_date', '9_end_date', '10_start_date', '10_end_date');
 
 		//The array of selects with multiple answers allowed
 		//Any HTML_Quickform multiple selects must be listed here

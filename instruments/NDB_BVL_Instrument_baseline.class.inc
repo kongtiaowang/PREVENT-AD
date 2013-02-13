@@ -46,7 +46,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
 
 		//The array of dates/timestamps to convert to database dates/timestamps
 		//Any HTML_Quickform date elements must be listed here
-		$this->dateTimeFields=array("Date_taken");
+		$this->dateTimeFields=array("Date_taken", '3_med1', '3_med2', '3_med3', '3_med4', '3_med5');
 
 		//The array of selects with multiple answers allowed
 		//Any HTML_Quickform multiple selects must be listed here
@@ -54,7 +54,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_hospitalization');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments'); 
 		
 	     $this->localDefaults = array_merge($this->localDefaults, array());
 

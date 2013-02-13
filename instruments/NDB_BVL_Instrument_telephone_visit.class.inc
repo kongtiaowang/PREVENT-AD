@@ -46,7 +46,7 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
 
 		//The array of dates/timestamps to convert to database dates/timestamps
 		//Any HTML_Quickform date elements must be listed here
-		$this->dateTimeFields=array("Date_taken");
+		$this->dateTimeFields=array("Date_taken", "2_med1", "2_med2", "2_med3", "2_med4", "2_med5");
 
 		//The array of selects with multiple answers allowed
 		//Any HTML_Quickform multiple selects must be listed here

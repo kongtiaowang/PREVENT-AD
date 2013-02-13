@@ -46,7 +46,7 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
 
 		//The array of dates/timestamps to convert to database dates/timestamps
 		//Any HTML_Quickform date elements must be listed here
-		$this->dateTimeFields=array("Date_taken");
+		$this->dateTimeFields=array("Date_taken", '3_med1', '3_med2', '3_med3', '3_med4', '3_med5');
 
 		//The array of selects with multiple answers allowed
 		//Any HTML_Quickform multiple selects must be listed here
