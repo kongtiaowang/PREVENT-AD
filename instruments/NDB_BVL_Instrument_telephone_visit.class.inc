@@ -99,7 +99,7 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
     */
 	function _main(){
 		// display test name
-		$this->form->addElement('header', 'instrument_title', "Telphone Visit");
+		$this->form->addElement('header', 'instrument_title', "Telephone Visit");
         $this->form->addElement("static", null, "</br>");
 
 
