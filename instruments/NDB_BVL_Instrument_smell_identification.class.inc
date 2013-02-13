@@ -59,7 +59,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 		$this->_selectMultipleElements = array();
 
 		// required fields for data entry completion status
-		$this->_requiredElements = array('Examiner', 'q1');
+		$this->_requiredElements = array('Examiner', 'test_done');
 		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments', 'ccsit_bsit', 'bsit_a', 'bsit_b', 'total_score'); 
 		
 		// setup the form
@@ -109,8 +109,13 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 		$this->form->addElement('header', 'instrument_title', "The Smell Identification Test");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("select", "test_done", "Was this test done at this visit", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered")); 
+        $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
+
         $this->form->addElement("select", "test_language", "Was this test done in English or French?", array(null=>"", "english"=>"English", "french"=>"French", "not_answered"=>"Not Answered"));
+        $this->XINRegisterRule("test_language", array("test_done{@}!={@}no"), "Required if test was done");
         $this->form->addElement("select", "smoke_now", "Do you smoke?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
+        $this->XINRegisterRule("smoke_now", array("test_done{@}!={@}no"), "Required if test was done");
         $this->addTextElement("smoke_now_cigarettes_day", $this->indent . "Cigarettes/day:", array("smoke_now{@}=={@}yes"), "Required if smoke");
         $this->addTextElement("smoke_now_cigars_day", $this->indent . "Cigars/day:", array("smoke_now{@}=={@}yes"), "Required if smoke");
         $this->addTextElement("smoke_now_other", $this->indent . "Other:", array("smoke_now{@}=={@}yes"), "Required if smoke");
@@ -190,15 +195,29 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 		$this->form->addElement("select", "q40", "40. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
+
+        $questions = array();
+        for ($i=1; $i<41; $i++)
+        {
+            array_push($questions, "q$i");
+        }
+
+        foreach ($questions as $q) {
+            $this->XINRegisterRule($q, array("test_done{@}!={@}no"), "Required if test was done"); 
+        }
+
         $this->addTextAreaElement("comments", "Comments:");
         $this->XINRegisterRule("comments", array('comments{@}=={@}NEVER_REQUIRED'));
         $this->addTextAreaElement("question_order", "Question order:");
+        $this->XINRegisterRule("question_order", array("test_done{@}!={@}no"), "Required if test was done"); 
         $this->form->addElement("static", null, "</br>");
+
 		$this->form->addElement("static", "ccsit_bsit", "<b>CCSIT/BSIT score:</b>");
 		$this->form->addElement("static", "bsit_a", "<b>BSIT version A score:</b>");
 		$this->form->addElement("static", "bsit_b", "<b>BSIT version B score:</b>");
 		$this->form->addElement("static", "total_score", "<b>Total score:</b>");
 		$this->form->addElement("select", "diagnosis", "<b>Olfactory diagnosis:</b>", array(null=>"", "normosmia"=>"Normosmia", "mild_microsmia"=>"Mild Microsmia", "moderate_microsmia"=>"Moderate Microsmia", "severe_microsmia"=>"Severe Microsmia", "total_anosmia"=>"Total Anosmia", "probable_malingering"=>"Probable Malingering", "not_answered"=>"Not Answered"));
+        $this->XINRegisterRule("diagnosis", array("test_done{@}!={@}no"), "Required if test was done"); 
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
