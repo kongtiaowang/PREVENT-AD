@@ -54,7 +54,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_hospitalization');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments'); 
 		
 	     $this->localDefaults = array_merge($this->localDefaults, array());
 
