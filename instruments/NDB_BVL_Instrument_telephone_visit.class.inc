@@ -46,7 +46,7 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
 
 		//The array of dates/timestamps to convert to database dates/timestamps
 		//Any HTML_Quickform date elements must be listed here
-		$this->dateTimeFields=array("Date_taken", "2_med1_start", "2_med2_start", "2_med3_start", "2_med4_start", "2_med5_start", "2_med1_stop", "2_med2_stop", "2_med3_stop", "2_med4_stop", "2_med5_stop");
+		$this->dateTimeFields=array('Date_taken', '2_med1_start', '2_med2_start', '2_med3_start', '2_med4_start', '2_med5_start', '2_med1_stop', '2_med2_stop', '2_med3_stop', '2_med4_stop', '2_med5_stop');
 
 		//The array of selects with multiple answers allowed
 		//Any HTML_Quickform multiple selects must be listed here
@@ -99,7 +99,7 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
     */
 	function _main(){
 		// display test name
-		$this->form->addElement('header', 'instrument_title', "Follow-up Visit (3mo)");
+		$this->form->addElement('header', 'instrument_title', "Telphone Visit");
         $this->form->addElement("static", null, "</br>");
 
 
@@ -130,10 +130,10 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
 		    $this->addTextElement("2_med{$i}_dosage", $this->indent . $this->indent . "Dosage:", array("2_med{$i}_name{@}!={@}"), "Required"); 
 		    $this->addDateElement("2_med{$i}_start", $this->indent . $this->indent . "Start date:"); 
 		    $this->addDateElement("2_med{$i}_stop", $this->indent . $this->indent . "Stop date:"); 
-            $this->XINRegisterRule("2_med{$i}_start_date", array("2_med{$i}_name{@}!={@}", "2_med{$i}_date_status{@}=={@}"), "Date or Not Answered required", "2_med{$i}_date_group");
-            $this->XINRegisterRule("2_med{$i}_start_date_status", array("2_med{$i}_name{@}!={@}", "2_med{$i}_date{@}=={@}"), "Date or Not Answered required", "2_med{$i}_date_group");
-            $this->XINRegisterRule("2_med{$i}_stop_date", array("2_med{$i}_name{@}!={@}", "2_med{$i}_date_status{@}=={@}"), "Date or Not Answered required", "2_med{$i}_date_group");
-            $this->XINRegisterRule("2_med{$i}_stop_date_status", array("2_med{$i}_name{@}!={@}", "2_med{$i}_date{@}=={@}"), "Date or Not Answered required", "2_med{$i}_date_group");
+            $this->XINRegisterRule("2_med{$i}_start_date", array("2_med{$i}_name{@}!={@}", "2_med{$i}_start_date_status{@}=={@}"), "Date or Not Answered required", "2_med{$i}_start_date_group");
+            $this->XINRegisterRule("2_med{$i}_start_date_status", array("2_med{$i}_name{@}!={@}", "2_med{$i}_start_date{@}=={@}"), "Date or Not Answered required", "2_med{$i}_start_date_group");
+            $this->XINRegisterRule("2_med{$i}_stop_date", array("2_med{$i}_name{@}!={@}", "2_med{$i}_stop_date_status{@}=={@}"), "Date or Not Answered required", "2_med{$i}_stop_date_group");
+            $this->XINRegisterRule("2_med{$i}_stop_date_status", array("2_med{$i}_name{@}!={@}", "2_med{$i}_stop_date{@}=={@}"), "Date or Not Answered required", "2_med{$i}_stop_date_group");
         }
 
         $this->form->addElement("static", null, "</br>");
