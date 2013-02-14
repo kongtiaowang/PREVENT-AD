@@ -110,6 +110,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 		$this->form->addElement('header', 'instrument_title', "RBANS");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("select", "test_done", "Was this test done at this visit?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
+        $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
 
         $perc = array_combine(range(0, 100), range(0, 100));
         $percentages = array(null=>"") + $perc + array("not_answered"=>"Not Answered");
@@ -118,41 +120,61 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 		$this->form->addElement("select", "1_list_learning_prim_effect", $this->indent . "List learning primacy effect:", $percentages);
 		$this->form->addElement("select", "1_list_learning_middle", $this->indent . "List learning middle:", $percentages);
 		$this->form->addElement("select", "1_list_learning_recency", $this->indent . "List learning recency:", $percentages);
+        $this->XINRegisterRule('1_list_learning_prim_effect', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('1_list_learning_middle', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('1_list_learning_recency', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>1. List Learning, total</b>");
 		$this->form->addElement("select", "1_list_learning_prim_effect_total", $this->indent . "List learning primacy effect:", $percentages);
 		$this->form->addElement("select", "1_list_learning_middle_total", $this->indent . "List learning middle:", $percentages);
 		$this->form->addElement("select", "1_list_learning_recency_total", $this->indent . "List learning recency:", $percentages);
+        $this->XINRegisterRule('1_list_learning_prim_effect_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('1_list_learning_middle_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('1_list_learning_recency_total', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>2. Story Memory, 1st trial</b>");
 		$this->form->addElement("select", "2_story_memory_prim_effect", $this->indent . "Story memory primacy effect:", $percentages);
 		$this->form->addElement("select", "2_story_memory_middle", $this->indent . "Story memory middle:", $percentages);
 		$this->form->addElement("select", "2_story_memory_recency", $this->indent . "Story memory recency:", $percentages);
+        $this->XINRegisterRule('2_story_memory_prim_effect', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('2_story_memory_middle', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('2_story_memory_recency', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>2. Story Memory, total</b>");
 		$this->form->addElement("select", "2_story_memory_prim_effect_total", $this->indent . "Story memory primacy effect:", $percentages);
 		$this->form->addElement("select", "2_story_memory_middle_total", $this->indent . "Story memory middle:", $percentages);
 		$this->form->addElement("select", "2_story_memory_recency_total", $this->indent . "Story memory recency:", $percentages);
+        $this->XINRegisterRule('2_story_memory_prim_effect_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('2_story_memory_middle_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('2_story_memory_recency_total', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>9. List Recall, total</b>");
 		$this->form->addElement("select", "9_list_recall_prim_effect", $this->indent . "List recall primacy effect:", $percentages);
 		$this->form->addElement("select", "9_list_recall_middle", $this->indent . "List recall middle:", $percentages);
 		$this->form->addElement("select", "9_list_recall_recency", $this->indent . "List recall recency:", $percentages);
+        $this->XINRegisterRule('9_list_recall_prim_effect', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('9_list_recall_middle', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('9_list_recall_recency', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>10. List Recognition</b>");
 		$this->form->addElement("select", "10_list_recognition_target", $this->indent . "List recognition target:", $this->toTen);
 		$this->form->addElement("select", "10_list_recognition_n_target", $this->indent . "List recognition n-target:", $this->toTen);
+        $this->XINRegisterRule('10_list_recognition_target', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('10_list_recognition_n_target', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>11. Story Recall, total</b>");
 		$this->form->addElement("select", "11_story_recall_prim_effect_total", $this->indent . "Story recall primacy effect:", $percentages);
 		$this->form->addElement("select", "11_story_recall_middle_total", $this->indent . "Story recall middle:", $percentages);
 		$this->form->addElement("select", "11_story_recall_recency_total", $this->indent . "Story recall recency:", $percentages);
+        $this->XINRegisterRule('11_story_recall_prim_effect_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('11_story_recall_middle_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('11_story_recall_recency_total', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>From working memory to long term memory</b>");
@@ -160,16 +182,23 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 		$this->form->addElement("select", "9_failure_recall", $this->indent . "Failure to recall (subtest 9) words repeated at least twice in the learning (subtest 1)", $this->toTen);
 		$this->form->addElement("select", "10_failure_recognize", $this->indent . "Failure to recognize (subtest 10) words repeated at least twice in the learning (subtest 1)", $this->toTen);
 		$this->form->addElement("select", "11_failure_recall", $this->indent . "Failure to recall (subtest 11) words repeated twice in the learning (subtest 2)", $this->toTwelve);
+        $this->XINRegisterRule('9_failure_recall', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('10_failure_recognize', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('11_failure_recall', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>6. Semantic Fluency Intrusions and Repetitions</b>");
 		$this->form->addElement("select", "6_semantic_fluency_num_intrusions", $this->indent . "Semantic fluency # intrusions:", $percentages);
 		$this->form->addElement("select", "6_semantic_fluency_num_repetitions", $this->indent . "Semantic fluency # repetitions:", $percentages);
+        $this->XINRegisterRule('6_semantic_fluency_num_intrusions', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('6_semantic_fluency_num_repetitions', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions</b>");
 		$this->form->addElement("select", "total_verbal_num_intrusions", $this->indent . "Total verbal # intrusions:", $percentages);
 		$this->form->addElement("select", "total_verbal_num_repetitions", $this->indent . "Total verbal # repetitions:", $percentages);
+        $this->XINRegisterRule('total_verbal_num_intrusions', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('total_verbal_num_repetitions', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement("static", null, "</br>");
