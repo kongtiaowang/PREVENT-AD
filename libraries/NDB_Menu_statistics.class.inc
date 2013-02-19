@@ -89,12 +89,16 @@ class NDB_Menu_statistics extends NDB_Menu
                         }
                         
                         $range = $DB->pselectRow("SELECT max((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5)))) as max_age, 
-                                                min((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5)))) as min_age 
+                                                min((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5)))) as min_age, 
+                                                AVG(((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5))))) as avg_age
                                                 FROM candidate
                                                 WHERE PSCID NOT LIKE 'MTL9%'
                                                 $ExtraSite_Criteria");
                         $this->tpl_data['min_age'] = $range['min_age'];
                         $this->tpl_data['max_age'] = $range['max_age'];
+                        $this->tpl_data['avg_age'] = round($range['avg_age'], 2);
+                                               // ((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5)))) as age,
+                                                //AVG(SUM(age)) as avg_age
                     
                         $this->tpl_data['Subprojects'] = $subprojects;
                         $DB->select("SELECT s.subprojectid as rowid, 

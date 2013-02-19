@@ -196,6 +196,11 @@ function CreateScatterplot() {
                 <td colspan="4"></td>
                 <td colspan="4" class="total">{$max_age}</td>
             </tr>
+            <tr>
+                <td>Avg age</td>
+                <td colspan="4"></td>
+                <td colspan="4" class="total">{$avg_age}</td>
+            </tr>
         </tbody>
         </table>
 
