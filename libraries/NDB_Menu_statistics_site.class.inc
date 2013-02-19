@@ -1,4 +1,5 @@
 <?php
+require_once "Utility.class.inc";
 require_once 'NDB_Menu.class.inc';
 
 /**
@@ -11,25 +12,14 @@ class NDB_Menu_statistics_site extends NDB_Menu
 
 //    var $DB =& Database::singleton();
 //    var $instruments = $DB->selectRow("SELECT Test_name FROM test_names");
-    var $instruments = array(
-    "AD8",
-    "adverse_events",
-	"cdr",
-    "current_med_use",
-	"general_information",
-    "general_medical_history",
-	"general_physical",
-    "inclusion_exclusion",
-	"MOCA",
-    "neuropsych",
-    "squire",
-    "tsi",
+    var $instruments = array(); 
+    
+    /*array(
 
-
-//      "EARLI_interview",
-            //"ace_medical_history",
-   //         "adi_r_proband",
-    );
+      "EARLI_interview",
+      "ace_medical_history",
+      "adi_r_proband",
+    );*/
 
     // Helper function to get a friendlier version of the instrument name.
     // This is mostly used for the MRI site statistics, which uses 
@@ -58,7 +48,7 @@ class NDB_Menu_statistics_site extends NDB_Menu
     function _GetResults($id, $instrument) {
         $DB =& Database::singleton();
         $DB->select("SELECT s.CandID, f.SessionID, i.CommentID, c.PSCID, 
-                lower(s.Visit_label) as Visit_label
+                s.Visit_label as Visit_label
                 FROM session as s, candidate as c, flag as f, 
                 {$instrument} as i 
                 WHERE s.ID=f.SessionID AND f.CommentID=i.CommentID 
@@ -94,6 +84,7 @@ class NDB_Menu_statistics_site extends NDB_Menu
         // template
         $visits = array();
 
+        $this->instruments = Utility::getAllInstruments();
         $data = array();
         foreach($this->instruments as $instrument){           
             $complete_count = $this->_CompleteCount($id, $instrument); 

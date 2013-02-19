@@ -235,7 +235,7 @@ function CreateScatterplot() {
 	<td class="total">{$behaviour[$center.ID].all.percent|default:"0"}%</td>
 	</tr>
         <tr>
-	<td colspan="4"><a href='main.php?test_name=statistics_site&CenterID={$center.NumericID}'>Please Click Here</a></td>
+	<td colspan="4"><a href='main.php?test_name=statistics_site&CenterID={$center.NumericID}'>Breakdown of statistics per visit, form, participant</a></td>
 	</tr>
 </tr>    
     <!-- </tr>-
@@ -300,7 +300,7 @@ function CreateScatterplot() {
         <td class="total">{$dde[$center.ID].all.percent|default:"0"}%</td>
         </tr>
         <tr>
-        <td colspan="4"><a href='main.php?test_name=statistics_site&CenterID={$center.NumericID}'>Please Click Here</a></td>
+        <td colspan="4"><a href='main.php?test_name=statistics_site&CenterID={$center.NumericID}'>Breakdown of statistics per visit, form, participant</a></td>
         </tr>
 </tr>
 <!--
@@ -420,8 +420,8 @@ function CreateScatterplot() {
         {section name=item loop=$mri_all_scans_done}
         <tr>
             <td rowspan ="2">{$mri_all_scans_done[item].Name}</td>
-            </tr>
-            <tr>
+        </tr>
+        <tr>
             <td>Claimed in MRI parameter form</td>
             <td>{$mri_all_scans_done[item].T1}</td>
             <td>{$mri_all_scans_done[item].FLAIR}</td>
@@ -432,8 +432,8 @@ function CreateScatterplot() {
             <td>{$mri_all_scans_done[item].GRE_T2_star}</td>
             <td>{$mri_all_scans_done[item].ASL}</td>
             <td>{$mri_all_scans_done[item].All}</td>
-            </tr>
-            <tr><td></td>
+         </tr>
+         <tr><td></td>
             <td>Scans inserted</td>
             <td>{$mri_all_scans_inserted[item].T1}</td>
             <td>{$mri_all_scans_inserted[item].FLAIR}</td>
@@ -444,10 +444,7 @@ function CreateScatterplot() {
             <td>{$mri_all_scans_inserted[item].GRE_T2_star}</td>
             <td>{$mri_all_scans_inserted[item].ASL}</td>
             <td>{$mri_all_scans_inserted[item].All}</td>
-            </tr>
-            </tr>
-
-        </tr>
+         </tr>
         {/section}
     </tbody>
 </table>
