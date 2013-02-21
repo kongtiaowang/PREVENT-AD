@@ -201,6 +201,26 @@ function CreateScatterplot() {
                 <td colspan="4"></td>
                 <td colspan="4" class="total">{$avg_age}</td>
             </tr>
+            <tr>
+                <td>Anglophone particpants</td>
+                <td colspan="4"></td>
+                <td colspan="4" class="total">{$anglo}</td>
+            </tr>
+            <tr>
+                <td>Francophone participants</td>
+                <td colspan="4"></td>
+                <td colspan="4" class="total">{$franco}</td>
+            </tr>
+            <tr>
+                <td>Bilingual participants</td>
+                <td colspan="4"></td>
+                <td colspan="4" class="total">{$bilingual}</td>
+            </tr>
+            <tr>
+                <td>Other</td>
+                <td colspan="4"></td>
+                <td colspan="4" class="total">{$other}</td>
+            </tr>
         </tbody>
         </table>
 

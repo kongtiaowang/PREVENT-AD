@@ -99,7 +99,13 @@ class NDB_Menu_statistics extends NDB_Menu
                         $this->tpl_data['avg_age'] = round($range['avg_age'], 2);
                                                // ((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5)))) as age,
                                                 //AVG(SUM(age)) as avg_age
-                    
+                   
+                        $this->tpl_data['anglo'] = $DB->pselectOne("SELECT count(*) from general_information gm where 7_language = 'english' and CommentID not like 'DDE%'");
+                        $this->tpl_data['franco'] = $DB->pselectOne("SELECT count(*) from general_information gm where 7_language = 'french' and CommentID not like 'DDE%'"); 
+                        $this->tpl_data['bilingual'] = $DB->pselectONE("SELECT count(*) from general_information gm where 7_language like 'english{@}french%' and CommentID not like 'DDE%'");
+                        $this->tpl_data['other'] = $DB->pselectOne("SELECT count(*) from general_information gm where 7_language = 'other' and CommentID not like 'DDE%'"); 
+
+
                         $this->tpl_data['Subprojects'] = $subprojects;
                         $DB->select("SELECT s.subprojectid as rowid, 
                             COUNT(DISTINCT(c.PSCID)) as val 
