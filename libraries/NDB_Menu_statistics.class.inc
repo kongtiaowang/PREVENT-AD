@@ -93,6 +93,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                                 AVG(((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5))))) as avg_age
                                                 FROM candidate c
                                                 WHERE PSCID NOT LIKE 'MTL9%'
+                                                AND c.Active = 'Y'
                                                 $ExtraSite_Criteria");
                         $this->tpl_data['min_age'] = $range['min_age'];
                         $this->tpl_data['max_age'] = $range['max_age'];
