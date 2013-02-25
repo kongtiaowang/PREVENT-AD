@@ -459,11 +459,11 @@ class NDB_Menu_statistics extends NDB_Menu
                                 JOIN candidate c ON (c.CandID=s.CandID) 
                                 WHERE s.Current_stage <> 'Recycling Bin' 
                                 AND m.$scan_done = 'Complete' OR m.$scan_done = 'Partial'
-                                AND m.Administration = 'All'
                                 AND s.Active='Y'
                                 AND c.Active='Y'
                                 GROUP BY Subcat, s.SubprojectID, c.CenterID, VLabel", &$result);
                         //  AND f.Administration <> 'None'
+                              //  AND m.Administration = 'All'
                         // lower(s.Visit_label) as VLabel,
                         $M_Visits = Utility::getVisitList(); 
                         $this->tpl_data['MRI_Done_Table'] = $this->render_stats_table($MRIHeader, $MRISubcategories, $M_Visits, "mri_type", $MRIOptions, $MRI_Type, $centers, $result, "mri");
