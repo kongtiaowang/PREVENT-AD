@@ -124,6 +124,10 @@ class NDB_Menu_statistics extends NDB_Menu
                         //            $this->tpl_data['registered']['visittotal'] += $row['val'];
                         }
 
+                        $visits = $DB->pselect("SELECT Visit_label from Visit_Windows"); 
+                //        print "+++++++++++++++++++++";
+                 //       print_r($visits);
+
                         $EL_pass = $DB->selectOne("Select count(DISTINCT(s.CandID)) from session s join candidate c on s.CandID = c.CandID where s.Visit = 'Pass' and Visit_label like '%EL%' and coalesce(s.active, 'Y')='Y' AND c.CenterID <> '1' and c.PSCID <> 'scanner' AND c.Active='Y'");
                         $EL_fail = $DB->selectOne("Select count(DISTINCT(s.CandID)) from session s join candidate c on s.CandID = c.CandID where (Visit in ('Failure', 'Withdrawal')) and Visit_label like '%EL%' and coalesce(s.active, 'Y')='Y' AND c.CenterID <> '1' and c.PSCID <> 'scanner' AND c.Active='Y'");
                         $EL_progress = $DB->selectOne("Select count(DISTINCT(s.CandID)) from session s join candidate c on s.CandID = c.CandID where Visit = 'In Progress' and Visit_label like '%EL%' and coalesce(s.active, 'Y')='Y' AND c.CenterID <> '1' and c.PSCID <> 'scanner' AND c.Active='Y'");
@@ -357,19 +361,22 @@ class NDB_Menu_statistics extends NDB_Menu
                         }
 
                         // DDE STATS
-                        /*
+                        
                            $DB->select("SELECT s.CenterID, 
                            f.Data_Entry as Data_Entry, 
-                           s.Visit_label as VLabel,
+                           CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
+                           WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel,   
                            COUNT(s.CandID) as val
                            FROM session as s JOIN candidate as c ON (s.CandID=c.CandID) JOIN flag as f ON (f.SessionID=s.ID) 
-                           WHERE s.Cancelled='N' AND s.Active='Y' 
+                           WHERE s.Active='Y' 
+                           AND c.Active='Y' 
                            AND s.Current_stage <> 'Recycling Bin'
                            AND f.CommentID LIKE 'DDE%' 
-                           AND c.Cancelled='N' AND c.Active='Y' 
-                           AND (f.Test_name NOT LIKE '%parameter%' 
+                           AND f.Data_Entry IS NOT NULL
                            GROUP BY s.CenterID, VLabel, f.Data_Entry ORDER BY c.PSCID;",
-                           $result);*/
+                           $result);
+                           //s.Visit_label as VLabel,
+                           //AND (f.Test_name NOT LIKE '%parameter%' 
                         foreach($result as $row) {
                             $center = $row['CenterID'];
                             $vl = $row['VLabel'];
@@ -440,6 +447,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 ELSE $MRI_Type_Field
                                 END";
                         }
+                        $scan_done = 'T1_Scan_done';
                         $DB->select("SELECT s.SubprojectID, 
                                 c.CenterID, 
                                 CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
@@ -450,6 +458,8 @@ class NDB_Menu_statistics extends NDB_Menu
                                 JOIN session s ON (f.SessionID=s.ID) 
                                 JOIN candidate c ON (c.CandID=s.CandID) 
                                 WHERE s.Current_stage <> 'Recycling Bin' 
+                                AND m.$scan_done = 'Complete' OR m.$scan_done = 'Partial'
+                                AND m.Administration = 'All'
                                 AND s.Active='Y'
                                 AND c.Active='Y'
                                 GROUP BY Subcat, s.SubprojectID, c.CenterID, VLabel", &$result);
@@ -534,6 +544,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 LEFT JOIN candidate c ON (c.CandID=s.CandID)
                                 WHERE s.Active='Y' 
                                 AND (f.ID IS NULL OR f.Data_entry <> 'Complete' OR f.Data_entry IS NULL) 
+                                AND c.Active = 'Y'
                                 AND c.PSCID <> 'scanner'
                                 GROUP BY s.CenterID", $result);
                         foreach($result as $row) {
