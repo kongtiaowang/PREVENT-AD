@@ -7,8 +7,8 @@ require_once 'NDB_Menu_statistics_site.class.inc';
  */
 class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
 {
-    function _getInstrumentName($instrument) {
-        switch($instrument) {
+    function _getIssueName($issue) {
+        switch($issue) {
             case "Tarchive_Missing":
                 return "MRI Parameter Form Completed but Missing tarchive entry";
             case "PF_Missing":
@@ -16,14 +16,14 @@ class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
             case "Files_Missing":
                 return "MRI Parameter Form Completed but nothing in MRI Browser";
         }
-        return parent::_getInstrumentName($instrument);
+        return parent::_getIssueName($issue);
     }
-    function _CompleteCount($id, $instrument) {
+    function _CompleteCount($id, $issue) {
         return null;
     }
-    function _GetResults($id, $instrument) {
+    function _GetResults($id, $issue) {
         $DB =& Database::singleton();
-        switch($instrument) {
+        switch($issue) {
             case 'Tarchive_Missing':
                 $query = "SELECT DISTINCT f.CommentID as CommentID, 
                             c.PSCID, s.ID as SessionID, s.CandID as CandID,
@@ -80,8 +80,56 @@ class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
         return $result;
     }
     function setup() {
-        $this->instruments = array("Tarchive_Missing", "Files_Missing", "PF_Missing");
-        return parent::setup();
+        $this->issues = array("Tarchive_Missing", "Files_Missing", "PF_Missing");
+        if(isset($_GET['subtest'])) {
+            header("Location: ?test_name=statistics#data_entry");
+        }
+        $DB =& Database::singleton();
+        if(PEAR::isError($DB)) {
+            return PEAR::raiseError("Could not connect to database: ".$DB->getMessage());
+        }
+        $DB->selectRow("SELECT CenterID as ID, PSCArea as Name FROM psc WHERE CenterID=" . $_REQUEST['CenterID'], $center);
+        $id = $center['ID'];
+        $name = $center['Name'];
+        // List of all visits. Add to it any time a new one is seen, so
+        // that we can iterate over it to display later, and leave blank
+        // cells for ones that are missing for a given issue in the 
+        // template
+        $visits = array();
+
+        //$this->_setIssueName();
+        $data = array();
+        foreach($this->issues as $issue){
+            $complete_count = $this->_CompleteCount($id, $issue);
+
+            $results = $this->_GetResults($id, $issue);
+
+            $test_url = $issue;
+         /*   if(substr($test_url, 0, 10) == "figs_year3"){
+                $test_url = "figs_year3";
+            }*/
+            foreach($results as $row) {
+                if(!in_array($row['Visit_label'], $visits)) {
+                    $visits[] = $row['Visit_label'];
+                }
+                $results[$row['Visit_label']][] = array(
+                        'test_url' => $test_url,
+                        'CandID' => $row['CandID'],
+                        'SessionID' => $row['SessionID'],
+                        'CommentID' => $row['CommentID'],
+                        'PSCID' => $row['PSCID']
+                        );
+            }
+            $data[] = array('name' => $this->_getIssueName($issue), 'count' => $complete_count, 'incompletes' => $results);
+        }
+
+        $this->tpl_data["data"] = $data;
+        $this->tpl_data["SiteName"] = $name;
+        sort($visits);
+        $this->tpl_data['AllVisits'] = $visits;
+        $this->tpl_data['NumVisitLabels'] = count($visits);
+
+//        return parent::setup();
         
     }
 

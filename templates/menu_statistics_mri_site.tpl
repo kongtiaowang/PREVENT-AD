@@ -1,7 +1,19 @@
+{literal}
+<script language="javascript" type="text/javascript" src="../../js/jquery/jquery.js"></script>
+<script language="javascript" type="text/javascript" src="../../js/jquery/jquery-ui-1.8.10.custom.min.js"></script>
+<script language="javascript" type="text/javascript" src="../flexigrid-1.1/js/flexigrid.pack.js"></script>
+{/literal}
+<div clcass-"flexigrid">
+<table class="flexme1" style="display: table;" cellpadding="0" cellspacing="0" border="0">
+<tbody>
+<!--<tr><td>Data1</td></tr>-->
+</tbody>
+</table>
+</div>
 <h2>{$SiteName} MRI Integrity Statistics</h2>
 <table class="fancytable" width="100%">
    <tr>
-      <th>Instrument</th>
+      <th width="10%">Issue type</th>
       <th colspan="{$NumVisitLabels}" width="80%">Incomplete Entries</th>
    </tr>
    <tr>

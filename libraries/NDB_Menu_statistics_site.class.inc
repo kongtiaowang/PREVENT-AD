@@ -12,18 +12,27 @@ class NDB_Menu_statistics_site extends NDB_Menu
 
 //    var $DB =& Database::singleton();
 //    var $instruments = $DB->selectRow("SELECT Test_name FROM test_names");
+    //var $instruments = array();
     var $instruments = array(); 
+    var $issues = array();
     
     /*array(
-
-      "EARLI_interview",
       "ace_medical_history",
       "adi_r_proband",
     );*/
 
+
+    function _setInstrumentName() {
+        $this->instruments = Utility::getAllInstruments();
+    }
+
     // Helper function to get a friendlier version of the instrument name.
     // This is mostly used for the MRI site statistics, which uses 
     // names like "Tarchive_Missing" for "MRI Parameter Form Completed but Missing Tarchive Entry"
+
+    function _getIssueName($issue) {
+        return $issue;
+    }
     function _getInstrumentName($instrument) {
         return $instrument;
     }
@@ -84,7 +93,7 @@ class NDB_Menu_statistics_site extends NDB_Menu
         // template
         $visits = array();
 
-        $this->instruments = Utility::getAllInstruments();
+        $this->_setInstrumentName();
         $data = array();
         foreach($this->instruments as $instrument){           
             $complete_count = $this->_CompleteCount($id, $instrument); 

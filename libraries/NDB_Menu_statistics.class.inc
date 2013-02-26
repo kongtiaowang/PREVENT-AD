@@ -360,6 +360,8 @@ class NDB_Menu_statistics extends NDB_Menu
                             }
                         }
 
+                        $sites = Utility::getSiteList(true, false); //array("2"=>"MTL");
+                            $this->tpl_data['DataEntryTable'] = $this->render_stats_table("Data Entry Statistics", $Subcategories, $Visits, "site", $sites, '', $centers, $result, "demographics");
                         // DDE STATS
                         
                            $DB->select("SELECT s.CenterID, 
@@ -733,86 +735,5 @@ class NDB_Menu_statistics extends NDB_Menu
         } // End function
 
 
-        function _getCrossSiteReliabilityData($name, $inst_name, $cutoff, $extra_where="") {
-            $data = $this->_getSingleReliabilityData($name, $inst_name, $cutoff,
-                    " $extra_where AND CommentID NOT LIKE CONCAT('%', CASE reliability_center_id WHEN 1 THEN 'dcc' WHEN 2 THEN 'SEA' WHEN 3 THEN 'PHI' WHEN 4 THEN 'STL' WHEN 5 THEN 'UNC' WHEN 6 THEN 'UofA' END, '%')");
-            $data['name'] = $name . ' (Cross Site)';
-            return $data;
-        }
-        function _getWithinSiteReliabilityData($name, $inst_name, $cutoff, $extra_where = "") {
-            $data = $this->_getSingleReliabilityData($name, $inst_name, $cutoff,
-                    " $extra_where AND CommentID like CONCAT('%', CASE reliability_center_id WHEN 1 THEN 'dcc' WHEN 2 THEN 'SEA' WHEN 3 THEN 'PHI' WHEN 4 THEN 'STL' WHEN 5 THEN 'UNC' WHEN 6 THEN 'UofA' END, '%')");
-            $data['name'] = $name . ' (Within Site)';
-            return $data;
-        }
-        function _getSingleReliabilityData($name, $inst_name, $cutoff, $extra_where = '') {
-            if(isset($_REQUEST['site']) && $_REQUEST['site'] != '') {
-                $extra_where .= ' AND c.CenterID=' . $_REQUEST['site'];
-            }
-            $db = Database::singleton();
-            $ret = array();
-            $ret['name'] = $name;
-            $ret['complete'] = $db->selectOne("SELECT count(*) from reliability r JOIN flag f USING(CommentID) JOIN session s ON (s.ID=f.SessionID) JOIN candidate c ON (c.CandID=s.CandID) where Instrument='$inst_name' and Invalid <> 'yes' and Reliability_score IS NOT NULL AND c.CenterID <> 1 $extra_where");
-            $ret['reliable'] = $db->selectOne("SELECT count(*) from reliability r JOIN flag f USING(CommentID) JOIN session s ON (s.ID=f.SessionID) JOIN candidate c ON (c.CandID=s.CandID)where Instrument='$inst_name' and Invalid <> 'yes' and Reliability_score IS NOT NULL and Reliability_score > $cutoff AND c.CenterID <> 1 $extra_where");
-            $ret['total'] = $db->selectOne("SELECT count(*) from reliability r JOIN flag f USING(CommentID) JOIN session s ON (s.ID=f.SessionID) JOIN candidate c ON (c.CandID=s.CandID) where Instrument='$inst_name' and Invalid <> 'yes' AND c.CenterID <> 1 $extra_where");
-            if($ret['total'] == 0) {
-                // These should probably be indeterminate instead of 0, but 0
-                // looks cleaner.
-                $ret['percent_complete'] = '0';
-                $ret['percent_reliable'] = '0';
-            } else {
-                $ret['percent_complete'] = round($ret['complete'] / $ret['total'] * 100);
-                $ret['percent_reliable'] = round($ret['reliable'] / $ret['total'] * 100);
-            }
-            return $ret;
-        }
-        function getReliabilityData() {
-            // Whether something is reliable or not isn't stored in the database,
-            // but calculated on the fly. 
-            // As a result, we need to manually calculate it and maintain for each
-            // type of thing Tanya wants stats for here separately
-
-            // Thresholds was copy/pasted from 
-            $thresholds = NDB_Menu_Filter_Reliability::getThreshholds();
-            $tests = array(); // 'adi_r_proband' => 'ADI-R (Proband)',
-            $within_cross = array(); //'adi_r_subject' 
-
-
-            $reliable = array();
-            $within_reliable = array();
-            $across_reliable = array();
-            foreach($tests as $inst => $name) {
-                if(in_array($inst, $within_cross)) {
-                    if($inst == 'aosi') {
-                        $within_reliable[] = $this->_getWithinSiteReliabilityData(
-                                $name . " v06", 
-                                $inst, $thresholds[$inst], 
-                                " AND EXISTS (SELECT 'x' FROM flag f JOIN session s ON (s.ID=f.SessionID) WHERE f.CommentID=r.CommentID and lower(s.Visit_label)='v06')");
-                        $across_reliable[] = $this->_getCrossSiteReliabilityData(
-                                $name . " v06", 
-                                $inst, $thresholds[$inst], 
-                                " AND EXISTS (SELECT 'x' FROM flag f JOIN session s ON (s.ID=f.SessionID) WHERE f.CommentID=r.CommentID and lower(s.Visit_label)='v06')");
-                        $within_reliable[] = $this->_getWithinSiteReliabilityData(
-                                $name . " v12", 
-                                $inst, $thresholds[$inst], 
-                                " AND EXISTS (SELECT 'x' FROM flag f JOIN session s ON (s.ID=f.SessionID) WHERE f.CommentID=r.CommentID and lower(s.Visit_label)='v12')");
-                        $across_reliable[] = $this->_getCrossSiteReliabilityData(
-                                $name . " v12", 
-                                $inst, $thresholds[$inst], 
-                                " AND EXISTS (SELECT 'x' FROM flag f JOIN session s ON (s.ID=f.SessionID) WHERE f.CommentID=r.CommentID and lower(s.Visit_label)='v12')");
-                    } else {
-                        $within_reliable[] = $this->_getWithinSiteReliabilityData($name, 
-                                $inst, $thresholds[$inst]);
-                        $across_reliable[] = $this->_getCrossSiteReliabilityData($name, 
-                                $inst, $thresholds[$inst]);
-                    }
-                } else {
-                    $within_reliable[] = $this->_getSingleReliabilityData($name, 
-                            $inst, $thresholds[$inst]);
-                }
-            }
-
-            return array_merge($across_reliable, $within_reliable);
-        }
     } // End class
     ?>

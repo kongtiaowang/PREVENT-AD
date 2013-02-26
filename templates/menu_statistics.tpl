@@ -308,6 +308,13 @@ function CreateScatterplot() {
           </tr>-->
 </table>
 
+  <!--      {$DataEntryTable}
+
+        <form action="#dataEntry">
+            {html_options options=$Sites name="site" selected=$CurrentSite.ID}
+            <input type="hidden" name="site_name" value="statistics" />
+            <input type="submit" />
+        </form>-->
 
 <h2 class="statsH2">Double Data Entry Statistics:</h2>
 <table class="data">
