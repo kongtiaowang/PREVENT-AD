@@ -497,6 +497,10 @@ class NDB_Menu_statistics extends NDB_Menu
 
                         }
 
+
+                    //*************THIS CODE IS DUPLICATED**************
+
+
                         // MRI INTEGRITY STATS 
                         // MRI parameter form is completed, but nothing in tarchive
                         $DB->select("SELECT COUNT(distinct f.CommentID) as val, 

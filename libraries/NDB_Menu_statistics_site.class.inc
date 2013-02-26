@@ -57,7 +57,8 @@ class NDB_Menu_statistics_site extends NDB_Menu
     function _GetResults($id, $instrument) {
         $DB =& Database::singleton();
         $DB->select("SELECT s.CandID, f.SessionID, i.CommentID, c.PSCID, 
-                s.Visit_label as Visit_label
+                CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
+                WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as Visit_label 
                 FROM session as s, candidate as c, flag as f, 
                 {$instrument} as i 
                 WHERE s.ID=f.SessionID AND f.CommentID=i.CommentID 
@@ -67,6 +68,7 @@ class NDB_Menu_statistics_site extends NDB_Menu
                 AND s.CenterID={$id} 
                 AND (f.Data_entry is NULL OR f.Data_entry<>'Complete') 
                 AND i.CommentID NOT LIKE 'DDE%' ORDER BY s.Visit_label, c.PSCID;", $result);
+                //s.Visit_label as Visit_label
         if (PEAR::isError($result)) {
             return PEAR::raiseError("DB Error: ".$result->getMessage());
         }

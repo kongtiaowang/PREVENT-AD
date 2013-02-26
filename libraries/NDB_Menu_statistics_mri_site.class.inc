@@ -27,7 +27,7 @@ class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
             case 'Tarchive_Missing':
                 $query = "SELECT DISTINCT f.CommentID as CommentID, 
                             c.PSCID, s.ID as SessionID, s.CandID as CandID,
-                            lower(Visit_label) as Visit_label
+                            s.Visit_label
                     FROM flag f JOIN session s ON (f.SessionID=s.ID)
                         LEFT JOIN mri_parameter_form m ON (m.CommentID=f.CommentID)
                         LEFT JOIN tarchive t ON (s.CandID=MID(t.PatientName, 9, 6) AND MID(t.PatientName, 16, 7)=s.Visit_label)
@@ -43,7 +43,7 @@ class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
                         ORDER BY c.PSCID";
                 break;
             case 'Files_Missing':
-                $query = "SELECT DISTINCT f.CommentID as CommentID, s.ID as SessionID, c.PSCID, s.CandID, lower(s.Visit_label) as Visit_label
+                $query = "SELECT DISTINCT f.CommentID as CommentID, s.ID as SessionID, c.PSCID, s.CandID, s.Visit_label
                     FROM mri_parameter_form m LEFT JOIN flag f ON
                                         (f.CommentID=m.CommentID)
                     LEFT JOIN session s ON (s.ID=f.SessionID)
@@ -60,7 +60,7 @@ class NDB_Menu_statistics_mri_site extends NDB_Menu_statistics_site
                        // OR m.T2_Scan_done <> 'No'
             case 'PF_Missing': $query =
                 "SELECT DISTINCT c.PSCID, s.ID as SessionID,
-                        lower(s.Visit_label) as Visit_label
+                        s.Visit_label
                     FROM files LEFT JOIN session s ON (files.SessionID=s.ID)
                         LEFT JOIN flag f on (f.SessionID=s.ID AND f.Test_name='mri_parameter_form' AND f.CommentID NOT LIKE 'DDE%')
                         LEFT JOIN mri_parameter_form mpf ON (mpf.CommentID=f.CommentID)
