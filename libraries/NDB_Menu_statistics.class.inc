@@ -198,7 +198,6 @@ class NDB_Menu_statistics extends NDB_Menu
                         // Adds a C to the start of the centerid, because that's how the
                         // template is looking for it. Exclude DCC and UofA
                         WHEN 'v6' THEN 'v06'
-                        WHEN '6mo' THEN 'v06'
                         WHEN '12m' THEN 'v12'*/
                         $s = Utility::getSiteList();
                         //print "~~~~~~~~~~~~s";
@@ -307,19 +306,6 @@ class NDB_Menu_statistics extends NDB_Menu
                         //---- BEHAVIORAL STATS -----
                         $sites = Utility::getSiteList(true, false); //array("2"=>"MTL");
                         $mri_data = array();
-                        /*                        $DB->select("SELECT s.CenterID,
-                                                  f.Data_Entry as Data_Entry,
-                                                  s.Visit_label as VLabel,
-                                                  COUNT(s.CandID) as val
-                                                  FROM session s JOIN candidate c ON (s.CandID=c.CandID)
-                                                  JOIN flag f ON (f.SessionID=s.ID)
-                                                  WHERE 
-                                                  s.Active='Y' 
-                                                  AND c.Active='Y' 
-                                                  AND s.Current_stage <> 'Recycling Bin'
-                                                  AND f.CommentID NOT LIKE 'DDE%' 
-                                                  GROUP by s.CenterID, VLabel, f.Data_Entry", 
-                                                  $result);*/
 
                         $DB->select("SELECT s.CenterID,
                                 f.Data_Entry as Data_Entry,
@@ -507,7 +493,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 s.CenterID as CenterID
                                 FROM flag f JOIN session s ON (f.SessionID=s.ID) 
                                 LEFT JOIN mri_parameter_form m ON (m.CommentID=f.CommentID)
-                                LEFT JOIN tarchive t ON (s.CandID=MID(t.PatientName, 9, 6) AND MID(t.PatientName, 16, 3)=s.Visit_label)
+                                LEFT JOIN tarchive t ON (s.CandID=MID(t.PatientName, 9, 6) AND MID(t.PatientName, 16, 7)=s.Visit_label)
                                 LEFT JOIN candidate c ON (s.CandID=c.CandID)
                                 WHERE f.CommentID NOT LIKE 'DDE%' 
                                 AND f.Test_name='mri_parameter_form' 
@@ -516,6 +502,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 AND t.TarchiveID IS NULL 
                                 AND (m.T1_Scan_done IS NULL OR m.T1_Scan_done <> 'No')
                                 GROUP BY s.CenterID;", $result);
+                                //LEFT JOIN tarchive t ON (s.CandID=MID(t.PatientName, 9, 6) AND MID(t.PatientName, 16, 7)=s.Visit_label)
                         //LEFT JOIN tarchive t ON (s.CandID=MID(t.PatientName, 9, 6))
                         //  and f.Administration <> 'None'
                         //  AND f.Data_entry='Complete'
@@ -735,7 +722,6 @@ class NDB_Menu_statistics extends NDB_Menu
                         $this->tpl_data['mri_all_scans_inserted'][] = $total_files;
 
                         $this->tpl_data['mri_data'] = $mri_data;
-                        //      $this->tpl_data['reliability_completion'] = $this->getReliabilityData();
         } // End function
 
 
