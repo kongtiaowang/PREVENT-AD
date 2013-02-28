@@ -726,25 +726,25 @@ class NDB_Menu_statistics extends NDB_Menu
             
             //MRI Feedback
             $feedback_comments = $DB->pselect("SELECT m.scan_type, f.PredefinedCommentID, fp.Comment, count(f.PredefinedCommentID) as count from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID WHERE f.SessionID IS NULL AND f.PredefinedCommentID = '4' OR f.PredefinedCommentID = '6' OR f.PredefinedCommentID = '8' OR f.PredefinedCommentID = '9' GROUP BY f.PredefinedCommentID, m.scan_type"); 
-            $new_feedback = array();
+            $new_feedback = array(array());
             print "-------------------------";
-            print_r($feedback_comments);
+//            print_r($feedback_comments);
             foreach ($feedback_comments as $f=>$g)
             {
-                if ($feedback_comments['scan_type'] == 'adniT1') 
-                    $new_feedback['T1'][$feedback_comments['Comment']] = $feedback_comments['count'];
-                elseif ($feedback_comments['scan_type'] == 'DTI') 
-                    $new_feedback['64 DTI'][$feedback_comments['Comment']] = $feedback_comments['count'];
-                elseif ($feedback_comments['scan_type'] == 'Fieldmap') { 
-                    $new_feedback['DTI Fieldmap'][$feedback_comments['Comment']] = $feedback_comments['count'];
-                    $new_feedback['BOLD Fieldmap'][$feedback_comments['Comment']] = $feedback_comments['count'];
+                if ($g['scan_type'] == 'adniT1') 
+                    $new_feedback['T1'][$g['Comment']] = $g['count'];
+                elseif ($g['scan_type'] == 'DTI') 
+                    $new_feedback['64 DTI'][$g['Comment']] = $g['count'];
+                elseif ($g['scan_type'] == 'Fieldmap') { 
+                    $new_feedback['DTI Fieldmap'][$g['Comment']] = $g['count'];
+                    $new_feedback['BOLD Fieldmap'][$g['Comment']] = $g['count'];
                 }
-                elseif ($feedback_comments['scan_type'] == 'Resting')  
-                    $new_feedback['Resting BOLD'][$feedback_comments['Comment']] = $feedback_comments['count'];
-                elseif ($feedback_comments['scan_type'] == 'greT2star')  
-                    $new_feedback['GRE T2*'][$feedback_comments['Comment']] = $feedback_comments['count'];
+                elseif ($g['scan_type'] == 'Resting')  
+                    $new_feedback['Resting BOLD'][$g['Comment']] = $g['count'];
+                elseif ($g['scan_type'] == 'greT2star')  
+                    $new_feedback['GRE T2*'][$g['Comment']] = $g['count'];
                 else
-                    $new_feedback[$feedback_comments['scan_type']][$feedback_comments['Comment']] = $feedback_comments['count'];
+                    $new_feedback[$g['scan_type']][$g['Comment']] = $g['count'];
                 //print_r($g);
                 //print "||||||||||||||";
                 //foreach($g as $comment=>$count) {
