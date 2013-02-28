@@ -731,14 +731,26 @@ class NDB_Menu_statistics extends NDB_Menu
             print_r($feedback_comments);
             foreach ($feedback_comments as $f=>$g)
             {
-//                if ($feedback_comments['scan_type'] == 'adniT1') 
- //                   $new_feedback['T1']['
-//                print_r($g);
-                print "||||||||||||||";
-                foreach($g as $comment=>$count) {
-                $new_feedback[$g['Comment']] = $g['count'];
-                //$this->tpl_data['mri_all_scans_done'][] = array(    
+                if ($feedback_comments['scan_type'] == 'adniT1') 
+                    $new_feedback['T1'][$feedback_comments['Comment']] = $feedback_comments['count'];
+                elseif ($feedback_comments['scan_type'] == 'DTI') 
+                    $new_feedback['64 DTI'][$feedback_comments['Comment']] = $feedback_comments['count'];
+                elseif ($feedback_comments['scan_type'] == 'Fieldmap') { 
+                    $new_feedback['DTI Fieldmap'][$feedback_comments['Comment']] = $feedback_comments['count'];
+                    $new_feedback['BOLD Fieldmap'][$feedback_comments['Comment']] = $feedback_comments['count'];
                 }
+                elseif ($feedback_comments['scan_type'] == 'Resting')  
+                    $new_feedback['Resting BOLD'][$feedback_comments['Comment']] = $feedback_comments['count'];
+                elseif ($feedback_comments['scan_type'] == 'greT2star')  
+                    $new_feedback['GRE T2*'][$feedback_comments['Comment']] = $feedback_comments['count'];
+                else
+                    $new_feedback[$feedback_comments['scan_type']][$feedback_comments['Comment']] = $feedback_comments['count'];
+                //print_r($g);
+                //print "||||||||||||||";
+                //foreach($g as $comment=>$count) {
+                //$new_feedback[$g['Comment']] = $g['count'];
+                //$this->tpl_data['mri_all_scans_done'][] = array(    
+                //}
             }
             print_r($new_feedback);
             $this->tpl_data['feedback_mri_comments'] = $new_feedback;
