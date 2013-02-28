@@ -496,10 +496,12 @@ function CreateScatterplot() {
             </thead>
     <tbody>
      {foreach from=$feedback_mri_comments item=comments key=scan}
+     {foreach from=$comments item=count key=comment}
          <tr>
-                     <td>{$comments}</td>
-                     <td>{$scan}</td>
+                     <td>{$comment}</td>
+                     <td>{$count}</td>
          </tr>
+        {/foreach}
         {/foreach}
     </tbody>
 </table>
