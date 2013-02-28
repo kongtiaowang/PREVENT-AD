@@ -472,6 +472,22 @@ function CreateScatterplot() {
     </tbody>
 </table>
 
+<h2 class="statsH2">Feedback MRI Comments</h2>
+<table class="data generalStats">
+	<thead>
+            <th>Comment</th>
+            <th>Count</th>
+            </thead>
+    <tbody>
+     {foreach from=$feedback_mri_comments item=comments key=scan}
+         <tr>
+                     <td>{$comments}</td>
+                     <td>{$scan}</td>
+         </tr>
+        {/foreach}
+    </tbody>
+</table>
+
 {$MRI_Done_Table}
 
 
