@@ -722,6 +722,27 @@ class NDB_Menu_statistics extends NDB_Menu
                         $this->tpl_data['mri_all_scans_inserted'][] = $total_files;
 
                         $this->tpl_data['mri_data'] = $mri_data;
+
+            
+            //MRI Feedback
+            $feedback_comments = $DB->pselect("SELECT m.scan_type, f.PredefinedCommentID, fp.Comment, count(f.PredefinedCommentID) as count from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID WHERE f.SessionID IS NULL AND f.PredefinedCommentID = '4' OR f.PredefinedCommentID = '6' OR f.PredefinedCommentID = '8' OR f.PredefinedCommentID = '9' GROUP BY f.PredefinedCommentID, m.scan_type"); 
+            $new_feedback = array();
+            print "-------------------------";
+            print_r($feedback_comments);
+            foreach ($feedback_comments as $f=>$g)
+            {
+//                if ($feedback_comments['scan_type'] == 'adniT1') 
+ //                   $new_feedback['T1']['
+//                print_r($g);
+                print "||||||||||||||";
+                foreach($g as $comment=>$count) {
+                $new_feedback[$g['Comment']] = $g['count'];
+                //$this->tpl_data['mri_all_scans_done'][] = array(    
+                }
+            }
+            print_r($new_feedback);
+            $this->tpl_data['feedback_mri_comments'] = $new_feedback;
+
         } // End function
 
 
