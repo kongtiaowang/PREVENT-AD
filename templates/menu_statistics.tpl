@@ -418,7 +418,7 @@ function CreateScatterplot() {
 	</tbody>
 </table>
 
-<h2 class="statsH2">Candidates That Have Completed Scans at All Timepoints:</h2>
+<h2 class="statsH2"><!--Candidates That Have Completed -->Scan Statistics at All Timepoints:</h2>
 <table class="data generalStats">
 	<thead>
         <tr>
@@ -467,6 +467,18 @@ function CreateScatterplot() {
             <td>{$mri_all_scans_inserted[item].GRE_T2_star}</td>
             <td>{$mri_all_scans_inserted[item].ASL}</td>
             <td>{$mri_all_scans_inserted[item].All}</td>
+         </tr>
+         <tr><td></td>
+            <td>Scans passed</td>
+            <td>{$count_pass[item].T1}</td>
+            <td>{$count_pass[item].FLAIR}</td>
+            <td>{$count_pass[item].DTI64}</td>
+            <td>{$count_pass[item].Fieldmap_DTI}</td>
+            <td>{$count_pass[item].Fieldmap_BOLD}</td>
+            <td>{$count_pass[item].BOLD_Resting}</td>
+            <td>{$count_pass[item].GRE_T2_star}</td>
+            <td>{$count_pass[item].ASL}</td>
+            <td>{$count_pass[item].All}</td>
          </tr>
         {/section}
     </tbody>
