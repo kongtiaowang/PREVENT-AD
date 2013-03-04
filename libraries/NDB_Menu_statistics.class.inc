@@ -725,12 +725,39 @@ class NDB_Menu_statistics extends NDB_Menu
 
             
             //MRI Feedback
-            $feedback_comments = $DB->pselect("SELECT m.scan_type, f.PredefinedCommentID, fp.Comment, count(f.PredefinedCommentID) as count from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID WHERE f.SessionID IS NULL AND f.PredefinedCommentID = '4' OR f.PredefinedCommentID = '6' OR f.PredefinedCommentID = '8' OR f.PredefinedCommentID = '9' GROUP BY f.PredefinedCommentID, m.scan_type"); 
+            $feedback_comments = $DB->pselect("SELECT m.scan_type, fp.Comment, count(f.PredefinedCommentID) as count from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID WHERE f.SessionID IS NULL AND f.PredefinedCommentID = '4' OR f.PredefinedCommentID = '6' OR f.PredefinedCommentID = '8' OR f.PredefinedCommentID = '9' OR f.PredefinedCommentID = '36' GROUP BY f.PredefinedCommentID, m.scan_type"); 
 //            $new_feedback = array(array());
-            print "-------------------------";
-//            print_r($feedback_comments);
+	    $comments = array();
+            //print_r($feedback_comments);
             foreach ($feedback_comments as $f=>$g)
             {
+//		print_r($g);
+		//print "</br>";
+		if (!array_key_exists($g['Comment'], $comments)) {
+			$comments[$g['Comment']] = array('T1'=>0, 'FLAIR'=>0, '64 DTI'=>0, 'DTI Fieldmap'=>0, 'BOLD Fieldmap'=>0, 'Resting BOLD'=>0, 'High-res T1W'=>0, 'GRE T2*'=>0, 'ASL'=>0, 'All'=>0);
+		}
+                	if ($g['scan_type'] == 'adniT1') 
+				$comments[$g['Comment']]['T1'] += $g['count'];
+                	if ($g['scan_type'] == 'DTI') 
+				$comments[$g['Comment']]['64 DTI'] += $g['count'];
+                	if ($g['scan_type'] == 'FLAIR')
+				$comments[$g['Comment']]['FLAIR'] += $g['count'];
+                	if ($g['scan_type'] == 'Fieldmap') {
+				$comments[$g['Comment']]['DTI Fieldmap'] += $g['count'];
+				$comments[$g['Comment']]['BOLD Fieldmap'] += $g['count'];
+			}		
+                	if ($g['scan_type'] == 'Resting')  
+				$comments[$g['Comment']]['Resting BOLD'] += $g['count'];
+                	if ($g['scan_type'] == 'HighResMPRAGE')  
+				$comments[$g['Comment']]['High-res T1W'] += $g['count'];
+                	if ($g['scan_type'] == 'greT2star')  
+				$comments[$g['Comment']]['GRE T2*'] += $g['count'];
+                	if ($g['scan_type'] == 'ASL') 
+				$comments[$g['Comment']]['ASL'] += $g['count'];
+//			else
+//				$comments[$g['Comment']][$g['scan_type']] += $g['count'];
+			$comments[$g['Comment']]['All'] += $g['count'];
+				
                 if ($g['scan_type'] == 'adniT1') 
                     $new_feedback['T1'][$g['Comment']] = $g['count'];
                 elseif ($g['scan_type'] == 'DTI') 
@@ -745,8 +772,6 @@ class NDB_Menu_statistics extends NDB_Menu
                     $new_feedback['GRE T2*'][$g['Comment']] = $g['count'];
                 else
                     $new_feedback[$g['scan_type']][$g['Comment']] = $g['count'];
-                //print_r($g);
-                //print "||||||||||||||";
                 //foreach($g as $comment=>$count) {
                 //$new_feedback[$g['Comment']] = $g['count'];
                 //$this->tpl_data['mri_all_scans_done'][] = array(    
@@ -757,8 +782,9 @@ class NDB_Menu_statistics extends NDB_Menu
                 }
 
             }
-            print_r($new_feedback);
-            $this->tpl_data['feedback_mri_comments'] = $new_feedback;
+            //print_r($new_feedback);
+	    //print_r($comments);
+            $this->tpl_data['feedback_mri_comments'] = $comments;
 
         } // End function
 

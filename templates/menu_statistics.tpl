@@ -476,8 +476,6 @@ function CreateScatterplot() {
 <table class="data generalStats">
 	<thead>
             <th>Comment</th>
-            <th>Site</th>
-            <th></th>
             <th>T1</th>
             <th>FLAIR</th>
             <th>64 DTI</th>
@@ -488,20 +486,22 @@ function CreateScatterplot() {
             <th>Resting BOLD</th>
  <!--           <th>BOLD Encoding (Not EN) Complete</th>-->
 <!--            <th>BOLD Retrieval (Not EN) Complete</th>-->
+	    <th>High-res T1W</th>
             <th>GRE T2*</th>
             <th>ASL</th>
+            <th>All</th>
 <!--            {foreach from=$feedback_mri_comments item=comments key=scan}
                 <th>{$scan}</th>
             {/foreach}-->
             </thead>
     <tbody>
-     {foreach from=$feedback_mri_comments item=comments key=scan}
-     {foreach from=$comments item=count key=comment}
+     {foreach from=$feedback_mri_comments item=count key=comment}
          <tr>
-                     <td>{$comment}</td>
-                     <td>{$count}</td>
+         	<td>{$comment}</td>
+     		{foreach from=$count item=number key=scan}
+                     <td>{$number}</td>
+        	{/foreach}
          </tr>
-        {/foreach}
         {/foreach}
     </tbody>
 </table>
