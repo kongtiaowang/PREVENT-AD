@@ -759,7 +759,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                         $sum_pass += $p['count_pass'];
                                     }
                                     if ($p['type'] == 'Fieldmap') {
-                                        if ($file['VLabel'] == 'EN') {
+                                        if ($p['VLabel'] == 'EN') {
                                             $count_pass['Fieldmap_DTI'] = $p['count_pass'];
                                             $total_pass['Fieldmap_DTI'] += $p['count_pass'];
                                         } else {
@@ -807,7 +807,8 @@ class NDB_Menu_statistics extends NDB_Menu
                                                         CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
                                                         WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel
                                                         from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID 
-                                                        join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID 
+                                                        join session s on fi.SessionID = s.ID 
+                                                        join feedback_mri_comments f on s.ID=f.SessionID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID 
                                                         WHERE f.SessionID IS NULL 
                                                         AND f.PredefinedCommentID = '4' OR f.PredefinedCommentID = '6' OR f.PredefinedCommentID = '8' OR f.PredefinedCommentID = '9' OR f.PredefinedCommentID = '36' 
                                                         GROUP BY f.PredefinedCommentID, m.scan_type"); 
@@ -816,7 +817,7 @@ class NDB_Menu_statistics extends NDB_Menu
                         //print_r($feedback_comments);
                         foreach ($feedback_comments as $f=>$g)
                         {
-                            //		print_r($g);
+                            		print_r($g);
                             //print "</br>";
                             if (!array_key_exists($g['Comment'], $comments)) {
                                 $comments[$g['Comment']] = array('T1'=>0, 'FLAIR'=>0, '64 DTI'=>0, 'DTI Fieldmap'=>0, 'BOLD Fieldmap'=>0, 'Resting BOLD'=>0, 'GRE T2*'=>0, 'ASL'=>0, 'All'=>0);
