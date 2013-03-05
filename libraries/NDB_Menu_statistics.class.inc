@@ -703,8 +703,8 @@ class NDB_Menu_statistics extends NDB_Menu
                             }
                             if ($file['type'] == 'Fieldmap') {
                               //  $this->tpl_data['mri_all_scans_inserted'][]['Fieldmap_BOLD'] = $file['c'];
-                                $total_files['Fielmap_BOLD'] += $file['c'];
-                                $total_files['Fielmap_DTI'] += $file['c'];
+                                $total_files['Fieldmap_BOLD'] += $file['c'];
+                                $total_files['Fieldmap_DTI'] += $file['c'];
                                 $sum_files += $file['c'];
                             }   
                             if ($file['type'] == 'Resting') {
