@@ -436,16 +436,16 @@ function CreateScatterplot() {
 <!--            <th>BOLD Retrieval (Not EN) Complete</th>-->
             <th>GRE T2*</th>
             <th>ASL</th>
-            <th>All Complete</th>
+            <th>Total</th>
         </tr>
     </thead>
     <tbody>
-        {section name=item loop=$mri_all_scans_done}
+       <!-- {section name=item loop=$mri_all_scans_done}-->
         <tr>
             <td rowspan ="2">{$mri_all_scans_done[item].Name}</td>
         </tr>
         <tr>
-            <td>Claimed in MRI parameter form</td>
+            <td>'Complete' in MRI parameter form</td>
             <td>{$mri_all_scans_done[item].T1}</td>
             <td>{$mri_all_scans_done[item].FLAIR}</td>
             <td>{$mri_all_scans_done[item].DTI64}</td>
@@ -469,7 +469,7 @@ function CreateScatterplot() {
             <td>{$mri_all_scans_inserted[item].All}</td>
          </tr>
          <tr><td></td>
-            <td>Scans passed</td>
+            <td>Scans passed QC</td>
             <td>{$count_pass[item].T1}</td>
             <td>{$count_pass[item].FLAIR}</td>
             <td>{$count_pass[item].DTI64}</td>
@@ -480,7 +480,7 @@ function CreateScatterplot() {
             <td>{$count_pass[item].ASL}</td>
             <td>{$count_pass[item].All}</td>
          </tr>
-        {/section}
+     <!--   {/section}-->
     </tbody>
 </table>
 
@@ -498,10 +498,9 @@ function CreateScatterplot() {
             <th>Resting BOLD</th>
  <!--           <th>BOLD Encoding (Not EN) Complete</th>-->
 <!--            <th>BOLD Retrieval (Not EN) Complete</th>-->
-	    <th>High-res T1W</th>
             <th>GRE T2*</th>
             <th>ASL</th>
-            <th>All</th>
+            <th>Total</th>
 <!--            {foreach from=$feedback_mri_comments item=comments key=scan}
                 <th>{$scan}</th>
             {/foreach}-->
