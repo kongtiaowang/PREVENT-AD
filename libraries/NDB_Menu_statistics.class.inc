@@ -804,11 +804,8 @@ class NDB_Menu_statistics extends NDB_Menu
 
                         //MRI Feedback
                         $feedback_comments = $DB->pselect("SELECT m.scan_type, fp.Comment, count(f.PredefinedCommentID) as count, 
-                                                        CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
-                                                        WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel
                                                         from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID 
-                                                        join session s on fi.SessionID = s.ID 
-                                                        join feedback_mri_comments f on s.ID=f.SessionID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID 
+                                                        join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID 
                                                         WHERE f.SessionID IS NULL 
                                                         AND f.PredefinedCommentID = '4' OR f.PredefinedCommentID = '6' OR f.PredefinedCommentID = '8' OR f.PredefinedCommentID = '9' OR f.PredefinedCommentID = '36' 
                                                         GROUP BY f.PredefinedCommentID, m.scan_type"); 
@@ -829,12 +826,8 @@ class NDB_Menu_statistics extends NDB_Menu
                             if ($g['scan_type'] == 'FLAIR')
                                 $comments[$g['Comment']]['FLAIR'] += $g['count'];
                             if ($g['scan_type'] == 'Fieldmap') {
-                                if ($g['VLabel'] == 'EN') {
                                     $comments[$g['Comment']]['DTI Fieldmap'] += $g['count'];
-                                }
-                                else {
                                     $comments[$g['Comment']]['BOLD Fieldmap'] += $g['count'];
-                                }
                             }		
                             if ($g['scan_type'] == 'Resting')  
                                 $comments[$g['Comment']]['Resting BOLD'] += $g['count'];
