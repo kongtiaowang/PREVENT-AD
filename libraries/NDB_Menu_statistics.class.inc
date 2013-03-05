@@ -404,7 +404,7 @@ class NDB_Menu_statistics extends NDB_Menu
                             $MRI_Type = $_REQUEST['mri_type'];
                             $MRI_Type_Field = $_REQUEST['mri_type'] . "_Scan_Done";
                             $MRIHeader = "$MRI_Type Breakdown";
-                            if($_REQUEST['mri_type'] == 'T1') {
+                          /*  if($_REQUEST['mri_type'] == 'T1') {
                                 $MRI_Type_Field = "T1_Scan_Done='Complete'";// and T2_Scan_Done='Complete'";
                                 $MRIHeader = "T1 Complete Breakdown";
                                 $CaseStatement = "
@@ -414,14 +414,14 @@ class NDB_Menu_statistics extends NDB_Menu
                                     ELSE 'Incomplete'
                                     END";
                                 $MRISubcategories = array('Complete', 'Incomplete');
-                            } else {
+                            } else {*/
                                 $CaseStatement = "
                                     CASE($MRI_Type_Field)
                                     WHEN 'Partial' THEN 'Partial Run'
                                     WHEN 'No' THEN 'No Scan'
                                     ELSE $MRI_Type_Field
                                     END";
-                            }
+                          //  }*/
                         } else {
                             $MRI_Type_Field = 'T1_Scan_Done';
                             $MRI_Type = 'T1';
