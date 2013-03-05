@@ -656,8 +656,14 @@ class NDB_Menu_statistics extends NDB_Menu
                                 $toal['ASL'] += $row['ASL'];
                                 $total['All'] += $sum;
 
-                                $files = $DB->pselect("select m.Scan_type as type, count(*) as c from files f join mri_scan_type m on m.ID = f.AcquisitionProtocolID join session s on f.sessionID = s.ID join psc on s.CenterID = psc.CenterID where s.Active = 'Y' and psc.Name = '$site' group by m.Scan_type");
-                                $pass = $DB->pselect("select count(mriQCStatus) as count_pass, scan_type as type from psc p join session s using(CenterID) join files f on s.ID = f.SessionID join mri_scan_type m on f.AcquisitionProtocolID=m.ID where mriQCStatus = 'Pass' and p.Name = '$site' group by scan_type");
+                                $files = $DB->pselect("select m.Scan_type as type, count(*) as c, 
+                                                                CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
+                                                                WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel
+                                                                from files f join mri_scan_type m on m.ID = f.AcquisitionProtocolID join session s on f.sessionID = s.ID join psc on s.CenterID = psc.CenterID where s.Active = 'Y' and psc.Name = '$site' group by m.Scan_type");
+                                $pass = $DB->pselect("select count(mriQCStatus) as count_pass, scan_type as type, 
+                                                                CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
+                                                                WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel
+                                                                from psc p join session s using(CenterID) join files f on s.ID = f.SessionID join mri_scan_type m on f.AcquisitionProtocolID=m.ID where mriQCStatus = 'Pass' and p.Name = '$site' group by scan_type");
                                 /*$this->tpl_data['mri_all_scans_inserted'][] = array( 
                                         'Name'  =>$site,
                                         'T1'    =>100, 
@@ -706,10 +712,13 @@ class NDB_Menu_statistics extends NDB_Menu
                                     }
                                     if ($file['type'] == 'Fieldmap') {
                                         //  $this->tpl_data['mri_all_scans_inserted'][]['Fieldmap_BOLD'] = $file['c'];
-                                        $scans_inserted['Fieldmap_BOLD'] = $file['c'];
-                                        $scans_inserted['Fieldmap_DTI'] = $file['c'];
-                                        $total_files['Fieldmap_BOLD'] += $file['c'];
-                                        $total_files['Fieldmap_DTI'] += $file['c'];
+                                        if ($file['VLabel'] == 'EN') {
+                                            $scans_inserted['Fieldmap_DTI'] = $file['c'];
+                                            $total_files['Fieldmap_DTI'] += $file['c'];
+                                        } else {
+                                            $scans_inserted['Fieldmap_BOLD'] = $file['c'];
+                                            $total_files['Fieldmap_BOLD'] += $file['c'];
+                                        }
                                         $sum_files += $file['c'];
                                     }   
                                     if ($file['type'] == 'Resting') {
@@ -750,10 +759,13 @@ class NDB_Menu_statistics extends NDB_Menu
                                         $sum_pass += $p['count_pass'];
                                     }
                                     if ($p['type'] == 'Fieldmap') {
-                                        $count_pass['Fieldmap_BOLD'] = $p['count_pass'];
-                                        $count_pass['Fieldmap_DTI'] = $p['count_pass'];
-                                        $total_pass['Fieldmap_BOLD'] += $p['count_pass'];
-                                        $total_pass['Fieldmap_DTI'] += $p['count_pass'];
+                                        if ($file['VLabel'] == 'EN') {
+                                            $count_pass['Fieldmap_DTI'] = $p['count_pass'];
+                                            $total_pass['Fieldmap_DTI'] += $p['count_pass'];
+                                        } else {
+                                            $count_pass['Fieldmap_BOLD'] = $p['count_pass'];
+                                            $total_pass['Fieldmap_BOLD'] += $p['count_pass'];
+                                        }
                                         $sum_pass += $p['count_pass'];
                                     }   
                                     if ($p['type'] == 'Resting') {
@@ -791,7 +803,14 @@ class NDB_Menu_statistics extends NDB_Menu
 
 
                         //MRI Feedback
-                        $feedback_comments = $DB->pselect("SELECT m.scan_type, fp.Comment, count(f.PredefinedCommentID) as count from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID WHERE f.SessionID IS NULL AND f.PredefinedCommentID = '4' OR f.PredefinedCommentID = '6' OR f.PredefinedCommentID = '8' OR f.PredefinedCommentID = '9' OR f.PredefinedCommentID = '36' GROUP BY f.PredefinedCommentID, m.scan_type"); 
+                        $feedback_comments = $DB->pselect("SELECT m.scan_type, fp.Comment, count(f.PredefinedCommentID) as count, 
+                                                        CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
+                                                        WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel
+                                                        from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID 
+                                                        join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID 
+                                                        WHERE f.SessionID IS NULL 
+                                                        AND f.PredefinedCommentID = '4' OR f.PredefinedCommentID = '6' OR f.PredefinedCommentID = '8' OR f.PredefinedCommentID = '9' OR f.PredefinedCommentID = '36' 
+                                                        GROUP BY f.PredefinedCommentID, m.scan_type"); 
                         //            $new_feedback = array(array());
                         $comments = array();
                         //print_r($feedback_comments);
@@ -809,8 +828,12 @@ class NDB_Menu_statistics extends NDB_Menu
                             if ($g['scan_type'] == 'FLAIR')
                                 $comments[$g['Comment']]['FLAIR'] += $g['count'];
                             if ($g['scan_type'] == 'Fieldmap') {
-                                $comments[$g['Comment']]['DTI Fieldmap'] += $g['count'];
-                                $comments[$g['Comment']]['BOLD Fieldmap'] += $g['count'];
+                                if ($g['VLabel'] == 'EN') {
+                                    $comments[$g['Comment']]['DTI Fieldmap'] += $g['count'];
+                                }
+                                else {
+                                    $comments[$g['Comment']]['BOLD Fieldmap'] += $g['count'];
+                                }
                             }		
                             if ($g['scan_type'] == 'Resting')  
                                 $comments[$g['Comment']]['Resting BOLD'] += $g['count'];
