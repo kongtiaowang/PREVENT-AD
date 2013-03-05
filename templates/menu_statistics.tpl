@@ -440,13 +440,20 @@ function CreateScatterplot() {
         </tr>
     </thead>
     <tbody>
-       <!-- {section name=item loop=$mri_all_scans_done}-->
+       <!--{section name=item loop=$mri_all_scans_done}-->
         <tr>
             <td rowspan ="2">{$mri_all_scans_done[item].Name}</td>
         </tr>
         <tr>
             <td>'Complete' in MRI parameter form</td>
-            <td>{$mri_all_scans_done[item].T1}</td>
+            {foreach from=$mri_all_scans_done item=v key=k}
+                {foreach from=$v item=count key=scan}
+                    {if $scan neq 'Name'}
+                        <td>{$count}</td>
+                    {/if}
+                {/foreach}
+            {/foreach}
+<!--            <td>{$mri_all_scans_done[item].T1}</td>
             <td>{$mri_all_scans_done[item].FLAIR}</td>
             <td>{$mri_all_scans_done[item].DTI64}</td>
             <td>{$mri_all_scans_done[item].Fieldmap_DTI}</td>
@@ -454,11 +461,18 @@ function CreateScatterplot() {
             <td>{$mri_all_scans_done[item].BOLD_Resting}</td>
             <td>{$mri_all_scans_done[item].GRE_T2_star}</td>
             <td>{$mri_all_scans_done[item].ASL}</td>
-            <td>{$mri_all_scans_done[item].All}</td>
+            <td>{$mri_all_scans_done[item].All}</td>-->
          </tr>
          <tr><td></td>
             <td>Scans inserted</td>
-            <td>{$mri_all_scans_inserted[item].T1}</td>
+            {foreach from=$mri_all_scans_inserted item=v key=k}
+                {foreach from=$v item=count key=scan}
+                    {if $scan neq 'Name'}
+                        <td>{$count}</td>
+                    {/if}
+                {/foreach}
+            {/foreach}
+           <!-- <td>{$mri_all_scans_inserted[item].T1}</td>
             <td>{$mri_all_scans_inserted[item].FLAIR}</td>
             <td>{$mri_all_scans_inserted[item].DTI64}</td>
             <td>{$mri_all_scans_inserted[item].Fieldmap_DTI}</td>
@@ -466,11 +480,18 @@ function CreateScatterplot() {
             <td>{$mri_all_scans_inserted[item].BOLD_Resting}</td>
             <td>{$mri_all_scans_inserted[item].GRE_T2_star}</td>
             <td>{$mri_all_scans_inserted[item].ASL}</td>
-            <td>{$mri_all_scans_inserted[item].All}</td>
+            <td>{$mri_all_scans_inserted[item].All}</td>-->
          </tr>
          <tr><td></td>
             <td>Scans passed QC</td>
-            <td>{$count_pass[item].T1}</td>
+            {foreach from=$count_pass item=v key=k}
+                {foreach from=$v item=count key=scan}
+                    {if $scan neq 'Name'}
+                        <td>{$count}</td>
+                    {/if}
+                {/foreach}
+            {/foreach}
+<!--            <td>{$count_pass[item].T1}</td>
             <td>{$count_pass[item].FLAIR}</td>
             <td>{$count_pass[item].DTI64}</td>
             <td>{$count_pass[item].Fieldmap_DTI}</td>
@@ -478,9 +499,44 @@ function CreateScatterplot() {
             <td>{$count_pass[item].BOLD_Resting}</td>
             <td>{$count_pass[item].GRE_T2_star}</td>
             <td>{$count_pass[item].ASL}</td>
-            <td>{$count_pass[item].All}</td>
+            <td>{$count_pass[item].All}</td>-->
          </tr>
-     <!--   {/section}-->
+ <!--       <tr>
+            <td rowspan ="2">{$mri_total_scans_done[item].Name}</td>
+        </tr>
+        <tr>
+            <td>'Complete' in MRI parameter form</td>
+            {foreach from=$mri_total_scans_done item=v key=k}
+                {foreach from=$v item=count key=scan}
+                    {if $scan neq 'Name'}
+                        <td>{$count}</td>
+                    {/if}
+                {/foreach}
+            {/foreach}
+        </tr>
+         <tr>
+            <td></td>
+            <td>Scans inserted</td>
+            {foreach from=$mri_total_scans_inserted item=v key=k}
+                {foreach from=$v item=count key=scan}
+                    {if $scan neq 'Name'}
+                        <td>{$count}</td>
+                    {/if}
+                {/foreach}
+            {/foreach}
+        </tr>
+         <tr>
+            <td></td>
+            <td>Scans passed QC</td>
+            {foreach from=$total_pass item=v key=k}
+                {foreach from=$v item=count key=scan}
+                    {if $scan neq 'Name'}
+                        <td>{$count}</td>
+                    {/if}
+                {/foreach}
+            {/foreach}
+        </tr>-->
+        <!--{/section}-->
     </tbody>
 </table>
 

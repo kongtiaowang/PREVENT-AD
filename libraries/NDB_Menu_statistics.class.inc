@@ -602,6 +602,8 @@ class NDB_Menu_statistics extends NDB_Menu
                         $sum_files = 0;
                         $count = array();
                         $total = array('Name' => 'Total', 'T1' => '0', 'FLAIR' => 0, 'DTI64' => 0, 'Fieldmap_DTI'=>0, 'Fieldmap_BOLD'=>0, 'BOLD_Resting'=>0, 'GRE_T2_star'=>0, 'ASL'=>0, 'All' => 0);
+                        $scans_inserted = array('Name' => 'Total', 'T1' => '0', 'FLAIR' => 0, 'DTI64' => 0, 'Fieldmap_DTI'=>0, 'Fieldmap_BOLD'=>0, 'BOLD_Resting'=>0, 'GRE_T2_star'=>0, 'ASL'=>0, 'All' => 0);
+                        $count_pass = array('Name' => 'Total', 'T1' => '0', 'FLAIR' => 0, 'DTI64' => 0, 'Fieldmap_DTI'=>0, 'Fieldmap_BOLD'=>0, 'BOLD_Resting'=>0, 'GRE_T2_star'=>0, 'ASL'=>0, 'All' => 0);
                         $total_files = array('Name' => 'Total', 'T1' => '0', 'FLAIR' => 0, 'DTI64' => 0, 'Fieldmap_DTI'=>0, 'Fieldmap_BOLD'=>0, 'BOLD_Resting'=>0, 'GRE_T2_star'=>0, 'ASL'=>0, 'All' => 0);
                         $total_pass = array('Name' => 'Total', 'T1' => '0', 'FLAIR' => 0, 'DTI64' => 0, 'Fieldmap_DTI'=>0, 'Fieldmap_BOLD'=>0, 'BOLD_Resting'=>0, 'GRE_T2_star'=>0, 'ASL'=>0, 'All' => 0);
 
@@ -655,10 +657,10 @@ class NDB_Menu_statistics extends NDB_Menu
                                 $total['All'] += $sum;
 
                                 $files = $DB->pselect("select m.Scan_type as type, count(*) as c from files f join mri_scan_type m on m.ID = f.AcquisitionProtocolID join session s on f.sessionID = s.ID join psc on s.CenterID = psc.CenterID where s.Active = 'Y' and psc.Name = '$site' group by m.Scan_type");
-                                $pass = $DB->pselect("select count(mriQCStatus) as count_pass, scan_type as type from session s join files f on s.ID = f.SessionID join mri_scan_type m on f.AcquisitionProtocolID=m.ID where mriQCStatus = 'Pass' group by scan_type");
-                                $this->tpl_data['mri_all_scans_inserted'][] = array( 
+                                $pass = $DB->pselect("select count(mriQCStatus) as count_pass, scan_type as type from psc p join session s using(CenterID) join files f on s.ID = f.SessionID join mri_scan_type m on f.AcquisitionProtocolID=m.ID where mriQCStatus = 'Pass' and p.Name = '$site' group by scan_type");
+                                /*$this->tpl_data['mri_all_scans_inserted'][] = array( 
                                         'Name'  =>$site,
-                                        'T1'    =>0, 
+                                        'T1'    =>100, 
                                         'FLAIR' =>0,
                                         'DTI64' =>0,
                                         'Fieldmap_DTI'=>0, 
@@ -666,7 +668,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                         'BOLD_Resting'=>0,   
                                         'GRE_T2_star'=>0,                                    
                                         'ASL'=>0                                    
-                                        );//*/
+                                        );
 
                                 $this->tpl_data['count_pass'][] = array( 
                                         'Name'  =>$site,
@@ -678,46 +680,53 @@ class NDB_Menu_statistics extends NDB_Menu
                                         'BOLD_Resting'=>0,   
                                         'GRE_T2_star'=>0,                                    
                                         'ASL'=>0                                    
-                                        );
+                                        );*/
 
                                 $mappings = array('T1'=>'adniT1', 'FLAIR'=>'FLAIR', 'DTI64'=>'DTI', 'Fieldmap_BOLD'=>'Fieldmap', 'Fieldmap_DTI'=>'Fieldmap', 'BOLD_Resting'=>'Resting', 'GRE_T2_star'=>'greT2star', 'ASL'=>'ASL');
                                 //foreach($mappings as $k=>$v) {
                                 // } 
                                 foreach ($files as $file) {
+                                        $scans_inserted['Name'] = $site;
                                     //$total_files[
                                     if ($file['type'] == 'adniT1') { 
-                                        //$this->tpl_data['mri_all_scans_inserted'][]['T1'] = $file['c'];
+                                        $scans_inserted['T1'] = $file['c'];
                                         $total_files['T1'] += $file['c'];
                                         $sum_files += $file['c'];
                                     }
                                     if ($file['type'] == 'FLAIR') {
-                                        //$this->tpl_data['mri_all_scans_inserted']['FLAIR'] = $file['c'];
+                                        $scans_inserted['FLAIR'] = $file['c'];
                                         $total_files['FLAIR'] += $file['c'];
                                         $sum_files += $file['c'];
                                     }
                                     if ($file['type'] == 'DTI') {
                                         //  $this->tpl_data['mri_all_scans_inserted'][]['DTI64'] = $file['c'];
+                                        $scans_inserted['DTI64'] = $file['c'];
                                         $total_files['DTI64'] += $file['c'];
                                         $sum_files += $file['c'];
                                     }
                                     if ($file['type'] == 'Fieldmap') {
                                         //  $this->tpl_data['mri_all_scans_inserted'][]['Fieldmap_BOLD'] = $file['c'];
+                                        $scans_inserted['Fieldmap_BOLD'] = $file['c'];
+                                        $scans_inserted['Fieldmap_DTI'] = $file['c'];
                                         $total_files['Fieldmap_BOLD'] += $file['c'];
                                         $total_files['Fieldmap_DTI'] += $file['c'];
                                         $sum_files += $file['c'];
                                     }   
                                     if ($file['type'] == 'Resting') {
                                         // $this->tpl_data['mri_all_scans_inserted'][]['BOLD_Resting'] = $file['c'];
+                                        $scans_inserted['BOLD_Resting'] = $file['c'];
                                         $total_files['BOLD_Resting'] += $file['c'];
                                         $sum_files += $file['c'];
                                     }
                                     if ($file['type'] == 'greT2star') {
                                         // $this->tpl_data['mri_all_scans_inserted'][]['GRE_T2_star'] = $file['c'];
+                                        $scans_inserted['GRE_T2_star'] = $file['c'];
                                         $total_files['GRE_T2_star'] += $file['c'];
                                         $sum_files += $file['c'];
                                     }
                                     if ($file['type'] == 'ASL') {
                                         // $this->tpl_data['mri_all_scans_inserted'][]['GRE_T2_star'] = $file['c'];
+                                        $scans_inserted['ASL'] = $file['c'];
                                         $total_files['ASL'] += $file['c'];
                                         $sum_files += $file['c'];
                                     }
@@ -726,44 +735,57 @@ class NDB_Menu_statistics extends NDB_Menu
                                 $sum_pass = 0;
                                 foreach ($pass as $p) {
                                     if ($p['type'] == 'adniT1') { 
-                                        $this->tpl_data['count_pass']['T1'] = $p['count_pass'];
+                                        $count_pass['Name'] = $site;
                                         $total_pass['T1'] += $p['count_pass'];
                                         $sum_pass += $p['count_pass'];
                                     }
                                     if ($p['type'] == 'FLAIR') {
+                                        $count_pass['FLAIR'] = $p['count_pass'];
                                         $total_pass['FLAIR'] += $p['count_pass'];
                                         $sum_pass += $p['count_pass'];
                                     }
                                     if ($p['type'] == 'DTI') {
+                                        $count_pass['DTI64'] = $p['count_pass'];
                                         $total_pass['DTI64'] += $p['count_pass'];
                                         $sum_pass += $p['count_pass'];
                                     }
                                     if ($p['type'] == 'Fieldmap') {
+                                        $count_pass['Fieldmap_BOLD'] = $p['count_pass'];
+                                        $count_pass['Fieldmap_DTI'] = $p['count_pass'];
                                         $total_pass['Fieldmap_BOLD'] += $p['count_pass'];
                                         $total_pass['Fieldmap_DTI'] += $p['count_pass'];
                                         $sum_pass += $p['count_pass'];
                                     }   
                                     if ($p['type'] == 'Resting') {
+                                        $count_pass['BOLD_Resting'] = $p['count_pass'];
                                         $total_pass['BOLD_Resting'] += $p['count_pass'];
                                         $sum_pass += $p['count_pass'];
                                     }
                                     if ($p['type'] == 'greT2star') {
+                                        $count_pass['GRE_T2_star'] = $p['count_pass'];
                                         $total_pass['GRE_T2_star'] += $p['count_pass'];
                                         $sum_pass += $p['count_pass'];
                                     }
                                     if ($p['type'] == 'ASL') {
+                                        $count_pass['ASL'] = $p['count_pass'];
                                         $total_pass['ASL'] += $p['count_pass'];
                                         $sum_pass += $p['count_pass'];
                                     }
                                 }
                             }
                         }
+                        $scans_inserted['All'] = $sum_files; 
+                        $count_pass['All'] = $sum_pass; 
                         $total_files['All'] = $sum_files; 
                         $total_pass['All'] = $sum_pass; 
 
-                        $this->tpl_data['mri_all_scans_done'][] = $total;
-                        $this->tpl_data['mri_all_scans_inserted'][] = $total_files;
-                        $this->tpl_data['count_pass'][] = $total_pass;
+//                        $this->tpl_data['mri_all_scans_done'][] = $total;
+                        $this->tpl_data['mri_all_scans_inserted'][] = $scans_inserted;
+                        $this->tpl_data['count_pass'][] = $count_pass;
+
+                        $this->tpl_data['mri_total_scans_done'][] = $total;
+                        $this->tpl_data['mri_total_scans_inserted'] = $total_files;
+                        $this->tpl_data['total_pass'] = $total_pass;
 
                         $this->tpl_data['mri_data'] = $mri_data;
 
