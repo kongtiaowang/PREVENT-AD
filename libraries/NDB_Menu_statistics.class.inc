@@ -447,6 +447,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 AND m.$scan_done = 'Complete' OR m.$scan_done = 'Partial'
                                 AND s.Active='Y'
                                 AND c.Active='Y'
+                                AND m.CommentID NOT LIKE 'DDE%'
                                 GROUP BY Subcat, s.SubprojectID, c.CenterID, VLabel", &$result);
                         //  AND f.Administration <> 'None'
                               //  AND m.Administration = 'All'
