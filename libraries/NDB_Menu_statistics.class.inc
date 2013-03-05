@@ -87,20 +87,20 @@ class NDB_Menu_statistics extends NDB_Menu
                         else {
                         $ExtraSite_Criteria = '';
                         }
-                        
+
                         $range = $DB->pselectRow("SELECT max((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5)))) as max_age, 
-                                                min((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5)))) as min_age, 
-                                                AVG(((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5))))) as avg_age
-                                                FROM candidate c
-                                                WHERE PSCID NOT LIKE 'MTL9%'
-                                                AND c.Active = 'Y'
-                                                $ExtraSite_Criteria");
+                            min((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5)))) as min_age, 
+                            AVG(((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5))))) as avg_age
+                            FROM candidate c
+                            WHERE PSCID NOT LIKE 'MTL9%'
+                            AND c.Active = 'Y'
+                            $ExtraSite_Criteria");
                         $this->tpl_data['min_age'] = $range['min_age'];
                         $this->tpl_data['max_age'] = $range['max_age'];
                         $this->tpl_data['avg_age'] = round($range['avg_age'], 2);
-                                               // ((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5)))) as age,
-                                                //AVG(SUM(age)) as avg_age
-                   
+                        // ((YEAR(CURDATE())-YEAR(DoB) - (RIGHT(CURDATE(),5)<RIGHT(DoB,5)))) as age,
+                        //AVG(SUM(age)) as avg_age
+
                         $this->tpl_data['anglo'] = $DB->pselectOne("SELECT count(*) from general_information gm where 7_language = 'english' and CommentID not like 'DDE%'");
                         $this->tpl_data['franco'] = $DB->pselectOne("SELECT count(*) from general_information gm where 7_language = 'french' and CommentID not like 'DDE%'"); 
                         $this->tpl_data['bilingual'] = $DB->pselectONE("SELECT count(*) from general_information gm where 7_language like 'english{@}french%' and CommentID not like 'DDE%'");
@@ -109,19 +109,19 @@ class NDB_Menu_statistics extends NDB_Menu
 
                         $this->tpl_data['Subprojects'] = $subprojects;
                         $DB->select("SELECT s.subprojectid as rowid, 
-                            COUNT(DISTINCT(c.PSCID)) as val 
-                            FROM candidate as c LEFT JOIN session s ON (s.CandID=c.CandID) 
-                            WHERE s.active='Y' 
-                            AND s.CenterID <> '1'        
-                            AND c.Active='Y' 
-                            AND (s.Current_stage IN ('Visit', 'Screening')) 
-                            AND COALESCE(s.Screening,'') NOT IN ('Failure', 'Withdrawal')
-                            AND COALESCE(s.Visit,'') NOT IN ('Failure', 'Withdrawal')
-                            $ExtraSite_Criteria
-                            GROUP BY s.subprojectid", $result);
+                                COUNT(DISTINCT(c.PSCID)) as val 
+                                FROM candidate as c LEFT JOIN session s ON (s.CandID=c.CandID) 
+                                WHERE s.active='Y' 
+                                AND s.CenterID <> '1'        
+                                AND c.Active='Y' 
+                                AND (s.Current_stage IN ('Visit', 'Screening')) 
+                                AND COALESCE(s.Screening,'') NOT IN ('Failure', 'Withdrawal')
+                                AND COALESCE(s.Visit,'') NOT IN ('Failure', 'Withdrawal')
+                                $ExtraSite_Criteria
+                                GROUP BY s.subprojectid", $result);
                         foreach($result as $row) {
-                        //            $this->tpl_data['registered'][$row['rowid']]['visit'] = $row['val'];
-                        //            $this->tpl_data['registered']['visittotal'] += $row['val'];
+                            //            $this->tpl_data['registered'][$row['rowid']]['visit'] = $row['val'];
+                            //            $this->tpl_data['registered']['visittotal'] += $row['val'];
                         }
 
                         $visits = $DB->pselect("SELECT Visit_label from Visit_Windows"); 
@@ -200,7 +200,7 @@ class NDB_Menu_statistics extends NDB_Menu
                         $s = Utility::getSiteList();
                         //print "~~~~~~~~~~~~s";
                         //print_r($s);
-                            
+
                         //print "~~~~~~~~~~~~s";
                         $DB->select("SELECT CONCAT('C', CenterID) as ID, CenterID as NumericID, PSCArea as LongName, Name as ShortName FROM psc WHERE CenterID != '1'", $centers);
                         if(PEAR::isError($centers)) {
@@ -222,9 +222,9 @@ class NDB_Menu_statistics extends NDB_Menu
                         $this->tpl_data['Visits'] = $Visits;
 
                         $instruments  = //array_merge(
-                                array( '' => 'Recruit Gender Breakdown'//),
-                               // Utility::getAllInstruments()
-                                );
+                            array( '' => 'Recruit Gender Breakdown'//),
+                            // Utility::getAllInstruments()
+                            );
 
                         $instruments2  = array_merge(
                                 array( null=> 'Please select an instrument' ),
@@ -233,71 +233,71 @@ class NDB_Menu_statistics extends NDB_Menu
 
                         $this->tpl_data['scored_instruments'] = Utility::getScoredInstruments(); 
                         $this->tpl_data['all_instruments'] = Utility::getAllInstruments();
-//                        if(isset($_REQUEST['instrument2']) && $_REQUEST['instrument2'] != '') {
-                            $Subcategories = array('Complete', 'Incomplete'); 
-                            $DB->select("SELECT count(*) as val, 
-                                    f.Data_entry as Subcat, 
-                                    c.CenterID as CenterID, 
-                                    s.SubprojectID as SubprojectID,
-                                    CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
-                                    WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel   
-                                    FROM session s JOIN candidate c ON (s.CandID=c.CandID)
-                                    JOIN flag f ON (f.SessionID=s.ID)
-                                    JOIN $_REQUEST[instrument2] i USING(CommentID)
-                                    WHERE s.Active='Y' AND
-                                    c.CenterID <> '1' AND f.Data_entry='Complete' AND
-                                    f.Administration='All' AND
-                                    f.CommentID NOT LIKE 'DDE%'
-                                    GROUP BY c.CenterID, SubprojectID, VLabel, Subcat
-                                    UNION
-                                    SELECT count(*) as val, 'Incomplete' as Subcat, 
-                                    c.CenterID as CenterID, 
-                                    s.SubprojectID as SubprojectID,
-                                    CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
-                                    WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel 
-                                    FROM session s JOIN candidate c USING(CandID) 
-                                    JOIN flag f ON (f.SessionID=s.ID) 
-                                    JOIN $_REQUEST[instrument2] i USING(CommentID)
-                                    WHERE s.Active='Y' and s.CenterID <> 1
-                                    AND f.CommentID NOT LIKE 'DDE%' AND (f.Data_entry IS NULL OR f.Data_entry <> 'Complete')
-                                    GROUP BY c.CenterID, SubprojectID, VLabel, Subcat", &$result);
-                            $this->tpl_data['InstrumentsTable'] = $this->render_stats_table("Data Entry Completion Status for $_REQUEST[instrument2]", $Subcategories, $Visits, "instrument2", $instruments2, $_REQUEST['instrument2'], $centers, $result, "data_entry");
-  //                      }
-                            //CASE s.Visit_label
-                            //WHEN 'EL' THEN 'EL'
-                            //ELSE s.Visit_label END as VLabel
-                     /*   } else {
-                            /* $DB->select("SELECT c.CenterID as CenterID, 
-                               s.SubprojectID as SubprojectID, 
-                               s.Visit_label as VLabel,
-                               c.gender as Subcat,
-                               count(s.CandID) as val
-                               FROM session s JOIN candidate c ON (s.CandID=c.CandID) 
-                               WHERE s.active='Y' AND s.CenterID > '1' AND c.CenterID > '1'
-                               AND ((s.Current_stage IN ('Visit', 'Screening')
-                               AND s.SubprojectID IN (1, 2)) OR s.SubprojectID=3) 
-                               AND COALESCE(s.Screening,'') NOT IN ('Failure', 'Withdrawal')
-                               AND COALESCE(s.Visit,'') NOT IN ('Failure', 'Withdrawal')
-                               GROUP BY c.CenterID, SubprojectID, VLabel, Subcat", &$result);*/
-                            $Subcategories = array('Male', 'Female');
-                            $DB->select("SELECT c.CenterID as CenterID,    
-                                    s.SubprojectID as SubprojectID,  
-                                    CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
-                                    WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel,     
-                                    c.gender as Subcat,      
-                                    count(s.CandID) as val                  
-                                    FROM session s JOIN candidate c ON (s.CandID=c.CandID)                   
-                                    WHERE s.active='Y' AND s.CenterID > '1' AND c.CenterID > '1'                     
-                                    AND ((s.Current_stage IN ('Visit', 'Screening')))              
-                                    AND COALESCE(s.Visit,'') NOT IN ('Failure', 'Withdrawal')            
-                                    GROUP BY c.CenterID, SubprojectID, VLabel, Subcat", &$result);
-                            //ORDER BY SubprojectID;
+                        //                        if(isset($_REQUEST['instrument2']) && $_REQUEST['instrument2'] != '') {
+                        $Subcategories = array('Complete', 'Incomplete'); 
+                        $DB->select("SELECT count(*) as val, 
+                                f.Data_entry as Subcat, 
+                                c.CenterID as CenterID, 
+                                s.SubprojectID as SubprojectID,
+                                CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
+                                WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel   
+                                FROM session s JOIN candidate c ON (s.CandID=c.CandID)
+                                JOIN flag f ON (f.SessionID=s.ID)
+                                JOIN $_REQUEST[instrument2] i USING(CommentID)
+                                WHERE s.Active='Y' AND
+                                c.CenterID <> '1' AND f.Data_entry='Complete' AND
+                                f.Administration='All' AND
+                                f.CommentID NOT LIKE 'DDE%'
+                                GROUP BY c.CenterID, SubprojectID, VLabel, Subcat
+                                UNION
+                                SELECT count(*) as val, 'Incomplete' as Subcat, 
+                                c.CenterID as CenterID, 
+                                s.SubprojectID as SubprojectID,
+                                CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
+                                WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel 
+                                FROM session s JOIN candidate c USING(CandID) 
+                                JOIN flag f ON (f.SessionID=s.ID) 
+                                JOIN $_REQUEST[instrument2] i USING(CommentID)
+                                WHERE s.Active='Y' and s.CenterID <> 1
+                                AND f.CommentID NOT LIKE 'DDE%' AND (f.Data_entry IS NULL OR f.Data_entry <> 'Complete')
+                                GROUP BY c.CenterID, SubprojectID, VLabel, Subcat", &$result);
+                        $this->tpl_data['InstrumentsTable'] = $this->render_stats_table("Data Entry Completion Status for $_REQUEST[instrument2]", $Subcategories, $Visits, "instrument2", $instruments2, $_REQUEST['instrument2'], $centers, $result, "data_entry");
+                        //                      }
+                        //CASE s.Visit_label
+                        //WHEN 'EL' THEN 'EL'
+                        //ELSE s.Visit_label END as VLabel
+                        /*   } else {
+                        /* $DB->select("SELECT c.CenterID as CenterID, 
+                        s.SubprojectID as SubprojectID, 
+                        s.Visit_label as VLabel,
+                        c.gender as Subcat,
+                        count(s.CandID) as val
+                        FROM session s JOIN candidate c ON (s.CandID=c.CandID) 
+                        WHERE s.active='Y' AND s.CenterID > '1' AND c.CenterID > '1'
+                        AND ((s.Current_stage IN ('Visit', 'Screening')
+                        AND s.SubprojectID IN (1, 2)) OR s.SubprojectID=3) 
+                        AND COALESCE(s.Screening,'') NOT IN ('Failure', 'Withdrawal')
+                        AND COALESCE(s.Visit,'') NOT IN ('Failure', 'Withdrawal')
+                        GROUP BY c.CenterID, SubprojectID, VLabel, Subcat", &$result);*/
+                        $Subcategories = array('Male', 'Female');
+                        $DB->select("SELECT c.CenterID as CenterID,    
+                                s.SubprojectID as SubprojectID,  
+                                CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
+                                WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel,     
+                                c.gender as Subcat,      
+                                count(s.CandID) as val                  
+                                FROM session s JOIN candidate c ON (s.CandID=c.CandID)                   
+                                WHERE s.active='Y' AND s.CenterID > '1' AND c.CenterID > '1'                     
+                                AND ((s.Current_stage IN ('Visit', 'Screening')))              
+                                AND COALESCE(s.Visit,'') NOT IN ('Failure', 'Withdrawal')            
+                                GROUP BY c.CenterID, SubprojectID, VLabel, Subcat", &$result);
+                        //ORDER BY SubprojectID;
 
-                            if (PEAR::isError($result)) {
-                                return PEAR::raiseError("DB Error: ".$result->getMessage());
-                            }
-                            $this->tpl_data['RecruitsTable'] = $this->render_stats_table("Breakdown of Registered Candidates", $Subcategories, $Visits, "instrument", $instruments, '', $centers, $result, "demographics");
-                      //  }
+                        if (PEAR::isError($result)) {
+                            return PEAR::raiseError("DB Error: ".$result->getMessage());
+                        }
+                        $this->tpl_data['RecruitsTable'] = $this->render_stats_table("Breakdown of Registered Candidates", $Subcategories, $Visits, "instrument", $instruments, '', $centers, $result, "demographics");
+                        //  }
 
 
 
@@ -345,24 +345,24 @@ class NDB_Menu_statistics extends NDB_Menu
                         }
 
                         $sites = Utility::getSiteList(true, false); //array("2"=>"MTL");
-                            $this->tpl_data['DataEntryTable'] = $this->render_stats_table("Data Entry Statistics", $Subcategories, $Visits, "site", $sites, '', $centers, $result, "demographics");
+                        $this->tpl_data['DataEntryTable'] = $this->render_stats_table("Data Entry Statistics", $Subcategories, $Visits, "site", $sites, '', $centers, $result, "demographics");
                         // DDE STATS
-                        
-                           $DB->select("SELECT s.CenterID, 
-                           f.Data_Entry as Data_Entry, 
-                           CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
-                           WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel,   
-                           COUNT(s.CandID) as val
-                           FROM session as s JOIN candidate as c ON (s.CandID=c.CandID) JOIN flag as f ON (f.SessionID=s.ID) 
-                           WHERE s.Active='Y' 
-                           AND c.Active='Y' 
-                           AND s.Current_stage <> 'Recycling Bin'
-                           AND f.CommentID LIKE 'DDE%' 
-                           AND f.Data_Entry IS NOT NULL
-                           GROUP BY s.CenterID, VLabel, f.Data_Entry ORDER BY c.PSCID;",
-                           $result);
-                           //s.Visit_label as VLabel,
-                           //AND (f.Test_name NOT LIKE '%parameter%' 
+
+                        $DB->select("SELECT s.CenterID, 
+                                f.Data_Entry as Data_Entry, 
+                                CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
+                                WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel,   
+                                COUNT(s.CandID) as val
+                                FROM session as s JOIN candidate as c ON (s.CandID=c.CandID) JOIN flag as f ON (f.SessionID=s.ID) 
+                                WHERE s.Active='Y' 
+                                AND c.Active='Y' 
+                                AND s.Current_stage <> 'Recycling Bin'
+                                AND f.CommentID LIKE 'DDE%' 
+                                AND f.Data_Entry IS NOT NULL
+                                GROUP BY s.CenterID, VLabel, f.Data_Entry ORDER BY c.PSCID;",
+                                $result);
+                        //s.Visit_label as VLabel,
+                        //AND (f.Test_name NOT LIKE '%parameter%' 
                         foreach($result as $row) {
                             $center = $row['CenterID'];
                             $vl = $row['VLabel'];
@@ -395,8 +395,6 @@ class NDB_Menu_statistics extends NDB_Menu
                                 'BOLD_Resting' => 'BOLD_Resting', 
                                 'BOLD_Encoding' => 'BOLD_Encoding', 
                                 'GRE_T2_star' => 'GRE_T2_star',
-                                'High_res_T1W_TI' => 'High_res_T1W_TI',
-                                'High_res_T1W' => 'High_res_T1W',
                                 'BOLD_Retrieval' => 'BOLD_Retrieval',
                                 'ASL' => 'ASL',
                                 );
@@ -404,24 +402,24 @@ class NDB_Menu_statistics extends NDB_Menu
                             $MRI_Type = $_REQUEST['mri_type'];
                             $MRI_Type_Field = $_REQUEST['mri_type'] . "_Scan_Done";
                             $MRIHeader = "$MRI_Type Breakdown";
-                          /*  if($_REQUEST['mri_type'] == 'T1') {
+                            /*  if($_REQUEST['mri_type'] == 'T1') {
                                 $MRI_Type_Field = "T1_Scan_Done='Complete'";// and T2_Scan_Done='Complete'";
                                 $MRIHeader = "T1 Complete Breakdown";
                                 $CaseStatement = "
-                                    CASE($MRI_Type_Field)
-                                    WHEN True then 'Complete'
-                                    WHEN False Then 'Incomplete'
-                                    ELSE 'Incomplete'
-                                    END";
+                                CASE($MRI_Type_Field)
+                                WHEN True then 'Complete'
+                                WHEN False Then 'Incomplete'
+                                ELSE 'Incomplete'
+                                END";
                                 $MRISubcategories = array('Complete', 'Incomplete');
-                            } else {*/
-                                $CaseStatement = "
-                                    CASE($MRI_Type_Field)
-                                    WHEN 'Partial' THEN 'Partial Run'
-                                    WHEN 'No' THEN 'No Scan'
-                                    ELSE $MRI_Type_Field
-                                    END";
-                          //  }*/
+                                } else {*/
+                            $CaseStatement = "
+                                CASE($MRI_Type_Field)
+                                WHEN 'Partial' THEN 'Partial Run'
+                                WHEN 'No' THEN 'No Scan'
+                                ELSE $MRI_Type_Field
+                                END";
+                            //  }*/
                         } else {
                             $MRI_Type_Field = 'T1_Scan_Done';
                             $MRI_Type = 'T1';
@@ -449,9 +447,9 @@ class NDB_Menu_statistics extends NDB_Menu
                                 AND m.CommentID NOT LIKE 'DDE%'
                                 GROUP BY Subcat, s.SubprojectID, c.CenterID, VLabel", &$result);
                         //  AND f.Administration <> 'None'
-                              //  AND m.Administration = 'All'
+                        //  AND m.Administration = 'All'
                         // lower(s.Visit_label) as VLabel,
-                                //AND m.$scan_done = 'Complete' OR m.$scan_done = 'Partial'
+                        //AND m.$scan_done = 'Complete' OR m.$scan_done = 'Partial'
                         $M_Visits = Utility::getVisitList(); 
                         $this->tpl_data['MRI_Done_Table'] = $this->render_stats_table($MRIHeader, $MRISubcategories, $M_Visits, "mri_type", $MRIOptions, $MRI_Type, $centers, $result, "mri");
                         /*
@@ -483,7 +481,7 @@ class NDB_Menu_statistics extends NDB_Menu
                         }
 
 
-                    //*************THIS CODE IS DUPLICATED**************
+                        //*************THIS CODE IS DUPLICATED**************
 
 
                         // MRI INTEGRITY STATS 
@@ -501,7 +499,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 AND t.TarchiveID IS NULL 
                                 AND (m.T1_Scan_done IS NULL OR m.T1_Scan_done <> 'No')
                                 GROUP BY s.CenterID;", $result);
-                                //LEFT JOIN tarchive t ON (s.CandID=MID(t.PatientName, 9, 6) AND MID(t.PatientName, 16, 7)=s.Visit_label)
+                        //LEFT JOIN tarchive t ON (s.CandID=MID(t.PatientName, 9, 6) AND MID(t.PatientName, 16, 7)=s.Visit_label)
                         //LEFT JOIN tarchive t ON (s.CandID=MID(t.PatientName, 9, 6))
                         //  and f.Administration <> 'None'
                         //  AND f.Data_entry='Complete'
@@ -608,7 +606,7 @@ class NDB_Menu_statistics extends NDB_Menu
                         $total_pass = array('Name' => 'Total', 'T1' => '0', 'FLAIR' => 0, 'DTI64' => 0, 'Fieldmap_DTI'=>0, 'Fieldmap_BOLD'=>0, 'BOLD_Resting'=>0, 'GRE_T2_star'=>0, 'ASL'=>0, 'All' => 0);
 
                         foreach (Utility::getSiteList() as $site) {
-                        $row = array(null=>"");
+                            $row = array(null=>"");
                             if ($site != 'DCC') {
                                 $row['Center'] = $site;
                                 $sum = 0;
@@ -656,110 +654,110 @@ class NDB_Menu_statistics extends NDB_Menu
                                 $toal['ASL'] += $row['ASL'];
                                 $total['All'] += $sum;
 
-                        $files = $DB->pselect("select m.Scan_type as type, count(*) as c from files f join mri_scan_type m on m.ID = f.AcquisitionProtocolID join session s on f.sessionID = s.ID join psc on s.CenterID = psc.CenterID where s.Active = 'Y' and psc.Name = '$site' group by m.Scan_type");
-                        $pass = $DB->pselect("select count(mriQCStatus) as count_pass, scan_type as type from session s join files f on s.ID = f.SessionID join mri_scan_type m on f.AcquisitionProtocolID=m.ID where mriQCStatus = 'Pass' group by scan_type");
-                            $this->tpl_data['mri_all_scans_inserted'][] = array( 
-                                'Name'  =>$site,
-                                'T1'    =>0, 
-                                'FLAIR' =>0,
-                                'DTI64' =>0,
-                                'Fieldmap_DTI'=>0, 
-                                'Fieldmap_BOLD'=>0, 
-                                'BOLD_Resting'=>0,   
-                                'GRE_T2_star'=>0,                                    
-                                'ASL'=>0                                    
-                            );//*/
+                                $files = $DB->pselect("select m.Scan_type as type, count(*) as c from files f join mri_scan_type m on m.ID = f.AcquisitionProtocolID join session s on f.sessionID = s.ID join psc on s.CenterID = psc.CenterID where s.Active = 'Y' and psc.Name = '$site' group by m.Scan_type");
+                                $pass = $DB->pselect("select count(mriQCStatus) as count_pass, scan_type as type from session s join files f on s.ID = f.SessionID join mri_scan_type m on f.AcquisitionProtocolID=m.ID where mriQCStatus = 'Pass' group by scan_type");
+                                $this->tpl_data['mri_all_scans_inserted'][] = array( 
+                                        'Name'  =>$site,
+                                        'T1'    =>0, 
+                                        'FLAIR' =>0,
+                                        'DTI64' =>0,
+                                        'Fieldmap_DTI'=>0, 
+                                        'Fieldmap_BOLD'=>0, 
+                                        'BOLD_Resting'=>0,   
+                                        'GRE_T2_star'=>0,                                    
+                                        'ASL'=>0                                    
+                                        );//*/
 
-                            $this->tpl_data['count_pass'][] = array( 
-                                'Name'  =>$site,
-                                'T1'    =>0, 
-                                'FLAIR' =>0,
-                                'DTI64' =>0,
-                                'Fieldmap_DTI'=>0, 
-                                'Fieldmap_BOLD'=>0, 
-                                'BOLD_Resting'=>0,   
-                                'GRE_T2_star'=>0,                                    
-                                'ASL'=>0                                    
-                            );
+                                $this->tpl_data['count_pass'][] = array( 
+                                        'Name'  =>$site,
+                                        'T1'    =>0, 
+                                        'FLAIR' =>0,
+                                        'DTI64' =>0,
+                                        'Fieldmap_DTI'=>0, 
+                                        'Fieldmap_BOLD'=>0, 
+                                        'BOLD_Resting'=>0,   
+                                        'GRE_T2_star'=>0,                                    
+                                        'ASL'=>0                                    
+                                        );
 
-                            $mappings = array('T1'=>'adniT1', 'FLAIR'=>'FLAIR', 'DTI64'=>'DTI', 'Fieldmap_BOLD'=>'Fieldmap', 'Fieldmap_DTI'=>'Fieldmap', 'BOLD_Resting'=>'Resting', 'GRE_T2_star'=>'greT2star', 'ASL'=>'ASL');
-                        //foreach($mappings as $k=>$v) {
-                          // } 
-                        foreach ($files as $file) {
-                            //$total_files[
-                            if ($file['type'] == 'adniT1') { 
-                                //$this->tpl_data['mri_all_scans_inserted'][]['T1'] = $file['c'];
-                                $total_files['T1'] += $file['c'];
-                                $sum_files += $file['c'];
-                            }
-                            if ($file['type'] == 'FLAIR') {
-                                //$this->tpl_data['mri_all_scans_inserted']['FLAIR'] = $file['c'];
-                                $total_files['FLAIR'] += $file['c'];
-                                $sum_files += $file['c'];
-                            }
-                            if ($file['type'] == 'DTI') {
-                              //  $this->tpl_data['mri_all_scans_inserted'][]['DTI64'] = $file['c'];
-                                $total_files['DTI64'] += $file['c'];
-                                $sum_files += $file['c'];
-                            }
-                            if ($file['type'] == 'Fieldmap') {
-                              //  $this->tpl_data['mri_all_scans_inserted'][]['Fieldmap_BOLD'] = $file['c'];
-                                $total_files['Fieldmap_BOLD'] += $file['c'];
-                                $total_files['Fieldmap_DTI'] += $file['c'];
-                                $sum_files += $file['c'];
-                            }   
-                            if ($file['type'] == 'Resting') {
-                               // $this->tpl_data['mri_all_scans_inserted'][]['BOLD_Resting'] = $file['c'];
-                                $total_files['BOLD_Resting'] += $file['c'];
-                                $sum_files += $file['c'];
-                            }
-                            if ($file['type'] == 'greT2star') {
-                               // $this->tpl_data['mri_all_scans_inserted'][]['GRE_T2_star'] = $file['c'];
-                                $total_files['GRE_T2_star'] += $file['c'];
-                                $sum_files += $file['c'];
-                            }
-                            if ($file['type'] == 'ASL') {
-                               // $this->tpl_data['mri_all_scans_inserted'][]['GRE_T2_star'] = $file['c'];
-                                $total_files['ASL'] += $file['c'];
-                                $sum_files += $file['c'];
+                                $mappings = array('T1'=>'adniT1', 'FLAIR'=>'FLAIR', 'DTI64'=>'DTI', 'Fieldmap_BOLD'=>'Fieldmap', 'Fieldmap_DTI'=>'Fieldmap', 'BOLD_Resting'=>'Resting', 'GRE_T2_star'=>'greT2star', 'ASL'=>'ASL');
+                                //foreach($mappings as $k=>$v) {
+                                // } 
+                                foreach ($files as $file) {
+                                    //$total_files[
+                                    if ($file['type'] == 'adniT1') { 
+                                        //$this->tpl_data['mri_all_scans_inserted'][]['T1'] = $file['c'];
+                                        $total_files['T1'] += $file['c'];
+                                        $sum_files += $file['c'];
+                                    }
+                                    if ($file['type'] == 'FLAIR') {
+                                        //$this->tpl_data['mri_all_scans_inserted']['FLAIR'] = $file['c'];
+                                        $total_files['FLAIR'] += $file['c'];
+                                        $sum_files += $file['c'];
+                                    }
+                                    if ($file['type'] == 'DTI') {
+                                        //  $this->tpl_data['mri_all_scans_inserted'][]['DTI64'] = $file['c'];
+                                        $total_files['DTI64'] += $file['c'];
+                                        $sum_files += $file['c'];
+                                    }
+                                    if ($file['type'] == 'Fieldmap') {
+                                        //  $this->tpl_data['mri_all_scans_inserted'][]['Fieldmap_BOLD'] = $file['c'];
+                                        $total_files['Fieldmap_BOLD'] += $file['c'];
+                                        $total_files['Fieldmap_DTI'] += $file['c'];
+                                        $sum_files += $file['c'];
+                                    }   
+                                    if ($file['type'] == 'Resting') {
+                                        // $this->tpl_data['mri_all_scans_inserted'][]['BOLD_Resting'] = $file['c'];
+                                        $total_files['BOLD_Resting'] += $file['c'];
+                                        $sum_files += $file['c'];
+                                    }
+                                    if ($file['type'] == 'greT2star') {
+                                        // $this->tpl_data['mri_all_scans_inserted'][]['GRE_T2_star'] = $file['c'];
+                                        $total_files['GRE_T2_star'] += $file['c'];
+                                        $sum_files += $file['c'];
+                                    }
+                                    if ($file['type'] == 'ASL') {
+                                        // $this->tpl_data['mri_all_scans_inserted'][]['GRE_T2_star'] = $file['c'];
+                                        $total_files['ASL'] += $file['c'];
+                                        $sum_files += $file['c'];
+                                    }
+                                }
+
+                                $sum_pass = 0;
+                                foreach ($pass as $p) {
+                                    if ($p['type'] == 'adniT1') { 
+                                        $this->tpl_data['count_pass']['T1'] = $p['count_pass'];
+                                        $total_pass['T1'] += $p['count_pass'];
+                                        $sum_pass += $p['count_pass'];
+                                    }
+                                    if ($p['type'] == 'FLAIR') {
+                                        $total_pass['FLAIR'] += $p['count_pass'];
+                                        $sum_pass += $p['count_pass'];
+                                    }
+                                    if ($p['type'] == 'DTI') {
+                                        $total_pass['DTI64'] += $p['count_pass'];
+                                        $sum_pass += $p['count_pass'];
+                                    }
+                                    if ($p['type'] == 'Fieldmap') {
+                                        $total_pass['Fieldmap_BOLD'] += $p['count_pass'];
+                                        $total_pass['Fieldmap_DTI'] += $p['count_pass'];
+                                        $sum_pass += $p['count_pass'];
+                                    }   
+                                    if ($p['type'] == 'Resting') {
+                                        $total_pass['BOLD_Resting'] += $p['count_pass'];
+                                        $sum_pass += $p['count_pass'];
+                                    }
+                                    if ($p['type'] == 'greT2star') {
+                                        $total_pass['GRE_T2_star'] += $p['count_pass'];
+                                        $sum_pass += $p['count_pass'];
+                                    }
+                                    if ($p['type'] == 'ASL') {
+                                        $total_pass['ASL'] += $p['count_pass'];
+                                        $sum_pass += $p['count_pass'];
+                                    }
+                                }
                             }
                         }
-
-                        $sum_pass = 0;
-                        foreach ($pass as $p) {
-                            if ($p['type'] == 'adniT1') { 
-                                $this->tpl_data['count_pass']['T1'] = $p['count_pass'];
-                                $total_pass['T1'] += $p['count_pass'];
-                                $sum_pass += $p['count_pass'];
-                            }
-                            if ($p['type'] == 'FLAIR') {
-                                $total_pass['FLAIR'] += $p['count_pass'];
-                                $sum_pass += $p['count_pass'];
-                            }
-                            if ($p['type'] == 'DTI') {
-                                $total_pass['DTI64'] += $p['count_pass'];
-                                $sum_pass += $p['count_pass'];
-                            }
-                            if ($p['type'] == 'Fieldmap') {
-                                $total_pass['Fieldmap_BOLD'] += $p['count_pass'];
-                                $total_pass['Fieldmap_DTI'] += $p['count_pass'];
-                                $sum_pass += $p['count_pass'];
-                            }   
-                            if ($p['type'] == 'Resting') {
-                                $total_pass['BOLD_Resting'] += $p['count_pass'];
-                                $sum_pass += $p['count_pass'];
-                            }
-                            if ($p['type'] == 'greT2star') {
-                                $total_pass['GRE_T2_star'] += $p['count_pass'];
-                                $sum_pass += $p['count_pass'];
-                            }
-                            if ($p['type'] == 'ASL') {
-                                $total_pass['ASL'] += $p['count_pass'];
-                                $sum_pass += $p['count_pass'];
-                            }
-                        }
-                        }
-                    }
                         $total_files['All'] = $sum_files; 
                         $total_pass['All'] = $sum_pass; 
 
@@ -769,71 +767,69 @@ class NDB_Menu_statistics extends NDB_Menu
 
                         $this->tpl_data['mri_data'] = $mri_data;
 
-            
-            //MRI Feedback
-            $feedback_comments = $DB->pselect("SELECT m.scan_type, fp.Comment, count(f.PredefinedCommentID) as count from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID WHERE f.SessionID IS NULL AND f.PredefinedCommentID = '4' OR f.PredefinedCommentID = '6' OR f.PredefinedCommentID = '8' OR f.PredefinedCommentID = '9' OR f.PredefinedCommentID = '36' GROUP BY f.PredefinedCommentID, m.scan_type"); 
-//            $new_feedback = array(array());
-	    $comments = array();
-            //print_r($feedback_comments);
-            foreach ($feedback_comments as $f=>$g)
-            {
-//		print_r($g);
-		//print "</br>";
-		if (!array_key_exists($g['Comment'], $comments)) {
-			$comments[$g['Comment']] = array('T1'=>0, 'FLAIR'=>0, '64 DTI'=>0, 'DTI Fieldmap'=>0, 'BOLD Fieldmap'=>0, 'Resting BOLD'=>0, 'High-res T1W'=>0, 'GRE T2*'=>0, 'ASL'=>0, 'All'=>0);
-		}
-                	if ($g['scan_type'] == 'adniT1') 
-				$comments[$g['Comment']]['T1'] += $g['count'];
-                	if ($g['scan_type'] == 'DTI') 
-				$comments[$g['Comment']]['64 DTI'] += $g['count'];
-                	if ($g['scan_type'] == 'FLAIR')
-				$comments[$g['Comment']]['FLAIR'] += $g['count'];
-                	if ($g['scan_type'] == 'Fieldmap') {
-				$comments[$g['Comment']]['DTI Fieldmap'] += $g['count'];
-				$comments[$g['Comment']]['BOLD Fieldmap'] += $g['count'];
-			}		
-                	if ($g['scan_type'] == 'Resting')  
-				$comments[$g['Comment']]['Resting BOLD'] += $g['count'];
-                	if ($g['scan_type'] == 'HighResMPRAGE')  
-				$comments[$g['Comment']]['High-res T1W'] += $g['count'];
-                	if ($g['scan_type'] == 'greT2star')  
-				$comments[$g['Comment']]['GRE T2*'] += $g['count'];
-                	if ($g['scan_type'] == 'ASL') 
-				$comments[$g['Comment']]['ASL'] += $g['count'];
-//			else
-//				$comments[$g['Comment']][$g['scan_type']] += $g['count'];
-			$comments[$g['Comment']]['All'] += $g['count'];
-				
-                if ($g['scan_type'] == 'adniT1') 
-                    $new_feedback['T1'][$g['Comment']] = $g['count'];
-                elseif ($g['scan_type'] == 'DTI') 
-                    $new_feedback['64 DTI'][$g['Comment']] = $g['count'];
-                elseif ($g['scan_type'] == 'Fieldmap') { 
-                    $new_feedback['DTI Fieldmap'][$g['Comment']] = $g['count'];
-                    $new_feedback['BOLD Fieldmap'][$g['Comment']] = $g['count'];
-                }
-                elseif ($g['scan_type'] == 'Resting')  
-                    $new_feedback['Resting BOLD'][$g['Comment']] = $g['count'];
-                elseif ($g['scan_type'] == 'greT2star')  
-                    $new_feedback['GRE T2*'][$g['Comment']] = $g['count'];
-                else
-                    $new_feedback[$g['scan_type']][$g['Comment']] = $g['count'];
-                //foreach($g as $comment=>$count) {
-                //$new_feedback[$g['Comment']] = $g['count'];
-                //$this->tpl_data['mri_all_scans_done'][] = array(    
-                //}
-                foreach($mappings as $label=>$field) {
-                    if (!array_key_exists($new_feedback, $label))
-                        $new_feedback[$label] = 0;
-                }
 
-            }
-            //print_r($new_feedback);
-	    //print_r($comments);
-            $this->tpl_data['feedback_mri_comments'] = $comments;
+                        //MRI Feedback
+                        $feedback_comments = $DB->pselect("SELECT m.scan_type, fp.Comment, count(f.PredefinedCommentID) as count from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID WHERE f.SessionID IS NULL AND f.PredefinedCommentID = '4' OR f.PredefinedCommentID = '6' OR f.PredefinedCommentID = '8' OR f.PredefinedCommentID = '9' OR f.PredefinedCommentID = '36' GROUP BY f.PredefinedCommentID, m.scan_type"); 
+                        //            $new_feedback = array(array());
+                        $comments = array();
+                        //print_r($feedback_comments);
+                        foreach ($feedback_comments as $f=>$g)
+                        {
+                            //		print_r($g);
+                            //print "</br>";
+                            if (!array_key_exists($g['Comment'], $comments)) {
+                                $comments[$g['Comment']] = array('T1'=>0, 'FLAIR'=>0, '64 DTI'=>0, 'DTI Fieldmap'=>0, 'BOLD Fieldmap'=>0, 'Resting BOLD'=>0, 'GRE T2*'=>0, 'ASL'=>0, 'All'=>0);
+                            }
+                            if ($g['scan_type'] == 'adniT1') 
+                                $comments[$g['Comment']]['T1'] += $g['count'];
+                            if ($g['scan_type'] == 'DTI') 
+                                $comments[$g['Comment']]['64 DTI'] += $g['count'];
+                            if ($g['scan_type'] == 'FLAIR')
+                                $comments[$g['Comment']]['FLAIR'] += $g['count'];
+                            if ($g['scan_type'] == 'Fieldmap') {
+                                $comments[$g['Comment']]['DTI Fieldmap'] += $g['count'];
+                                $comments[$g['Comment']]['BOLD Fieldmap'] += $g['count'];
+                            }		
+                            if ($g['scan_type'] == 'Resting')  
+                                $comments[$g['Comment']]['Resting BOLD'] += $g['count'];
+                            if ($g['scan_type'] == 'greT2star')  
+                                $comments[$g['Comment']]['GRE T2*'] += $g['count'];
+                            if ($g['scan_type'] == 'ASL') 
+                                $comments[$g['Comment']]['ASL'] += $g['count'];
+                            //			else
+                            //				$comments[$g['Comment']][$g['scan_type']] += $g['count'];
+                            $comments[$g['Comment']]['All'] += $g['count'];
 
-        } // End function
+                            if ($g['scan_type'] == 'adniT1') 
+                                $new_feedback['T1'][$g['Comment']] = $g['count'];
+                            elseif ($g['scan_type'] == 'DTI') 
+                                $new_feedback['64 DTI'][$g['Comment']] = $g['count'];
+                            elseif ($g['scan_type'] == 'Fieldmap') { 
+                                $new_feedback['DTI Fieldmap'][$g['Comment']] = $g['count'];
+                                $new_feedback['BOLD Fieldmap'][$g['Comment']] = $g['count'];
+                            }
+                            elseif ($g['scan_type'] == 'Resting')  
+                                $new_feedback['Resting BOLD'][$g['Comment']] = $g['count'];
+                            elseif ($g['scan_type'] == 'greT2star')  
+                                $new_feedback['GRE T2*'][$g['Comment']] = $g['count'];
+                            else
+                                $new_feedback[$g['scan_type']][$g['Comment']] = $g['count'];
+                            //foreach($g as $comment=>$count) {
+                            //$new_feedback[$g['Comment']] = $g['count'];
+                            //$this->tpl_data['mri_all_scans_done'][] = array(    
+                            //}
+                            foreach($mappings as $label=>$field) {
+                                if (!array_key_exists($new_feedback, $label))
+                                    $new_feedback[$label] = 0;
+                            }
+
+                        }
+                        //print_r($new_feedback);
+                        //print_r($comments);
+                        $this->tpl_data['feedback_mri_comments'] = $comments;
+
+    } // End function
 
 
-    } // End class
-    ?>
+} // End class
+?>
