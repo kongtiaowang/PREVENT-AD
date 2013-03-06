@@ -10,7 +10,6 @@ class NDB_Menu_statistics_site extends NDB_Menu
 {
 
 
-//    var $DB =& Database::singleton();
 //    var $instruments = $DB->selectRow("SELECT Test_name FROM test_names");
     //var $instruments = array();
     var $instruments = array(); 
@@ -23,7 +22,14 @@ class NDB_Menu_statistics_site extends NDB_Menu
 
 
     function _setInstrumentName() {
-        $this->instruments = Utility::getAllInstruments();
+                        $instr = Utility::getAllInstruments();
+                        $DB =& Database::singleton();
+                        $full_names = array();
+                        foreach ($instr as $i=>$j) {
+                            $full_name = $DB->pselectOne("SELECT Full_name from test_names where test_name = '$i'");
+                            $full_names[$i] = $full_name;
+                        }
+        $this->instruments = $full_names; //Utility::getAllInstruments();
     }
 
     // Helper function to get a friendlier version of the instrument name.
@@ -34,7 +40,8 @@ class NDB_Menu_statistics_site extends NDB_Menu
         return $issue;
     }
     function _getInstrumentName($instrument) {
-        return $instrument;
+        return $this->instruments[$instrument];
+        //return $instrument;
     }
     function _CompleteCount($id, $instrument) {
         $DB =& Database::singleton();
@@ -97,7 +104,7 @@ class NDB_Menu_statistics_site extends NDB_Menu
 
         $this->_setInstrumentName();
         $data = array();
-        foreach($this->instruments as $instrument){           
+        foreach($this->instruments as $instrument=>$label){           
             $complete_count = $this->_CompleteCount($id, $instrument); 
 
             $results = $this->_GetResults($id, $instrument);
