@@ -231,13 +231,13 @@ function CreateScatterplot() {
 <h2 class="statsH2">Data Entry Statistics:</h2>
 <table class="data">
 	<tr>
-	<th></th>
+	<th rowspan="2"></th>
     	{foreach from=$Centers item=center key=centername}
             <th colspan="3">{$center.LongName}</th>
 
 	</tr>
 	<tr>
-	<th></th>
+<!--	<th></th>-->
              <th>Forms Created</th>
             <th>Forms Completed</th>
              <th>% Completion</th>
@@ -303,13 +303,12 @@ function CreateScatterplot() {
 <h2 class="statsH2">Double Data Entry Statistics:</h2>
 <table class="data">
        <tr>
-        <th></th>
+        <th rowspan="2"></th>
         {foreach from=$Centers item=center key=centername}
             <th colspan="3">{$center.LongName}</th>
 
         </tr>
         <tr>
-        <th></th>
              <th>Forms Created</th>
             <th>Forms Completed</th>
              <th>% Completion</th>
