@@ -214,9 +214,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 $this->tpl_data['CurrentSite'] = array('ID' => $row['NumericID'], 'Name' => $row['LongName']);
                             }
                         }
-                        //print "CURRENT SITE=========:";
-                        //print_r($this->tpl_data['Sites']);
-                        //print "=========:";
+
                         $this->tpl_data['Subprojects'] = Utility::getSubprojectList(); 
                         $Visits = Utility::getVisitList();
                         $this->tpl_data['Visits'] = $Visits;
@@ -555,7 +553,8 @@ class NDB_Menu_statistics extends NDB_Menu
                         // Below this has not been optimized. It's kind of ugly.
                         foreach($centers as $center) {
                             $id = $center['NumericID'];
-                            $name = $center['LongName'];
+                            $name = $center['ShortName'];
+                            //$name = $center['LongName'];
                             // -------- MRI STATS---------------
 
                             $DB->select("SELECT COUNT(s.CandID) FROM session as s, psc as p, candidate as c WHERE c.CandID=s.CandID AND s.Active='Y' AND s.CenterID=p.CenterID  AND s.Scan_done='Y' AND s.CenterID={$id} ORDER BY s.CandID;", $result24);

@@ -392,7 +392,7 @@ function CreateScatterplot() {
 	<tbody>
       {foreach item=center from=$Centers}
       <tr>
-            <td>{$center.Name}</td>
+            <td>{$center.ShortName}</td>
             <td>{$mri_errors[$center.NumericID].no_parameter}</td>
             <td>{$mri_errors[$center.NumericID].no_browser}</td>
             <td>{$mri_errors[$center.NumericID].no_tarchive}</td>
