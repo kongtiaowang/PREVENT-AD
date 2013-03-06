@@ -23,28 +23,12 @@ function changeFieldOptions(axis) {
         jQuery('#field' + axis).change();
     });
 }
-/*
-function changeFieldOptions(axis) {
-    dropdown = document.getElementById("field" + axis);
-    instrument = document.getElementById("instrument2" + axis);
-    dropdown.options.length = 0;
-    $.get("GetScoreLabels.php?instrument=" + instrument2.value, function(data) {
-        options = data.split("\n");
-        dropdown.options.length = 0;
-        for(i = 0; i < options.length; i++) {
-            if(options[i] != '') {
-                dropdown.options[i] = new Option(options[i], options[i]);
-            }
-        }
-        jQuery('#field' + axis).change();
-    });
-}*/
 
-/*function updateGraph() {
+function updateGraph() {
     // Trigger the jQuery.change() closure created in CreateScatterplot by faking an administration change
     // (even if it's a different field that changed, it doesn't matter.
     jQuery("#Administration").change();
-}*/
+}
 function CreateScatterplot() {
     var GetCSVUrl = function() {
         return 'GetCSV.php?InstrumentY=' + jQuery("#instrumenty").val() +
