@@ -745,7 +745,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 foreach ($pass as $p) {
                                     $count_pass['Name'] = $site;
                                     if ($p['type'] == 'adniT1') { 
-                                        $count_pass['T1'] = $p['count_pass']
+                                        $count_pass['T1'] = $p['count_pass'];
                                         $total_pass['T1'] += $p['count_pass'];
                                         $sum_pass += $p['count_pass'];
                                     }

@@ -408,7 +408,7 @@ function CreateScatterplot() {
 	<tbody>
       {foreach item=center from=$Centers}
       <tr>
-            <td>{$center.LongName}</td>
+            <td>{$center.Name}</td>
             <td>{$mri_errors[$center.NumericID].no_parameter}</td>
             <td>{$mri_errors[$center.NumericID].no_browser}</td>
             <td>{$mri_errors[$center.NumericID].no_tarchive}</td>
@@ -442,9 +442,7 @@ function CreateScatterplot() {
     <tbody>
        <!--{section name=item loop=$mri_all_scans_done}-->
         <tr>
-            <td rowspan ="2">{$mri_all_scans_done[item].Name}</td>
-        </tr>
-        <tr>
+            <td rowspan ="3">{$mri_all_scans_done[item].Name}</td>
             <td>'Complete' in MRI parameter form</td>
             {foreach from=$mri_all_scans_done item=v key=k}
                 {foreach from=$v item=count key=scan}
@@ -463,7 +461,7 @@ function CreateScatterplot() {
             <td>{$mri_all_scans_done[item].ASL}</td>
             <td>{$mri_all_scans_done[item].All}</td>-->
          </tr>
-         <tr><td></td>
+         <tr>
             <td>Scans inserted</td>
             {foreach from=$mri_all_scans_inserted item=v key=k}
                 {foreach from=$v item=count key=scan}
@@ -482,7 +480,7 @@ function CreateScatterplot() {
             <td>{$mri_all_scans_inserted[item].ASL}</td>
             <td>{$mri_all_scans_inserted[item].All}</td>-->
          </tr>
-         <tr><td></td>
+         <tr>
             <td>Scans passed QC</td>
             {foreach from=$count_pass item=v key=k}
                 {foreach from=$v item=count key=scan}
