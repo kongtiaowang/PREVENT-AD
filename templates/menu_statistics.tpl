@@ -401,7 +401,7 @@ function CreateScatterplot() {
 	</tbody>
 </table>
 
-<h2 class="statsH2"><!--Candidates That Have Completed -->Scan Statistics at All Timepoints:</h2>
+<h2 class="statsH2"><!--Candidates That Have Completed -->General and QC Status Scan Statistics (All Visits):</h2>
 <table class="data generalStats">
 	<thead>
         <tr>
