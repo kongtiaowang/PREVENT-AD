@@ -425,7 +425,7 @@ function CreateScatterplot() {
     <tbody>
        <!--{section name=item loop=$mri_all_scans_done}-->
         <tr>
-            <td rowspan ="3">{$mri_all_scans_done[item].Name}</td>
+            <td rowspan ="8">{$mri_all_scans_done[item].Name}</td>
             <td>'Complete' in MRI parameter form</td>
             {foreach from=$mri_all_scans_done item=v key=k}
                 {foreach from=$v item=count key=scan}
@@ -517,11 +517,11 @@ function CreateScatterplot() {
                 {/foreach}
             {/foreach}
         </tr>-->
-        <!--{/section}-->
+        <!--{/section}
     </tbody>
-</table>
+</table>-->
 
-<h2 class="statsH2">Feedback MRI Comments</h2>
+<!--<h2 class="statsH2">Feedback MRI Comments</h2>
 <table class="data generalStats">
 	<thead>
             <th>Comment</th>
@@ -530,19 +530,19 @@ function CreateScatterplot() {
             <th>64 DTI</th>
             <th>DTI Fieldmap</th>
             <th>BOLD Fieldmap</th>
-    <!--        <th>BOLD Encoding (EN) Complete</th>-->
-<!--            <th>BOLD Retrieval (EN) Complete</th>-->
+            <th>BOLD Encoding (EN) Complete</th>
+            <th>BOLD Retrieval (EN) Complete</th>
             <th>Resting BOLD</th>
- <!--           <th>BOLD Encoding (Not EN) Complete</th>-->
-<!--            <th>BOLD Retrieval (Not EN) Complete</th>-->
+            <th>BOLD Encoding (Not EN) Complete</th>
+            <th>BOLD Retrieval (Not EN) Complete</th>
             <th>GRE T2*</th>
             <th>ASL</th>
             <th>Total</th>
-<!--            {foreach from=$feedback_mri_comments item=comments key=scan}
+            {foreach from=$feedback_mri_comments item=comments key=scan}
                 <th>{$scan}</th>
-            {/foreach}-->
+            {/foreach}
             </thead>
-    <tbody>
+    <tbody>-->
      {foreach from=$feedback_mri_comments item=count key=comment}
          <tr>
          	<td>{$comment}</td>
