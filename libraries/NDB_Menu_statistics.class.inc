@@ -743,8 +743,9 @@ class NDB_Menu_statistics extends NDB_Menu
 
                                 $sum_pass = 0;
                                 foreach ($pass as $p) {
+                                    $count_pass['Name'] = $site;
                                     if ($p['type'] == 'adniT1') { 
-                                        $count_pass['Name'] = $site;
+                                        $count_pass['T1'] = $p['count_pass']
                                         $total_pass['T1'] += $p['count_pass'];
                                         $sum_pass += $p['count_pass'];
                                     }
@@ -803,7 +804,7 @@ class NDB_Menu_statistics extends NDB_Menu
 
 
                         //MRI Feedback
-                        $feedback_comments = $DB->pselect("SELECT m.scan_type, fp.Comment, count(f.PredefinedCommentID) as count, 
+                        $feedback_comments = $DB->pselect("SELECT m.scan_type, fp.Comment, count(f.PredefinedCommentID) as count 
                                                         from mri_scan_type m join files fi on m.ID = fi.AcquisitionProtocolID 
                                                         join feedback_mri_comments f on fi.FileID=f.FileID join feedback_mri_predefined_comments fp on f.PredefinedCommentID = fp.PredefinedCommentID 
                                                         WHERE f.SessionID IS NULL 
