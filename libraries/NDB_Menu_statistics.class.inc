@@ -659,7 +659,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 $files = $DB->pselect("select m.Scan_type as type, count(*) as c, 
                                                                 CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
                                                                 WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel
-                                                                from files f join mri_scan_type m on m.ID = f.AcquisitionProtocolID join session s on f.sessionID = s.ID join psc on s.CenterID = psc.CenterID where s.Active = 'Y' and psc.Name = '$site' group by m.Scan_type");
+                                                                from files f join mri_scan_type m on m.ID = f.AcquisitionProtocolID join session s on f.sessionID = s.ID join psc on s.CenterID = psc.CenterID where s.Active = 'Y' and psc.Name = '$site' group by m.Scan_type, VLabel");
                                 $pass = $DB->pselect("select count(mriQCStatus) as count_pass, scan_type as type, 
                                                                 CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
                                                                 WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel
@@ -815,7 +815,6 @@ class NDB_Menu_statistics extends NDB_Menu
                         //print_r($feedback_comments);
                         foreach ($feedback_comments as $f=>$g)
                         {
-                            		print_r($g);
                             //print "</br>";
                             if (!array_key_exists($g['Comment'], $comments)) {
                                 $comments[$g['Comment']] = array('T1'=>0, 'FLAIR'=>0, '64 DTI'=>0, 'DTI Fieldmap'=>0, 'BOLD Fieldmap'=>0, 'Resting BOLD'=>0, 'GRE T2*'=>0, 'ASL'=>0, 'All'=>0);
