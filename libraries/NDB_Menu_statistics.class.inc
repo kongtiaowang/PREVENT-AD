@@ -659,11 +659,15 @@ class NDB_Menu_statistics extends NDB_Menu
                                 $files = $DB->pselect("select m.Scan_type as type, count(*) as c, 
                                                                 CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
                                                                 WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel
-                                                                from files f join mri_scan_type m on m.ID = f.AcquisitionProtocolID join session s on f.sessionID = s.ID join psc on s.CenterID = psc.CenterID where s.Active = 'Y' and psc.Name = '$site' group by m.Scan_type, VLabel");
+                                                                from files f join mri_scan_type m on m.ID = f.AcquisitionProtocolID 
+                                                                join session s on f.sessionID = s.ID join psc on s.CenterID = psc.CenterID 
+                                                                where s.Active = 'Y' and psc.Name = '$site' group by m.Scan_type");
                                 $pass = $DB->pselect("select count(mriQCStatus) as count_pass, scan_type as type, 
                                                                 CASE WHEN length(s.Visit_label) > 2 THEN SUBSTR(s.Visit_label, 4, 2) 
                                                                 WHEN length(s.Visit_label) = 2 THEN s.Visit_label END as VLabel
-                                                                from psc p join session s using(CenterID) join files f on s.ID = f.SessionID join mri_scan_type m on f.AcquisitionProtocolID=m.ID where mriQCStatus = 'Pass' and p.Name = '$site' group by scan_type");
+                                                                from psc p join session s using(CenterID) join files f on s.ID = f.SessionID 
+                                                                join mri_scan_type m on f.AcquisitionProtocolID=m.ID 
+                                                                where mriQCStatus = 'Pass' and p.Name = '$site' group by scan_type");
                                 /*$this->tpl_data['mri_all_scans_inserted'][] = array( 
                                         'Name'  =>$site,
                                         'T1'    =>100, 
