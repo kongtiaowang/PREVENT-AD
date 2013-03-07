@@ -11,10 +11,6 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
 //    var	$scoreLabels = array("9_drug_reaction", "9_sinusitis", "9_loss_smell", "9_pruritis", "9_urticaria", "9_pigmentation_changes", "9_erythema_rash", "9_bruising", "9_petechiae_purpura", "9_epistaxis", "9_hemoptysis", "9_hematemesis", "9_melena", "9_rectal_bleeding", "9_hematochezia", "9_vaginal_bleeding", "9_hematuria", "9_anemia", "9_hemorrhage", "9_urinary_output_reduction", "9_incontinence", "9_shortness_breath", "9_peripheral_oedema", "9_weight_gain", "9_weight_loss", "9_dysphagia", "9_dyspepsia", "9_nausea", "9_acid_reflux", "9_abdominal_pain", "9_stomatitis_pharyngitis", "9_vomiting", "9_diarrhea", "9_costovertebral_tenderness", "9_lower_back_pain", "9_tinnitus", "9_dizziness_vertigo", "9_insomnia", "9_headache", "9_numbness", "9_tremor", "9_falls", "9_fainting", "9_other_1");
 
-
-/*
-	var $education_choices = array(null => "", "not_answered" => "Not Answered", "j_high" => "Junior High", "some_hs" => "Some Highschool", "some_college_12yr_degree" => "Some College 12yr Degree", "college_degree" => "College Degree", "some_grad_level" => "Some Graduate Level", "grad_degree" => "Graduate Degree");
-*/	
 	/*
 	INSERT INTO test_names VALUES ('', 'general_physical', 'Demographics', '0', '1');
 
