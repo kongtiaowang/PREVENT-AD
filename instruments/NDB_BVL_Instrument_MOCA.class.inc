@@ -15,8 +15,10 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
     "attention_numbers_score",
     "attention_letters_score",
     "attention_subtractions_score",
+    "attention_total_score", 
     "language_repeat_score", 
     "language_fluency_score",
+    "language_total_score", 
     "abstraction_score",
     "delayed_recall_score",
     "orientation_score",
@@ -68,7 +70,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'education');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', "7_memory", "15_recall_comments", 'visuospatial_score', 'naming_score', 'attention_numbers_score', 'attention_letters_score', 'attention_subtractions_score', 'language_repeat_score', 'language_fluency_score', 'abstraction_score', 'delayed_recall_score', 'orientation_score', 'total_score');
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', "7_memory", "15_recall_comments", 'visuospatial_score', 'naming_score', 'attention_numbers_score', 'attention_letters_score', 'attention_subtractions_score', 'attention_total_score', 'language_repeat_score', 'language_fluency_score', 'language_total_score', 'abstraction_score', 'delayed_recall_score', 'orientation_score', 'total_score');
 		
 		// setup the form
 		$this->_setupForm();
@@ -150,6 +152,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 		$this->form->addElement("select", "11_subtraction_72", $this->indent . "72", $this->scoreOptions);
 		$this->form->addElement("select", "11_subtraction_65", $this->indent . "65", $this->scoreOptions);
 		$this->form->addElement("static", "attention_subtractions_score", $this->indent . "<b>Total x/3</b>");
+		$this->form->addElement("static", "attention_total_score", $this->indent . "<b>Total x/6</b>");
 
 		$this->form->addElement('header', null, "Language");
 		$this->form->addElement("static", null, "12. Repeat:");
@@ -159,6 +162,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 		$this->form->addElement("select", "13_fluency", "13. Maximum number of words in 1 min that begin with the letter F:", $this->scoreOptions);
 		$this->form->addElement("static", null, $this->indent . "<i>N >= 11</i>");
 		$this->form->addElement("static", "language_fluency_score", $this->indent . "<b>Total x/1</b>");
+		$this->form->addElement("static", "language_total_score", $this->indent . "<b>Total x/3</b>");
 
 		$this->form->addElement('header', null, "Abstraction");
 		$this->form->addElement("static", null, "14. Similarity");
@@ -325,8 +329,10 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
         $scores["attention_numbers_score"] = $this->countScores($record_attention_numbers);
         $scores["attention_letters_score"] = $this->countScores($record_attention_letters);
         $scores["attention_subtractions_score"] = $this->countSubtractions($record_subtractions);
+        $scores["attention_total_score"] = $scores["attention_numbers_score"] + $scores["attention_letters_score"] + $scores["attention_subtractions_score"];
         $scores["language_repeat_score"] = $this->countScores($record_language_repeat);
         $scores["language_fluency_score"] = $this->countScores($record_language_fluency);
+        $scores["language_total_score"] = $scores["language_repeat_score"] + $scores["language_fluency_score"]; 
         $scores["abstraction_score"] = $this->countScores($record_abstraction);
         $scores["delayed_recall_score"] = $this->countScores($record_delayed_recall);
         $scores["orientation_score"] = $this->countScores($record_orientation);
