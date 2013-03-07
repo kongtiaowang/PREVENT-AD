@@ -14,9 +14,6 @@ class NDB_BVL_Instrument_cdr extends NDB_BVL_Instrument
 	var $usSoRa = array(null=>"", "usually"=>"Usually", "sometimes"=>"Sometimes", "rarely"=>"Rarely", "dont_know"=>"Don't know", "not_answered"=>"Not Answered");
 	var $loss = array(null=>"", "no_loss"=>"No loss", "some_loss"=>"Some loss", "severe_loss"=>"Severe loss", "not_answered"=>"Not Answered");
 
-/*
-	var $education_choices = array(null => "", "not_answered" => "Not Answered", "j_high" => "Junior High", "some_hs" => "Some Highschool", "some_college_12yr_degree" => "Some College 12yr Degree", "college_degree" => "College Degree", "some_grad_level" => "Some Graduate Level", "grad_degree" => "Graduate Degree");
-*/	
 	/*
 	INSERT INTO test_names VALUES ('', 'cdr', 'Demographics', '0', '1');
 

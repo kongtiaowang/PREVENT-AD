@@ -7,11 +7,8 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
 
-
 	var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
-/*
-	var $education_choices = array(null => "", "not_answered" => "Not Answered", "j_high" => "Junior High", "some_hs" => "Some Highschool", "some_college_12yr_degree" => "Some College 12yr Degree", "college_degree" => "College Degree", "some_grad_level" => "Some Graduate Level", "grad_degree" => "Graduate Degree");
-*/	
+
 	/*
 	INSERT INTO test_names VALUES ('', 'adverse_events', 'Adverse Events Form', '0', '1', NULL);
 

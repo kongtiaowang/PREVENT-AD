@@ -8,11 +8,8 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
 
-
     var $yesNo = array(null=>"", "yes"=>"Yes, a change", "no"=>"No, no change", "dont_know"=>"Don't know", "not_answered"=>"Not Answered");
-    /*
-       var $education_choices = array(null => "", "not_answered" => "Not Answered", "j_high" => "Junior High", "some_hs" => "Some Highschool", "some_college_12yr_degree" => "Some College 12yr Degree", "college_degree" => "College Degree", "some_grad_level" => "Some Graduate Level", "grad_degree" => "Graduate Degree");
-     */	
+    
     /*
        INSERT INTO test_names VALUES ('', 'inclusion_exclusion', 'Demographics', '0', '1');
 
@@ -115,11 +112,6 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
     }
 
     function _page1(){
-
-        $ages = array_combine(range(30, 110), range(30, 110));
-        $ages = array(null=>'') + $ages + array("not_answered"=>"Not Answered");
-        $education = array_combine(range(0, 30), range(0, 30));
-        $education = array(null=>'') + $education + array("not_answered"=>"Not Answered");
 
         $this->form->addElement("header", null, "AD8 Dementia Screening Interview");
         $this->form->addElement("static", null, "</br>");

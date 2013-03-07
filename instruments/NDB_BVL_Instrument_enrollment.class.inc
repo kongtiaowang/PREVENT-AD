@@ -112,11 +112,6 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
 
 	function _page1(){
 
-    	$ages = array_combine(range(30, 110), range(30, 110));
-    	$ages = array(null=>'') + $ages + array("not_answered"=>"Not Answered");
-    	$education = array_combine(range(0, 30), range(0, 30));
-    	$education = array(null=>'') + $education + array("not_answered"=>"Not Answered");
-
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("header", null, "Enrollment Visit");
         $this->form->addElement("static", null, "</br>");
