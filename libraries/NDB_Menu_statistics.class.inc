@@ -504,7 +504,8 @@ class NDB_Menu_statistics extends NDB_Menu
                                 AND s.Active='Y' 
                                 AND t.TarchiveID IS NULL 
                                 AND (m.T1_Scan_done IS NULL OR m.T1_Scan_done <> 'No')
-                                GROUP BY s.CenterID;", $result);
+                                AND s.CenterID <> 1
+                                GROUP BY s.CenterID", $result);
                         //LEFT JOIN tarchive t ON (s.CandID=MID(t.PatientName, 9, 6) AND MID(t.PatientName, 16, 7)=s.Visit_label)
                         //LEFT JOIN tarchive t ON (s.CandID=MID(t.PatientName, 9, 6))
                         //  and f.Administration <> 'None'
@@ -523,6 +524,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                     OR m.T1_Scan_done <> 'No') 
                                 AND fi.FileID IS NULL 
                                 AND s.Active='Y' 
+                                AND s.CenterID <> 1
                                 GROUP by s.CenterID;", $result);
                         //OR m.T2_Scan_done <> 'No' 
                         // AND f.Data_entry = 'Complete'
@@ -542,6 +544,7 @@ class NDB_Menu_statistics extends NDB_Menu
                                 AND (f.ID IS NULL OR f.Data_entry <> 'Complete' OR f.Data_entry IS NULL) 
                                 AND c.Active = 'Y'
                                 AND c.PSCID <> 'scanner'
+                                AND s.CenterID <> 1
                                 GROUP BY s.CenterID", $result);
                         foreach($result as $row) {
                             $this->tpl_data['mri_errors'][$row['CenterID']]['no_parameter'] = $row['val'];
