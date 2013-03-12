@@ -123,6 +123,9 @@ class MRIMenuPage {
         $this->visit_tpl_data['visit_options'] = array_merge(array(null=>"") + Utility::getVisitList()); 
         $this->visit_tpl_data['qcStatus_options'] = array (''=>'&nbsp;', 'Pass'=>'Pass', 'Fail'=>'Fail');
         $this->visit_tpl_data['SubprojectID_options'] = array (''=>'&nbsp;', '1'=>'1', '2'=>'2');
+
+        //count native scans inserted
+        $this->visit_tpl_data['native_count'] = $DB->pselectOne("SELECT count(*) FROM files WHERE CoordinateSpace = 'native'");
     }
 
 
@@ -189,8 +192,8 @@ class MRIMenuPage {
         if(!empty($this->filter[$fname])) {
             // override to allow for comma separated list 
             // if input contains a comma.
-            if(!ereg(",", $this->filter[$fname])) {
-                  return ' AND ' . $this->formToFilter[$fname] . " LIKE '%" . $this->filter[$fname] . '%\'';
+            if(!preg_match("/,/", $this->filter[$fname])) {
+                return ' AND ' . $this->formToFilter[$fname] . ' LIKE ' . $this->DB->quote($this->filter[$fname] . '%');
             }
             return ' AND '.  $this->formToFilter[$fname] . ' IN (' . $this->filter[$fname] .')';
         }
