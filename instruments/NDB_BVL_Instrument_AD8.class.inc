@@ -55,7 +55,7 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
         $this->_selectMultipleElements = array();
 
         // required fields for data entry completion status
-        $this->_requiredElements = array('Examiner', '1_judgment_problems');
+        $this->_requiredElements = array('Examiner', 'test_done');
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 
         $this->localDefaults = array_merge($this->localDefaults, array());
