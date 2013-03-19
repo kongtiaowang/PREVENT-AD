@@ -193,7 +193,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 
         foreach ($questions_biochemistry as $field=>$value)
         {
-            if ($field != "23_other") {
+            if (!preg_match('/\_other$/', $field)) {
                 $group[] =&$this->form->createElement("static", "", "", $value);
                 $group[] =&$this->form->createElement("select", $field, "", $this->yesNo);
                 $group[] =&$this->form->createElement("text", "{$field}_result");
