@@ -252,8 +252,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
        function score()
         {
 
-        //null scores
-        $this->_nullScores($this->scoreLabels);
 
         //get the saved scores
         $db =& Database::singleton();
@@ -268,6 +266,8 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 
 
         if ($source == 'stopad') {
+        //null scores
+        $this->_nullScores($this->scoreLabels);
             $scores["1_hb_result_units"] = 'g/L';
             $scores["1_hb_normal_range"] = '120-160';
             $scores["2_ht_result_units"] = '';
@@ -312,7 +312,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             $scores["21_inr_normal_range"] = '0.9-1.1';
             $scores["22_ptt_result_units"] = 'sec';
             $scores["22_ptt_normal_range"] = '25-41';
-            }
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
@@ -320,6 +319,8 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                 return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
                 }
         }
+            }
+
 
 }
 ?>
