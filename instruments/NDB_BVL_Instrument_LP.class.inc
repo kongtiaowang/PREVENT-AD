@@ -1,0 +1,222 @@
+<?php
+require_once('RequiredIf.inc');
+
+
+class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
+{
+    var $ValidityEnabled = false;
+    var $ValidityRequired = false;
+
+    var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+
+    /*
+       INSERT INTO test_names VALUES ('', 'LP', 'LP Data Form', '0', '1', NULL);
+
+       INSERT INTO instrument_subtests VALUES('', 'LP', 'LP_page1', 'LP Data Form', 1);
+
+       INSERT INTO test_battery VALUES ('', 'LP', '15000', '33000', 'Y', 'Visit', '1');
+
+     */
+
+    /**
+     * Array of column names to be ignored by the double data entry conflict detector.
+     */
+    /**
+     * sets up basic data, such as the HTML_Quickform object, and so on.
+     *
+     * @param string $commentID  the CommentID identifying the data to load
+     * @param string $page       if a multipage form, the page to show
+     * @return void
+     * @access public
+     */
+
+    function setup($commentID, $page){
+        $this->formType="XIN";
+        $this->form = new HTML_Quickform('test_form');
+        $this->page = $page;            // page LPel (number or
+        // string - used by
+        // user-defined child classes)
+
+        // set the object properties
+        $this->testName = "LP";           // test_names.Test_name
+        $this->table = 'LP';              // name of database table corresponding to instrument
+        // data keyed by commentID
+        $this->commentID = $commentID;
+
+        //The array of dates/timestamps to convert to database dates/timestamps
+        //Any HTML_Quickform date elements must be listed here
+        $this->dateTimeFields=array("Date_taken", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j");
+
+        //The array of selects with multiple answers allowed
+        //Any HTML_Quickform multiple selects must be listed here
+        $this->_selectMultipleElements = array();
+
+        // required fields for data entry completion status
+        $this->_requiredElements = array('Examiner');
+        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
+
+        $this->localDefaults = array_merge($this->localDefaults, array("diagnosis_header"=>"Diagnosis", "current_past_header"=>"Current/Past", "date_header"=>"Date", "procedure_header"=>"Type of surgical procedure", "new_change_header"=>"New or change of medication"));
+
+
+        $config =& NDB_Config::singleton();
+        $this->dateOptions = array(
+                'language' => 'en',
+                'format'   => 'YMd',
+                'minYear'  => $config->getSetting('startYear'),
+                'maxYear'  => $config->getSetting('endYear'),
+                'addEmptyOption' => true,
+                'emptyOptionValue' => null
+                );
+
+        // setup the form
+        $this->_setupForm();
+
+    }
+
+    /**
+     * method to build the HTML_Quickform object into a paged form
+     *
+     * @return void
+     * @access private
+     */
+    function _setupForm(){
+        if(ereg("LP(_page[0-9]+)",$this->page,$matches)){
+            call_user_method($matches[1], &$this);
+        } else {
+            $this->_main();
+        }
+
+        //Defines the call back function for HTML Quickform to use when validating the form.
+        $this->form->addFormRule(array(&$this,'XINValidate'));
+    }
+
+    /**
+     * generates the main page of the form.
+     *
+     * @return void
+     * @access private
+     *
+     */
+    function _main(){
+        // display test name
+        $this->form->addElement('header', 'instrument_title', "LP Data Form");
+        $this->form->addElement("static", null, "</br>");
+
+
+        // automatically adds examiner & date of administration
+        $this->_addMetadataFields();
+        $this->form->addElement("static", null, "</br>");
+    }
+
+    function _page1(){
+
+        $this->form->addElement("header", null, "LP Data Form");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("header", null, "Medical Update");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "<b>Inclusion/Exclusion Criteria for LP</b>");
+
+        $incl_excl = array("platelets"=>"Are the subject's platelets at least 100,000?", "nicotine_drugs"=>"Has the subject used nicotine-containing products in the past 48 hours or recreational drugs within the past 2 weeks?", "new_medications_dosages"=>"Has the subject taken any new medications or changed the dosages of allowed medications since the screening visit? If so, are these medications exclusionary for LP?", "illnesses_surgeries_accidents"=>"Has the subject had any illnesses, surgeries, accidents, or change or medication since he/she was last seen? If so, is this exclusionary for the LP? Describe on next page.", "proceed"=>"Is it OK to proceed with the study?");
+
+        foreach ($incl_excl as $field=>$value)
+        {
+            $this->form->addElement('select', $field, $value, $this->yesNo);
+        }
+
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "<b>Vital Signs</b>");
+        $this->addTextAreaElement("bp_sitting", "BP Sitting:");
+        $this->addTextAreaElement("pulse_sitting", "Pulse Sitting:");
+        $this->form->addElement("static", null, "</br>");
+
+        $this->form->addElement("static", null, "<b>LP CSF Collection</b>");
+        $this->addTextAreaElement('position_sitting', 'Patient position - Sitting:');
+        $this->addTextAreaElement('position_lateral_decubitus', 'Patient position - Lateral decubitus:');
+        $this->addHourMinElement('LP_start_time', 'LP Start Time (24hr):');
+        $this->addTextElement('CSF_obtained', 'Total CSF obtained (mLs):');
+        $this->addHourMinElement('CSF_time_frozen', 'Time CSF frozen (24hr):');
+        $this->addTextElement('minutes_lying_post_LP', 'Minutes lying down post-LP:');
+        $this->form->addElement("static", null, "</br>");
+
+    }
+
+    function _page2(){
+
+        $this->form->addElement('header', null, 'Illness, accident, surgical procedures or medication changes:');
+        $this->form->addElement("static", null, "</br>");
+
+        // setup the form
+        $procedures = array('a'=>'a.', 'b'=>'b.', 'c'=>'c.', 'd'=>'d.', 'e'=>'e.', 'f'=>'f.', 'g'=>'g.', 'h'=>'h.', 'i'=>'i.', 'j'=>'j.');
+
+        foreach ($procedures as $p=>$q)
+        {
+            if ($p < 'e'){
+
+                $this->addTextAreaElement("{$p}_diagnosis", "$q Diagnosis") ;
+                $this->form->addElement("select", "{$p}_current_past", $this->indent . "Current/Past", array(null=>"", "current"=>"Current", "past"=>"Past", "not_answered"=>"Not Answered"));
+                $this->addDateElement("{$p}", $this->indent . "Date", $this->dateOptions);
+                $this->XINRegisterRule("{$p}_diagnosis", array("{$p}_diagnosis{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("{$p}_current_past", array("{$p}_diagnosis{@}!={@}"), "All fields are required if diagnosis was specified");
+                $this->XINRegisterRule("{$p}_date", array("{$p}_diagnosis{@}!={@}", "{$p}_date_status{@}=={@}"), "Date required if diagnosis was specified", "{$p}_date_group");
+                $this->XINRegisterRule("{$p}_date_status", array("{$p}_diagnosis{@}!={@}", "{$p}_date{@}=={@}"), "Date required if diagnosis was specified", "{$p}_date_group");
+            }
+        }
+
+        foreach ($procedures as $p=>$q)
+        {
+            if ($p < 'g' && $p > 'd'){
+                $this->addTextAreaElement("{$p}_procedure", "$q  Type of surgical procedure");
+                $this->addDateElement("{$p}", $this->indent . "Date", $this->dateOptions);
+                $this->XINRegisterRule("{$p}_procedure", array("{$p}_procedure{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("{$p}_date", array("{$p}_procedure{@}!={@}", "{$p}_date_status{@}=={@}"), "Date required if procedure specified", "{$p}_date_group");
+                $this->XINRegisterRule("{$p}_date_status", array("{$p}_procedure{@}!={@}", "{$p}_date{@}=={@}"), "Date required if procedure specified", "{$p}_date_group");
+            }         
+        }
+
+        foreach ($procedures as $p=>$q)
+        {
+            if ($p > 'f') {
+                $this->addTextAreaElement("{$p}_new_change_med", "$q New or change in medication");
+                $this->addDateElement("{$p}", $this->indent . "Date", $this->dateOptions);
+                $this->XINRegisterRule("{$p}_new_change_med", array("{$p}_new_change_med{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("{$p}_date", array("{$p}_new_change_med{@}!={@}", "{$p}_date_status{@}=={@}"), "Date required if medication specified", "{$p}_date_group");
+                $this->XINRegisterRule("{$p}_date_status", array("{$p}_new_change_med{@}!={@}", "{$p}_date{@}=={@}"), "Date required if medication specified", "{$p}_date_group");
+            }
+
+        }
+
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+
+        $this->form->addElement('header', null, 'Follow-up to LP:');
+        $this->form->addElement("static", null, "</br>");
+        $follow_up = array("post_LP_headache"=>"Did the subject have a post-LP headache?", "headache_relief"=>"If participant experienced a headache, was it relieved by lying down?", "nausea_vomiting"=>"Did the subject have nausea or vomiting?", "redness_LP_site"=>"Was there any redness at the LP site?", "pain_LP_site"=>"Was there any pain at the LP site?", "swelling_LP_site"=>"Was there any swelling at the LP site?", "drainage_LP_site"=>"Was there any drainage at the LP site?", "unusual_symptoms_LP"=>"Are there any new or unusual symptoms since the LP was performed? If yes, please list these as adverse events.");
+
+        foreach ($follow_up as $field=>$value) {
+            $this->form->addElement('select', $field, $value, $this->yesNo);
+        }
+
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+
+        $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
+
+    }
+
+    function nextPage()
+    {
+        $db =& Database::singleton();
+        $record = $db->select("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'");
+        $thisPage = substr($_REQUEST['subtest'], -1);
+        $nextPage = $thisPage + 1;
+        $size = sizeof($record);
+
+        if ($thisPage < $size)
+        {
+            $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$this->commentID."&subtest=".$this->testName."_page".$nextPage;
+            $this->form->addElement("link", null, "", $url, $this->indent . $this->indent . $this->indent . $this->indent .$this->indent .$this->indent .$this->indent . "Next Page (is this page saved?)");
+        }
+    }
+
+}
+?>
