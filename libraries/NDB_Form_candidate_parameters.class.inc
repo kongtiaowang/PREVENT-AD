@@ -26,7 +26,7 @@ class NDB_Form_candidate_parameters extends NDB_Form
         }
 
         // check user permissions
-        return ($user->hasPermission('candidate_info') && $user->getData('CenterID') == $candidate->getData('CenterID'));
+        return ($user->hasPermission('candidate_edit') && $user->getData('CenterID') == $candidate->getData('CenterID'));
     }
 
     function _getDefaults()
