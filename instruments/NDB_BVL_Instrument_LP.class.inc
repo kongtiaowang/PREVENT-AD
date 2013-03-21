@@ -57,7 +57,6 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
 
         $this->localDefaults = array_merge($this->localDefaults, array("diagnosis_header"=>"Diagnosis", "current_past_header"=>"Current/Past", "date_header"=>"Date", "procedure_header"=>"Type of surgical procedure", "new_change_header"=>"New or change of medication"));
 
-
         $config =& NDB_Config::singleton();
         $this->dateOptions = array(
                 'language' => 'en',

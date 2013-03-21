@@ -12,10 +12,10 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 	var $lowHigh = array(null=>"", "low"=>"Low", "high"=>"High", "panic"=>"Panic", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
 
     var $scoreLabels = array(//"lab_source", 
-                            "1_hb_result_units", "1_hb_normal_range", 
-                            "2_ht_result_units", "2_ht_normal_range", 
+                            "1_hb_result_units", /*"1_hb_normal_range", */
+                            "2_ht_result_units", /*"2_ht_normal_range",*/ 
                             "3_wbc_result_units", "3_wbc_normal_range", 
-                            "4_rbc_result_units", "4_rbc_normal_range", 
+                            "4_rbc_result_units", /*"4_rbc_normal_range", */
                             "5_platelet_result_units", "5_platelet_normal_range", 
                             "6_sodium_result_units", "6_sodium_normal_range", 
                             "7_potassium_result_units", "7_potassium_normal_range", 
@@ -269,13 +269,13 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
         //null scores
         $this->_nullScores($this->scoreLabels);
             $scores["1_hb_result_units"] = 'g/L';
-            $scores["1_hb_normal_range"] = '120-160';
+            //$scores["1_hb_normal_range"] = '120-160';
             $scores["2_ht_result_units"] = '';
-            $scores["2_ht_normal_range"] = '0.37-0.47';
+            //$scores["2_ht_normal_range"] = '0.37-0.47';
             $scores["3_wbc_result_units"] = 'x10_9';
             $scores["3_wbc_normal_range"] = '4.8-10.8';
             $scores["4_rbc_result_units"] = 'x10_12';
-            $scores["4_rbc_normal_range"] = '4.1-5.4';
+            //$scores["4_rbc_normal_range"] = '4.1-5.4';
             $scores["5_platelet_result_units"] = 'x10_9';
             $scores["5_platelet_normal_range"] = '130-400';
             $scores["6_sodium_result_units"] = 'millimole';
