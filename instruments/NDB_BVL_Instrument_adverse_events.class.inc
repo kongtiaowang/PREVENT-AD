@@ -132,6 +132,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
 			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable");
         		$this->form->addElement("static", null, "</br>");
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
 		
 			if ($i > 1)
 			{
@@ -143,7 +144,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
 				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
 				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
-				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+//				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
 			}
 		}
 
