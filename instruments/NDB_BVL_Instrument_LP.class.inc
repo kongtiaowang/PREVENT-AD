@@ -129,8 +129,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement("static", null, "<b>LP CSF Collection</b>");
-        $this->addTextAreaElement('position_sitting', 'Patient position - Sitting:');
-        $this->addTextAreaElement('position_lateral_decubitus', 'Patient position - Lateral decubitus:');
+        $this->form->addElement("select", "position", "Patient position:", array(null=>'', 'sitting'=>'Sitting', 'lateral_decubitus'=>'Lateral decubitus', 'not_answered'=>'Not Answered')); 
         $this->addHourMinElement('LP_start_time', 'LP Start Time (24hr):');
         $this->addTextElement('CSF_obtained', 'Total CSF obtained (mLs):');
         $this->addHourMinElement('CSF_time_frozen', 'Time CSF frozen (24hr):');
