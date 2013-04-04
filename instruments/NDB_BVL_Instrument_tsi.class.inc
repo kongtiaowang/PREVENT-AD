@@ -172,7 +172,7 @@ class NDB_BVL_Instrument_tsi extends NDB_BVL_Instrument
                 $education = array_combine(range(0, 30), range(0, 30));
                 $education = array(null=>'') + $education + array("not_answered"=>"Not Answered");
 
-		$this->form->addElement("select", "age", "Age: 60 or over?", $this->yesNo);
+		$this->form->addElement("select", "age", "Age: 55 or over?", $this->yesNo);
         	$this->form->addElement("static", null, "</br>");
         	$this->form->addElement("static", null, $this->indent . "<b>If no, stop.</b>");
         	$this->form->addElement("static", null, "</br>");

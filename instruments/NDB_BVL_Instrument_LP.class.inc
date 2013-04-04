@@ -45,7 +45,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
 
         //The array of dates/timestamps to convert to database dates/timestamps
         //Any HTML_Quickform date elements must be listed here
-        $this->dateTimeFields=array("Date_taken", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j");
+        $this->dateTimeFields=array("Date_taken", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "LP_start_time", "CSF_time_frozen");
 
         //The array of selects with multiple answers allowed
         //Any HTML_Quickform multiple selects must be listed here
@@ -193,6 +193,8 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         foreach ($follow_up as $field=>$value) {
             $this->form->addElement('select', $field, $value, $this->yesNo);
         }
+
+        $this->XINRegisterRule("headache_relief", array("post_LP_headache{@}=={@}yes"), 'Required if experienced a headache'); 
 
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
