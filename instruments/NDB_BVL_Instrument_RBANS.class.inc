@@ -115,6 +115,23 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $perc = array_combine(range(0, 100), range(0, 100));
         $percentages = array(null=>"") + $perc + array("not_answered"=>"Not Answered");
+        $oneSixty = array_combine(range(0, 160), range(0, 160));
+        $toOneSixty = array(null=>"") + $oneSixty + array("not_answered"=>"Not Answered");
+
+		$this->form->addElement('static', null, "<b>Index Scores</b>");
+		$this->form->addElement("select", "immediate_memory_score", $this->indent . "Immediate memory:", $toOneSixty);
+		$this->form->addElement("select", "visuospatial_constructional_score", $this->indent . "Visuospatial/constructional:", $toOneSixty);
+		$this->form->addElement("select", "language_score", $this->indent . "Language:", $toOneSixty);
+		$this->form->addElement("select", "attention_score", $this->indent . "Attention:", $toOneSixty);
+		$this->form->addElement("select", "delayed_memory_score", $this->indent . "Delayed memory:", $toOneSixty);
+		$this->form->addElement("select", "total_scale_score", $this->indent . "Total scale:", $toOneSixty);
+        $this->XINRegisterRule('immediate_memory_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('visuospatial_constructional_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('language_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('attention_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('delayed_memory_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('total_scale_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>1. List Learning, 1st trial</b>");
 		$this->form->addElement("select", "1_list_learning_prim_effect", $this->indent . "List learning primacy effect:", $percentages);
