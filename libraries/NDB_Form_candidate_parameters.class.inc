@@ -58,7 +58,7 @@ class NDB_Form_candidate_parameters extends NDB_Form
 
         //insert new values
         while(list($key, $value)=each($values)){
-            $parts = explode('_', $key);
+            $parts = explode('_CandID', $key);
             $field = $parts[0];
             if ($field == 'DoB') {
                 if ($value['M'] < 10)
