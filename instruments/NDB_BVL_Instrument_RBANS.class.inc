@@ -217,6 +217,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->XINRegisterRule('total_verbal_num_intrusions', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('total_verbal_num_repetitions', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
+		$this->addTextAreaElement("observations", "<b>Observations:</b>");
 
         $this->form->addElement("static", null, "</br>");
 	}
