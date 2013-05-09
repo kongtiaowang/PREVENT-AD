@@ -7,7 +7,7 @@
 <script type="text/javascript" src="js/jquery/LorisGraph.js"></script>
 
 <script language="javascript" type="text/javascript">
-var graph;
+/*var graph;
 function changeFieldOptions(axis) {
     dropdown = document.getElementById("field" + axis);
     instrument = document.getElementById("instrument" + axis);
@@ -80,13 +80,13 @@ function CreateScatterplot() {
         graph.RenderChart();
     });
 }
-
+*/
   $(document).ready(function() {
     $(".tabs").tabs();
-    changeFieldOptions('y');
-    changeFieldOptions('x');
+  //  changeFieldOptions('y');
+  //  changeFieldOptions('x');
 
-    CreateScatterplot();
+  //  CreateScatterplot();
   });
 
 </script>
@@ -99,7 +99,7 @@ function CreateScatterplot() {
         <li><a href="#demographics">Demographic Statistics</a></li>
         <li><a href="#data_entry">Behavioural Statistics</a></li>
         <li><a href="#mri">MRI Statistics</a></li>
-        <li><a href="#scatter">Scatterplots</a></li>
+<!--        <li><a href="#scatter">Scatterplots</a></li>-->
     </ul>
 
     <div id="general">
@@ -227,9 +227,15 @@ function CreateScatterplot() {
 
         {$RecruitsTable}
 </div>
+
 <div id="data_entry">
 <h2 class="statsH2">Data Entry Statistics:</h2>
-<table class="data">
+    <form action="#data_entry">
+        {html_options options=$Sites name="site2" selected=$behavioural_center}
+        <input type="hidden" name="test_name" value="statistics" />
+        <input type="submit" />
+    </form>
+<!--<table class="data">
 	<tr>
 	<th rowspan="2"></th>
     	{foreach from=$Centers item=center key=centername}
@@ -237,20 +243,19 @@ function CreateScatterplot() {
 
 	</tr>
 	<tr>
-<!--	<th></th>-->
              <th>Forms Created</th>
             <th>Forms Completed</th>
              <th>% Completion</th>
 	</tr>
 	{/foreach}
-<!--<tr>-->
+
         {foreach from=$Visits item=visit}
            <tr>
 		<td>{$visit}</td>
 		<td>{$behaviour[$center.ID][$visit].total|default:"0"}</td>
 		<td>{$behaviour[$center.ID][$visit].complete|default:"0"}</td>
 		<td>{$behaviour[$center.ID][$visit].percent|default:"0"}%</td>
-           <!-- <th colspan="3">{$visit|upper}</th>-->
+           <th colspan="3">{$visit|upper}</th>
     	</tr>
          {/foreach}
     	</tr>
@@ -263,7 +268,7 @@ function CreateScatterplot() {
         <tr>
 	<td colspan="4"><a href='main.php?test_name=statistics_site&CenterID={$center.NumericID}'>Breakdown of statistics per visit, form, participant</a></td>
 	</tr>
-</tr>    
+</tr>    -->
     <!-- </tr>-
          <tr>
             {foreach from=$Visits item=visit}
@@ -289,8 +294,33 @@ function CreateScatterplot() {
             <td> <a href='main.php?test_name=statistics_site&CenterID={$center.NumericID}'>Please Click Here</a></td>
          </tr>
          {/foreach}
-          </tr>-->
+          </tr>
+</table>-->
+
+<table class="data">
+    <tr>
+        <th></th>
+        <th>Forms Created</th>
+        <th>Forms Completed</th>
+        <th>% Completion</th>
+    </tr>
+    {foreach from=$Visits item=visit}
+        <tr>
+            <td>{$visit}</td>
+            <td>{$behaviour[$visit].total|default:"0"}</td>
+            <td>{$behaviour[$visit].complete|default:"0"}</td>
+            <td>{$behaviour[$visit].percent|default:"0"}%</td>
+        </tr>
+    {/foreach}
+    <tr>
+        <td class = "total">Total</td>
+        <td class="total">{$behaviour.all.total|default:"0"}</td>
+        <td class="total">{$behaviour.all.complete|default:"0"}</td>
+        <td class="total">{$behaviour.all.percent|default:"0"}%</td>
+    </tr>
+</tr>
 </table>
+<b><a href='main.php?test_name=statistics_site&CenterID={$behavioural_center}'>Click here for breakdown per participant for {$behavioural_center_name}</a></b>
 
   <!--      {$DataEntryTable}
 
@@ -318,23 +348,25 @@ function CreateScatterplot() {
         {foreach from=$Visits item=visit}
            <tr>
                 <td>{$visit}</td>
-                <td>{$dde[$center.ID][$visit].total|default:"0"}</td>
-                <td>{$dde[$center.ID][$visit].complete|default:"0"}</td>
-                <td>{$dde[$center.ID][$visit].percent|default:"0"}%</td>
+                <td>{$dde[$visit].total|default:"0"}</td>
+                <td>{$dde[$visit].complete|default:"0"}</td>
+                <td>{$dde[$visit].percent|default:"0"}%</td>
            <!-- <th colspan="3">{$visit|upper}</th>-->
         </tr>
          {/foreach}
         </tr>
         <tr>
         <td class = "total">Total</td>
-        <td class="total">{$dde[$center.ID].all.total|default:"0"}</td>
-        <td class="total">{$dde[$center.ID].all.complete|default:"0"}</td>
-        <td class="total">{$dde[$center.ID].all.percent|default:"0"}%</td>
+        <td class="total">{$dde.all.total|default:"0"}</td>
+        <td class="total">{$dde.all.complete|default:"0"}</td>
+        <td class="total">{$dde.all.percent|default:"0"}%</td>
         </tr>
         <tr>
-        <td colspan="4"><a href='main.php?test_name=statistics_site&CenterID={$center.NumericID}'>Breakdown of statistics per visit, form, participant</a></td>
         </tr>
 </tr>
+</table>
+	<b><a href='main.php?test_name=statistics_dde_site&CenterID={$behavioural_center}'>Click here for breakdown per participant for {$behavioural_center_name}</a></b>
+<br />
 <!--
     <tr>
         <th rowspan="2">Site</th>
@@ -370,38 +402,12 @@ function CreateScatterplot() {
          </tr>
          {/foreach}
 -->
-      </table>
-<br />
         {$InstrumentsTable}
 </div>
 <div id="mri">
 
 
-<h2 class="statsH2">MRI Integrity Statistics:</h2>
-<table class="data generalStats">
-	<thead>
-      <tr>
-            <th>Site</th>
-            <th>No Parameter Form Completed</th>
-            <th>Nothing in MRI Browser for Form</th>
-            <th>No tarchive Entry for Form</th>
-            <th>Breakdown of Problems</th>
-      </tr>
-	</thead>
-	<tbody>
-      {foreach item=center from=$Centers}
-      <tr>
-            <td>{$center.ShortName}</td>
-            <td>{$mri_errors[$center.NumericID].no_parameter}</td>
-            <td>{$mri_errors[$center.NumericID].no_browser}</td>
-            <td>{$mri_errors[$center.NumericID].no_tarchive}</td>
-            <td><a href="?test_name=statistics_mri_site&CenterID={$center.NumericID}">Please Click Here</a></td>
-      </tr>
-      {/foreach}
-	</tbody>
-</table>
-
-<h2 class="statsH2"><!--Candidates That Have Completed -->General and QC Status Scan Statistics (All Visits):</h2>
+<h2 class="statsH2"><!--Candidates That Have Completed -->General Statistics with QC Status (All Visits):</h2>
 <table class="data generalStats">
 	<thead>
         <tr>
@@ -430,18 +436,15 @@ function CreateScatterplot() {
             {foreach from=$mri_all_scans_done item=v key=k}
                 {foreach from=$v item=count key=scan}
                     {if $scan neq 'Name'}
-                        <td>{$count}</td>
+                        {if $scan eq 'All'}
+                        	<td class="total">{$count}</td>
+                        {else}
+                        	<td>{$count}</td>
+                    	{/if}
                     {/if}
                 {/foreach}
             {/foreach}
 <!--            <td>{$mri_all_scans_done[item].T1}</td>
-            <td>{$mri_all_scans_done[item].FLAIR}</td>
-            <td>{$mri_all_scans_done[item].DTI64}</td>
-            <td>{$mri_all_scans_done[item].Fieldmap_DTI}</td>
-            <td>{$mri_all_scans_done[item].Fieldmap_BOLD}</td>
-            <td>{$mri_all_scans_done[item].BOLD_Resting}</td>
-            <td>{$mri_all_scans_done[item].GRE_T2_star}</td>
-            <td>{$mri_all_scans_done[item].ASL}</td>
             <td>{$mri_all_scans_done[item].All}</td>-->
          </tr>
          <tr>
@@ -449,18 +452,15 @@ function CreateScatterplot() {
             {foreach from=$mri_all_scans_inserted item=v key=k}
                 {foreach from=$v item=count key=scan}
                     {if $scan neq 'Name'}
-                        <td>{$count}</td>
+                        {if $scan eq 'All'}
+                        	<td class="total">{$count}</td>
+                        {else}
+                        	<td>{$count}</td>
+                    	{/if}
                     {/if}
                 {/foreach}
             {/foreach}
            <!-- <td>{$mri_all_scans_inserted[item].T1}</td>
-            <td>{$mri_all_scans_inserted[item].FLAIR}</td>
-            <td>{$mri_all_scans_inserted[item].DTI64}</td>
-            <td>{$mri_all_scans_inserted[item].Fieldmap_DTI}</td>
-            <td>{$mri_all_scans_inserted[item].Fieldmap_BOLD}</td>
-            <td>{$mri_all_scans_inserted[item].BOLD_Resting}</td>
-            <td>{$mri_all_scans_inserted[item].GRE_T2_star}</td>
-            <td>{$mri_all_scans_inserted[item].ASL}</td>
             <td>{$mri_all_scans_inserted[item].All}</td>-->
          </tr>
          <tr>
@@ -468,18 +468,15 @@ function CreateScatterplot() {
             {foreach from=$count_pass item=v key=k}
                 {foreach from=$v item=count key=scan}
                     {if $scan neq 'Name'}
-                        <td>{$count}</td>
+                        {if $scan eq 'All'}
+                        	<td class="total">{$count}</td>
+                        {else}
+                        	<td>{$count}</td>
+                    	{/if}
                     {/if}
                 {/foreach}
             {/foreach}
 <!--            <td>{$count_pass[item].T1}</td>
-            <td>{$count_pass[item].FLAIR}</td>
-            <td>{$count_pass[item].DTI64}</td>
-            <td>{$count_pass[item].Fieldmap_DTI}</td>
-            <td>{$count_pass[item].Fieldmap_BOLD}</td>
-            <td>{$count_pass[item].BOLD_Resting}</td>
-            <td>{$count_pass[item].GRE_T2_star}</td>
-            <td>{$count_pass[item].ASL}</td>
             <td>{$count_pass[item].All}</td>-->
          </tr>
  <!--       <tr>
@@ -547,16 +544,48 @@ function CreateScatterplot() {
          <tr>
          	<td>{$comment}</td>
      		{foreach from=$count item=number key=scan}
-                     <td>{$number}</td>
+			{if $scan eq 'All'} 
+				<td class="total">{$number}</td>
+			{else}
+                     		<td>{$number}</td>
+			{/if}
         	{/foreach}
          </tr>
         {/foreach}
     </tbody>
 </table>
 
+
+
+<h2 class="statsH2">MRI Integrity Statistics:</h2>
+<table class="data generalStats">
+	<thead>
+      <tr>
+            <th>Site</th>
+            <th>No Parameter Form Completed</th>
+            <th>Nothing in MRI Browser for Form</th>
+            <th>No tarchive Entry for Form</th>
+            <th>Breakdown of Problems</th>
+      </tr>
+	</thead>
+	<tbody>
+      {foreach item=center from=$Centers}
+      <tr>
+            <td>{$center.ShortName}</td>
+            <td>{$mri_errors[$center.NumericID].no_parameter}</td>
+            <td>{$mri_errors[$center.NumericID].no_browser}</td>
+            <td>{$mri_errors[$center.NumericID].no_tarchive}</td>
+            <td><a href="?test_name=statistics_mri_site&CenterID={$center.NumericID}">Please Click Here</a></td>
+      </tr>
+      {/foreach}
+	</tbody>
+</table>
+
+
+
 {$MRI_Done_Table}
 
-
+<!--
 </div>
 <div id="scatter">
 <form>
@@ -613,3 +642,4 @@ function CreateScatterplot() {
 </fieldset>
 </form>
 </div>
+-->

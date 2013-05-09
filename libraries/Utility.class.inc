@@ -10,6 +10,22 @@ require_once 'NDB_Config.class.inc';
  */
 class Utility extends PEAR
 {
+    // This is identical to Utility::isErrorX, only the function
+    // has the static keyword
+    static function isErrorX($data, $code=null) {
+        if (!is_a($data, 'PEAR_Error')) {
+            return false;
+        }
+
+        if (is_null($code)) {
+            return true;
+        } elseif (is_string($code)) {
+            return $data->getMessage() == $code;
+        }
+
+        return $data->getCode() == $code;
+    }
+
     /**
      * Builds a query string
      *
@@ -564,36 +580,14 @@ class Utility extends PEAR
         return $Arr['Full_name'];
     }
 
-    function getAllInstruments($test_name = true) {
+    function getAllInstruments() {
         $DB =& Database::singleton();
-
-	if ($test_name)
-	{
-	        $DB->select("SELECT Test_name FROM test_names ORDER BY Test_name", &$instruments_q);
-
-        	$in = array_map(array('Utility', 'Flatten'), $instruments_q);
-        	$instruments = array_combine($in, $in);
-	}
-
-	else
-	{
-        	$DB->select("SELECT Test_name FROM test_names ORDER BY Test_name", &$instruments_q);
-       		$DB->select("SELECT Full_name FROM test_names ORDER BY Full_name", &$instruments_r);
-
-        	// This array_map call turns the result of the above query to
-        	// a non-associative array, so that we can use the array_combine
-        	// trick to get an array of the form array( 'Test_name' => 'Full_name')
-        	// which can be used by quickforms for the dropdown. The array_merge
-        	// call after that just adds an Any/All Instruments option.
-
-        	$in = array_map(array('Utility', 'Flatten'), $instruments_q);
-        	$in1 = array_map(array('Utility','FlattenFull'), $instruments_r);
-        	$instruments = array_combine($in, $in1);
-
-	}
+        $instruments_q = $DB->pselect("SELECT Test_name,Full_name FROM test_names", array());
+        foreach($instruments_q as $key){
+              $instruments[$key['Test_name']]=$key['Full_name'];
+        }
 
         return $instruments;
-
    }
 
 
@@ -601,9 +595,9 @@ class Utility extends PEAR
        $All = Utility::getAllInstruments();
        $Scored = array();
        $Nothing = array();
-       foreach($All as $Instrument) {
-           if(Utility::getScoreColsForInstrument($Instrument) != $Nothing) {
-               $Scored[] = $Instrument;
+       foreach($All as $test_name => $full_name) {
+           if(Utility::getScoreColsForInstrument($test_name) != $Nothing) {
+               $Scored[] = $test_name;
            }
        }
        return $Scored;
