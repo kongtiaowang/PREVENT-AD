@@ -49,12 +49,12 @@ class Utility extends PEAR
         return ($str);
     }
 
-        function getColumnThresholdCount(){
-            $config =& NDB_Config::singleton();
-                // get the list of Subprojects
-                $column_threshold= $config->getSetting('columnThreshold');
-                return $column_threshold;
-        }
+    function getColumnThresholdCount(){
+        $config =& NDB_Config::singleton();
+        // get the list of Subprojects
+        $column_threshold= $config->getSetting('columnThreshold');
+        return $column_threshold;
+    }
 
 
     /**
@@ -129,7 +129,7 @@ class Utility extends PEAR
             if(Utility::_IsLeapYear($year) ) {
                 if($year == $testdate['year']) {
                     if(($testdate['mon'] > 2) || 
-                           ($testdate['mon'] == 2 && $testdate['day'] == 29))
+                            ($testdate['mon'] == 2 && $testdate['day'] == 29))
                     {
                         $extra++;
                     }
@@ -177,8 +177,8 @@ class Utility extends PEAR
         }
 
         $age = array('year'=>$testdate['year'] - $dob['year'],
-                     'mon' =>$testdate['mon'] - $dob['mon'],
-                     'day' =>$testdate['day'] - $dob['day']);
+                'mon' =>$testdate['mon'] - $dob['mon'],
+                'day' =>$testdate['day'] - $dob['day']);
 
         return $age;
     }
@@ -212,7 +212,7 @@ class Utility extends PEAR
         return $list;
     }
 
-     /**
+    /**
      * Returns a list of existing ethnicities of all candidates
      *
      * @return array       an associative array("ethnicity" => "ethnicity")
@@ -259,14 +259,14 @@ class Utility extends PEAR
         // get the list of study sites - to be replaced by the Site object
         $query = "SELECT CenterID, Name FROM psc ";
         if ($study_site) {
-		if (!$DCC)
-            	$query .= "WHERE Study_site='Y' AND Name != 'DCC'";
+            if (!$DCC)
+                $query .= "WHERE Study_site='Y' AND Name != 'DCC'";
         }
-	else {
-		if (!DCC)
-		$query .= "WHERE Name != 'DCC'";
-	
-	}
+        else {
+            if (!DCC)
+                $query .= "WHERE Name != 'DCC'";
+
+        }
 
         $DB->select($query, $result);
         if(PEAR::isError($result)) {
@@ -281,15 +281,29 @@ class Utility extends PEAR
         return $list;
     }
 
+    function getExistingVisitLabels()
+    {
+        $db =& Database::singleton();
+        $query = "SELECT DISTINCT Visit_label FROM session s 
+            JOIN candidate c ON (s.CandID = c.Candid) 
+            JOIN psc ON (s.CenterID = psc.CenterID)
+            WHERE c.Active = 'Y' AND s.Active = 'Y' AND c.PSCID NOT LIKE '%scanner%' AND psc.CenterID!= '1' ORDER BY VisitNo";
+        $visitlabels = $db->pselect($query,array());
+        $visits = array();
+        for ($i =0 ;$i<count($visitlabels) ; $i++){
+            $visits[$visitlabels[$i]['Visit_label']] = ($visitlabels[$i]['Visit_label']);
+        }
+        return $visits;
+    }
 
     function getVisitList()
     {
-	$DB =& Database::singleton();
+        $DB =& Database::singleton();
 
-	$query = "SELECT Visit_label from Visit_Windows";
-	
-	$DB->select($query, $result);
-	if(PEAR::isError($result)) {
+        $query = "SELECT Visit_label from Visit_Windows";
+
+        $DB->select($query, $result);
+        if(PEAR::isError($result)) {
             return PEAR::raiseError("DB Error: ".$result->getMessage());
         }
 
@@ -314,11 +328,11 @@ class Utility extends PEAR
         // get the list of Subprojects
         $subprojectSettings= $config->getSetting('subprojects');
         foreach(Utility::toArray($subprojectSettings['subproject']) AS $subproject){
-    		$list[$subproject['id']]=$subproject['title'];
-    	}
+            $list[$subproject['id']]=$subproject['title'];
+        }
         return $list;
     }
-    
+
     /**
      * Returns the test name associated with a given commentID
      * @throws PEAR_Error
@@ -329,17 +343,17 @@ class Utility extends PEAR
     function getTestNameByCommentID($commentID)
     {
         $db =& Database::singleton();
-        
+
         $query = "SELECT Test_name FROM flag WHERE CommentID='$commentID'";
         $testName = $db->selectOne($query);
-        
+
         if(PEAR::isError($testName)) {
             return PEAR::raiseError("Could not get test name: ".$testName->getMessage());
         }
-        
+
         return $testName;
     }
-    
+
     /**
      * Cleans a string to make it safe for variables and such
      * @param  string  the string to clean
@@ -372,42 +386,42 @@ class Utility extends PEAR
     function structureToPCRE($structure, $siteAbbrev=null)
     {
         $seqs = $structure['seq'];
-	// handle the situation where there exists only one seq
+        // handle the situation where there exists only one seq
         if(isset($seqs['#'])) $seqs = array($seqs);
         $regex = "";
         foreach($seqs AS $seq) {
             $unit = "";
 
             switch($seq['@']['type']) {
-            case 'alpha':
-                $unit .= '[a-z]';
-                break;
+                case 'alpha':
+                    $unit .= '[a-z]';
+                    break;
 
-            case 'alphanumeric':
-                $unit .= '[0-9a-z]';
-                break;
+                case 'alphanumeric':
+                    $unit .= '[0-9a-z]';
+                    break;
 
-            case 'numeric':
-                $unit .= '[0-9]';
-                break;
+                case 'numeric':
+                    $unit .= '[0-9]';
+                    break;
 
-            case 'static':
-                $unit .= '('.$seq['#'].')';
-                break;
-
-            case 'set':
-                if(strpos($seq['#'], '|') !== false) {
+                case 'static':
                     $unit .= '('.$seq['#'].')';
-                } else {
-                    $unit .= '['.$seq['#'].']';
-                }
-                break;
+                    break;
 
-            case 'siteAbbrev':
-                $unit .= $siteAbbrev;
-                break;
+                case 'set':
+                    if(strpos($seq['#'], '|') !== false) {
+                        $unit .= '('.$seq['#'].')';
+                    } else {
+                        $unit .= '['.$seq['#'].']';
+                    }
+                    break;
+
+                case 'siteAbbrev':
+                    $unit .= $siteAbbrev;
+                    break;
             } // end switch
-            
+
             $length = "";
             if(isset($seq['@']['length'])) {
                 $length .= $seq['@']['length'];
@@ -460,17 +474,17 @@ class Utility extends PEAR
         }
         return $merged_array;
     }
-    
+
     /**
-    * returns a list of bvl instruments
-    * returns a list of instruments for a timepoint's stage ($stage). If no stage arg is passed, return the full list for all stages
-    * @param int age in days
-    * @param string study stage (screening or visit)
-    * @return array list of instruments
-    * @throws PEAR::error
-    * @static
-    * @access public
-    */
+     * returns a list of bvl instruments
+     * returns a list of instruments for a timepoint's stage ($stage). If no stage arg is passed, return the full list for all stages
+     * @param int age in days
+     * @param string study stage (screening or visit)
+     * @return array list of instruments
+     * @throws PEAR::error
+     * @static
+     * @access public
+     */
     function lookupBattery($age, $stage=null)
     {
         $DB =& Database::singleton();
@@ -501,7 +515,7 @@ class Utility extends PEAR
         // return an array of test names
         return $tests;
     }
-    
+
     //toArray ensures that $var is a collection of $var elements, not just a single element
     //If this makes no sense to you, examine the way the xml parser deals with multiple elements of the same name.
     //Note: This does not change a string into an array with one string element
@@ -511,7 +525,7 @@ class Utility extends PEAR
         }
         return $var;
     }
-    
+
     //asArray ensures that $var is a collection elements, not just a single element
     //Not the same as toArray, apparently.
     function asArray($var){
@@ -520,58 +534,58 @@ class Utility extends PEAR
         }
         return $var;
     }
-    
+
     //Explodes an encapsulted, delimited string like 'hello','my name is \'bob\'', 'etc'
     function explodeEncapsulated($seperator, $delimiter, $string){
-		$state=0;
-		$output=$string;
-		$output_index=0;
-	
-		for($i=0;$i<strlen($string);$i++){
-			switch($string[$i]){
-				case $delimiter:
-					if($string[$i-1]!="\\"){
-    					$output=substr_replace($output,"",$output_index, 1);
-    					$output_index--;
-    				}
-    			break;
-    			
-    			case $seperator:
-    				if($state%2==0){
-    					$output=substr_replace($output,"{@}",$output_index, 1);
-    					$output_index+=2;
-    				}
-    			break;
-			}
-			$output_index++;
-		}
-		$output=str_replace("\\".$delimiter, $delimiter, $output);
-		return explode("{@}",$output);
-    }
-    
-    
-	//From php.net    
-	function arrayMergeKeepKeys() {
-	     $arg_list = func_get_args();
-	     foreach((array)$arg_list as $arg){
-	         foreach((array)$arg as $K => $V){
-	             $Zoo[$K]=$V;
-	         }
-	     }
-	   return $Zoo;
-	}
+        $state=0;
+        $output=$string;
+        $output_index=0;
 
-	// from php.net comments
-	function in_array_insensitive($item, $array) {
-	    $item = &strtoupper($item);
-	    foreach($array as $element) {
-	        if ($item == strtoupper($element)) {
-	            return true;
-	        }
-	    }
-	    return false;
-	}
-   
+        for($i=0;$i<strlen($string);$i++){
+            switch($string[$i]){
+                case $delimiter:
+                    if($string[$i-1]!="\\"){
+                        $output=substr_replace($output,"",$output_index, 1);
+                        $output_index--;
+                    }
+                    break;
+
+                case $seperator:
+                    if($state%2==0){
+                        $output=substr_replace($output,"{@}",$output_index, 1);
+                        $output_index+=2;
+                    }
+                    break;
+            }
+            $output_index++;
+        }
+        $output=str_replace("\\".$delimiter, $delimiter, $output);
+        return explode("{@}",$output);
+    }
+
+
+    //From php.net    
+    function arrayMergeKeepKeys() {
+        $arg_list = func_get_args();
+        foreach((array)$arg_list as $arg){
+            foreach((array)$arg as $K => $V){
+                $Zoo[$K]=$V;
+            }
+        }
+        return $Zoo;
+    }
+
+    // from php.net comments
+    function in_array_insensitive($item, $array) {
+        $item = &strtoupper($item);
+        foreach($array as $element) {
+            if ($item == strtoupper($element)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     function Flatten($Arr) {
         return $Arr['Test_name'];
     }
@@ -584,25 +598,26 @@ class Utility extends PEAR
         $DB =& Database::singleton();
         $instruments_q = $DB->pselect("SELECT Test_name,Full_name FROM test_names", array());
         foreach($instruments_q as $key){
-              $instruments[$key['Test_name']]=$key['Full_name'];
+            $instruments[$key['Test_name']]=$key['Full_name'];
         }
 
         return $instruments;
-   }
+    }
 
 
-   function getScoredInstruments() {
-       $All = Utility::getAllInstruments();
-       $Scored = array();
-       $Nothing = array();
-       foreach($All as $test_name => $full_name) {
-           if(Utility::getScoreColsForInstrument($test_name) != $Nothing) {
-               $Scored[] = $test_name;
-           }
-       }
-       return $Scored;
-   }
-   function getScoreColsForInstrument($inst) {
+    function getScoredInstruments() {
+        $All = Utility::getAllInstruments();
+        $Scored = array();
+        $Nothing = array();
+        foreach($All as $test_name => $full_name) {
+            if(Utility::getScoreColsForInstrument($test_name) != $Nothing) {
+                $Scored[] = $test_name;
+            }
+        }
+        return $Scored;
+    }
+
+    function getScoreColsForInstrument($inst) {
         require_once "NDB_BVL_Instrument.class.inc";
         $i = NDB_BVL_Instrument::factory($inst, '', '', true);
         if(isset($i->scoreLabels)) {
@@ -620,12 +635,12 @@ class Utility extends PEAR
             }
         }
         return array();
-   }
-/*
-    function Flatten($Arr) {
-        return $Arr['Test_name'];
     }
-*/
+    /*
+       function Flatten($Arr) {
+       return $Arr['Test_name'];
+       }
+     */
     /* This needs to be in Utilities, since it depends on both FYI and 
      * ADI-R, both need to use it. 
      */
@@ -646,7 +661,7 @@ class Utility extends PEAR
         $CommentStart = $tpd['CandID'] . $tpd['PSC'] . '%';
         $DB =& Database::singleton();
         $fyi_risk_score = $DB->pselectOne("SELECT risk_score FROM fyi WHERE CommentID LIKE :CommentStart", 
-            array('CommentStart' => $CommentStart));
+                array('CommentStart' => $CommentStart));
         if(is_null($fyi_risk_score)) {
             return 'N/A';
         } else if ($fyi_risk_score < 10) {
@@ -656,7 +671,7 @@ class Utility extends PEAR
                 return 'Parent Grant';
             } else if($tpd['Visit_label'] == 'v24' || $tpd['Visit_label'] == 'V24') {
                 $adi_r_diagnosis = $DB->pselectOne('SELECT summary_diagnosis FROM adi_r_subject WHERE CommentID LIKE :CommentStart', 
-                    array('CommentStart' => $CommentStart));
+                        array('CommentStart' => $CommentStart));
                 if($adi_r_diagnosis == 'ASD+') {
                     return 'Parent Grant';
                 } else if ($adi_r_diagnosis == 'ASD-') {
@@ -682,9 +697,9 @@ class Utility extends PEAR
         $DB->run("delete from session_status WHERE ID IN ($IDs_string) AND Name='Grant Status'");
         foreach($IDs as $ID ) {
             $DB->insert("session_status", array(
-                'SessionID' => $ID['ID'],
-                'Name' => "Grant Status", 
-                'Value' => Utility::GetSupplementalGrantStatus($ID['ID'])));
+                        'SessionID' => $ID['ID'],
+                        'Name' => "Grant Status", 
+                        'Value' => Utility::GetSupplementalGrantStatus($ID['ID'])));
         }
         //$DB->run("delete from session_status WHERE SessionID IN ($IDs_string) AND Name='Grant Status'");
     }
@@ -699,6 +714,6 @@ class Utility extends PEAR
         }
         return $list;
     }
-    
+
 }
 ?>

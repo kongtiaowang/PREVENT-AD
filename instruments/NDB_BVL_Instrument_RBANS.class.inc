@@ -118,18 +118,59 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $oneSixty = array_combine(range(0, 160), range(0, 160));
         $toOneSixty = array(null=>"") + $oneSixty + array("not_answered"=>"Not Answered");
 
-		$this->form->addElement('static', null, "<b>Index Scores</b>");
-		$this->form->addElement("select", "immediate_memory_score", $this->indent . "Immediate memory:", $toOneSixty);
-		$this->form->addElement("select", "visuospatial_constructional_score", $this->indent . "Visuospatial/constructional:", $toOneSixty);
+		$this->form->addElement('static', null, "<b>Raw and Index Scores</b>");
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', null, "Immediate Memory</b>");
+		$this->form->addElement("select", "list_learning_total_score", $this->indent . "List learning total score:", $toOneSixty);
+		$this->form->addElement("select", "story_memory_total_score", $this->indent . "Story memory total score:", $toOneSixty);
+		$this->form->addElement("select", "immediate_memory_score", $this->indent . "<b>Immediate memory:</b>", $toOneSixty);
+
+		$this->form->addElement('static', null, "Visuospatial/Constructional</b>");
+		$this->form->addElement("select", "figure_copy_total_score", $this->indent . "Figure copy total score:", $toOneSixty);
+		$this->form->addElement("select", "line_orientation_total_score", $this->indent . "Line orientation total score:", $toOneSixty);
+		$this->form->addElement("select", "visuospatial_constructional_score", $this->indent . "<b>Visuospatial/constructional:</b>", $toOneSixty);
+
+		$this->form->addElement('static', null, "<b>Language</b>");
+		$this->form->addElement("select", "picture_naming_total_score", $this->indent . "Picture naming total score:", $toOneSixty);
+		$this->form->addElement("select", "semantic_fluency_total_score", $this->indent . "Semantic fluency total score:", $toOneSixty);
 		$this->form->addElement("select", "language_score", $this->indent . "Language:", $toOneSixty);
+
+		$this->form->addElement('static', null, "<b>Attention</b>");
+		$this->form->addElement("select", "digit_span_total_score", $this->indent . "Digit span total score:", $toOneSixty);
+		$this->form->addElement("select", "coding_total_score", $this->indent . "Coding total score:", $toOneSixty);
 		$this->form->addElement("select", "attention_score", $this->indent . "Attention:", $toOneSixty);
+
+		$this->form->addElement('static', null, "<b>Delayed Memory</b>");
+		$this->form->addElement("select", "list_recall_total_score", $this->indent . "List recall total score:", $toOneSixty);
+		$this->form->addElement("select", "list_recognition_total_score", $this->indent . "List recognition total score:", $toOneSixty);
+		$this->form->addElement("select", "story_recall_total_score", $this->indent . "Story recall total score:", $toOneSixty);
+		$this->form->addElement("select", "figure_recall_total_score", $this->indent . "Figure recall total score:", $toOneSixty);
 		$this->form->addElement("select", "delayed_memory_score", $this->indent . "Delayed memory:", $toOneSixty);
+		$this->form->addElement('static', null, "</br>");
+
 		$this->form->addElement("select", "total_scale_score", $this->indent . "Total scale:", $toOneSixty);
+        $this->XINRegisterRule('list_learning_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('story_memory_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('immediate_memory_score', array('test_done{@}!={@}no'), "Required if test was done");
+
+        $this->XINRegisterRule('figure_copy_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('line_orientation_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('visuospatial_constructional_score', array('test_done{@}!={@}no'), "Required if test was done");
+
+        $this->XINRegisterRule('picture_naming_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('semantic_fluency_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('language_score', array('test_done{@}!={@}no'), "Required if test was done");
+
+        $this->XINRegisterRule('digit_span_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('coding_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('attention_score', array('test_done{@}!={@}no'), "Required if test was done");
+
+        $this->XINRegisterRule('list_recall_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('list_recognition_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('story_recall_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('figure_recall_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('delayed_memory_score', array('test_done{@}!={@}no'), "Required if test was done");
+
         $this->XINRegisterRule('total_scale_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 

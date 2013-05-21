@@ -25,14 +25,14 @@ class Candidate
     var $candidateInfo;
     var $listOfTimePoints;
 
-    function &singleton($candID)
+    static function &singleton($candID)
     {
         $candidateList =& $GLOBALS['__candidateObjects'];
         if(!isset($candidateList[$candID])) {
             $candidateList[$candID] = new Candidate();
             $success = $candidateList[$candID]->select($candID);
 
-            if (PEAR::isError($success)) {
+            if (Utility::isErrorX($success)) {
                 return PEAR::raiseError($success->getMessage());
             }
         }
@@ -42,12 +42,15 @@ class Candidate
     
     function select($candID)
     {
+        $config = NDB_Config::singleton();
         // right off, set the candID
         $candID = trim($candID);
+        $CandArray = array('Candidate' => $candID);
+
 
         // make a local reference to the Database object
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
+        if(Utility::isErrorX($db)) {
             return PEAR::raiseError("Could not connect to database: ".$db->getMessage());
         }
 
@@ -56,7 +59,7 @@ class Candidate
         $row = array();
         $db->selectRow($query, $row);
         
-        if(PEAR::isError($row)) {
+        if(Utility::isErrorX($row)) {
             return PEAR::raiseError("DB Error: " . $row->getMessage());
         }
 
@@ -81,7 +84,7 @@ class Candidate
         $query = "SELECT s.ID FROM session as s WHERE s.CandID='$candID' AND s.Active='Y' ORDER BY ID";
         $db->select($query, $row);
         
-        if(PEAR::isError($row)) {
+        if(Utility::isErrorX($row)) {
             return PEAR::raiseError("Could not retrieve candidate/timepoint data from database");
         }
 
@@ -110,23 +113,23 @@ class Candidate
        }
        
        $db =& Database::singleton();
-       if(PEAR::isError($db)) {
+       if(Utility::isErrorX($db)) {
            return PEAR::raiseError("Could not connect to database: ".$db->getMessage());
        }
        
        $site =& Site::singleton($centerID);
-       if(PEAR::isError($site)) {
+       if(Utility::isErrorX($site)) {
            return PEAR::raiseError("Could not create a new candidate for site: (".$site->getMessage().")");
        }
        
        $user =& User::singleton($_SESSION['State']->getUsername());
-       if(PEAR::isError($user)) {
+       if(Utility::isErrorX($user)) {
            return PEAR::raiseError("Could not create a new candidate for user: (".$user->getMessage().")");
        }
        
        // generate candid
        $candID = Candidate::_generateCandID();
-       if(PEAR::isError($candID)) return $candID;
+       if(Utility::isErrorX($candID)) return $candID;
 
        // figure out how to generate PSCID
        $config =& NDB_Config::singleton();
@@ -145,12 +148,12 @@ class Candidate
            }
 
            // check pscid uniqueness
-           if($db->selectOne("SELECT count(PSCID) FROM candidate WHERE PSCID='$PSCID'") > 0) {
+           if($db->pselectOne("SELECT count(PSCID) FROM candidate WHERE PSCID=:PID", array('PID'=>$PSCID)) > 0) {
                return PEAR::raiseError("PSCID not unique", PSCID_NOT_UNIQUE);
            }
        } else {           
-           $PSCID = Candidate::_generatePSCID($site->getSiteAlias());
-           if(PEAR::isError($PSCID)) return $PSCID;
+           $PSCID = Candidate::_generatePSCID(); //$site->getSiteAlias());
+           if(Utility::isErrorX($PSCID)) return $PSCID;
        }
        
        $ibisid = Candidate::_generateIBISID();
@@ -168,7 +171,12 @@ class Candidate
                          'UserID'       => $user->getUsername(),
                          'IBISID'      => $ibisid
                          );
-       
+     
+       if($config->getSetting('useExternalID') === 'true') {
+           $externalID = Candidate::_generateExternalID();
+           $setArray['ExternalID'] = $externalID;
+       }
+
        $db->insert('candidate', $setArray);
        
        // return the new candid
@@ -212,11 +220,11 @@ class Candidate
         $this->candidateInfo = array_merge($this->candidateInfo, $setData);
 
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
+        if(Utility::isErrorX($db)) {
             return PEAR::raiseError("Could not connect to database: ".$db->getMessage());
         }
         $success = $db->update('candidate', $setData, array('CandID'=>$this->getData('CandID')));
-        if (PEAR::isError($success)) {
+        if (Utility::isErrorX($success)) {
         	return PEAR::raiseError("Candidate::setData: ".$success->getMessage());
         }
         return true;
@@ -300,13 +308,13 @@ class Candidate
         $candID=$this->getCandID();
        // make a local reference to the Database object
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
+        if(Utility::isErrorX($db)) {
             return PEAR::raiseError("Could not connect to database: ".$db->getMessage());
         }
 
         $query  = "SELECT ID, Visit_label FROM session WHERE CandID='$candID' AND Active='Y' ORDER BY ID";
         $db->select($query, $result);
-        if(PEAR::isError($result)) {
+        if(Utility::isErrorX($result)) {
             return PEAR::raiseError("Could not retrieve existing data for session");
         }
 
@@ -328,13 +336,13 @@ class Candidate
         $candID=$this->getCandID();
         // make a local reference to the Database object
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
+        if(Utility::isErrorX($db)) {
             return PEAR::raiseError("Could not connect to database: ".$db->getMessage());
         }
 
         $query  = "SELECT IFNULL(max(VisitNo)+1, 1) AS nextVisitNo FROM session WHERE CandID='$candID' AND (Active='Y' OR Active is null) GROUP BY CandID";
         $db->selectRow($query, $result);
-        if(PEAR::isError($result)) {
+        if(Utility::isErrorX($result)) {
             return PEAR::raiseError("Could not retrieve existing data for session");
         }
         
@@ -356,7 +364,7 @@ class Candidate
         $candID=$this->getCandID();
         // make a local reference to the Database object
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
+        if(Utility::isErrorX($db)) {
             return PEAR::raiseError("Could not connect to database: ".$db->getMessage());
         }
 
@@ -364,7 +372,7 @@ class Candidate
             $existingVisitLabels = $this->getListOfVisitLabels();
             $query  = "SELECT IFNULL(max(VisitNo)+1, 1) AS nextVisitLabel FROM session WHERE CandID='$candID' AND (Active='Y' OR Active is null) GROUP BY CandID";
             $db->selectRow($query, $result);
-            if(PEAR::isError($result)) {
+            if(Utility::isErrorX($result)) {
                 return PEAR::raiseError("Could not retrieve existing data for session");
             }
     
@@ -395,19 +403,20 @@ class Candidate
     {
         // get a database connection
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
+        if(Utility::isErrorX($db)) {
             return $db;
         }
-        
-        // generate a candidate id
-        $candID = rand(CANDIDATE_MIN_CANDID, CANDIDATE_MAX_CANDID);
-        
-        // make sure the cand id is not used
-        while($db->selectOne("SELECT count(CandID) FROM candidate WHERE CandID='$candID'") > 0) {
-            // pick a new candidate id
-            $candID = rand(CANDIDATE_MIN_CANDID, CANDIDATE_MAX_CANDID);
-        }
-        
+
+        $config =& NDB_Config::singleton();
+        $CandIDSettings = $config->getSetting('CandID');
+        $idStructure = $CandIDSettings['structure']['seq']['@'];
+
+        do {
+            $candID = rand($idStructure['min'], $idStructure['max']);
+
+            // check if the candid is used
+        } while($db->pselectOne("SELECT count(PSCID) FROM candidate WHERE CandID=:CID", array('CID'=>$candID)) > 0);
+
         return $candID;
     }  
 
@@ -418,17 +427,17 @@ class Candidate
     * @return string
     * @throws PEAR::Error
     */
-    function _generatePSCID($prefix)
+    function _generatePSCID() //$prefix)
     {
         // get a database connection
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
+        if(Utility::isErrorX($db)) {
             return $db;
         }
         
         $config =& NDB_Config::singleton();
         $PSCIDSettings = $config->getSetting('PSCID');
-        $pscidArrays = Candidate::generateArrays($PSCIDSettings, $prefix);
+        $pscidArrays = Candidate::generateArrays($PSCIDSettings); 
 
         // run one first time, then loop until the pscid is not used
         do {
@@ -444,14 +453,14 @@ class Candidate
             }
             
             // check if the pscid is used
-        } while($db->selectOne("SELECT count(PSCID) FROM candidate WHERE PSCID='$pscid'") > 0);
+        } while($db->pselectOne("SELECT count(PSCID) FROM candidate WHERE PSCID=:PID", array('PID'=>$pscid)) > 0);
         
         return $pscid;
     }
 
     function _generateIBISID() {
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
+        if(Utility::isErrorX($db)) {
             return $db;
         }
         do {
@@ -459,6 +468,36 @@ class Candidate
         } while($db->selectOne("SELECT count(IBISID) FROM candidate WHERE IBISID='IBIS$ibisid'") > 0);
         return "IBIS$ibisid";
     }
+
+
+    function _generateExternalID() {
+        $config =& NDB_Config::singleton();
+        $ExternalIDSettings = $config->getSetting('ExternalID');
+        $ExternalIDArrays = Candidate::generateArrays($ExternalIDSettings);
+
+        $db =& Database::singleton();
+        if(Utility::isErrorX($db)) {
+            return $db;
+        }
+
+        do {
+            // genereate a new external ID
+            if($ExternalIDSettings['generation'] == 'sequential') {
+                if(!empty($externalID)) {
+                    $externalID++;
+                } else {
+                    $externalID = Candidate::generateFirstStringFromArrays($ExternalIDArrays);
+                }
+            } else {
+                $externalID = Candidate::generateRandomStringFromArrays($ExternalIDArrays);
+            }
+            
+            // check if the external ID is used
+        } while($db->pselectOne("SELECT count(ExternalID) FROM candidate WHERE ExternalID=:EID", array('EID'=>$externalID)) > 0);
+
+        return $externalID;
+    }
+
     function validatePSCID($PSCID, $siteAbbrev=null)
     {
         $config =& NDB_Config::singleton();
