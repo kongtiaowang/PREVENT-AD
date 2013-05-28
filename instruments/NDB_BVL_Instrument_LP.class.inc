@@ -135,6 +135,16 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $this->addHourMinElement('CSF_time_frozen', 'Time CSF frozen (24hr):');
         $this->addTextElement('minutes_lying_post_LP', 'Minutes lying down post-LP:');
         $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+
+        $this->form->addElement('static', null, '<b>CSF Biomarkers (please skip data entry for this section)</b>');
+        $this->form->addElement("static", null, "</br>");
+        $this->addTextElement('tau', "Tau:", array("tau{@}=={@}NEVER_REQUIRED"));
+        $this->addTextElement('b_amyloid', "b-amyloid:", array("b_amyloid{@}=={@}NEVER_REQUIRED"));
+        $this->addTextElement('ptau', "pTau:", array("ptau{@}=={@}NEVER_REQUIRED"));
+
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
 
     }
 
@@ -195,7 +205,6 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         }
 
         $this->XINRegisterRule("headache_relief", array("post_LP_headache{@}=={@}yes"), 'Required if experienced a headache'); 
-
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
