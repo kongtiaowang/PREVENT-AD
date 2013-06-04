@@ -220,8 +220,8 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
 
 		$this->form->addElement("select", "10_physical_exam", "10. Physical examination: was a physical examination completed at this visit?", $this->yesNo);
-		$this->addTextAreaElement("10_no_reason", $this->indent . $this->indent . "If no, reason:", array("11_physical_exam{@}=={@}no"), "Required if specified 'no'");
-		$this->addTextAreaElement("10_yes_summary",  $this->indent . $this->indent . "If yes, summary:", array("11_physical_exam{@}=={@}yes"), "Required if specified 'yes'");
+		$this->addTextAreaElement("10_no_reason", $this->indent . $this->indent . "If no, reason:", array("10_physical_exam{@}=={@}no"), "Required if specified 'no'");
+		$this->addTextAreaElement("10_yes_summary",  $this->indent . $this->indent . "If yes, summary:", array("10_physical_exam{@}=={@}yes"), "Required if specified 'yes'");
 	
 		$physical = array("general_appearance"=>"General appearance (hygiene, mobility, cooperation, speech quality, mood)", "skin"=>"Skin (rashed, lesion, colour, scars)", "eyes"=>"Eyes (vision test result, visual aids)", "ears"=>"Ears (hearing aids, otoscopic exam)", "mouth"=>"Mouth (dentures, tongue, gum hygiene)", "head_neck"=>"Head and neck (inspection, lymph nodes, thyroid)", "heart"=>"Heart (rate, rhythm, murmur, pulses)", "lung"=>"Lung (auscultation, rales, wheezes, rhonchies)", "abdomen"=>"Abdomen (inspection, bowel sounds, tenderness, liver, mass)", "musculoskeletal"=>"Musculoskeletal (edema, deformities, colour, varicosities, strength, mass)");
 
@@ -229,7 +229,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		{
 
 			$this->form->addElement("select", "10_$field", $this->indent . "$value:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
-			$this->addTextAreaElement("10_{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("11_$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
+			$this->addTextAreaElement("10_{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("10_$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
 		}
 
 	
@@ -327,7 +327,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		foreach ($neurological as $field=>$value)
 		{
 			$this->form->addElement("select", "14_$field", $this->indent . "$value:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
-			$this->addTextAreaElement("14_{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("10_$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
+			$this->addTextAreaElement("14_{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("14_$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
 		}
         	$this->form->addElement("static", null, "</br>");
 	}
