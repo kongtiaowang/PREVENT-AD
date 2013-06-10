@@ -145,7 +145,7 @@ class NDB_BVL_Instrument_cdr extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "9. Tell me about some recent event in his/her life that he/she should remember. (For later testing, obtain details such as locatin of the event, time of day, participants, how long the event was, when it ended and how the subject or other participants got there.)");
 		$this->addTextAreaElement("9_event_1wk", $this->indent . "Within 1 week:");
 		$this->addTextAreaElement("9_event_1mo", $this->indent . "Within 1 month:");
-		$this->addDateElement("10_birthdate", "10. When was he/she born?");
+		$this->addDateElement("10_birthdate", "10. When was he/she born?", $this->dateOptions);
 		$this->addTextAreaElement("10_birthplace", "11. Where was he/she born?");
         $this->form->addElement("static", null, "12. What was the last school he/she attended?");
 		$this->addTextAreaElement("12_school_name", $this->indent . "Name:");
@@ -302,7 +302,7 @@ class NDB_BVL_Instrument_cdr extends NDB_BVL_Instrument
 			$this->form->addElement("static", null, "</br>");
 	}	
 		
-		$this->addDateElement("4_birthdate", "4. When were you born?");
+		$this->addDateElement("4_birthdate", "4. When were you born?", $this->dateOptions);
 		$this->addTextAreaElement("5_birthplace", "5. Where were you born?"); 
 		$this->form->addElement("static", null, "6. What was the last school you attended?");
 		$this->addTextAreaElement("6_school_name", $this->indent . "Name:"); 
