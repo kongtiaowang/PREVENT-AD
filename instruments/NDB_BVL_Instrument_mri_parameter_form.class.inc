@@ -130,7 +130,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'T1W ADNI');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
         $this->form->addElement('select', 'T1_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('T1_Scan_done', 'If so, when?'); 
+        $this->addDateElement('T1_Scan_done', 'If so, when?', $this->dateOptions); 
         $this->XINRegisterRule('T1_Scan_done_date', array('T1_Scan_done{@}=={@}Complete|Partial', 'T1_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_date_group');
         $this->XINRegisterRule('T1_Scan_done_date_status', array('T1_Scan_done{@}=={@}Complete|Partial', 'T1_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_date_group');
         $this->form->addElement("select", "T1_number_attempts", "Number of scan attempts:", $this->oneToTen);
@@ -144,7 +144,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("FLAIR_Scan_done", array("FLAIR_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("FLAIR_number_attempts", array("FLAIR_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('FLAIR_Scan_done', 'If so, when?');
+        $this->addDateElement('FLAIR_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('FLAIR_Scan_done_date', array('FLAIR_Scan_done{@}=={@}Complete|Partial', 'FLAIR_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_date_group');
         $this->XINRegisterRule('FLAIR_Scan_done_date_status', array('FLAIR_Scan_done{@}=={@}Complete|Partial', 'FLAIR_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_date_group');
         $this->form->addElement('select', "FLAIR_number_attempts", "Number of scan attempts:", $this->oneToTen);
@@ -159,7 +159,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("Fieldmap_DTI_1_number_attempts", array("Fieldmap_DTI_1_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_DTI_2_number_attempts", array("Fieldmap_DTI_2_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('Fieldmap_DTI_Scan_done', 'If so, when?');
+        $this->addDateElement('Fieldmap_DTI_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('Fieldmap_DTI_Scan_done_date', array('Fieldmap_DTI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_DTI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_DTI_Scan_done_date_group');
         $this->XINRegisterRule('Fieldmap_DTI_Scan_done_date_status', array('Fieldmap_DTI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_DTI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_DTI_Scan_done_date_group');
         $this->form->addElement('select', "Fieldmap_DTI_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
@@ -180,7 +180,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("DTI64_Scan_done", array("DTI64_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("DTI64_number_attempts", array("DTI64_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('DTI64_Scan_done', 'If so, when?');
+        $this->addDateElement('DTI64_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('DTI64_Scan_done_date', array('DTI64_Scan_done{@}=={@}Complete|Partial', 'DTI64_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'DTI64_Scan_done_date_group');
         $this->XINRegisterRule('DTI64_Scan_done_date_status', array('DTI64_Scan_done{@}=={@}Complete|Partial', 'DTI64_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'DTI64_Scan_done_date_group');
         $this->form->addElement('select', "DTI64_number_attempts", "Number of scan attempts:", $this->oneToTen);
@@ -196,7 +196,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("Fieldmap_BOLD_2_number_attempts", array("Fieldmap_BOLD_2_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_BOLD_3_number_attempts", array("Fieldmap_BOLD_3_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('Fieldmap_BOLD_Scan_done', 'If so, when?');
+        $this->addDateElement('Fieldmap_BOLD_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('Fieldmap_BOLD_Scan_done_date', array('Fieldmap_BOLD_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_BOLD_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_BOLD_Scan_done_date_group');
         $this->XINRegisterRule('Fieldmap_BOLD_Scan_done_date_status', array('Fieldmap_BOLD_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_BOLD_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_BOLD_Scan_done_date_group');
         $this->form->addElement('select', "Fieldmap_BOLD_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
@@ -220,7 +220,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Encoding_Enrollment_Scan_done", array("BOLD_Encoding_Enrollment_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Encoding_Enrollment_number_attempts", array("BOLD_Encoding_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('BOLD_Encoding_Enrollment_Scan_done', 'If so, when?');
+        $this->addDateElement('BOLD_Encoding_Enrollment_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('BOLD_Encoding_Enrollment_Scan_done_date', array('BOLD_Encoding_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Enrollment_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Enrollment_Scan_done_date_group');
         $this->XINRegisterRule('BOLD_Encoding_Enrollment_Scan_done_date_status', array('BOLD_Encoding_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Enrollment_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Enrollment_Scan_done_date_group');
         $this->form->addElement('select', "BOLD_Encoding_Enrollment_number_attempts", "Number of scan attempts:", $this->oneToTen);
@@ -242,7 +242,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Retrieval_Enrollment_Scan_done", array("BOLD_Retrieval_Enrollment_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Enrollment_number_attempts", array("BOLD_Retrieval_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('BOLD_Retrieval_Enrollment_Scan_done', 'If so, when?');
+        $this->addDateElement('BOLD_Retrieval_Enrollment_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('BOLD_Retrieval_Enrollment_Scan_done_date', array('BOLD_Retrieval_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Enrollment_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Enrollment_Scan_done_date_group');
         $this->XINRegisterRule('BOLD_Retrieval_Enrollment_Scan_done_date_status', array('BOLD_Retrieval_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Enrollment_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Enrollment_Scan_done_date_group');
         $this->form->addElement('select', "BOLD_Retrieval_Enrollment_number_attempts", "Number of scan attempts:", $this->oneToTen);
@@ -265,7 +265,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Resting_1_number_attempts", array("BOLD_Resting_1_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Resting_2_number_attempts", array("BOLD_Resting_2_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('BOLD_Resting_Scan_done', 'If so, when?');
+        $this->addDateElement('BOLD_Resting_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('BOLD_Resting_Scan_done_date', array('BOLD_Resting_Scan_done{@}=={@}Complete|Partial', 'BOLD_Resting_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Resting_Scan_done_date_group');
         $this->XINRegisterRule('BOLD_Resting_Scan_done_date_status', array('BOLD_Resting_Scan_done{@}=={@}Complete|Partial', 'BOLD_Resting_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Resting_Scan_done_date_group');
         $this->form->addElement('select', "BOLD_Resting_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
@@ -291,7 +291,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Encoding_Scan_done", array("BOLD_Encoding_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Encoding_number_attempts", array("BOLD_Encoding_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('BOLD_Encoding_Scan_done', 'If so, when?');
+        $this->addDateElement('BOLD_Encoding_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('BOLD_Encoding_Scan_done_date', array('BOLD_Encoding_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Scan_done_date_group');
         $this->XINRegisterRule('BOLD_Encoding_Scan_done_date_status', array('BOLD_Encoding_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Scan_done_date_group');
         $this->form->addElement('select', "BOLD_Encoding_number_attempts", "Number of scan attempts:", $this->oneToTen);
@@ -313,7 +313,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("GRE_T2_star_Scan_done", array("GRE_T2_star_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("GRE_T2_star_number_attempts", array("GRE_T2_star_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('GRE_T2_star_Scan_done', 'If so, when?');
+        $this->addDateElement('GRE_T2_star_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('GRE_T2_star_Scan_done_date', array('GRE_T2_star_Scan_done{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_date_group');
         $this->XINRegisterRule('GRE_T2_star_Scan_done_date_status', array('GRE_T2_star_Scan_done{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_date_group');
         $this->form->addElement('select', "GRE_T2_star_number_attempts", "Number of scan attempts:", $this->oneToTen);
@@ -325,7 +325,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', 'High_res_T1W_TI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         $this->XINRegisterRule("High_res_T1W_TI_Scan_done", array("High_res_T1W_TI_Scan_done{@}=={@}NEVER_REQUIRED"));
         $this->XINRegisterRule("High_res_T1W_TI_number_attempts", array("High_res_T1W_TI_number_attempts{@}=={@}NEVER_REQUIRED"));
-        $this->addDateElement('High_res_T1W_TI_Scan_done', 'If so, when?');
+        $this->addDateElement('High_res_T1W_TI_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('High_res_T1W_TI_Scan_done_date', array('High_res_T1W_TI_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_TI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_TI_Scan_done_date_group');
         $this->XINRegisterRule('High_res_T1W_TI_Scan_done_date_status', array('High_res_T1W_TI_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_TI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_TI_Scan_done_date_group');
         $this->form->addElement('select', "High_res_T1W_TI_number_attempts", "Number of scan attempts:", $this->oneToTen);
@@ -337,7 +337,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', 'High_res_T1W_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         $this->XINRegisterRule("High_res_T1W_Scan_done", array("High_res_T1W_Scan_done{@}=={@}NEVER_REQUIRED"));
         $this->XINRegisterRule("High_res_T1W_number_attempts", array("High_res_T1W_number_attempts{@}=={@}NEVER_REQUIRED"));
-        $this->addDateElement('High_res_T1W_Scan_done', 'If so, when?');
+        $this->addDateElement('High_res_T1W_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('High_res_T1W_Scan_done_date', array('High_res_T1W_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_Scan_done_date_group');
         $this->XINRegisterRule('High_res_T1W_Scan_done_date_status', array('High_res_T1W_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_Scan_done_date_group');
         $this->form->addElement('select', "High_res_T1W_number_attempts", "Number of scan attempts:", $this->oneToTen);
@@ -351,7 +351,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Retrieval_Scan_done", array("BOLD_Retrieval_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('BOLD_Retrieval_Scan_done', 'If so, when?');
+        $this->addDateElement('BOLD_Retrieval_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('BOLD_Retrieval_Scan_done_date', array('BOLD_Retrieval_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Scan_done_date_group');
         $this->XINRegisterRule('BOLD_Retrieval_Scan_done_date_status', array('BOLD_Retrieval_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Scan_done_date_group');
         $this->form->addElement('select', "BOLD_Retrieval_number_attempts", "Number of scan attempts:", $this->oneToTen);
@@ -373,7 +373,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("ASL_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("ASL_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
-        $this->addDateElement('ASL_Scan_done', 'If so, when?');
+        $this->addDateElement('ASL_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('ASL_Scan_done_date', array('ASL_Scan_done{@}=={@}Complete|Partial', 'ASL_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'ASL_Scan_done_date_group');
         $this->XINRegisterRule('ASL_Scan_done_date_status', array('ASL_Scan_done{@}=={@}Complete|Partial', 'ASL_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'ASL_Scan_done_date_group');
         $this->form->addElement('select', "ASL_number_attempts", "Number of scan attempts:", $this->oneToTen);

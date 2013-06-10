@@ -123,14 +123,14 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 		{
 			$this->form->addElement("header",null, "Adverse Event $i");
 			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
-			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date");
-			$this->addDateElement("{$i}_end_date", $this->indent . "End Date");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
 			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
 			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
 			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
 			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
 			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
-			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable");
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
         		$this->form->addElement("static", null, "</br>");
 				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
 		
