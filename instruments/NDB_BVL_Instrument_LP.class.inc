@@ -55,7 +55,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $this->_requiredElements = array('Examiner');
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 
-        $this->localDefaults = array_merge($this->localDefaults, array("diagnosis_header"=>"Diagnosis", "current_past_header"=>"Current/Past", "date_header"=>"Date", "procedure_header"=>"Type of surgical procedure", "new_change_header"=>"New or change of medication"));
+        $this->localDefaults = array_merge($this->localDefaults, array("diagnosis_header"=>"Diagnosis", "current_past_header"=>"Current/Past", "date_header"=>"Date", "procedure_header"=>"Type of surgical procedure", "new_change_header"=>"New or change of medication", "test_done_header"=>"Test done", "test_result_header"=>"Result", "units_header"=>"Units", "normal_range_header"=>"Normal Range"));
 
         $config =& NDB_Config::singleton();
         $this->dateOptions = array(
@@ -137,8 +137,85 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement('static', null, '<b>CSF Biomarkers (please skip data entry for this section)</b>');
+        $this->form->addElement("static", null, "<b>CSF Lab data</b>");
+        //$this->form->addElement("select", "fluid", "Fluid Appearance", array("clear"=>"Clear", "other"=>"Other", "not_answered"=>"Not Answered")); 
+        //$this->form->addElement("header", null, "<b>CBC:</b>");
+        //$this->addTextElement("select", "rbc", "RBCs", array("clear"=>"Clear", "other"=>"Other", "not_answered"=>"Not Answered")); 
+
+        $questions = array("1_fluid"=>"1. Fluid Appearance", "2_rbc"=>"2. RBCs", "3_neutrophils"=>"3. Neutrophils", "4_lymphocytes"=>"4. Lymphocytes", "5_mononuclears"=>"5. Mononuclears", "6_epithelial_cells"=>"6. Epithelial cells", "7_other_cells"=>"7. Other cells", "8_wbc"=>"8. Total WBCs", "9_glucose"=>"9. Glucose", "10_micro_protein"=>"10. Micro total protein", "11_other"=>"11. Other 1", "12_other"=>"12. Other 2", "13_other"=>"13. Other 3");
+
+//        $group[] =&$this->form->createElement("static", "", null);
+        $group[] =&$this->form->createElement("static", "test_done_header", null);
+        $group[] =&$this->form->createElement("static", "test_result_header", null);
+        $group[] =&$this->form->createElement("static", "units_header", null);
+        $group[] =&$this->form->createElement("static", "normal_range_header", null);
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
+        foreach ($questions as $field=>$value)
+        {
+            if ($field == "1_fluid") {
+                $this->form->addElement("static", null, $value);
+               // $group[] =&$this->form->createElement("static", "", "", $value);
+                $group[] =&$this->form->createElement("select", "{$field}_done", "", $this->yesNo);
+                $group[] =&$this->form->createElement("select", "{$field}_result", "", array(null=>'', "clear"=>"Clear", "other"=>"Other", "not_answered"=>"Not Answered"));
+                $group[] =&$this->form->createElement("static", null, '');
+                $group[] =&$this->form->createElement("static", null, '');
+                $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
+                unset($group);
+                $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}"), "Required", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result", array("{$field}_done{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+
+            }
+
+            elseif ($field == "9_glucose" | $field == "10_micro_protein") {
+                $this->form->addElement("static", null, $value);
+                //$group[] =&$this->form->createElement("static", "", "", $value);
+                $group[] =&$this->form->createElement("select", "{$field}_done", "", $this->yesNo);
+                $group[] =&$this->form->createElement("text", "{$field}_result");
+                $group[] =&$this->form->createElement("static", "{$field}_result_units", "");
+                $group[] =&$this->form->createElement("static", "{$field}_normal_range", "");
+                $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
+                unset($group);
+                $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}"), "Required", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result", array("{$field}_done{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+            }
+
+            elseif (preg_match("/\_other$/", $field)) {
+                $this->form->addElement("static", null, $value);
+                //$group[] =&$this->form->createElement("static", "", "", $value);
+                $group[] =&$this->form->createElement("text", "{$field}_done");
+                $group[] =&$this->form->createElement("text", "{$field}_result");
+                $group[] =&$this->form->createElement("text", "{$field}_result_units");
+                $group[] =&$this->form->createElement("text", "{$field}_normal_range");
+                $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
+                unset($group);
+                $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result", array("{$field}_done{@}!={@}"), "All fields are required if test was done", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+                $this->XINRegisterRule("{$field}_normal_range", array("{$field}_done{@}!={@}"), "All fields are required if test was done", "{$field}_gr");
+            }
+            
+            else {
+                $results = array_combine(range(0, 30), range(0, 30));
+                $results = array(null=>'') + $results + array("not_answered"=>"Not Answered");
+
+                $this->form->addElement("static", null, $value);
+                //$group[] =&$this->form->createElement("static", "", "", $value);
+                $group[] =&$this->form->createElement("select", "{$field}_done", "", $this->yesNo);
+                $group[] =&$this->form->createElement("select", "{$field}_result", "", $results);
+                $group[] =&$this->form->createElement("static", "{$field}_result_units", "");
+                $group[] =&$this->form->createElement("static", null, "");
+                $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
+                unset($group);
+                $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}"), "Required", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result", array("{$field}_done{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+            }
+        }
+
         $this->form->addElement("static", null, "</br>");
+
+        $this->form->addElement('static', null, '<b>CSF Biomarkers (please skip data entry for this section)</b>');
         $this->addTextElement('tau', "Tau:", array("tau{@}=={@}NEVER_REQUIRED"));
         $this->addTextElement('b_amyloid', "b-amyloid:", array("b_amyloid{@}=={@}NEVER_REQUIRED"));
         $this->addTextElement('ptau', "pTau:", array("ptau{@}=={@}NEVER_REQUIRED"));
