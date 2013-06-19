@@ -10,6 +10,10 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
 
     var $yesNo = array(null=>"", "yes"=>"Yes, a change", "no"=>"No, no change", "dont_know"=>"Don't know", "not_answered"=>"Not Answered");
     
+    var $scoreLabels = array(
+           "total_score",
+           );
+
     /*
        INSERT INTO test_names VALUES ('', 'inclusion_exclusion', 'Demographics', '0', '1');
 
@@ -135,6 +139,39 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
         $this->form->addElement("select", "8_daily_memory_trouble", "8. Does your family member have daily problems with thinking or memory?", $this->yesNo);
         $this->XINRegisterRule("8_daily_memory_trouble", array("test_done{@}!={@}no"), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", "total_score", "<b>Total Score</b>");
+        $this->form->addElement("static", null, "</br>");
+
+    }
+
+    function score() {
+
+        //null scores
+        $this->_nullScores($this->scoreLabels);
+
+        //get the saved scores
+        $db =& Database::singleton();
+        if(Utility::isErrorX($db)) {
+            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
+        }
+
+        $answers = $db->pselect("SELECT 1_judgment_problems, 2_less_interest, 3_repeat, 4_trouble_learning_tool, 5_forget_month_year, 6_trouble_financial_affairs, 7_trouble_appointments, 8_daily_memory_trouble from AD8 where CommentID=:cid", array("cid"=>$this->commentID));
+        if(Utility::isErrorX($answers)) {
+            return PEAR::raiseError ("Could not connect to database".$answers->getMessage());
+        }
+
+        $scores['total_score'] = 0; 
+        foreach ($answers as $ans_array) {
+            foreach ($ans_array as $field=>$answer) {
+                if ($answer == 'yes')
+                    $scores['total_score'] += 1; 
+            }
+        }
+
+        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
+        if($db->isError($resultScores)) {
+            return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
+        }
     }
 
     function nextPage()
