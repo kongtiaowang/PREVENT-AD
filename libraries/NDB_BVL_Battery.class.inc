@@ -249,8 +249,11 @@ class NDB_BVL_Battery extends PEAR
         if(!is_null($stage)) $query .= "test_battery AS b, ";
         $query .= " flag AS f, test_names as t WHERE f.Test_name=t.Test_name AND f.SessionID='$this->sessionID' AND LEFT(f.CommentID,3) != 'DDE'";
 
-	if (strlen($visit_label) > 2)
+	$timepoint = '';
+	if (strlen($visit_label) > 2) {
+		$timepoint = substr($visit_label, 5, 2);
 		$visit_label = substr($visit_label, 3, 2);
+	}
         if(!is_null($stage)) {
             if(!is_null($visit_label)) {
                 $query .= " AND b.Visit_label = '$visit_label'";
@@ -258,6 +261,9 @@ class NDB_BVL_Battery extends PEAR
                 $query .= " OR b.Visit_label IS NULL";
             }
         }
+	if($timepoint == '06') {
+        	$query .= " AND b.Timepoint = 'other'";
+	}
         if(!is_null($stage) && !is_null($stage)) {
             $query .= " AND t.Test_name=b.Test_name AND b.Stage='$stage'";
 
@@ -368,8 +374,11 @@ class NDB_BVL_Battery extends PEAR
 //	} else {
 //		$query .= " AND (SubprojectID='$SubprojectID' OR SubprojectID IS NULL)";
 //	}
-	if (strlen($visit_label) > 2)
+        $timepoint = '';
+        if (strlen($visit_label) > 2) {
+                $timepoint = substr($visit_label, 5, 2);
         	$visit_label = substr($visit_label, 3, 2);
+	}
         if(!is_null($visit_label)) {
             $VisitBatteryExists = $GLOBALS['DB']->selectOne("SELECT count(*) FROM test_battery WHERE Visit_label = '$visit_label'");
             if($VisitBatteryExists > 0) {
@@ -381,7 +390,9 @@ class NDB_BVL_Battery extends PEAR
         if(!is_null($stage)) {
             $query .= " AND b.Stage='$stage'";
         }
-
+        if($timepoint == '06') {
+                $query .= " AND b.Timepoint = 'other'";
+        }
 	if(!is_null($center_ID)) {  // return all instruments that match this center or all centers (null)
             $query .= " AND (b.CenterID='$center_ID' OR b.CenterID IS NULL)";
     } else {

@@ -183,7 +183,7 @@ class NDB_Form_participant_status extends NDB_Form
 
         $this->addTextAreaGroup(
             'reason_specify', 
-            $this->indent . 'Please specify reason for status',
+            $this->indent . 'If status is not Active 1 or Withdrawn, please specify reason:',
             array(null => null) + $notAns4
         );
 
@@ -211,12 +211,12 @@ class NDB_Form_participant_status extends NDB_Form
         );
         $this->addSelect(
             'withdrawal_reasons',
-            "If withdrawn, provide the reason",
+            "If status is Withdrawn, please specify:",
             $options
         );
         $this->addTextAreaGroup(
             'withdrawal_reasons_other_specify', 
-            $this->indent . 'Please specify other reason for drop out ',
+            $this->indent . 'If other reason for withdrawal, please specify:',
             array(null => null) + $notAns4
         );
         $this->form->addFormRule(array(&$this,'_validate'));
