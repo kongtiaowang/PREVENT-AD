@@ -203,7 +203,12 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
                 $this->form->addElement("static", null, $value);
                 //$group[] =&$this->form->createElement("static", "", "", $value);
                 $group[] =&$this->form->createElement("select", "{$field}_done", "", $this->yesNo);
-                $group[] =&$this->form->createElement("select", "{$field}_result", "", $results);
+
+                if ($field != '2_rbc')
+                    $group[] =&$this->form->createElement("select", "{$field}_result", "", $results);
+                else
+                    $group[] =&$this->form->createElement("text", "{$field}_result", "");
+
                 $group[] =&$this->form->createElement("static", "{$field}_result_units", "");
                 $group[] =&$this->form->createElement("static", null, "");
                 $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
