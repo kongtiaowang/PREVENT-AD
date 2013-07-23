@@ -261,7 +261,7 @@ class NDB_BVL_Battery extends PEAR
                 $query .= " OR b.Visit_label IS NULL";
             }
         }
-	if($timepoint == '06') {
+	if($timepoint == '06' && $visit_label != 'TL') {
         	$query .= " AND b.Timepoint = 'other'";
 	}
         if(!is_null($stage) && !is_null($stage)) {
@@ -390,7 +390,7 @@ class NDB_BVL_Battery extends PEAR
         if(!is_null($stage)) {
             $query .= " AND b.Stage='$stage'";
         }
-        if($timepoint == '06') {
+        if($timepoint == '06' && $visit_label != 'TL') {
                 $query .= " AND b.Timepoint = 'other'";
         }
 	if(!is_null($center_ID)) {  // return all instruments that match this center or all centers (null)
