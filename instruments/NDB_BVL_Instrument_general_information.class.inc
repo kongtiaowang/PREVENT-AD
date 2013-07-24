@@ -176,7 +176,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 
 		$group[] = &$this->form->createElement("select", "family_member_{$i}", null, array(NULL=>"", "mother"=>"Mother", "father"=>"Father", "sibling"=>"Sibling", "not_answered"=>"Not Answered"));
                 $group[] = &$this->form->createElement("select", "family_member_death_age_{$i}", null, $agesNA);
-                $group[] = &$this->form->createElement('text', "family_member_death_cause_{$i}");
+                $group[] = &$this->form->createElement('select', "family_member_age_onset_{$i}", null, $agesNA);
                 $this->form->addGroup($group, "family_member_death_{$i}", null, $this->_GUIDelimiter, false);
                 unset($group);
 			
@@ -185,10 +185,10 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
                         else
                                 $this->XINRegisterRule("family_member_{$i}", array("family_member_{$i}{@}=={@}NEVER_REQUIRED"), "family_member_{$i}");
 		$this->XINRegisterRule("family_member_death_age_{$i}", array("family_member_{$i}{@}!={@}"), "Age required if you specified a family member", "family_member_death_{$i}");
-		$this->XINRegisterRule("family_member_death_cause_{$i}", array("family_member_{$i}{@}!={@}"), "Age required if you specified a family member", "family_member_death_{$i}");
+		$this->XINRegisterRule("family_member_age_onset_{$i}", array("family_member_{$i}{@}!={@}"), "Age required if you specified a family member", "family_member_death_{$i}");
 
 		$this->XINRegisterRule("family_member_death_age_{$i}", array("family_member_{$i}{@}!={@}"), "Age required if you specified a family member", "family_member_death_{$i}");
-		$this->XINRegisterRule("family_member_death_cause_{$i}", array("family_member_{$i}{@}!={@}"), "Age required if you specified a family member", "family_member_death_{$i}");
+		$this->XINRegisterRule("family_member_age_onset_{$i}", array("family_member_{$i}{@}!={@}"), "Age required if you specified a family member", "family_member_death_{$i}");
 
         	$this->form->addElement("static", null, "</br>");
         	$this->form->addElement("static", null, "</br>");
@@ -199,7 +199,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 		$this->XINRegisterRule("10b_other_family_dementia_history", array("10_family_history_alzheimer{@}!={@}no"), "Required if had family history of Alzheimer-like dementia");
 		$this->addTextAreaElement("other_family", $this->indent . $this->indent . "If 'other', specify:", array("10_b_other_family_dementia_history{@}=={@}other"), "Required if you specified 'other'"); 
 		$this->form->addElement("select", "other_preventad_family", $this->indent . "Do you have a family member who is also a participant in this Prevent-AD study?", $this->yesNo);
-		$this->addTextAreaElement("other_preventad_family_specify", $this->indent . $this->indent . "If 'yes', specify Candidate ID:", array("other_preventad_family{@}=={@}yes"), "Required if you specified 'other'"); 
+		$this->addTextAreaElement("other_preventad_family_specify", $this->indent . $this->indent . "If 'yes', specify Candidate ID:", array("other_preventad_family{@}=={@}yes"), "Required if you specified 'yes'"); 
         $this->form->addElement("static", null, "</br>");
 
 	}
