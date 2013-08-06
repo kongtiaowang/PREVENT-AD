@@ -1,4 +1,4 @@
-<?
+<?php
 require_once 'NDB_Menu_Filter.class.inc';
 
 // Utility function to make things more human readable.
@@ -63,7 +63,7 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
         $this->query = " FROM radiology_review orig LEFT JOIN final_radiological_review r ON (r.CommentID=orig.CommentID) JOIN flag f on (f.CommentID=orig.CommentID) JOIN session s on (s.ID=f.SessionID) JOIN candidate c ON (c.CandID=s.CandID) WHERE orig.commentid NOT LIKE 'DDE_%' AND orig.commentid IS NOT NULL AND (s.Visit_label like '%EN%' OR s.Visit_label like '%BL%' OR s.Visit_label like '%FU%') AND s.active='Y'"; // AND NOT (f.Administration='None') AND f.Data_entry='Complete'";  //AND (orig.Scan_done IS NULL OR orig.Scan_done <> 'no')";
         //LEFT JOIN files fi on (s.ID=fi.SessionID)
        // $this->query = " FROM radiology_review orig LEFT JOIN final_radiological_review r ON (r.CommentID=orig.CommentID) JOIN flag f on (f.CommentID=orig.CommentID) JOIN session s on (s.ID=f.SessionID) JOIN files fi on (s.ID=fi.SessionID) JOIN candidate c ON (c.CandID=s.CandID) WHERE orig.commentid NOT LIKE 'DDE_%' AND orig.commentid IS NOT NULL AND s.active='Y'"; // AND NOT (f.Administration='None') AND f.Data_entry='Complete'";  //AND (orig.Scan_done IS NULL OR orig.Scan_done <> 'no')";
-        $this->columns = array('c.PSCID as PSCID', 'c.CandID as DCCID', 's.visit_label as Visit_Label', 'c.CenterID as Site', 'c.DOB as Birth_Date', 'COALESCE(r.Review_Done, False) as Review_Done', 'r.Final_Review_Results as Results', 'r.Final_Exclusionary as Exclusionary_Status', 'orig.CommentID as CommentID', "$conflict_condition2 as Conflict2", 'r.Finalized as Finalized', 'r.Final_Incidental_Findings as Comments' );
+        $this->columns = array('c.PSCID as PSCID', 'c.CandID as DCCID', 's.Visit_label as Visit_Label', 'c.CenterID as Site', 'c.DOB as Birth_Date', 'COALESCE(r.Review_Done, False) as Review_Done', 'r.Final_Review_Results as Results', 'r.Final_Exclusionary as Exclusionary_Status', 'orig.CommentID as CommentID', "$conflict_condition2 as Conflict", 'r.Finalized as Finalized', 'r.Final_Incidental_Findings as Comments' );
    //     $this->columns = array('c.PSCID as PSCID', 'c.CandID as DCCID', 's.visit_label as Visit_Label', 'c.CenterID as Site', 'c.DOB as Birth_Date', 'COALESCE(r.Review_Done, False) as Review_Done', 'r.Final_Review_Results as Results', 'r.Final_Exclusionary as Exclusionary_Status', 'r.CommentID as CommentID', "$conflict_condition1 as Conflict, $conflict_condition2 as Conflict2", 'r.Finalized as Finalized', 'r.Final_Incidental_Findings as Comments' );
       //  $this->columns = array('c.PSCID as PSCID', 'c.CandID as DCCID', 's.visit_label as Visit_Label', 'c.CenterID as Site', 'c.DOB as Birth_Date', 'COALESCE(r.Review_Done, False) as Review_Done', 'r.Final_Review_Results as Results', 'r.Final_Exclusionary as Exclusionary_Status', 'r.sas as SAS', 'r.pvs as PVS', 'orig.CommentID as CommentID', "$conflict_condition1 as Conflict, $conflict_condition2 as Conflict2", 'r.Finalized as Finalized', 'r.Final_Incidental_Findings as Comments' );
         $this->order_by = 'PSCID';
@@ -76,12 +76,13 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
                                'Finalized',
                                'Comments'
         );
-        $this->validFilters = array('c.CandID', 'r.DICOM_ID', 's.visit_label', 'c.PSCID', 'r.Final_Review_Results', 'COALESCE(r.Review_Done, False)', /*'r.sas', 'r.pvs',*/ 'r.Final_Exclusionary', /*$conflict_condition1,*/ $conflict_condition2, 'r.Finalized', 'c.CenterID');
+$this->EqualityFilters = array('r.Final_Exclusionary', 'r.Final_Review_Results');
+        $this->validFilters = array('c.CandID', 'r.DICOM_ID', 's.Visit_label', 'c.PSCID', 'r.Final_Review_Results', 'COALESCE(r.Review_Done, False)', /*'r.sas', 'r.pvs',*/ 'r.Final_Exclusionary', /*$conflict_condition1,*/ $conflict_condition2, 'r.Finalized', 'c.CenterID');
         $this->formToFilter = array (
                                     //'folder' => 'substring_index(t.sourcelocation, \'/\', -1)',
                                     'dccid' => 'c.CandID',
                                     'site' => 'c.CenterID',
-                                    'Visit_label' => 's.visit_label',
+                                    'Visit_label' => 's.Visit_label',
                                     'pscid' => 'c.PSCID',
                                     'Review_done' => 'COALESCE(r.Review_Done, False)',
                                     'Results' => 'r.Final_Review_Results',
@@ -90,7 +91,7 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
                                    // 'PVS' => 'r.pvs',
                                    // 'SAS' => 'r.sas',
         //                            'Conflict' => $conflict_condition1,
-                                    'Conflict2' => $conflict_condition2,
+                                    'Conflict' => $conflict_condition2,
                                     'Finalized' =>  'r.Finalized'
         );
     }
@@ -106,7 +107,7 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
 
 //        $list_of_visit_labels = array(null => 'Any', 'VEligibility'=>'VEligibility', 'VEnrollment'=>'VEnrollment', 'V0' => 'V0', 'V1' => 'V1', 'V2' => 'V2', 'V3'=>'V3', 'V4'=>'V4', 'V5'=>'V5');
         $options_boolean= array(null => 'Any', True => 'Yes', False => 'No');
-        $conflict_options1 = array(null => 'Any', True => 'Yes', False => 'No', );
+//        $conflict_options1 = array(null => 'Any', True => 'Yes', False => 'No', );
         $conflict_options2 = array(null => 'Any', 'prim_second' => 'Yes', False => 'No');
         $comment_options = array(null => 'Any', 'True' => 'Yes', 'False' => 'No');
         $bob_score = array(null => 'Any', '0' => 'None', '1' => 'Minimal', '2' => 'Mild', '3' => 'Moderate', '4' => 'Marked');
@@ -123,7 +124,7 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
         $this->form->addElement('select', 'site', 'Site:', $sites); //array('' => 'Any', '2' => 'SEA', '3' => 'PHI', '4' => 'STL', '5' => 'UNC'));
         $this->form->addElement('select', 'Review_done', 'Review Done:', $options_boolean);
 //        $this->form->addElement('select', 'Conflict1', 'Conflict between any reviews:', $conflict_options1);
-        $this->form->addElement('select', 'Conflict2', 'Conflict between reviews:', $conflict_options2);
+        $this->form->addElement('select', 'Conflict', 'Conflict between reviews:', $conflict_options2);
 
      //   $this->form->addElement('select', 'SAS', 'SAS (Subarachnoid Spaces):', $bob_score);
     //    $this->form->addElement('select', 'PVS', 'PVS (Perivascular Spaces):', $bob_score);
