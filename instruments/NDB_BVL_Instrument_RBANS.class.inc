@@ -8,9 +8,109 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
     var $ValidityRequired = false;
     var $toTen = array(null=>"", "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "not_answered"=>"Not Answered");
     var $toTwelve = array(null=>"", "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "11"=>"11", "12"=>"12", "not_answered"=>"Not Answered");
-
+    var $new_list = array();
+    var $primacy_array = array();
+    var $mid_array = array();
+    var $recency_array = array();
+    var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No");
+    var $list_recognition_answer_key = array("yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no");
+    var $candidate_age = 0;
 
     var $scoreLabels = array(
+//        "test_version",
+        "list_learning_trial1_score",
+        "list_learning_trial2_score",
+        "list_learning_trial3_score",
+        "list_learning_trial4_score",
+        "list_learning_repetitions",
+        "list_learning_intrusions",
+        "list_learning_primacy", 
+        "list_learning_mid",
+        "list_learning_recency",
+        "list_learning_score",
+        "story_memory1_item_score", 
+        "story_memory2_item_score", 
+        "story_memory3_item_score", 
+        "story_memory4_item_score", 
+        "story_memory5_item_score", 
+        "story_memory6_item_score", 
+        "story_memory7_item_score", 
+        "story_memory8_item_score", 
+        "story_memory9_item_score", 
+        "story_memory10_item_score", 
+        "story_memory11_item_score", 
+        "story_memory12_item_score", 
+        "story_memory_primacy",
+        "story_memory_mid",
+        "story_memory_recency",
+        "story_memory_score",
+        "figure_copy_score1",
+        "figure_copy_score2",
+        "figure_copy_score3",
+        "figure_copy_score4",
+        "figure_copy_score5",
+        "figure_copy_score6",
+        "figure_copy_score7",
+        "figure_copy_score8",
+        "figure_copy_score9",
+        "figure_copy_score10",
+        "figure_copy_score",
+        "line_orientation_score",
+        "picture_naming_score",
+        "digit_span1_item_score",
+        "digit_span2_item_score",
+        "digit_span3_item_score",
+        "digit_span4_item_score",
+        "digit_span5_item_score",
+        "digit_span6_item_score",
+        "digit_span7_item_score",
+        "digit_span8_item_score",
+        "digit_span_score",
+        "digit_span",
+        "coding_score",
+        "list_recall_score", 
+        "list_recall_intrusions", 
+        "list_recall_repetitions", 
+        "list_recall_primacy", 
+        "list_recall_mid", 
+        "list_recall_recency",
+        "list_recognition_score",
+        "story_recall_primacy",
+        "story_recall_mid",
+        "story_recall_recency",
+        "story_recall_score",
+        "figure_recall_score1",
+        "figure_recall_score2",
+        "figure_recall_score3",
+        "figure_recall_score4",
+        "figure_recall_score5",
+        "figure_recall_score6",
+        "figure_recall_score7",
+        "figure_recall_score8",
+        "figure_recall_score9",
+        "figure_recall_score10",
+        "figure_recall_score",
+        "immediate_memory_index_score",
+        "visuospatial_constructional_index_score", 
+        "language_index_score", 
+        "attention_index_score", 
+        "delayed_memory_index_score",
+        "ImmMem_VisuospConstr_difference", 
+        "ImmMem_Attention_difference", 
+        "ImmMem_Language_difference",
+        "ImmMem_DelayedMem_difference", 
+        "ImmMem_TotalScale_difference", 
+        "VisuospConstr_Attention_difference", 
+        "VisuospConstr_Language_difference", 
+        "VisuospConstr_DelayedMem_difference", 
+        "VisuospConstr_TotalScale_difference", 
+        "Attention_Lang_difference", 
+        "Attention_DelayedMem_difference", 
+        "Attention_TotalScale_difference", 
+        "Language_DelayedMem_difference", 
+        "Language_TotalScale_difference", 
+        "DelayedMem_TotalScale_difference",
+
     );
     
     
@@ -59,6 +159,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'test_done');
 		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
+
+        $this->localDefaults = array_merge($this->localDefaults, array("trial_1_header"=>"Trial 1", "trial_2_header"=>"Trial 2", "trial_3_header"=>"Trial 3", "trial_4_header"=>"Trial 4", "item_score_header"=>"Item Score", "total_score_header"=>"Total Score", "drawing_header"=>"Drawing", "placement_header"=>"Placement", "first_string_header"=>"First String Score", "second_string_header"=>"Second String Score", "score_header"=>"Score", "difference_header"=>"Difference", "stat_sig_header"=>"Stat. Significance 0.05 Level", "freq_diff_stand_header"=>"Frequency Diff. in Standardization Sample"));
 
 //		$this->localDefaults = array_merge($this->localDefaults, array("index_score_header"=>"<b>Index Score</b>", "percentile_score_header"=>"<b>Percentile Score</b>"));
 
@@ -112,23 +214,420 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("select", "test_done", "Was this test done at this visit?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
         $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
+        $this->form->addElement("static", null, "<i>Answer the following 2 questions and click save to populate subsequent questions with the appropriate options</i>");
+        $this->form->addElement("select", "test_version", "Which version of this test was administered?", array(null=>"", "A"=>"A", "B"=>"B", "C"=>"C", "D"=>"D", "not_answered"=>"Not Answered")); //new
+        $this->form->addElement("select", "test_language", "Which language was this test administered in?", array(null=>"", "English"=>"English", "French"=>"French", "not_answered"=>"Not Answered")); //new
+		$this->form->addElement('static', null, "</br>");
+    }
 
+
+
+	function _page2(){
+
+		$this->form->addElement('header', 'instrument_title', "RBANS");
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', null, "<b>1. List Learning</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        $list = array("market"=>"Market", "package"=>"Package", "elbow"=>"Elbow", "apple"=>"Apple", "story"=>"Story", "carpet"=>"Carpet", "bubble"=>"Bubble", "highway"=>"Highway", "saddle"=>"Saddle", "powder"=>"Powder", /*b*/ "candle"=>"Candle", "sugar"=>"Sugar", "wagon"=>"Wagon", "hotel"=>"Hotel", "farmer"=>"Farmer", "village"=>"Village", "sandwich"=>"Sandwich", "feather"=>"Feather", "artist"=>"Artist", "paper"=>"Paper", /*c*/ "sunset"=>"Sunset", "baby"=>"Baby", "perfume"=>"Perfume", "chimney"=>"Chimney", "iron"=>"Iron", "puzzle"=>"Puzzle", "shelter"=>"Shelter", "monkey"=>"Monkey", "football"=>"Football", "penny"=>"Penny", /*d*/ "coffee"=>"Coffee", "jacket"=>"Jacket", "table"=>"Table", "pigeon"=>"Pigeon", "hammer"=>"Hammer", "slipper"=>"Slipper", "barrel"=>"Barrel", "garden"=>"Garden", "wedding"=>"Wedding", "rabbit"=>"Rabbit", /*a french*/ 'mouton'=>'Mouton', 'paquet'=>'Paquet', 'orteil'=>'Orteil', 'melon'=>'Melon', 'recit'=>'Recit', 'tapis'=>'Tapis', 'velo'=>'Velo', 'cadeau'=>'Cadeau', 'cahier'=>'Cahier', 'cousin'=>'Cousin', /*b french*/ 'bougie'=>'Bougie', 'gateau'=>'Gateau', 'wagon'=>'Wagon', 'maison'=>'Maison', 'tracteur'=>'Tracteur', 'soleil'=>'Soleil', 'sandwich'=>'Sandwich', 'oiseau'=>'Oiseau', 'acteur'=>'Acteur', 'raisin'=>'Raisin', /*c french*/ 'soiree'=>'Soiree', 'bebe'=>'Bebe', 'parfum'=>'Parfum', 'requin'=>'Requin', 'couteau'=>'Couteau', 'poupee'=>'Poupee', 'abri'=>'Abri', 'renard'=>'Renard', 'hockey'=>'Hockey', 'cheveux'=>'Cheveux', /*d french*/ 'bleuet'=>'Bleuet', 'manteau'=>'Manteau', 'poteau'=>'Poteau', 'pigeon'=>'Pigeon', 'marteau'=>'Marteau', 'trottoir'=>'Trottoir', 'taxi'=>'Taxi', 'jardin'=>'Jardin', 'noel'=>'Noel', 'lapin'=>'Lapin');
+        //$list = array("market", "package", "elbow", "apple", "story", "carpet", "bubble", "highway", "saddle", "powder", "candle", "sugar", "wagon", "hotel", "farmer", "village", "sandwich", "feather", "artist", "paper", /*c*/ "sunset", "baby", "perfume", "chimney", "iron", "puzzle", "shelter", "monkey", "football", "penny", /*d*/ "coffee", "jacket", "table", "pigeon", "hammer", "slipper", "barrel", "garden", "wedding", "rabbit", "other");
+
+        $db =& Database::singleton();
+        $this->candidate_age = floor(($db->pselectOne("select Candidate_Age from RBANS where CommentId=:cid", array('cid'=>$this->commentID)))/12);
+        $test_version = $db->pselectOne("SELECT test_version from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
+        $test_language = $db->pselectOne("SELECT test_language from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
+		$this->form->addElement('static', null, "</br>");
+
+        $group[] =&$this->form->createElement("static", "trial_1_header", null);
+        $group[] =&$this->form->createElement("static", "trial_2_header", null);
+        $group[] =&$this->form->createElement("static", "trial_3_header", null);
+        $group[] =&$this->form->createElement("static", "trial_4_header", null);
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
+        for ($i=1; $i<=10; $i++) {
+            if ($test_version == 'A') {
+                if ($test_language == 'English') {
+                    $j=$i-1;
+                    //depending on test version, select the appropriate words that make up that list
+                    $this->new_list = array(null=>"") + array_slice($list, 0, 10) + array("other"=>"Other");
+                }
+                elseif ($test_language == 'French') {
+                    $j=$i+40;
+                    $this->new_list = array(null=>"") + array_slice($list, 40, 10) + array("other"=>"Other");
+                }
+            }
+            if ($test_version == 'B') {
+                if ($test_language == 'English') {
+                    $j=$i+10;
+                    $this->new_list = array(null=>"") + array_slice($list, 10, 10) + array("other"=>"Other");
+                }
+                elseif ($test_language == 'French') {
+                    $j=$i+50;
+                    $this->new_list = array(null=>"") + array_slice($list, 50, 10) + array("other"=>"Other");
+                }
+            }
+            if ($test_version == 'C') {
+                if ($test_language == 'English') {
+                    $j=$i+20;
+                    $this->new_list = array(null=>"") + array_slice($list, 20, 10) + array("other"=>"Other");
+                }
+                elseif ($test_language == 'French') {
+                    $j=$i+60;
+                    $this->new_list = array(null=>"") + array_slice($list, 60, 10) + array("other"=>"Other");
+                }
+            }
+            if ($test_version == 'D') {
+                if ($test_language == 'English') {
+                    $j=$i+30;
+                    $this->new_list = array(null=>"") + array_slice($list, 30, 10) + array("other"=>"Other");
+                }
+                elseif ($test_language == 'French') {
+                    $j=$i+70;
+                    $this->new_list = array(null=>"") + array_slice($list, 70, 10) + array("other"=>"Other");
+                }
+            }
+
+
+            //get numeric keys of the list
+            $keys = array_keys($list);
+            $word = $list[$keys[$j-1]];
+
+            $this->form->addElement("static", null, $this->indent . "$word");
+
+            for ($trial=1; $trial<=4; $trial++) {
+                $group[] =&$this->form->createElement("select", "list_learning{$i}_trial$trial", "", $this->new_list);
+            }
+
+            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            unset($group);
+
+        }
+
+        $this->primacy_array = array_slice($list, $j-10, 3);
+        $this->mid_array = array_slice($list, $j+3-10, 4);
+        $this->recency_array = array_slice($list, $j+7-10, 3);
+
+        $this->form->addElement("static", null, $this->indent . "# correct per trial");
+        $group[] =&$this->form->createElement("static", "list_learning_trial1_score", "", "T1");
+        $group[] =&$this->form->createElement("static", "list_learning_trial2_score", "", "T2");
+        $group[] =&$this->form->createElement("static", "list_learning_trial3_score", "", "T3");
+        $group[] =&$this->form->createElement("static", "list_learning_trial4_score", "", "T4");
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
+
+  /*  
+        for ($trial=1; $trial<5; $trial++) {
+
+		    $this->form->addElement('static', null, "<b>Trial $trial</b>");
+	    	$this->form->addElement('static', null, "</br>");
+            if ($test_version == 'A') {
+                for ($i=0; $i<=10; $i++) {
+                }
+            }
+            elseif ($test_version == 'B') {
+                for ($i=11; $i<=20; $i++) {
+                }
+            }
+            elseif ($test_version == 'C') {
+                for ($i=20; $i<=30; $i++) {
+                }   
+            }
+            elseif ($test_version == 'D') {
+                for ($i=30; $i<=40; $i++) {
+                }
+            }
+
+            $this->form->addElement('static', "list_learning_trial{$trial}_correct", "<b>Total Trial $trial</b>");
+        }
+*/
+        $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
+        $this->form->addElement('static', "list_learning_primacy", $this->indent . "<b>Primacy</b>");
+        $this->form->addElement('static', "list_learning_mid", $this->indent . "<b>Middle</b>");
+        $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency</b>");
+        $this->form->addElement('static', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>");
+        $this->form->addElement('static', "list_learning_intrusions", $this->indent . "<b>Intrusions</b>");
+
+        
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', null, "<b>2. Story Memory</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        $group[] =&$this->form->createElement("static", "trial_1_header", null);
+        $group[] =&$this->form->createElement("static", "trial_2_header", null);
+        $group[] =&$this->form->createElement("static", "item_score_header", null);
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $zeroToOne = array("0"=>"0", "1"=>"1");
+        $zeroToTwo = array("0"=>"0", "1"=>"1", "2"=>"2");
+
+        for ($i=1; $i<=12; $i++) {
+            $this->form->addElement("static", null, $this->indent . "$i");
+            $group[] =&$this->form->createElement("select", "story_memory{$i}_trial1", "", $zeroToOne);
+            $group[] =&$this->form->createElement("select", "story_memory{$i}_trial2", "", $zeroToOne);
+            $group[] =&$this->form->createElement("static", "story_memory{$i}_item_score", "");
+            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            unset($group);
+        }
+
+
+        $this->form->addElement('static', "story_memory_score", $this->indent . "<b>Total Score (0-24)</b>");
+        $this->form->addElement('static', "story_memory_primacy", $this->indent . "<b>Primacy</b>");
+        $this->form->addElement('static', "story_memory_mid", $this->indent . "<b>Middle</b>");
+        $this->form->addElement('static', "story_memory_recency", $this->indent . "<b>Recency</b>");
+        $this->form->addElement('select', "story_memory_intrusions", $this->indent . "<b>Intrusions</b>", $this->toTwelve);
+        $this->form->addElement('select', "story_memory_repetitions", $this->indent . "<b>Repetitions</b>", $this->toTwelve);
+	    $this->form->addElement('static', null, "</br>");
+
+		$this->form->addElement('static', null, "<b>3. Figure Copy</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        $group[] =&$this->form->createElement("static", "drawing_header", "");
+        $group[] =&$this->form->createElement("static", "placement_header", "");
+        $group[] =&$this->form->createElement("static", "score_header", "");
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
+        for ($i=1; $i<=10; $i++) {
+            $this->form->addElement("static", null, $this->indent . "$i");
+            $group[] =&$this->form->createElement("select", "figure_copy_drawing{$i}", "", $zeroToOne);
+            $group[] =&$this->form->createElement("select", "figure_copy_placement{$i}", "", $zeroToOne);
+            $group[] =&$this->form->createElement("static", "figure_copy_score{$i}", ""); //, $zeroToTwo);
+            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            unset($group);
+        }
+
+        $this->form->addElement('static', "figure_copy_score", $this->indent . "<b>Total Score (0-20)</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        //4. Line Orientation
+		$this->form->addElement('static', null, "<b>4. Line Orientation</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        for ($i=1; $i<=10; $i++) {
+		    $this->form->addElement('select', "line_orientation$i", $this->indent . "$i", $zeroToTwo);
+        }
+
+		$this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', "line_orientation_score", $this->indent . "<b>Total Score (0-20)</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        //5. Picture Naming
+		$this->form->addElement('static', null, "<b>5. Picture Naming</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        for ($i=1; $i<=10; $i++) {
+		    $this->form->addElement('select', "picture_naming$i", $this->indent . "$i", $zeroToOne);
+        }
+
+		$this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', "picture_naming_score", $this->indent . "<b>Total Score (0-10)</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        $forty = array_combine(range(0, 40), range(0, 40));
+        $toForty = array(null=>"") + $forty + array("not_answered"=>"Not Answered");
+
+        //6. Semantic Fluency
+		$this->form->addElement('static', null, "<b>6. Semantic Fluency</b>");
+		$this->form->addElement('static', null, "</br>");
+        $this->form->addElement('select', "semantic_fluency_score", $this->indent . "<b>Total Score (0-40)</b>", $toForty);
+		$this->form->addElement("select", "semantic_fluency_intrusions", $this->indent . "<b>Intrusions:</b>", $this->toTen);
+		$this->form->addElement("select", "semantic_fluency_repetitions", $this->indent . "<b>Repetitions:</b>", $this->toTen);
+		$this->form->addElement('static', null, "</br>");
+
+        //7. Digit Span
+		$this->form->addElement('static', null, "<b>7. Digit Span</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        $group[] =&$this->form->createElement("static", "first_string_header", null);
+        $group[] =&$this->form->createElement("static", "second_string_header", null);
+        $group[] =&$this->form->createElement("static", "item_score_header", null);
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $zeroTwo = array('0'=>'0', '2'=>'2');
+
+        for ($i=1; $i<=8; $i++) {
+            $this->form->addElement("static", null, $this->indent . "$i");
+		    $group[] =&$this->form->createElement('select', "digit_span{$i}_string1", "", $zeroTwo);
+		    $group[] =&$this->form->createElement('select', "digit_span{$i}_string2", "", $zeroToOne);
+		    $group[] =&$this->form->createElement('static', "digit_span{$i}_item_score", "");
+            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            unset($group);
+        }
+
+		$this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', "digit_span_score", $this->indent . "<b>Total Score (0-16)</b>");
+        $this->form->addElement('static', "digit_span", $this->indent . "<b>Digit Span</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        $eightyNine = array_combine(range(0, 89), range(0, 89));
+        $toEightyNine = array(null=>"") + $eightyNine + array("not_answered"=>"Not Answered");
+
+        //8. Coding
+		$this->form->addElement('static', null, "<b>8. Coding</b>");
+		$this->form->addElement('static', null, "</br>");
+        $this->form->addElement('select', "coding_score", $this->indent . "<b>Total Score (0-89)</b>", $toEightyNine);
+		$this->form->addElement('static', null, "</br>");
+
+        //9. List Recall
+		$this->form->addElement('static', null, "<b>9. List Recall</b>");
+		$this->form->addElement('static', null, "</br>");
+
+
+      //get numeric keys of the list
+
+        $k = $j-10;
+        for ($i=1; $i<=10; $i++) {
+            $word = $list[$keys[$k]];
+            $this->form->addElement("select", "list_recall{$i}", $this->indent . "$word", $this->new_list);
+            $k++;
+        }
+
+/*
+        for ($i=1; $i<=10; $i++) {
+            $j=$i-1;
+            $this->form->addElement("static", null, "$word");
+
+            //get numeric keys of the list
+            $keys = array_keys($list);
+            $word = $list[$keys[$j]];
+
+            $this->form->addElement("select", "list_recall{$i}", "", $this->new_list);
+        }
+*/
+
+		$this->form->addElement('static', null, "</br>");
+        $this->form->addElement("static", "list_recall_score", $this->indent . "<b>Total Score (0-10)</b>");
+        $this->form->addElement("static", "list_recall_intrusions", $this->indent . "<b>Intrusions</b>");
+        $this->form->addElement("static", "list_recall_repetitions", $this->indent . "<b>Repetitions</b>");
+        $this->form->addElement("static", "list_recall_primacy", $this->indent . "<b>Primacy</b>");
+        $this->form->addElement("static", "list_recall_mid", $this->indent . "<b>Middle</b>");
+        $this->form->addElement("static", "list_recall_recency", $this->indent . "<b>Recency</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        //10. List Recognition
+		$this->form->addElement('static', null, "<b>10. List Recognition</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        $list_recognition = array("candle"=>"Candle", "metal"=>"Metal", "farmer"=>"Farmer", "paper"=>"Paper", "purple"=>"Purple", "season"=>"Season", "building"=>"Building", "wagon"=>"Wagon", "mirror"=>"Mirror", "sugar"=>"Sugar", "hotel"=>"Hotel", "pupil"=>"Pupil", "artist"=>"Artist", "party"=>"Party", "castle"=>"Castle", "sandwich"=>"Sandwich", "feather"=>"Feather", "summer"=>"Summer", "village"=>"Village", "insect"=>"Insect"); 
+        
+        $keys = array_keys($list_recognition);
+        for ($i=1; $i<21; $i++) {
+            $label = $list_recognition[$keys[$i-1]];
+            $this->form->addElement("select", "list_recognition$i", $this->indent . $label, $this->yesNo);
+        }
+
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', "list_recognition_score", $this->indent . "<b>Total Score</b>");
+		$this->form->addElement('static', null, "</br>");
+
+        //11. Story Recall
+		$this->form->addElement('static', null, "<b>11. Story Recall</b>");
+        for ($i=1; $i<13; $i++) {
+		$this->form->addElement('static', null, "</br>");
+            $this->form->addElement("select", "story_recall$i", $this->indent . $i, $zeroToOne);
+        }
+
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', "story_recall_score", "<b>Total Score (0-12)</b>");
+		$this->form->addElement('static', "story_recall_primacy", "<b>Primacy</b>");
+		$this->form->addElement('static', "story_recall_mid", "<b>Middle</b>");
+		$this->form->addElement('static', "story_recall_recency", "<b>Recency</b>");
+		$this->form->addElement('select', "story_recall_intrusions", "<b>Intrusions</b>", $this->toTwelve);
+		$this->form->addElement('select', "story_recall_repetitions", "<b>Repetitions</b>", $this->toTwelve);
+		$this->form->addElement('static', null, "</br>");
+
+        //12. Figure Recall
+		$this->form->addElement('static', null, "<b>12. Figure Recall</b>");
+		$this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', null, "</br>");
+
+        $group[] =&$this->form->createElement("static", "drawing_header", "");
+        $group[] =&$this->form->createElement("static", "placement_header", "");
+        $group[] =&$this->form->createElement("static", "score_header", "");
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+        
+
+        for ($i=1; $i<=10; $i++) {
+            $this->form->addElement("static", null, "$i");
+            $group[] =&$this->form->createElement("select", "figure_recall_drawing{$i}", "", $zeroToOne);
+            $group[] =&$this->form->createElement("select", "figure_recall_placement{$i}", "", $zeroToOne);
+            $group[] =&$this->form->createElement("static", "figure_recall_score{$i}"); //, "", $zeroToTwo);
+            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            unset($group);
+        }
+
+		$this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', "figure_recall_score", "<b>Total Score (0-20)</b>");
+
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', null, "</br>");
+        
+/*
+    }
+
+    function _page3() {*/
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', null, "<b>Index Scores</b>");
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', "immediate_memory_index_score", "1. Immediate Memory");
+		$this->form->addElement('static', "visuospatial_constructional_index_score", "2. Visuospatial/Constructional");
+		$this->form->addElement('static', "language_index_score", "3. Language");
+		$this->form->addElement('static', "attention_index_score", "4. Attention");
+		$this->form->addElement('static', "delayed_memory_index_score", "5. Delayed Memory");
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', null, "</br>");
+
+
+
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', null, "<b>Index Differences</b>");
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', null, "Candidate age: $this->candidate_age");
+
+        $group[] =&$this->form->createElement("static", "difference_header", "");
+        $group[] =&$this->form->createElement("static", "stat_sig_header", "");
+        $group[] =&$this->form->createElement("static", "freq_diff_stand_header", "");
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $index_diff_items = array("ImmMem_VisuospConstr"=>"Immediate Memory - Visuospatial/Constructional", "ImmMem_Attention"=>"Immediate Memory - Attention", "ImmMem_Language"=>"Immediate Memory - Language", "ImmMem_DelayedMem"=>"Immediate Memory - Delayed Memory", "ImmMem_TotalScale"=>"Immediate Memory - Total Scale", "VisuospConstr_Attention"=>"Visuospatial/Constructional - Attention", "VisuospConstr_Language"=>"Visuospatial/constructional - Language", "VisuospConstr_DelayedMem"=>"Visuospatial/Constructional - Delayed Memory", "VisuospConstr_TotalScale"=>"Visuospatial/Constructional - Total Scale", "Attention_Lang"=>"Attention - Language", "Attention_DelayedMem"=>"Attention - Delayed Memory", "Attention_TotalScale"=>"Attention - Total Scale", "Language_DelayedMem"=>"Language - Delayed Memory", "Language_TotalScale"=>"Language - Total Scale", "DelayedMem_TotalScale"=>"Delayed Memory - Total Scale");
+
+
+        foreach ($index_diff_items as $field=>$value) {
+            $this->form->addElement("static", null, "$value");
+            $group[] =&$this->form->createElement("static", "{$field}_difference", "");
+            $group[] =&$this->form->createElement("text", "{$field}_stat_sig", "");
+            $group[] =&$this->form->createElement("text", "{$field}_freq_diff_stand_sample", "");
+            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            unset($group);
+        }
+
+        
+        //old
         $perc = array_combine(range(0, 100), range(0, 100));
         $percentages = array(null=>"") + $perc + array("not_answered"=>"Not Answered");
         $oneSixty = array_combine(range(0, 160), range(0, 160));
         $toOneSixty = array(null=>"") + $oneSixty + array("not_answered"=>"Not Answered");
 
+		$this->form->addElement('static', null, "</br>");
+		$this->form->addElement('static', null, "<b>------------(Old Section - do not fill out for new participants)-------------</b>");
+		$this->form->addElement('static', null, "</br>");
 		$this->form->addElement('static', null, "<b>Raw and Index Scores</b>");
 		$this->form->addElement('static', null, "</br>");
-		$this->form->addElement('static', null, "Immediate Memory</b>");
+		$this->form->addElement('static', null, "<b>Immediate Memory</b>");
 		$this->form->addElement("select", "list_learning_total_score", $this->indent . "List learning total score:", $toOneSixty);
 		$this->form->addElement("select", "story_memory_total_score", $this->indent . "Story memory total score:", $toOneSixty);
-		$this->form->addElement("select", "immediate_memory_score", $this->indent . "<b>Immediate memory:</b>", $toOneSixty);
+		$this->form->addElement("select", "immediate_memory_score", $this->indent . "Immediate memory:", $toOneSixty);
 
-		$this->form->addElement('static', null, "Visuospatial/Constructional</b>");
+		$this->form->addElement('static', null, "<b>Visuospatial/Constructional</b>");
 		$this->form->addElement("select", "figure_copy_total_score", $this->indent . "Figure copy total score:", $toOneSixty);
 		$this->form->addElement("select", "line_orientation_total_score", $this->indent . "Line orientation total score:", $toOneSixty);
-		$this->form->addElement("select", "visuospatial_constructional_score", $this->indent . "<b>Visuospatial/constructional:</b>", $toOneSixty);
+		$this->form->addElement("select", "visuospatial_constructional_score", $this->indent . "Visuospatial/constructional:", $toOneSixty);
 
 		$this->form->addElement('static', null, "<b>Language</b>");
 		$this->form->addElement("select", "picture_naming_total_score", $this->indent . "Picture naming total score:", $toOneSixty);
@@ -149,90 +648,128 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 		$this->form->addElement('static', null, "</br>");
 
 		$this->form->addElement("select", "total_scale_score", $this->indent . "Total scale:", $toOneSixty);
-        $this->XINRegisterRule('list_learning_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('list_learning_total_score', array('list_learning_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('story_memory_total_score', array('story_memory_total_score{@}=={@}NEVER_REQIURED'));
+        $this->XINRegisterRule('immediate_memory_score', array('immediate_memory_score{@}=={@}NEVER_REQUIRED'));
+       /* $this->XINRegisterRule('list_learning_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('story_memory_total_score', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('immediate_memory_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('immediate_memory_score', array('test_done{@}!={@}no'), "Required if test was done");*/
 
-        $this->XINRegisterRule('figure_copy_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('figure_copy_total_score', array('figure_copy_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('line_orientation_total_score', array('line_orientation_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('visuospatial_constructional_score', array('visuospatial_constructional_score{@}=={@}NEVER_REQUIRED'));
+/*        $this->XINRegisterRule('figure_copy_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('line_orientation_total_score', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('visuospatial_constructional_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('visuospatial_constructional_score', array('test_done{@}!={@}no'), "Required if test was done");*/
 
-        $this->XINRegisterRule('picture_naming_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('picture_naming_total_score', array('picture_naming_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('semantic_fluency_total_score', array('semantic_fluency_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('language_score', array('language_score{@}=={@}NEVER_REQUIRED'));
+/*        $this->XINRegisterRule('picture_naming_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('semantic_fluency_total_score', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('language_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('language_score', array('test_done{@}!={@}no'), "Required if test was done");*/
 
-        $this->XINRegisterRule('digit_span_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('digit_span_total_score', array('digit_span_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('coding_total_score', array('coding_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('attention_score', array('attention_score{@}=={@}NEVER_REQUIRED'));
+/*        $this->XINRegisterRule('digit_span_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('coding_total_score', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('attention_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('attention_score', array('test_done{@}!={@}no'), "Required if test was done");*/
 
-        $this->XINRegisterRule('list_recall_total_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('list_recall_total_score', array('list_recall_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('list_recognition_total_score', array('list_recognition_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('story_recall_total_score', array('story_recall_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('figure_recall_total_score', array('figure_recall_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('delayed_memory_score', array('delayed_memory_score{@}=={@}NEVER_REQUIRED'));
+/*        $this->XINRegisterRule('list_recall_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('list_recognition_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('story_recall_total_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('figure_recall_total_score', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('delayed_memory_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('delayed_memory_score', array('test_done{@}!={@}no'), "Required if test was done");*/
 
-        $this->XINRegisterRule('total_scale_score', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('total_scale_score', array('total_scale_score{@}=={@}NEVER_REQUIRED'));
+        //$this->XINRegisterRule('total_scale_score', array('test_done{@}!={@}no'), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>1. List Learning, 1st trial</b>");
 		$this->form->addElement("select", "1_list_learning_prim_effect", $this->indent . "List learning primacy effect:", $percentages);
 		$this->form->addElement("select", "1_list_learning_middle", $this->indent . "List learning middle:", $percentages);
 		$this->form->addElement("select", "1_list_learning_recency", $this->indent . "List learning recency:", $percentages);
-        $this->XINRegisterRule('1_list_learning_prim_effect', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('1_list_learning_prim_effect', array('1_list_learning_prim_effect{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('1_list_learning_middle', array('1_list_learning_middle{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('1_list_learning_recency', array('1_list_learning_recency{@}=={@}NEVER_REQUIRED'));
+        /*$this->XINRegisterRule('1_list_learning_prim_effect', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('1_list_learning_middle', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('1_list_learning_recency', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('1_list_learning_recency', array('test_done{@}!={@}no'), "Required if test was done");*/
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>1. List Learning, total</b>");
 		$this->form->addElement("select", "1_list_learning_prim_effect_total", $this->indent . "List learning primacy effect:", $percentages);
 		$this->form->addElement("select", "1_list_learning_middle_total", $this->indent . "List learning middle:", $percentages);
 		$this->form->addElement("select", "1_list_learning_recency_total", $this->indent . "List learning recency:", $percentages);
-        $this->XINRegisterRule('1_list_learning_prim_effect_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('1_list_learning_prim_effect_total', array('1_list_learning_prim_effect_total{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('1_list_learning_middle_total', array('1_list_learning_middle_total{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('1_list_learning_recency_total', array('1_list_learning_recency_total{@}=={@}NEVER_REQUIRED'));
+        /*$this->XINRegisterRule('1_list_learning_prim_effect_total', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('1_list_learning_middle_total', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('1_list_learning_recency_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('1_list_learning_recency_total', array('test_done{@}!={@}no'), "Required if test was done");*/
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>2. Story Memory, 1st trial</b>");
 		$this->form->addElement("select", "2_story_memory_prim_effect", $this->indent . "Story memory primacy effect:", $percentages);
 		$this->form->addElement("select", "2_story_memory_middle", $this->indent . "Story memory middle:", $percentages);
 		$this->form->addElement("select", "2_story_memory_recency", $this->indent . "Story memory recency:", $percentages);
-        $this->XINRegisterRule('2_story_memory_prim_effect', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('2_story_memory_prim_effect', array('2_story_memory_prim_effect{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('2_story_memory_middle', array('2_story_memory_middle{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('2_story_memory_recency', array('2_story_memory_recency{@}=={@}NEVER_REQUIRED'));
+        /*$this->XINRegisterRule('2_story_memory_prim_effect', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('2_story_memory_middle', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('2_story_memory_recency', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('2_story_memory_recency', array('test_done{@}!={@}no'), "Required if test was done");*/
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>2. Story Memory, total</b>");
 		$this->form->addElement("select", "2_story_memory_prim_effect_total", $this->indent . "Story memory primacy effect:", $percentages);
 		$this->form->addElement("select", "2_story_memory_middle_total", $this->indent . "Story memory middle:", $percentages);
 		$this->form->addElement("select", "2_story_memory_recency_total", $this->indent . "Story memory recency:", $percentages);
-        $this->XINRegisterRule('2_story_memory_prim_effect_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('2_story_memory_prim_effect_total', array('2_story_memory_prim_effect_total{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('2_story_memory_middle_total', array('2_story_memory_middle_total{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('2_story_memory_recency_total', array('2_story_memory_recency_total{@}=={@}NEVER_REQUIRED'));
+/*        $this->XINRegisterRule('2_story_memory_prim_effect_total', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('2_story_memory_middle_total', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('2_story_memory_recency_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('2_story_memory_recency_total', array('test_done{@}!={@}no'), "Required if test was done");*/
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>9. List Recall, total</b>");
 		$this->form->addElement("select", "9_list_recall_prim_effect", $this->indent . "List recall primacy effect:", $percentages);
 		$this->form->addElement("select", "9_list_recall_middle", $this->indent . "List recall middle:", $percentages);
 		$this->form->addElement("select", "9_list_recall_recency", $this->indent . "List recall recency:", $percentages);
-        $this->XINRegisterRule('9_list_recall_prim_effect', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('9_list_recall_prim_effect', array('9_list_recall_prim_effect{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('9_list_recall_middle', array('9_list_recall_middle{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('9_list_recall_recency', array('9_list_recall_recency{@}=={@}NEVER_REQUIRED'));
+        /*$this->XINRegisterRule('9_list_recall_prim_effect', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('9_list_recall_middle', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('9_list_recall_recency', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('9_list_recall_recency', array('test_done{@}!={@}no'), "Required if test was done");*/
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>10. List Recognition</b>");
 		$this->form->addElement("select", "10_list_recognition_target", $this->indent . "List recognition target:", $this->toTen);
 		$this->form->addElement("select", "10_list_recognition_n_target", $this->indent . "List recognition n-target:", $this->toTen);
-        $this->XINRegisterRule('10_list_recognition_target', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('10_list_recognition_n_target', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('10_list_recognition_target', array('10_list_recognition_target{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('10_list_recognition_n_target', array('10_list_recognition_n_target{@}=={@}NEVER_REQUIRED'));
+        /*$this->XINRegisterRule('10_list_recognition_target', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('10_list_recognition_n_target', array('test_done{@}!={@}no'), "Required if test was done");*/
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>11. Story Recall, total</b>");
 		$this->form->addElement("select", "11_story_recall_prim_effect_total", $this->indent . "Story recall primacy effect:", $percentages);
 		$this->form->addElement("select", "11_story_recall_middle_total", $this->indent . "Story recall middle:", $percentages);
 		$this->form->addElement("select", "11_story_recall_recency_total", $this->indent . "Story recall recency:", $percentages);
-        $this->XINRegisterRule('11_story_recall_prim_effect_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('11_story_recall_prim_effect_total', array('test_done{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('11_story_recall_middle_total', array('test_done{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('11_story_recall_recency_total', array('test_done{@}=={@}NEVER_REQUIRED')); 
+        /*$this->XINRegisterRule('11_story_recall_prim_effect_total', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('11_story_recall_middle_total', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('11_story_recall_recency_total', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('11_story_recall_recency_total', array('test_done{@}!={@}no'), "Required if test was done");*/
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>From working memory to long term memory</b>");
@@ -240,29 +777,493 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 		$this->form->addElement("select", "9_failure_recall", $this->indent . "Failure to recall (subtest 9) words repeated at least twice in the learning (subtest 1)", $this->toTen);
 		$this->form->addElement("select", "10_failure_recognize", $this->indent . "Failure to recognize (subtest 10) words repeated at least twice in the learning (subtest 1)", $this->toTen);
 		$this->form->addElement("select", "11_failure_recall", $this->indent . "Failure to recall (subtest 11) words repeated twice in the learning (subtest 2)", $this->toTwelve);
-        $this->XINRegisterRule('9_failure_recall', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('9_failure_recall', array('9_failure_recall{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('10_failure_recognize', array('10_failure_recognize{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('11_failure_recall', array('11_failure_recall{@}=={@}NEVER_REQUIRED'));
+        /*$this->XINRegisterRule('9_failure_recall', array('test_done{@}!={@}no'), "Required if test was done");
         $this->XINRegisterRule('10_failure_recognize', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('11_failure_recall', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('11_failure_recall', array('test_done{@}!={@}no'), "Required if test was done");*/
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>6. Semantic Fluency Intrusions and Repetitions</b>");
 		$this->form->addElement("select", "6_semantic_fluency_num_intrusions", $this->indent . "Semantic fluency # intrusions:", $percentages);
 		$this->form->addElement("select", "6_semantic_fluency_num_repetitions", $this->indent . "Semantic fluency # repetitions:", $percentages);
-        $this->XINRegisterRule('6_semantic_fluency_num_intrusions', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('6_semantic_fluency_num_repetitions', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('6_semantic_fluency_num_intrusions', array('6_semantic_fluency_num_intrusions{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('6_semantic_fluency_num_repetitions', array('6_semantic_fluency_num_repetitions{@}=={@}NEVER_REQUIRED'));
+        /*$this->XINRegisterRule('6_semantic_fluency_num_intrusions', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('6_semantic_fluency_num_repetitions', array('test_done{@}!={@}no'), "Required if test was done");*/
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions</b>");
 		$this->form->addElement("select", "total_verbal_num_intrusions", $this->indent . "Total verbal # intrusions:", $percentages);
 		$this->form->addElement("select", "total_verbal_num_repetitions", $this->indent . "Total verbal # repetitions:", $percentages);
-        $this->XINRegisterRule('total_verbal_num_intrusions', array('test_done{@}!={@}no'), "Required if test was done");
-        $this->XINRegisterRule('total_verbal_num_repetitions', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('total_verbal_num_intrusions', array('total_verbal_num_intrusions{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('total_verbal_num_repetitions', array('total_verbal_num_repetitions{@}=={@}NEVER_REQUIRED'));
+        /*$this->XINRegisterRule('total_verbal_num_intrusions', array('test_done{@}!={@}no'), "Required if test was done");
+        $this->XINRegisterRule('total_verbal_num_repetitions', array('test_done{@}!={@}no'), "Required if test was done");*/
         $this->form->addElement("static", null, "</br>");
 		$this->addTextAreaElement("observations", "<b>Observations:</b>", array("observations{@}=={@}NEVER_REQUIRED"));
 
 
         $this->form->addElement("static", null, "</br>");
 	}
+
+        function score()
+        {
+
+//       if($this->_determineDataEntryCompletionStatus() == "Incomplete") 
+  //              return;
+
+        //null scores
+//        $this->_nullScores($this->scoreLabels);
+
+        //get the saved scores
+        $db =& Database::singleton();
+        if(PEAR::isError($db)) {
+            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
+        }
+
+        $list_learning_trial1 = 0;
+        $list_learning_trial2 = 0;
+        $list_learning_trial3 = 0;
+        $list_learning_trial4 = 0;
+        $list_learning_trial1_other = 0;
+        $list_learning_trial2_other = 0;
+        $list_learning_trial3_other = 0;
+        $list_learning_trial4_other = 0;
+        $repetitions_trial1 = 0; 
+        $repetitions_trial2 = 0;
+        $repetitions_trial3 = 0;  
+        $repetitions_trial4 = 0;
+
+
+        $query_list_learning_trial1 = "SELECT list_learning1_trial1, list_learning2_trial1, list_learning3_trial1, list_learning4_trial1, list_learning5_trial1, list_learning6_trial1, list_learning7_trial1, list_learning8_trial1, list_learning9_trial1, list_learning10_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $list_learning_trial1_scores = array();
+        $db->selectRow($query_list_learning_trial1, $list_learning_trial1_scores);
+        if (PEAR::isError($list_learning_trial1_scores)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+        $list_learning_trial1_unique_scores = array_unique($list_learning_trial1_scores);
+        foreach ($list_learning_trial1_unique_scores as $answer) {
+            if (array_key_exists($answer, $this->new_list) && $answer != 'other')
+                $list_learning_trial1++;
+        }
+        foreach ($list_learning_trial1_scores as $answer) {
+            if ($answer == 'other')
+                $list_learning_trial1_other++;
+        }        
+        $repetitions_trial1 = 10 - $list_learning_trial1 - $list_learning_trial1_other; //sizeof(array_udiff_assoc($list_learning_trial1_scores, $list_leaerning_trial1_unique_scores));
+//        print "***********" + (sizeof($list_learning_trial1_scores) - sizeof($list_learning_trial1_unique_scores));
+
+        $query_list_learning_trial2 = "SELECT list_learning1_trial2, list_learning2_trial2, list_learning3_trial2, list_learning4_trial2, list_learning5_trial2, list_learning6_trial2, list_learning7_trial2, list_learning8_trial2, list_learning9_trial2, list_learning10_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
+
+        $list_learning_trial2_scores = array();
+        $db->selectRow($query_list_learning_trial2, $list_learning_trial2_scores);
+        if (PEAR::isError($list_learning_trial2_scores)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+
+        $list_learning_trial2_unique_scores = array_unique($list_learning_trial2_scores);
+        foreach ($list_learning_trial2_unique_scores as $answer) {
+            if (array_key_exists($answer, $this->new_list) && $answer != 'other')
+                $list_learning_trial2++;
+        }
+        foreach ($list_learning_trial2_scores as $answer) {
+            if ($answer == 'other')
+                $list_learning_trial2_other++;
+        }        
+        $repetitions_trial2 = 10 - $list_learning_trial2 - $list_learning_trial2_other; //sizeof(array_udiff_assoc($list_learning_trial1_scores, $list_leaerning_trial1_unique_scores));
+        //$repetitions_trial2 = sizeof(array_diff($list_learning_trial2_scores, $list_leaerning_trial2_unique_scores));
+
+        $query_list_learning_trial3 = "SELECT list_learning1_trial3, list_learning2_trial3, list_learning3_trial3, list_learning4_trial3, list_learning5_trial3, list_learning6_trial3, list_learning7_trial3, list_learning8_trial3, list_learning9_trial3, list_learning10_trial3 FROM $this->table WHERE CommentID = '$this->commentID'";
+
+        $list_learning_trial3_scores = array();
+        $db->selectRow($query_list_learning_trial3, $list_learning_trial3_scores);
+        if (PEAR::isError($list_learning_trial3_scores)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+
+        $list_learning_trial3_unique_scores = array_unique($list_learning_trial3_scores);
+        foreach ($list_learning_trial3_unique_scores as $answer) {
+            if (array_key_exists($answer, $this->new_list) && $answer != 'other')
+                $list_learning_trial3++;
+        }
+        foreach ($list_learning_trial3_scores as $answer) {
+            if ($answer == 'other')
+                $list_learning_trial3_other++;
+        }        
+        $repetitions_trial3 = 10 - $list_learning_trial3 - $list_learning_trial3_other; //sizeof(array_udiff_assoc($list_learning_trial1_scores, $list_leaerning_trial1_unique_scores));
+//        $repetitions_trial3 = sizeof(array_diff($list_learning_trial3_scores, $list_leaerning_trial3_unique_scores));
+
+        $query_list_learning_trial4 = "SELECT list_learning1_trial4, list_learning2_trial4, list_learning3_trial4, list_learning4_trial4, list_learning5_trial4, list_learning6_trial4, list_learning7_trial4, list_learning8_trial4, list_learning9_trial4, list_learning10_trial4 FROM $this->table WHERE CommentID = '$this->commentID'";
+
+        $list_learning_trial4_scores = array();
+        $db->selectRow($query_list_learning_trial4, $list_learning_trial4_scores);
+        if (PEAR::isError($list_learning_trial4_scores)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+
+        $list_learning_trial4_unique_scores = array_unique($list_learning_trial4_scores);
+        foreach ($list_learning_trial4_unique_scores as $answer) {
+            if (array_key_exists($answer, $this->new_list) && $answer != 'other')
+                $list_learning_trial4++;
+        }
+        foreach ($list_learning_trial4_scores as $answer) {
+            if ($answer == 'other')
+                $list_learning_trial4_other++;
+        }   
+
+        $repetitions_trial4 = 10 - $list_learning_trial4 - $list_learning_trial4_other; //sizeof(array_udiff_assoc($list_learning_trial1_scores, $list_leaerning_trial1_unique_scores));
+        //$repetitions_trial4 = sizeof(array_diff($list_learning_trial4_scores, $list_leaerning_trial4_unique_scores));
+     
+        $scores["list_learning_trial1_score"] = $list_learning_trial1;
+        $scores["list_learning_trial2_score"] = $list_learning_trial2;
+        $scores["list_learning_trial3_score"] = $list_learning_trial3;
+        $scores["list_learning_trial4_score"] = $list_learning_trial4;
+        $scores["list_learning_score"] = $list_learning_trial1 + $list_learning_trial2 + $list_learning_trial3 + $list_learning_trial4;// $this->countScores($record_visuospatial);
+        $scores["list_learning_repetitions"] = $repetitions_trial1 + $repetitions_trial2 + $repetitions_trial3 + $repetitions_trial4;
+        $scores["list_learning_intrusions"] = $list_learning_trial1_other + $list_learning_trial2_other + $list_learning_trial3_other + $list_learning_trial4_other;
+
+
+        $list_learning_primacy = 0;
+        $list_learning_mid = 0;
+        $list_learning_recency = 0;
+
+        foreach ($list_learning_trial1_unique_scores as $answer) {
+            //check primacy/mid/recency answers
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+                $list_learning_primacy++;
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+                $list_learning_mid++;
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+                $list_learning_recency++;
+        }
+        foreach ($list_learning_trial2_unique_scores as $answer) {
+            //check primacy/mid/recency answers
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+                $list_learning_primacy++;
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+                $list_learning_mid++;
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+                $list_learning_recency++;
+        }
+        foreach ($list_learning_trial3_unique_scores as $answer) {
+            //check primacy/mid/recency answers
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+                $list_learning_primacy++;
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+                $list_learning_mid++;
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+                $list_learning_recency++;
+        }
+        foreach ($list_learning_trial4_unique_scores as $answer) {
+            //check primacy/mid/recency answers
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+                $list_learning_primacy++;
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+                $list_learning_mid++;
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+                $list_learning_recency++;
+        }
+    
+        $scores["list_learning_primacy"] = round($list_learning_primacy/12 * 100);
+        $scores["list_learning_mid"] = round($list_learning_mid/16 * 100);
+        $scores["list_learning_recency"] = round($list_learning_recency/12 * 100);
+
+        //2. Story Memory
+        for ($i=1; $i<13; $i++) {
+            $query_story_memory_trial1 = "SELECT story_memory{$i}_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
+            $story_memory_trial1 = $db->pselectOne($query_story_memory_trial1);
+            $query_story_memory_trial2 = "SELECT story_memory{$i}_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
+            $story_memory_trial2 = $db->pselectOne($query_story_memory_trial2);
+            $scores["story_memory{$i}_item_score"] = $story_memory_trial1 + $story_memory_trial2;
+            $scores["story_memory_score"] += $scores["story_memory{$i}_item_score"];
+        }
+
+        $story_memory_primacy = 0;
+        $story_memory_mid = 0;
+        $story_memory_recency = 0;
+
+        $query_story_memory_primacy = "SELECT story_memory1_trial1, story_memory1_trial2, story_memory2_trial1, story_memory2_trial2, story_memory3_trial1, story_memory3_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $story_memory_p = $db->pselectRow($query_story_memory_primacy);
+        $query_story_memory_mid = "SELECT story_memory4_trial1, story_memory4_trial2, story_memory5_trial1, story_memory5_trial2, story_memory6_trial1, story_memory6_trial2, story_memory7_trial1, story_memory7_trial2, story_memory8_trial1, story_memory8_trial2, story_memory9_trial1, story_memory9_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $story_memory_m = $db->pselectRow($query_story_memory_mid);
+        $query_story_memory_recency = "SELECT story_memory10_trial1, story_memory10_trial2, story_memory11_trial1, story_memory11_trial2, story_memory12_trial1, story_memory12_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $story_memory_r = $db->pselectRow($query_story_memory_recency);
+
+        //check primacy/mid/recency answers
+        foreach ($story_memory_p as $field=>$score){
+            $story_memory_primacy += $score;
+        }
+        $story_memory_primacy = round($story_memory_primacy/(3*2) * 100, 0);
+
+        foreach ($story_memory_m as $field=>$score){
+            $story_memory_mid += $score;
+        }
+        $story_memory_mid = round($story_memory_mid/(6*2) * 100, 0);
+
+        foreach ($story_memory_r as $field=>$score){
+            $story_memory_recency += $score;
+        }
+        $story_memory_recency = round($story_memory_recency/(3*2) * 100,0);
+
+        $scores["story_memory_primacy"] = $story_memory_primacy;
+        $scores["story_memory_mid"] = $story_memory_mid;
+        $scores["story_memory_recency"] = $story_memory_recency;
+
+        /*
+        $query_story_memory_item = "SELECT story_memory1_item_score, story_memory2_item_score, story_memory3_item_score, story_memory4_item_score, story_memory5_item_score, story_memory6_item_score, story_memory7_item_score, story_memory8_item_score, story_memory9_item_score, story_memory10_item_score FROM $this->table WHERE CommentID = '$this->commentID'";
+        $story_memory_item_scores = array();
+        $db->selectRow($query_story_memory_item, $story_memory_item_scores);
+        if (PEAR::isError($story_memory_item_scores)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+        $story_memory_score = 0;
+
+        foreach ($story_memory_item_scores as $item_score) {
+            $story_memory_score += $item_score;
+        }
+*/
+//        $scores["story_memory_score"] = $story_memory_score; 
+
+
+        //3. Figure Copy
+        for ($i=1; $i<11; $i++) {
+            $query_figure_copy_drawing = "SELECT figure_copy_drawing$i FROM $this->table WHERE CommentID = '$this->commentID'";
+            $figure_copy_drawing = $db->pselectOne($query_figure_copy_drawing);
+            $query_figure_copy_placement = "SELECT figure_copy_placement$i FROM $this->table WHERE CommentID = '$this->commentID'";
+            $figure_copy_placement = $db->pselectOne($query_figure_copy_placement);
+            $scores["figure_copy_score$i"] = $figure_copy_drawing + $figure_copy_placement;
+        }
+        /*
+        $query_figure_copy = "SELECT figure_copy_score1, figure_copy_score2, figure_copy_score3, figure_copy_score4, figure_copy_score5, figure_copy_score6, figure_copy_score7, figure_copy_score8, figure_copy_score9, figure_copy_score10 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $figure_copy_scores = array();
+        $db->selectRow($query_figure_copy, $figure_copy_scores);
+        if (PEAR::isError($figure_copy_scores)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+        $figure_copy_score = 0;
+        
+        foreach ($figure_copy_scores as $item_score) {
+            $figure_copy_score += $item_score;
+        }
+        */
+
+//        $scores["figure_copy_score"] = $figure_copy_score;
+            
+
+        for ($i=1; $i<11; $i++) {
+            $scores['figure_copy_score'] += $scores["figure_copy_score$i"];
+        }
+
+        //4. Line Orientation
+        $query_line_orientation = "SELECT line_orientation1, line_orientation2, line_orientation3, line_orientation4, line_orientation5, line_orientation6, line_orientation7, line_orientation8, line_orientation9, line_orientation10 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $line_orientation_scores = array();
+        $db->selectRow($query_line_orientation, $line_orientation_scores);
+        if (PEAR::isError($line_orientation_scores)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+        $line_orientation_score = 0;
+        
+        foreach ($line_orientation_scores as $item_score) {
+            $line_orientation_score += $item_score;
+        }
+
+        $scores["line_orientation_score"] = $line_orientation_score;
+
+        //5. Picture Naming
+        $query_picture_naming = "SELECT picture_naming1, picture_naming2, picture_naming3, picture_naming4, picture_naming5, picture_naming6, picture_naming7, picture_naming8, picture_naming9, picture_naming10 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $picture_naming_scores = array();
+        $db->selectRow($query_picture_naming, $picture_naming_scores);
+        if (PEAR::isError($picture_naming_scores)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+        $picture_naming_score = 0;
+        
+        foreach ($picture_naming_scores as $item_score) {
+            $picture_naming_score += $item_score;
+        }
+
+        $scores["picture_naming_score"] = $picture_naming_score;
+
+        //7. Digit Span
+        $prev_score = false;
+        for ($i=1; $i<=8; $i++) {
+            $query_digit_span1 = "SELECT digit_span{$i}_string1 FROM $this->table WHERE CommentID = '$this->commentID'";
+            $digit_span1 = $db->pselectOne($query_digit_span1);
+            $query_digit_span2 = "SELECT digit_span{$i}_string2 FROM $this->table WHERE CommentID = '$this->commentID'";
+            $digit_span2 = $db->pselectOne($query_digit_span2);
+            $scores["digit_span{$i}_item_score"] = $digit_span1 + $digit_span2;
+            $scores["digit_span_score"] += $scores["digit_span{$i}_item_score"];
+            
+            if ($i > 1) {
+                $j = $i-1;
+                $prev_score = $db->pselectOne("SELECT digit_span{$j}_string1 FROM $this->table WHERE CommentID = '$this->commentID'");
+            } else {
+                $prev_score = $digit_span1;
+            }
+            if ($digit_span1 == 0 && $prev_score == 2) {
+                $scores["digit_span"] = $i-1;
+            }
+        }
+
+
+        //9. List Recall
+        $query_list_recall = "SELECT list_recall1, list_recall2, list_recall3, list_recall4, list_recall5, list_recall6, list_recall7, list_recall8, list_recall9, list_recall10 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $list_recall_scores = array();
+        $db->selectRow($query_list_recall, $list_recall_scores);
+        if (PEAR::isError($list_recall_scores)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+
+        $list_recall = 0;
+        $list_recall_other = 0;
+        $list_recall_repetitions = 0;
+        $list_recall_primacy = 0;
+        $list_recall_mid = 0;
+        $list_recall_recency = 0;
+
+
+        $list_recall_unique_scores = array_unique($list_recall_scores);
+        foreach ($list_recall_unique_scores as $answer) {
+            //check if answer is one of the options
+            if (array_key_exists($answer, $this->new_list) && $answer != 'other')
+                $list_recall++;
+            //check primacy/mid/recency answers
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+                $list_recall_primacy++;
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+                $list_recall_mid++;
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+                $list_recall_recency++;
+        }
+        print_r($primacy_array);
+        foreach ($list_recall_scores as $answer) {
+            if ($answer == 'other')
+                $list_recall_other++;
+        }
+
+        $list_recall_repetitions = 10 - $list_recall - $list_recall_other; //sizeof(array_udiff_assoc($list_learning_trial1_scores, $list_leaerning_trial1_unique_scores));
+        $scores["list_recall_score"] = $list_recall;
+        $scores["list_recall_repetitions"] = $list_recall_repetitions;
+        $scores["list_recall_intrusions"] = $list_recall_other;
+        $scores["list_recall_primacy"] = $list_recall_primacy/3 * 100;
+        $scores["list_recall_mid"] = $list_recall_mid/4 * 100;
+        $scores["list_recall_recency"] = $list_recall_recency/3 * 100;
+
+        //10. List Recognition
+        for ($i=1; $i<21; $i++) {
+            $query_list_recognition = "SELECT list_recognition$i FROM $this->table WHERE CommentID = '$this->commentID'";
+            $list_recognition = $db->pselectOne($query_list_recognition);
+            if ($list_recognition == $this->list_recognition_answer_key[$i-1]) {
+               $scores['list_recognition_score'] += 1; 
+            }
+        }
+
+
+        //11. Story Recall
+        for ($i=1; $i<13; $i++) {
+            $query_story_recall = "SELECT story_recall$i FROM $this->table WHERE CommentID = '$this->commentID'";
+            $story_recall = $db->pselectOne($query_story_recall);
+            $scores["story_recall_score"] += $story_recall;
+        }
+
+        $story_recall_primacy = 0;
+        $story_recall_mid = 0;
+        $story_recall_recency = 0;
+
+        $query_story_recall_primacy = "SELECT story_recall1, story_recall2, story_recall3 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $story_recall_p = $db->pselectRow($query_story_recall_primacy);
+        $query_story_recall_mid = "SELECT story_recall4, story_recall5, story_recall6, story_recall7, story_recall8, story_recall9 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $story_recall_m = $db->pselectRow($query_story_recall_mid);
+        $query_story_recall_recency = "SELECT story_recall10, story_recall11, story_recall12 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $story_recall_r = $db->pselectRow($query_story_recall_recency);
+
+        //check primacy/mid/recency answers
+        foreach ($story_recall_p as $field=>$score){
+            $story_recall_primacy += $score;
+        }
+        $story_recall_primacy = round($story_recall_primacy/(3) * 100, 0);
+
+        foreach ($story_recall_m as $field=>$score){
+            $story_recall_mid += $score;
+        }
+        $story_recall_mid = round($story_recall_mid/(6) * 100, 0);
+
+        foreach ($story_recall_r as $field=>$score){
+            $story_recall_recency += $score;
+        }
+        $story_recall_recency = round($story_recall_recency/(3) * 100,0);
+
+        $scores["story_recall_primacy"] = $story_recall_primacy;
+        $scores["story_recall_mid"] = $story_recall_mid;
+        $scores["story_recall_recency"] = $story_recall_recency;
+
+
+        //12. Figure Recall
+        for ($i=1; $i<11; $i++) {
+            $query_figure_recall_drawing = "SELECT figure_recall_drawing$i FROM $this->table WHERE CommentID = '$this->commentID'";
+            $figure_recall_drawing = $db->pselectOne($query_figure_recall_drawing);
+            $query_figure_recall_placement = "SELECT figure_recall_placement$i FROM $this->table WHERE CommentID = '$this->commentID'";
+            $figure_recall_placement = $db->pselectOne($query_figure_recall_placement);
+            $scores["figure_recall_score$i"] = $figure_recall_drawing + $figure_recall_placement;
+        }
+
+        for ($i=1; $i<11; $i++) {
+            $scores['figure_recall_score'] += $scores["figure_recall_score$i"];
+        }
+
+        //Index Scores
+
+        $age_range = "";
+        if ($this->candidate_age >= 50 && $this->candidate_age <= 59) {
+            $age_range = "50_59";
+        }
+        elseif($this->candidate_age >= 60 && $this->candidate_age <= 69) {
+            $age_range = "60_69";
+        }
+        elseif($this->candidate_age >= 70 && $this->candidate_age <= 79) {
+            $age_range = "70_79";
+        }
+        elseif($this->candidate_age >=80 && $this->candidate_age <= 89) {
+            $age_range = "80_89";
+        }
+        
+
+        $digit_span_score = $db->pselectOne("SELECT digit_span_score FROM RBANS WHERE CommentID = '$this->commentID'");
+        $coding_score = $db->pselectOne("SELECT coding_score FROM RBANS WHERE CommentID = '$this->commentID'");
+        $semantic_fluency_score = $db->pselectOne("SELECT semantic_fluency_score FROM RBANS WHERE CommentID = '$this->commentID'");
+        $list_story_figure = $scores['list_recall_score'] + $scores['story_recall_score'] + $scores['figure_recall_score'];
+
+        $scores["immediate_memory_index_score"] = $db->pselectOne("SELECT score FROM immediate_memory_index_scores_$age_range where list_learning_ts ='" . $scores['list_learning_score'] . "' AND story_memory_ts ='". $scores['story_memory_score'] . "'");
+        $scores["visuospatial_constructional_index_score"] =  $db->pselectOne("SELECT score FROM visuospatial_constructional_index_scores_$age_range where figure_copy_ts ='" . $scores['figure_copy_score'] . "' AND line_orientation_ts ='". $scores['line_orientation_score'] . "'");
+        $scores["language_index_score"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND semantic_fluency_ts ='". $semantic_fluency_score . "'");
+        $scores["attention_index_score"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $digit_span_score . "' AND coding_ts ='". $coding_score . "'");
+        $scores["delayed_memory_index_score"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure);
+
+        $scores["ImmMem_VisuospConstr_difference"] = $scores["immediate_memory_index_score"]- $scores["visuospatial_constructional_index_score"];
+        $scores["ImmMem_Attention_difference"] = $scores["immediate_memory_index_score"] - $scores["attention_index_score"];
+        $scores["ImmMem_Language_difference"] = $scores["immediate_memory_index_score"] - $scores["language_index_score"];
+        $scores["ImmMem_DelayedMem_difference"] = $scores["immediate_memory_index_score"] - $scores["delayed_memory_index_score"];
+        //add total scale
+        $scores["VisuospConstr_Attention_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["attention_index_score"];
+        $scores["VisuospConstr_Language_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["language_index_score"];
+        $scores["VisuospConstr_DelayedMem_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["delayed_memory_index_score"];
+        //add total scale
+        $scores["Attention_Lang_difference"] = $scores["attention_index_score"] - $scores["language_index_score"];
+        $scores["Attention_DelayedMem_difference"] = $scores["attention_index_score"] - $scores["delayed_memory_index_score"];
+        //add total scale
+        $scores["Language_DelayedMem_difference"] = $scores["language_index_score"] - $scores["delayed_memory_index_score"];
+        //add total scale
+        //add total scale
+
+        // save scores
+        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
+        if($db->isError($resultScores)) {
+                return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
+                }
+        }
+
 
         function nextPage()
         {
