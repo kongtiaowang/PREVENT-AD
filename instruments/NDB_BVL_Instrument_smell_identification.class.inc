@@ -12,7 +12,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         "ccsit_bsit", 
         "bsit_a", 
         "bsit_b",
-        "total_score"
+        "total_score",
+        "diagnosis"
     );
     
     
@@ -60,7 +61,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'test_done');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments', 'ccsit_bsit', 'bsit_a', 'bsit_b', 'total_score'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments', 'ccsit_bsit', 'bsit_a', 'bsit_b', 'total_score','diagnosis'); 
 		
 		// setup the form
 		$this->_setupForm();
@@ -216,8 +217,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 		$this->form->addElement("static", "bsit_a", "<b>BSIT version A score:</b>");
 		$this->form->addElement("static", "bsit_b", "<b>BSIT version B score:</b>");
 		$this->form->addElement("static", "total_score", "<b>Total score:</b>");
-		$this->form->addElement("select", "diagnosis", "<b>Olfactory diagnosis:</b>", array(null=>"", "normosmia"=>"Normosmia", "mild_microsmia"=>"Mild Microsmia", "moderate_microsmia"=>"Moderate Microsmia", "severe_microsmia"=>"Severe Microsmia", "total_anosmia"=>"Total Anosmia", "probable_malingering"=>"Probable Malingering", "not_answered"=>"Not Answered"));
-        $this->XINRegisterRule("diagnosis", array("test_done{@}!={@}no"), "Required if test was done"); 
+		$this->form->addElement("static", "diagnosis", "<b>Olfactory diagnosis:</b>"); //, array(null=>"", "normosmia"=>"Normosmia", "mild_microsmia"=>"Mild Microsmia", "moderate_microsmia"=>"Moderate Microsmia", "severe_microsmia"=>"Severe Microsmia", "total_anosmia"=>"Total Anosmia", "probable_malingering"=>"Probable Malingering", "not_answered"=>"Not Answered"));
+//        $this->XINRegisterRule("diagnosis", array("test_done{@}!={@}no"), "Required if test was done"); 
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
@@ -266,7 +267,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             array_push($questions, "q$i");
         }        
 
-        $scores['total_score'] = 0;
+        $total_score = 0;
+        //$scores['total_score'] = 0;
         $scores['ccsit_bsit'] = 0;
         $scores['bsit_a'] = 0;
         $scores['bsit_b'] = 0;
@@ -280,7 +282,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
             $correct_answer = $db->selectOne("SELECT Answer from smell_identification_lookup where Question = '$question'");
             if ($question_answer == $correct_answer) {
-                $scores['total_score'] +=1;
+                $total_score +=1;
                 if (in_array($question, $ccsit_bsit)) {
                     $scores['ccsit_bsit'] += 1;
                 }
@@ -292,6 +294,41 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
                 }
             }
         }
+    
+        $scores['total_score'] = $total_score;
+        
+        $gender = $db->pselectOne("SELECT gender from candidate where CandID=:cid", array("cid"=>$_REQUEST['candID']));
+
+        $diagnosis = "";
+        if ($total_score  >= 0 && $total_score <= 5) {
+            $diagnosis = 'probable_malingering';
+        }
+        if ($total_score  >= 6 && $total_score <= 18) {
+            $diagnosis = 'Total Anosmia';
+        }
+        if ($total_score  >= 19 && $total_score <= 25) {
+            $diagnosis = 'Severe Microsmia';
+        }
+        if ($total_score  >= 26 && $total_score <= 29 && $gender == 'Male') {
+            $diagnosis = 'Moderate Microsmia';
+        }
+        if ($total_score  >= 26 && $total_score <= 29 && $gender == 'Female') {
+            $diagnosis = 'Moderate Microsmia';
+        }
+        if ($total_score  >= 30 && $total_score <= 33 && $gender == 'Male') {
+            $diagnosis = 'Mild Microsmia';
+        }
+        if ($total_score  >= 31 && $total_score <= 34 && $gender == 'Female') {
+            $diagnosis = 'Mild Microsmia';
+        }
+        if ($total_score  >= 34 && $total_score <= 40 && $gender == 'Male') {
+            $diagnosis = 'Normosmia';
+        }
+        if ($total_score  >= 35 && $total_score <= 40 && $gender == 'Female') {
+            $diagnosis = 'Normosmia';
+        }
+        
+        $scores['diagnosis'] = $diagnosis;
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
