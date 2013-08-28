@@ -37,8 +37,8 @@
     <tr>
     <!--    <td nowrap="nowrap">{$form.Conflict1.label}</td>
         <td nowrap="nowrap">{$form.Conflict1.html}</td>-->
-        <td nowrap="nowrap">{$form.Conflict2.label}</td>
-        <td nowrap="nowrap">{$form.Conflict2.html}</td>
+        <td nowrap="nowrap">{$form.Conflict.label}</td>
+        <td nowrap="nowrap">{$form.Conflict.html}</td>
     </tr>
 <!--    <tr>
         <td nowrap="nowrap" colspan="2">&nbsp;</td>
