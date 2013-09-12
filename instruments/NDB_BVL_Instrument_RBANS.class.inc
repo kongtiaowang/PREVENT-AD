@@ -522,6 +522,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 		$this->form->addElement('static', null, "</br>");
 		$this->form->addElement('static', "list_recognition_score", $this->indent . "<b>Total Score</b>");
+		$this->form->addElement('static', "list_recognition_targets_score", $this->indent . "<b>Targets</b>");
+		$this->form->addElement('static', "list_recognition_distractors_score", $this->indent . "<b>Distractors</b>");
 		$this->form->addElement('static', null, "</br>");
 
         //11. Story Recall
@@ -1152,12 +1154,24 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["list_recall_recency"] = $list_recall_recency/3 * 100;
 
         //10. List Recognition
+$targets = array(1,3,4,8,10,11,13,16,17,19);
         for ($i=1; $i<21; $i++) {
             $query_list_recognition = "SELECT list_recognition$i FROM $this->table WHERE CommentID = '$this->commentID'";
             $list_recognition = $db->pselectOne($query_list_recognition);
             if ($list_recognition == $this->list_recognition_answer_key[$i-1]) {
                $scores['list_recognition_score'] += 1; 
+		if (in_array($i,$targets)) {
+			if ($list_recognition == 'yes') {
+               			$scores['list_recognition_targets_score'] += 1; 
+			}
+		} else {
+			if ($list_recognition == 'no') {
+               			$scores['list_recognition_distractors_score'] += 1; 
+			}
+		}
             }
+
+
         }
 
 
