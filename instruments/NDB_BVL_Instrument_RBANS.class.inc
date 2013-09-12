@@ -1214,7 +1214,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
 
         //Index Scores
-
+        $this->candidate_age = floor(($db->pselectOne("select Candidate_Age from RBANS where CommentId=:cid", array('cid'=>$this->commentID)))/12);
         $age_range = "";
         if ($this->candidate_age >= 50 && $this->candidate_age <= 59) {
             $age_range = "50_59";
@@ -1228,7 +1228,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         elseif($this->candidate_age >=80 && $this->candidate_age <= 89) {
             $age_range = "80_89";
         }
-        
+
 
         $digit_span_score = $db->pselectOne("SELECT digit_span_score FROM RBANS WHERE CommentID = '$this->commentID'");
         $coding_score = $db->pselectOne("SELECT coding_score FROM RBANS WHERE CommentID = '$this->commentID'");
@@ -1241,18 +1241,29 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["attention_index_score"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $digit_span_score . "' AND coding_ts ='". $coding_score . "'");
         $scores["delayed_memory_index_score"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure);
 
+if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]))
         $scores["ImmMem_VisuospConstr_difference"] = $scores["immediate_memory_index_score"]- $scores["visuospatial_constructional_index_score"];
+if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["attention_index_score"]))
         $scores["ImmMem_Attention_difference"] = $scores["immediate_memory_index_score"] - $scores["attention_index_score"];
+echo is_array($scores["attention_index_score"]) ? 'Arrayz' : 'not an Arrayz';
+if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["language_index_score"]))
         $scores["ImmMem_Language_difference"] = $scores["immediate_memory_index_score"] - $scores["language_index_score"];
+if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["delayed_memory_index_score"]))
         $scores["ImmMem_DelayedMem_difference"] = $scores["immediate_memory_index_score"] - $scores["delayed_memory_index_score"];
         //add total scale
+if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"]))
         $scores["VisuospConstr_Attention_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["attention_index_score"];
+if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["language_index_score"]))
         $scores["VisuospConstr_Language_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["language_index_score"];
+if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["delayed_memory_index_score"]))
         $scores["VisuospConstr_DelayedMem_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["delayed_memory_index_score"];
         //add total scale
+if(!empty($scores["attention_index_score"]) && !empty($scores["language_index_score"]))
         $scores["Attention_Lang_difference"] = $scores["attention_index_score"] - $scores["language_index_score"];
+if(!empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"]))
         $scores["Attention_DelayedMem_difference"] = $scores["attention_index_score"] - $scores["delayed_memory_index_score"];
         //add total scale
+if(!empty($scores["language_index_score"]) && !empty($scores["delayed_memory_index_score"]))
         $scores["Language_DelayedMem_difference"] = $scores["language_index_score"] - $scores["delayed_memory_index_score"];
         //add total scale
         //add total scale
