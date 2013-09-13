@@ -84,6 +84,8 @@ class NDB_BVL_Instrument_navigational_task_session_2 extends NDB_BVL_Instrument
 
         	$this->form->addElement("static", null, "</br>");
 
+		$this->form->addElement('header', null, "Unreal Tests Variables of Interest");
+
         	$this->form->addElement("static", null, "</br>");
 		$this->form->addElement('static', null, "<b>Go/No-Go</b>");
 

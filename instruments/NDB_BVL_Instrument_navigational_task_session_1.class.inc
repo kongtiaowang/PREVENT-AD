@@ -123,6 +123,10 @@ class NDB_BVL_Instrument_navigational_task_session_1 extends NDB_BVL_Instrument
 		$this->form->addElement("static", "VM_4on8_AverageLatencyPart2", "Total latency on part 2 divided by the number of trials excluding the probe" . $this->indent);
         
         	$this->form->addElement("static", null, "</br>");
+
+		$this->form->addElement('header', null, "Control Variables");
+
+        	$this->form->addElement("static", null, "</br>");
 		$this->form->addElement('static', null, "<b>Stroop</b>");
 
 		$this->form->addElement("static", "StroopCard1time", "Stroop Card 1 time" . $this->indent);

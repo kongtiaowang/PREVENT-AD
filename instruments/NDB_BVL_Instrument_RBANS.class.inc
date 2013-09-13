@@ -13,8 +13,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
     var $mid_array = array();
     var $recency_array = array();
     var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No");
+    var $list_recognition_words = array();
     var $list_recognition_answer_key = array("yes", "no", "yes", "yes", "no", "no", "no", "yes", "no", "yes", "yes", "no", "yes", "no", "no", "yes", "yes", "no", "yes", "no");
     var $candidate_age = 0;
+    var $targets = array(1,3,4,8,10,11,13,16,17,19);
+    var $subtest_1_word_repetitions = array();
 
     var $scoreLabels = array(
 //        "test_version",
@@ -506,14 +509,60 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", "list_recall_primacy", $this->indent . "<b>Primacy</b>");
         $this->form->addElement("static", "list_recall_mid", $this->indent . "<b>Middle</b>");
         $this->form->addElement("static", "list_recall_recency", $this->indent . "<b>Recency</b>");
+        $this->form->addElement("static", "list_recall_failure_2", $this->indent . "<b>Failure to recall words said at least 2 times in subtest 1</b>");
+        $this->form->addElement("static", "list_recall_failure_3", $this->indent . "<b>Failure to recall words said at least 3 times in subtest 1</b>");
+        $this->form->addElement("static", "list_recall_failure_4", $this->indent . "<b>Failure to recall words said at least 4 times in subtest 1</b>");
 		$this->form->addElement('static', null, "</br>");
 
         //10. List Recognition
 		$this->form->addElement('static', null, "<b>10. List Recognition</b>");
 		$this->form->addElement('static', null, "</br>");
 
+//need to determine correct $list_recognition words for different versions
+/*
         $list_recognition = array("candle"=>"Candle", "metal"=>"Metal", "farmer"=>"Farmer", "paper"=>"Paper", "purple"=>"Purple", "season"=>"Season", "building"=>"Building", "wagon"=>"Wagon", "mirror"=>"Mirror", "sugar"=>"Sugar", "hotel"=>"Hotel", "pupil"=>"Pupil", "artist"=>"Artist", "party"=>"Party", "castle"=>"Castle", "sandwich"=>"Sandwich", "feather"=>"Feather", "summer"=>"Summer", "village"=>"Village", "insect"=>"Insect"); 
-        
+*/
+
+//        $test_version = $db->pselectOne("SELECT test_version from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
+//        $test_language = $db->pselectOne("SELECT test_language from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
+
+if ($test_version == 'A') {
+                if ($test_language == 'English') {
+                    //depending on test version, select the appropriate words that make up that list
+$list_recognition = array("apple"=>"Apple", "honey"=>"Honey", "market"=>"Market", "story"=>"story", "fabric"=>"Fabric", "sailor"=>"Sailor", "velvet"=>"Velvet", "carpet"=>"Carpet", "valley"=>"Valley", "elbow"=>"Elbow", "bubble"=>"Bubble", "prairie"=>"Prairie", "highway"=>"Highway", "oyster"=>"oyster", "student"=>"Student", "saddle"=>"Saddle", "powder"=>"Powder", "angel"=>"Angel", "package"=>"Package", "meadow"=>"Meadow"); 
+                }
+                elseif ($test_language == 'French') {
+$list_recognition = array("melon"=>"Melon", "yogourt"=>"Yogourt", "mouton"=>"Mouton", "recit"=>"Recit", "tissu"=>"Tissu", "canard"=>"Canard", "velours"=>"Velours", "tapis"=>"Tapis", "vallee"=>"Vallee", "orteil"=>"Orteil", "velo"=>"Velo", "prairie"=>"Prairie", "cadeau"=>"Cadeau", "poisson"=>"Poisson", "enfant"=>"Enfant", "cahier"=>"Cahier", "cousin"=>"Cousin", "genou"=>"Genou", "paquet"=>"Paquet", "verger"=>"Verger"); 
+                }
+            }
+if ($test_version == 'B') {
+                if ($test_language == 'English') {
+$list_recognition = array("candle"=>"Candle", "metal"=>"Metal", "farmer"=>"Farmer", "paper"=>"Paper", "purple"=>"Purple", "season"=>"Season", "building"=>"Building", "wagon"=>"Wagon", "mirror"=>"Mirror", "sugar"=>"Sugar", "hotel"=>"Hotel", "pupil"=>"Pupil", "artist"=>"Artist", "party"=>"Party", "castle"=>"Castle", "sandwich"=>"Sandwich", "feather"=>"Feather", "summer"=>"Summer", "village"=>"Village", "insect"=>"Insect"); 
+                }
+                elseif ($test_language == 'French') {
+$list_recognition = array("bougie"=>"Bougie", "metal"=>"Metal", "tracteur"=>"Tracteur", "raisin"=>"Raisin", "menton"=>"Menton", "saison"=>"Saison", "plafond"=>"Plafond", "wagon"=>"Wagon", "miroir"=>"Miroir", "gateau"=>"Gateau", "maison"=>"Maison", "ami"=>"Ami", "acteur"=>"Acteur", "jambon"=>"Jambon", "chateau"=>"Chateau", "sandwich"=>"Sandwich", "oiseau"=>"Oiseau", "printemps"=>"Printemps", "soleil"=>"Soleil", "fourmi"=>"Fourmi"); 
+                }
+            }
+if ($test_version == 'C') {
+                if ($test_language == 'English') {
+$list_recognition = array("football"=>"Football", "water"=>"Water", "chimney"=>"Chimney", "monkey"=>"Monkey", "island"=>"Island", "shower"=>"Shower", "button"=>"Button", "iron"=>"Iron", "closet"=>"Closet", "perfume"=>"Perfume", "shelter"=>"Shelter", "quarter"=>"Quarter", "sunset"=>"Sunset", "weapon"=>"Weapon", "supper"=>"Supper", "baby"=>"Baby", "puzzle"=>"Puzzle", "fountain"=>"Fountain", "penny"=>"Penny", "motor"=>"Motor"); 
+                }
+                elseif ($test_language == 'French') {
+$list_recognition = array("hockey"=>"Hockey", "radeau"=>"Radeau", "requin"=>"Requin", "renard"=>"Renard", "auto"=>"Auto", "maman"=>"Maman", "bouton"=>"Bouton", "couteau"=>"Couteau", "chandail"=>"Chandail", "parfum"=>"Parfum", "abri"=>"Abri", "terrain"=>"Terrain", "soiree"=>"Soiree", "fusil"=>"Fusil", "repas"=>"Repas", "bebe"=>"Bebe", "poupee"=>"Poupee", "gazon"=>"Gazon", "cheveux"=>"cheveux", "moteur"=>"Moteur"); 
+                }
+            }
+if ($test_version == 'D') {
+                if ($test_language == 'English') {
+$list_recognition = array("coffee"=>"Coffee", "rattle"=>"Rattle", "jacket"=>"Jacket", "garden"=>"Garden", "teacher"=>"Teacher", "soldier"=>"Soldier", "pillow"=>"Pillow", "hammer"=>"Hammer", "kitchen"=>"Kitchen", "pigeon"=>"Pigeon", "slipper"=>"Slipper", "navy"=>"Navy", "table"=>"Table", "candy"=>"Candy", "winter"=>"Winter", "barrel"=>"Barrel", "rabbit"=>"Rabbit", "nephew"=>"Nephew", "wedding"=>"Wedding", "crystal"=>"Crystal"); 
+                }
+                elseif ($test_language == 'French') {
+$list_recognition = array("bleuet"=>"Bleuet", "stylo"=>"Stylo", "manteau"=>"Manteau", "jardin"=>"Jardin", "papa"=>"Papa", "soldat"=>"Soldat", "cheval"=>"Cheval", "marteau"=>"Marteau", "divan"=>"Divan", "pigeon"=>"Pigeon", "trottoir"=>"Trottoir", "armee"=>"armee", "poteau"=>"Poteau", "bonbon"=>"Bonbon", "hiver"=>"Hiver", "taxi"=>"Taxi", "lapin"=>"Lapin", "neveu"=>"Neveu", "noel"=>"Noel", "cristal"=>"Cristal"); 
+                }
+            }
+
+$this->list_recognition_words = $list_recognition;
+
+
         $keys = array_keys($list_recognition);
         for ($i=1; $i<21; $i++) {
             $label = $list_recognition[$keys[$i-1]];
@@ -524,6 +573,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 		$this->form->addElement('static', "list_recognition_score", $this->indent . "<b>Total Score</b>");
 		$this->form->addElement('static', "list_recognition_targets_score", $this->indent . "<b>Targets</b>");
 		$this->form->addElement('static', "list_recognition_distractors_score", $this->indent . "<b>Distractors</b>");
+		$this->form->addElement('static', "list_recognition_failure_2", $this->indent . "<b>Failure to recognize words said at least 2 times in subtest 1</b>");
+		$this->form->addElement('static', "list_recognition_failure_3", $this->indent . "<b>Failure to recognize words said at least 3 times in subtest 1</b>");
+		$this->form->addElement('static', "list_recognition_failure_4", $this->indent . "<b>Failure to recognize words said at least 4 times in subtest 1</b>");
 		$this->form->addElement('static', null, "</br>");
 
         //11. Story Recall
@@ -1153,26 +1205,113 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["list_recall_mid"] = $list_recall_mid/4 * 100;
         $scores["list_recall_recency"] = $list_recall_recency/3 * 100;
 
+
+//failure to recall
+        $query_list_learning_trial1 = "SELECT list_learning1_trial1, list_learning2_trial1, list_learning3_trial1, list_learning4_trial1, list_learning5_trial1, list_learning6_trial1, list_learning7_trial1, list_learning8_trial1, list_learning9_trial1, list_learning10_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $list_learning_trial1_scores = array();
+        $db->selectRow($query_list_learning_trial1, $list_learning_trial1_scores);
+        if (PEAR::isError($list_learning_trial1_scores)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+	
+	$query_list_learning_trial2 = "SELECT list_learning1_trial2, list_learning2_trial2, list_learning3_trial2, list_learning4_trial2, list_learning5_trial2, list_learning6_trial2, list_learning7_trial2, list_learning8_trial2, list_learning9_trial2, list_learning10_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
+
+        $list_learning_trial2_scores = array();
+        $db->selectRow($query_list_learning_trial2, $list_learning_trial2_scores);
+        if (PEAR::isError($list_learning_trial2_scores)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+
+        $query_list_learning_trial3 = "SELECT list_learning1_trial3, list_learning2_trial3, list_learning3_trial3, list_learning4_trial3, list_learning5_trial3, list_learning6_trial3, list_learning7_trial3, list_learning8_trial3, list_learning9_trial3, list_learning10_trial3 FROM $this->table WHERE CommentID = '$this->commentID'";
+
+        $list_learning_trial3_scores = array();
+        $db->selectRow($query_list_learning_trial3, $list_learning_trial3_scores);
+        if (PEAR::isError($list_learning_trial3_scores)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+
+        $query_list_learning_trial4 = "SELECT list_learning1_trial4, list_learning2_trial4, list_learning3_trial4, list_learning4_trial4, list_learning5_trial4, list_learning6_trial4, list_learning7_trial4, list_learning8_trial4, list_learning9_trial4, list_learning10_trial4 FROM $this->table WHERE CommentID = '$this->commentID'";
+
+        $list_learning_trial4_scores = array();
+        $db->selectRow($query_list_learning_trial4, $list_learning_trial4_scores);
+        if (PEAR::isError($list_learning_trial4_scores)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+
+        $list_learning_trial1_unique_scores = array_unique($list_learning_trial1_scores);
+        $list_learning_trial2_unique_scores = array_unique($list_learning_trial2_scores);
+        $list_learning_trial3_unique_scores = array_unique($list_learning_trial3_scores);
+        $list_learning_trial4_unique_scores = array_unique($list_learning_trial4_scores);
+
+
+$this->subtest_1_word_repetitions = array_fill_keys(array_slice($this->new_list, 1, -1), 0);
+
+        foreach ($this->subtest_1_word_repetitions as $key => &$value) {
+		if (in_array(strtolower($key),$list_learning_trial1_unique_scores))
+			$value += 1;
+		if (in_array(strtolower($key),$list_learning_trial2_unique_scores))
+			$value += 1;
+		if (in_array(strtolower($key),$list_learning_trial3_unique_scores))
+			$value += 1;
+		if (in_array(strtolower($key),$list_learning_trial4_unique_scores))
+			$value += 1;
+		unset($value);
+	}
+
+
+        $query_list_recall = "SELECT list_recall1, list_recall2, list_recall3, list_recall4, list_recall5, list_recall6, list_recall7, list_recall8, list_recall9, list_recall10 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $list_recall_scores = array();
+        $db->selectRow($query_list_recall, $list_recall_scores);
+        if (PEAR::isError($list_recall_scores)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
+        }
+
+
+        foreach ($this->subtest_1_word_repetitions as $key => $value) {
+		if ($value == 4)
+			if (!in_array(strtolower($key),$list_recall_scores))
+				$scores["list_recall_failure_4"] += 1;
+		if ($value == 3)
+			if (!in_array(strtolower($key),$list_recall_scores))
+				$scores["list_recall_failure_3"] += 1;
+		if ($value == 2)
+			if (!in_array(strtolower($key),$list_recall_scores))
+				$scores["list_recall_failure_2"] += 1;
+	}
+
+$scores["list_recall_failure_3"] += $scores["list_recall_failure_4"];
+$scores["list_recall_failure_2"] += $scores["list_recall_failure_3"];
+
+
         //10. List Recognition
-$targets = array(1,3,4,8,10,11,13,16,17,19);
+$keys = array_keys($this->list_recognition_words);
+
         for ($i=1; $i<21; $i++) {
             $query_list_recognition = "SELECT list_recognition$i FROM $this->table WHERE CommentID = '$this->commentID'";
             $list_recognition = $db->pselectOne($query_list_recognition);
             if ($list_recognition == $this->list_recognition_answer_key[$i-1]) {
                $scores['list_recognition_score'] += 1; 
-		if (in_array($i,$targets)) {
-			if ($list_recognition == 'yes') {
-               			$scores['list_recognition_targets_score'] += 1; 
-			}
-		} else {
-			if ($list_recognition == 'no') {
-               			$scores['list_recognition_distractors_score'] += 1; 
-			}
-		}
-            }
-
-
+	    }
+if (in_array($i,$this->targets)) {
+	if ($list_recognition == 'yes') {
+		$scores['list_recognition_targets_score'] += 1; 
+	} elseif ($list_recognition == 'no') {
+		if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 4)
+			$scores["list_recognition_failure_4"] += 1;
+		if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 3)
+			$scores["list_recognition_failure_3"] += 1;
+		if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 2)
+			$scores["list_recognition_failure_2"] += 1;			
+	}
+} else {
+	if ($list_recognition == 'no') {
+		$scores['list_recognition_distractors_score'] += 1; 
+	}
+}
         }
+
+$scores["list_recognition_failure_3"] += $scores["list_recall_failure_4"];
+$scores["list_recognition_failure_2"] += $scores["list_recall_failure_3"];
 
 
         //11. Story Recall
@@ -1259,7 +1398,6 @@ if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospati
         $scores["ImmMem_VisuospConstr_difference"] = $scores["immediate_memory_index_score"]- $scores["visuospatial_constructional_index_score"];
 if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["attention_index_score"]))
         $scores["ImmMem_Attention_difference"] = $scores["immediate_memory_index_score"] - $scores["attention_index_score"];
-echo is_array($scores["attention_index_score"]) ? 'Arrayz' : 'not an Arrayz';
 if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["language_index_score"]))
         $scores["ImmMem_Language_difference"] = $scores["immediate_memory_index_score"] - $scores["language_index_score"];
 if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["delayed_memory_index_score"]))
