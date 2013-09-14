@@ -382,6 +382,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', "story_memory_recency", $this->indent . "<b>Recency</b>");
         $this->form->addElement('select', "story_memory_intrusions", $this->indent . "<b>Intrusions</b>", $this->toTwelve);
         $this->form->addElement('select', "story_memory_repetitions", $this->indent . "<b>Repetitions</b>", $this->toTwelve);
+
 	    $this->form->addElement('static', null, "</br>");
 
 		$this->form->addElement('static', null, "<b>3. Figure Copy</b>");
@@ -592,6 +593,7 @@ $this->list_recognition_words = $list_recognition;
 		$this->form->addElement('static', "story_recall_recency", "<b>Recency</b>");
 		$this->form->addElement('select', "story_recall_intrusions", "<b>Intrusions</b>", $this->toTwelve);
 		$this->form->addElement('select', "story_recall_repetitions", "<b>Repetitions</b>", $this->toTwelve);
+        	$this->form->addElement('static', "story_recall_failure_2", "<b>Failure to recall words said at least 2 times in subtest 2</b>");
 		$this->form->addElement('static', null, "</br>");
 
         //12. Figure Recall
@@ -1351,6 +1353,21 @@ $scores["list_recognition_failure_2"] += $scores["list_recall_failure_3"];
         $scores["story_recall_primacy"] = $story_recall_primacy;
         $scores["story_recall_mid"] = $story_recall_mid;
         $scores["story_recall_recency"] = $story_recall_recency;
+
+for ($i=1; $i<13; $i++) {
+            $query_story_memory_trial1 = "SELECT story_memory{$i}_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
+            $story_memory_trial1 = $db->pselectOne($query_story_memory_trial1);
+            $query_story_memory_trial2 = "SELECT story_memory{$i}_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
+            $story_memory_trial2 = $db->pselectOne($query_story_memory_trial2);
+            $scores["story_memory{$i}_item_score"] = $story_memory_trial1 + $story_memory_trial2;
+
+            $query_story_recall = "SELECT story_recall$i FROM $this->table WHERE CommentID = '$this->commentID'";
+            $story_recall = $db->pselectOne($query_story_recall);
+
+	if ($scores["story_memory{$i}_item_score"] == 2 && $story_recall == 0) {
+		$scores["story_recall_failure_2"] += 1;
+	}
+}
 
 
         //12. Figure Recall
