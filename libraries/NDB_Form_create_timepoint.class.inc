@@ -160,7 +160,7 @@ class NDB_Form_create_timepoint extends NDB_Form
 
         //If the visitLabel is already in use then let the user pick another
         foreach($timePointArray AS $used_label) {
-            if(strcasecmp($values['visitLabel1'], $used_label) == 0) {
+            if(strcasecmp($values['visitLabel1'] . $values['visitLabel2'] . $values['visitLabel3'], $used_label) == 0) {
                 $errors['visitLabel1'] = 'This visit label is not unique.';
             }
         }
