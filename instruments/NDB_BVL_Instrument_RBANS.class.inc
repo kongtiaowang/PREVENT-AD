@@ -114,6 +114,36 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         "Language_TotalScale_difference", 
         "DelayedMem_TotalScale_difference",
 
+        "ImmMem_VisuospConstr_stat_sig", 
+        "ImmMem_Attention_stat_sig", 
+        "ImmMem_Language_stat_sig",
+        "ImmMem_DelayedMem_stat_sig", 
+        "ImmMem_TotalScale_stat_sig", 
+        "VisuospConstr_Attention_stat_sig", 
+        "VisuospConstr_Language_stat_sig", 
+        "VisuospConstr_DelayedMem_stat_sig", 
+        "VisuospConstr_TotalScale_stat_sig", 
+        "Attention_Lang_stat_sig", 
+        "Attention_DelayedMem_stat_sig", 
+        "Attention_TotalScale_stat_sig", 
+        "Language_DelayedMem_stat_sig", 
+        "Language_TotalScale_stat_sig", 
+        "DelayedMem_TotalScale_stat_sig",
+        "ImmMem_VisuospConstr_freq_diff_stand_sample", 
+        "ImmMem_Attention_freq_diff_stand_sample", 
+        "ImmMem_Language_freq_diff_stand_sample",
+        "ImmMem_DelayedMem_freq_diff_stand_sample", 
+        "ImmMem_TotalScale_freq_diff_stand_sample", 
+        "VisuospConstr_Attention_freq_diff_stand_sample", 
+        "VisuospConstr_Language_freq_diff_stand_sample", 
+        "VisuospConstr_DelayedMem_freq_diff_stand_sample", 
+        "VisuospConstr_TotalScale_freq_diff_stand_sample", 
+        "Attention_Lang_freq_diff_stand_sample", 
+        "Attention_DelayedMem_freq_diff_stand_sample", 
+        "Attention_TotalScale_freq_diff_stand_sample", 
+        "Language_DelayedMem_freq_diff_stand_sample", 
+        "Language_TotalScale_freq_diff_stand_sample", 
+        "DelayedMem_TotalScale_freq_diff_stand_sample",
     );
     
     
@@ -487,6 +517,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         for ($i=1; $i<=10; $i++) {
             $word = $list[$keys[$k]];
             $this->form->addElement("select", "list_recall{$i}", $this->indent . "$word", $this->new_list);
+$this->XINRegisterRule("list_recall{$i}", array("list_recall{$i}{@}=={@}NEVER_REQUIRED"));
             $k++;
         }
 
@@ -657,8 +688,8 @@ $this->list_recognition_words = $list_recognition;
         foreach ($index_diff_items as $field=>$value) {
             $this->form->addElement("static", null, "$value");
             $group[] =&$this->form->createElement("static", "{$field}_difference", "");
-            $group[] =&$this->form->createElement("text", "{$field}_stat_sig", "");
-            $group[] =&$this->form->createElement("text", "{$field}_freq_diff_stand_sample", "");
+            $group[] =&$this->form->createElement("static", "{$field}_stat_sig", "");
+            $group[] =&$this->form->createElement("static", "{$field}_freq_diff_stand_sample", "");
             $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
             unset($group);
         }
@@ -1411,6 +1442,26 @@ for ($i=1; $i<13; $i++) {
         $scores["attention_index_score"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $digit_span_score . "' AND coding_ts ='". $coding_score . "'");
         $scores["delayed_memory_index_score"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure);
 
+// statistical significance scores
+$scores["ImmMem_VisuospConstr_stat_sig"] = $db->pselectOne("SELECT imm_vis_con from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["ImmMem_Attention_stat_sig"] = $db->pselectOne("SELECT imm_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["ImmMem_Language_stat_sig"] = $db->pselectOne("SELECT imm_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["ImmMem_DelayedMem_stat_sig"] = $db->pselectOne("SELECT imm_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["ImmMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT imm_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["VisuospConstr_Attention_stat_sig"] = $db->pselectOne("SELECT vis_con_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["VisuospConstr_Language_stat_sig"] = $db->pselectOne("SELECT vis_con_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["VisuospConstr_DelayedMem_stat_sig"] = $db->pselectOne("SELECT vis_con_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["VisuospConstr_TotalScale_stat_sig"] = $db->pselectOne("SELECT vis_con_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["Attention_Lang_stat_sig"] = $db->pselectOne("SELECT att_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["Attention_DelayedMem_stat_sig"] = $db->pselectOne("SELECT att_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["Attention_TotalScale_stat_sig"] = $db->pselectOne("SELECT att_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["Language_DelayedMem_stat_sig"] = $db->pselectOne("SELECT lan_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["Language_TotalScale_stat_sig"] = $db->pselectOne("SELECT lan_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+$scores["DelayedMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT del_mem_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+
+
+
+
 if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]))
         $scores["ImmMem_VisuospConstr_difference"] = $scores["immediate_memory_index_score"]- $scores["visuospatial_constructional_index_score"];
 if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["attention_index_score"]))
@@ -1419,23 +1470,430 @@ if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["language_i
         $scores["ImmMem_Language_difference"] = $scores["immediate_memory_index_score"] - $scores["language_index_score"];
 if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["delayed_memory_index_score"]))
         $scores["ImmMem_DelayedMem_difference"] = $scores["immediate_memory_index_score"] - $scores["delayed_memory_index_score"];
-        //add total scale
+
 if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"]))
         $scores["VisuospConstr_Attention_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["attention_index_score"];
 if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["language_index_score"]))
         $scores["VisuospConstr_Language_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["language_index_score"];
 if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["delayed_memory_index_score"]))
         $scores["VisuospConstr_DelayedMem_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["delayed_memory_index_score"];
-        //add total scale
+
 if(!empty($scores["attention_index_score"]) && !empty($scores["language_index_score"]))
         $scores["Attention_Lang_difference"] = $scores["attention_index_score"] - $scores["language_index_score"];
 if(!empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"]))
         $scores["Attention_DelayedMem_difference"] = $scores["attention_index_score"] - $scores["delayed_memory_index_score"];
-        //add total scale
+
 if(!empty($scores["language_index_score"]) && !empty($scores["delayed_memory_index_score"]))
         $scores["Language_DelayedMem_difference"] = $scores["language_index_score"] - $scores["delayed_memory_index_score"];
-        //add total scale
-        //add total scale
+
+// total scale score
+if(!empty($scores["language_index_score"]) && !empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"])) {
+$sum_index_scores = $scores["immediate_memory_index_score"] + $scores["visuospatial_constructional_index_score"] + $scores["attention_index_score"] + $scores["language_index_score"] + $scores["delayed_memory_index_score"];
+
+switch (true) {
+
+case $sum_index_scores >=788:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 788 ");
+break;
+case $sum_index_scores >=775:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 775 ");
+break;
+case $sum_index_scores >=762:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 762 ");
+break;
+case $sum_index_scores >=749:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 749 ");
+break;
+case $sum_index_scores >=736:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 736 ");
+break;
+case $sum_index_scores >=724:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 724 ");
+break;
+case $sum_index_scores >=712:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 712 ");
+break;
+case $sum_index_scores >=700:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 700 ");
+break;
+case $sum_index_scores >=688:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 688 ");
+break;
+case $sum_index_scores >=676:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 676 ");
+break;
+case $sum_index_scores >=664:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 664 ");
+break;
+case $sum_index_scores >=652:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 652 ");
+break;
+case $sum_index_scores >=640:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 640 ");
+break;
+case $sum_index_scores >=637:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 637 ");
+break;
+case $sum_index_scores >=633:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=  ");
+break;
+case $sum_index_scores >=629:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 629 ");
+break;
+case $sum_index_scores >=625:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 625 ");
+break;
+case $sum_index_scores >=622:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 622 ");
+break;
+case $sum_index_scores >=620:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 620 ");
+break;
+case $sum_index_scores >=618:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 618 ");
+break;
+case $sum_index_scores >=616:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 616 ");
+break;
+case $sum_index_scores >=614:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 614 ");
+break;
+case $sum_index_scores >=613:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 613 ");
+break;
+case $sum_index_scores >=611:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 611 ");
+break;
+case $sum_index_scores >=609:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 609 ");
+break;
+case $sum_index_scores >=607:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 607 ");
+break;
+case $sum_index_scores >=605:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 605 ");
+break;
+case $sum_index_scores >=603:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 603 ");
+break;
+case $sum_index_scores >=601:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 601 ");
+break;
+case $sum_index_scores >=599:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 599 ");
+break;
+case $sum_index_scores >=597:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 597 ");
+break;
+case $sum_index_scores >=594:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 594 ");
+break;
+case $sum_index_scores >=592:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 592 ");
+break;
+case $sum_index_scores >=589:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 589 ");
+break;
+case $sum_index_scores >=587:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 587 ");
+break;
+case $sum_index_scores >=584:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 584 ");
+break;
+case $sum_index_scores >=581:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 581 ");
+break;
+case $sum_index_scores >=577:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 577 ");
+break;
+case $sum_index_scores >=574:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 574 ");
+break;
+case $sum_index_scores >=571:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 571 ");
+break;
+case $sum_index_scores >=567:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 567 ");
+break;
+case $sum_index_scores >=563:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 563 ");
+break;
+case $sum_index_scores >=560:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 560 ");
+break;
+case $sum_index_scores >=557:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 557 ");
+break;
+case $sum_index_scores >=555:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 555 ");
+break;
+case $sum_index_scores >=552:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 552 ");
+break;
+case $sum_index_scores >=549:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 549 ");
+break;
+case $sum_index_scores >=546:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 546 ");
+break;
+case $sum_index_scores >=543:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 543 ");
+break;
+case $sum_index_scores >=540:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 540 ");
+break;
+case $sum_index_scores >=537:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 537 ");
+break;
+case $sum_index_scores >=534:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 534 ");
+break;
+case $sum_index_scores >=531:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 531 ");
+break;
+case $sum_index_scores >=528:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 528 ");
+break;
+case $sum_index_scores >=524:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 524 ");
+break;
+case $sum_index_scores >=521:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 521 ");
+break;
+case $sum_index_scores >=517:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 517 ");
+break;
+case $sum_index_scores >=514:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 514 ");
+break;
+case $sum_index_scores >=510:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 510 ");
+break;
+case $sum_index_scores >=506:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 506 ");
+break;
+case $sum_index_scores >=500:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 500 ");
+break;
+case $sum_index_scores >=497:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 497 ");
+break;
+case $sum_index_scores >=494:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 494 ");
+break;
+case $sum_index_scores >=491:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 491 ");
+break;
+case $sum_index_scores >=488:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 488 ");
+break;
+case $sum_index_scores >=484:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 484 ");
+break;
+case $sum_index_scores >=480:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 480 ");
+break;
+case $sum_index_scores >=476:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 476 ");
+break;
+case $sum_index_scores >=472:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 472 ");
+break;
+case $sum_index_scores >=469:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 469 ");
+break;
+case $sum_index_scores >=465:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 465 ");
+break;
+case $sum_index_scores >=462:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 462 ");
+break;
+case $sum_index_scores >=459:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 459 ");
+break;
+case $sum_index_scores >=455:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 455 ");
+break;
+case $sum_index_scores >=450:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 450 ");
+break;
+case $sum_index_scores >=445:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 445 ");
+break;
+case $sum_index_scores >=441:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 441 ");
+break;
+case $sum_index_scores >=436:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 436 ");
+break;
+case $sum_index_scores >=431:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 431 ");
+break;
+case $sum_index_scores >=427:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 427 ");
+break;
+case $sum_index_scores >=420:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 420 ");
+break;
+case $sum_index_scores >=415:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 415 ");
+break;
+case $sum_index_scores >=410:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 410 ");
+break;
+case $sum_index_scores >=406:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 406 ");
+break;
+case $sum_index_scores >=403:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 403 ");
+break;
+case $sum_index_scores >=399:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 399 ");
+break;
+case $sum_index_scores >=395:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 395 ");
+break;
+case $sum_index_scores >=392:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 392 ");
+break;
+case $sum_index_scores >=388:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 388 ");
+break;
+case $sum_index_scores >=385:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 385 ");
+break;
+case $sum_index_scores >=381:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 381 ");
+break;
+case $sum_index_scores >=377:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 377 ");
+break;
+case $sum_index_scores >=373:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 373 ");
+break;
+case $sum_index_scores >=368:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 368 ");
+break;
+case $sum_index_scores >=364:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 364 ");
+break;
+case $sum_index_scores >=360:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 360 ");
+break;
+case $sum_index_scores >=356:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 356 ");
+break;
+case $sum_index_scores >=352:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 352 ");
+break;
+case $sum_index_scores >=348:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 348 ");
+break;
+case $sum_index_scores >=344:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 344 ");
+break;
+case $sum_index_scores >=340:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 340 ");
+break;
+case $sum_index_scores >=337:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 337 ");
+break;
+case $sum_index_scores >=334:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 334 ");
+break;
+case $sum_index_scores >=331:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 331 ");
+break;
+case $sum_index_scores >=328:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 328 ");
+break;
+case $sum_index_scores >=320:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 320 ");
+break;
+case $sum_index_scores >=312:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 312 ");
+break;
+case $sum_index_scores >=304:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 304 ");
+break;
+case $sum_index_scores >=296:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 296 ");
+break;
+case $sum_index_scores >=288:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 288 ");
+break;
+case $sum_index_scores >=280:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 280 ");
+break;
+case $sum_index_scores >=272:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 272 ");
+break;
+case $sum_index_scores >=264:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 264 ");
+break;
+case $sum_index_scores >=256:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 256 ");
+break;
+case $sum_index_scores >=248:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 248 ");
+break;
+case $sum_index_scores >=240:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 240 ");
+break;
+case $sum_index_scores >=232:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 232 ");
+break;
+case $sum_index_scores >=224:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 224 ");
+break;
+case $sum_index_scores >=216:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 216 ");
+break;
+case $sum_index_scores >=208:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 208 ");
+break;
+case $sum_index_scores >=200:
+$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores= 200 ");
+break;
+
+}
+
+}
+
+
+//total scale differences
+if(!empty($scores["immediate_memory_index_score"]))
+        $scores["ImmMem_TotalScale_difference"] = $scores["immediate_memory_index_score"]- $total_scale;
+if(!empty($scores["visuospatial_constructional_index_score"]))
+        $scores["VisuospConstr_TotalScale_difference"] = $scores["visuospatial_constructional_index_score"] - $total_scale;
+if(!empty($scores["attention_index_score"]))
+        $scores["Attention_TotalScale_difference"] = $scores["attention_index_score"] - $total_scale;
+if(!empty($scores["language_index_score"]))
+        $scores["Language_TotalScale_difference"] = $scores["language_index_score"] - $total_scale;
+if(!empty($scores["delayed_memory_index_score"]))
+        $scores["DelayedMem_TotalScale_difference"] = $scores["delayed_memory_index_score"] - $total_scale;
+
+
+//freq difference standardization sample
+$scores["ImmMem_VisuospConstr_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_vis_con from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_VisuospConstr_difference"]));
+$scores["ImmMem_Attention_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_attn from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_Attention_difference"]));
+$scores["ImmMem_Language_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_Language_difference"]));
+$scores["ImmMem_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_DelayedMem_difference"]));
+$scores["ImmMem_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_TotalScale_difference"]));
+$scores["VisuospConstr_Attention_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_attn from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_Attention_difference"]));
+$scores["VisuospConstr_Language_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_Language_difference"]));
+$scores["VisuospConstr_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_DelayedMem_difference"]));
+$scores["VisuospConstr_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_TotalScale_difference"]));
+$scores["Attention_Lang_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_Lang_difference"]));
+$scores["Attention_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_DelayedMem_difference"]));
+$scores["Attention_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_TotalScale_difference"]));
+$scores["Language_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT lan_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["Language_DelayedMem_difference"]));
+$scores["Language_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT lan_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["Language_TotalScale_difference"]));
+$scores["DelayedMem_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT del_mem_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["DelayedMem_TotalScale_difference"]));
+
+
+
+
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
