@@ -64,6 +64,7 @@
         </td>
         {/section}
         <td><a href="mri_browser.php?sessionID={$timepoints[timepointIdx].sessionID}&backURL={$backURL|escape:"url"}">all types</a></td>
+<td>{$timepoints[timepointIdx].numacquisitions}</td>
     </tr>
     {sectionelse}
     <tr>

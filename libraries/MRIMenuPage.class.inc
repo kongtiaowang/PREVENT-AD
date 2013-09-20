@@ -49,7 +49,8 @@ class MRIMenuPage {
                 'New Data' => '',
                 'T1 Passed' => '',
                 'T2 Passed' => '',
-                'Links' => ''
+                'Links' => '',
+                'No. Acquisitions' => ''
                 );
 
         if(isset($_REQUEST['filter'])) {
@@ -111,6 +112,7 @@ class MRIMenuPage {
         
         $this->PopulateQCData();
         $this->PopulateOutputTypes();
+$this->PopulateNumAcquisitions();
 
         $query = "SELECT CenterID, Name, MRI_Alias FROM psc WHERE Name NOT LIKE '%DCC%' AND MRI_Alias<>'' ".(!$user->hasPermission('access_all_profiles') ? "AND CenterID=".$user->getCenterID() : '')." ORDER BY Name";
         $DB->select($query, $sites);
@@ -128,6 +130,17 @@ class MRIMenuPage {
         $this->visit_tpl_data['native_count'] = $DB->pselectOne("SELECT count(*) FROM files WHERE CoordinateSpace = 'native'");
     }
 
+function PopulateNumAcquisitions() {
+
+        $visit_tpl_data =& $this->visit_tpl_data;
+
+        $visit_tpl_data['numTimepoints'] = count($visit_tpl_data['timepoints']);
+
+        for($i=0; $i<$visit_tpl_data['numTimepoints']; $i++) {
+            $visit_tpl_data['timepoints'][$i]['numacquisitions'] = $this->DB->pselectOne("SELECT count(*) FROM files WHERE CoordinateSpace = 'native' AND SessionID=".$visit_tpl_data['timepoints'][$i]['sessionID']);
+        }
+
+}
 
     function _PopulateQCBreakdown($ProtocolID, $SessionID) {
         $Passes = $this->DB->selectOne("SELECT count(File) FROM files join files_qcstatus qc USING (FileID) where SessionID=".$SessionID." AND AcquisitionProtocolID=$ProtocolID AND qc.QCStatus='Pass'");
