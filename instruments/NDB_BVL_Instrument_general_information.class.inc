@@ -159,7 +159,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
     		$agesNA = array_combine(range(30, 110), range(30, 110));
     		$agesNA = array(null=>"", "not_applicable"=>"N/A") + $agesNA + array("not_answered"=>"Not Answered");
 
-		for ($i = 1; $i<6; $i++)
+		for ($i = 1; $i<8; $i++)
 		{
 /*			$this->form->addElement("select", "family_member_{$i}", $this->indent . "Family member $i:", array(NULL=>"", "mother"=>"Mother", "father"=>"Father", "sibling"=>"Sibling", "not_answered"=>"Not Answered"));
 			if ($i == 1)
