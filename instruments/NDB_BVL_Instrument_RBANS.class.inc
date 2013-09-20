@@ -113,7 +113,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         "Language_DelayedMem_difference", 
         "Language_TotalScale_difference", 
         "DelayedMem_TotalScale_difference",
-
         "ImmMem_VisuospConstr_stat_sig", 
         "ImmMem_Attention_stat_sig", 
         "ImmMem_Language_stat_sig",
@@ -251,7 +250,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("select", "test_version", "Which version of this test was administered?", array(null=>"", "A"=>"A", "B"=>"B", "C"=>"C", "D"=>"D", "not_answered"=>"Not Answered")); //new
         $this->form->addElement("select", "test_language", "Which language was this test administered in?", array(null=>"", "English"=>"English", "French"=>"French", "not_answered"=>"Not Answered")); //new
 		$this->form->addElement('static', null, "</br>");
-    }
+    	}
 
 
 
@@ -558,41 +557,41 @@ $this->XINRegisterRule("list_recall{$i}", array("list_recall{$i}{@}=={@}NEVER_RE
 //        $test_version = $db->pselectOne("SELECT test_version from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
 //        $test_language = $db->pselectOne("SELECT test_language from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
 
-if ($test_version == 'A') {
-                if ($test_language == 'English') {
-                    //depending on test version, select the appropriate words that make up that list
-$list_recognition = array("apple"=>"Apple", "honey"=>"Honey", "market"=>"Market", "story"=>"story", "fabric"=>"Fabric", "sailor"=>"Sailor", "velvet"=>"Velvet", "carpet"=>"Carpet", "valley"=>"Valley", "elbow"=>"Elbow", "bubble"=>"Bubble", "prairie"=>"Prairie", "highway"=>"Highway", "oyster"=>"oyster", "student"=>"Student", "saddle"=>"Saddle", "powder"=>"Powder", "angel"=>"Angel", "package"=>"Package", "meadow"=>"Meadow"); 
-                }
-                elseif ($test_language == 'French') {
-$list_recognition = array("melon"=>"Melon", "yogourt"=>"Yogourt", "mouton"=>"Mouton", "recit"=>"Recit", "tissu"=>"Tissu", "canard"=>"Canard", "velours"=>"Velours", "tapis"=>"Tapis", "vallee"=>"Vallee", "orteil"=>"Orteil", "velo"=>"Velo", "prairie"=>"Prairie", "cadeau"=>"Cadeau", "poisson"=>"Poisson", "enfant"=>"Enfant", "cahier"=>"Cahier", "cousin"=>"Cousin", "genou"=>"Genou", "paquet"=>"Paquet", "verger"=>"Verger"); 
-                }
-            }
-if ($test_version == 'B') {
-                if ($test_language == 'English') {
-$list_recognition = array("candle"=>"Candle", "metal"=>"Metal", "farmer"=>"Farmer", "paper"=>"Paper", "purple"=>"Purple", "season"=>"Season", "building"=>"Building", "wagon"=>"Wagon", "mirror"=>"Mirror", "sugar"=>"Sugar", "hotel"=>"Hotel", "pupil"=>"Pupil", "artist"=>"Artist", "party"=>"Party", "castle"=>"Castle", "sandwich"=>"Sandwich", "feather"=>"Feather", "summer"=>"Summer", "village"=>"Village", "insect"=>"Insect"); 
-                }
-                elseif ($test_language == 'French') {
-$list_recognition = array("bougie"=>"Bougie", "metal"=>"Metal", "tracteur"=>"Tracteur", "raisin"=>"Raisin", "menton"=>"Menton", "saison"=>"Saison", "plafond"=>"Plafond", "wagon"=>"Wagon", "miroir"=>"Miroir", "gateau"=>"Gateau", "maison"=>"Maison", "ami"=>"Ami", "acteur"=>"Acteur", "jambon"=>"Jambon", "chateau"=>"Chateau", "sandwich"=>"Sandwich", "oiseau"=>"Oiseau", "printemps"=>"Printemps", "soleil"=>"Soleil", "fourmi"=>"Fourmi"); 
-                }
-            }
-if ($test_version == 'C') {
-                if ($test_language == 'English') {
-$list_recognition = array("football"=>"Football", "water"=>"Water", "chimney"=>"Chimney", "monkey"=>"Monkey", "island"=>"Island", "shower"=>"Shower", "button"=>"Button", "iron"=>"Iron", "closet"=>"Closet", "perfume"=>"Perfume", "shelter"=>"Shelter", "quarter"=>"Quarter", "sunset"=>"Sunset", "weapon"=>"Weapon", "supper"=>"Supper", "baby"=>"Baby", "puzzle"=>"Puzzle", "fountain"=>"Fountain", "penny"=>"Penny", "motor"=>"Motor"); 
-                }
-                elseif ($test_language == 'French') {
-$list_recognition = array("hockey"=>"Hockey", "radeau"=>"Radeau", "requin"=>"Requin", "renard"=>"Renard", "auto"=>"Auto", "maman"=>"Maman", "bouton"=>"Bouton", "couteau"=>"Couteau", "chandail"=>"Chandail", "parfum"=>"Parfum", "abri"=>"Abri", "terrain"=>"Terrain", "soiree"=>"Soiree", "fusil"=>"Fusil", "repas"=>"Repas", "bebe"=>"Bebe", "poupee"=>"Poupee", "gazon"=>"Gazon", "cheveux"=>"cheveux", "moteur"=>"Moteur"); 
-                }
-            }
-if ($test_version == 'D') {
-                if ($test_language == 'English') {
-$list_recognition = array("coffee"=>"Coffee", "rattle"=>"Rattle", "jacket"=>"Jacket", "garden"=>"Garden", "teacher"=>"Teacher", "soldier"=>"Soldier", "pillow"=>"Pillow", "hammer"=>"Hammer", "kitchen"=>"Kitchen", "pigeon"=>"Pigeon", "slipper"=>"Slipper", "navy"=>"Navy", "table"=>"Table", "candy"=>"Candy", "winter"=>"Winter", "barrel"=>"Barrel", "rabbit"=>"Rabbit", "nephew"=>"Nephew", "wedding"=>"Wedding", "crystal"=>"Crystal"); 
-                }
-                elseif ($test_language == 'French') {
-$list_recognition = array("bleuet"=>"Bleuet", "stylo"=>"Stylo", "manteau"=>"Manteau", "jardin"=>"Jardin", "papa"=>"Papa", "soldat"=>"Soldat", "cheval"=>"Cheval", "marteau"=>"Marteau", "divan"=>"Divan", "pigeon"=>"Pigeon", "trottoir"=>"Trottoir", "armee"=>"armee", "poteau"=>"Poteau", "bonbon"=>"Bonbon", "hiver"=>"Hiver", "taxi"=>"Taxi", "lapin"=>"Lapin", "neveu"=>"Neveu", "noel"=>"Noel", "cristal"=>"Cristal"); 
-                }
-            }
+	if ($test_version == 'A') {
+		        if ($test_language == 'English') {
+		            //depending on test version, select the appropriate words that make up that list
+	$list_recognition = array("apple"=>"Apple", "honey"=>"Honey", "market"=>"Market", "story"=>"story", "fabric"=>"Fabric", "sailor"=>"Sailor", "velvet"=>"Velvet", "carpet"=>"Carpet", "valley"=>"Valley", "elbow"=>"Elbow", "bubble"=>"Bubble", "prairie"=>"Prairie", "highway"=>"Highway", "oyster"=>"oyster", "student"=>"Student", "saddle"=>"Saddle", "powder"=>"Powder", "angel"=>"Angel", "package"=>"Package", "meadow"=>"Meadow"); 
+		        }
+		        elseif ($test_language == 'French') {
+	$list_recognition = array("melon"=>"Melon", "yogourt"=>"Yogourt", "mouton"=>"Mouton", "recit"=>"Recit", "tissu"=>"Tissu", "canard"=>"Canard", "velours"=>"Velours", "tapis"=>"Tapis", "vallee"=>"Vallee", "orteil"=>"Orteil", "velo"=>"Velo", "prairie"=>"Prairie", "cadeau"=>"Cadeau", "poisson"=>"Poisson", "enfant"=>"Enfant", "cahier"=>"Cahier", "cousin"=>"Cousin", "genou"=>"Genou", "paquet"=>"Paquet", "verger"=>"Verger"); 
+		        }
+		    }
+	if ($test_version == 'B') {
+		        if ($test_language == 'English') {
+	$list_recognition = array("candle"=>"Candle", "metal"=>"Metal", "farmer"=>"Farmer", "paper"=>"Paper", "purple"=>"Purple", "season"=>"Season", "building"=>"Building", "wagon"=>"Wagon", "mirror"=>"Mirror", "sugar"=>"Sugar", "hotel"=>"Hotel", "pupil"=>"Pupil", "artist"=>"Artist", "party"=>"Party", "castle"=>"Castle", "sandwich"=>"Sandwich", "feather"=>"Feather", "summer"=>"Summer", "village"=>"Village", "insect"=>"Insect"); 
+		        }
+		        elseif ($test_language == 'French') {
+	$list_recognition = array("bougie"=>"Bougie", "metal"=>"Metal", "tracteur"=>"Tracteur", "raisin"=>"Raisin", "menton"=>"Menton", "saison"=>"Saison", "plafond"=>"Plafond", "wagon"=>"Wagon", "miroir"=>"Miroir", "gateau"=>"Gateau", "maison"=>"Maison", "ami"=>"Ami", "acteur"=>"Acteur", "jambon"=>"Jambon", "chateau"=>"Chateau", "sandwich"=>"Sandwich", "oiseau"=>"Oiseau", "printemps"=>"Printemps", "soleil"=>"Soleil", "fourmi"=>"Fourmi"); 
+		        }
+		    }
+	if ($test_version == 'C') {
+		        if ($test_language == 'English') {
+	$list_recognition = array("football"=>"Football", "water"=>"Water", "chimney"=>"Chimney", "monkey"=>"Monkey", "island"=>"Island", "shower"=>"Shower", "button"=>"Button", "iron"=>"Iron", "closet"=>"Closet", "perfume"=>"Perfume", "shelter"=>"Shelter", "quarter"=>"Quarter", "sunset"=>"Sunset", "weapon"=>"Weapon", "supper"=>"Supper", "baby"=>"Baby", "puzzle"=>"Puzzle", "fountain"=>"Fountain", "penny"=>"Penny", "motor"=>"Motor"); 
+		        }
+		        elseif ($test_language == 'French') {
+	$list_recognition = array("hockey"=>"Hockey", "radeau"=>"Radeau", "requin"=>"Requin", "renard"=>"Renard", "auto"=>"Auto", "maman"=>"Maman", "bouton"=>"Bouton", "couteau"=>"Couteau", "chandail"=>"Chandail", "parfum"=>"Parfum", "abri"=>"Abri", "terrain"=>"Terrain", "soiree"=>"Soiree", "fusil"=>"Fusil", "repas"=>"Repas", "bebe"=>"Bebe", "poupee"=>"Poupee", "gazon"=>"Gazon", "cheveux"=>"cheveux", "moteur"=>"Moteur"); 
+		        }
+		    }
+	if ($test_version == 'D') {
+		        if ($test_language == 'English') {
+	$list_recognition = array("coffee"=>"Coffee", "rattle"=>"Rattle", "jacket"=>"Jacket", "garden"=>"Garden", "teacher"=>"Teacher", "soldier"=>"Soldier", "pillow"=>"Pillow", "hammer"=>"Hammer", "kitchen"=>"Kitchen", "pigeon"=>"Pigeon", "slipper"=>"Slipper", "navy"=>"Navy", "table"=>"Table", "candy"=>"Candy", "winter"=>"Winter", "barrel"=>"Barrel", "rabbit"=>"Rabbit", "nephew"=>"Nephew", "wedding"=>"Wedding", "crystal"=>"Crystal"); 
+		        }
+		        elseif ($test_language == 'French') {
+	$list_recognition = array("bleuet"=>"Bleuet", "stylo"=>"Stylo", "manteau"=>"Manteau", "jardin"=>"Jardin", "papa"=>"Papa", "soldat"=>"Soldat", "cheval"=>"Cheval", "marteau"=>"Marteau", "divan"=>"Divan", "pigeon"=>"Pigeon", "trottoir"=>"Trottoir", "armee"=>"armee", "poteau"=>"Poteau", "bonbon"=>"Bonbon", "hiver"=>"Hiver", "taxi"=>"Taxi", "lapin"=>"Lapin", "neveu"=>"Neveu", "noel"=>"Noel", "cristal"=>"Cristal"); 
+		        }
+		    }
 
-$this->list_recognition_words = $list_recognition;
+	$this->list_recognition_words = $list_recognition;
 
 
         $keys = array_keys($list_recognition);
@@ -1239,7 +1238,7 @@ $this->list_recognition_words = $list_recognition;
         $scores["list_recall_recency"] = $list_recall_recency/3 * 100;
 
 
-//failure to recall
+	//failure to recall
         $query_list_learning_trial1 = "SELECT list_learning1_trial1, list_learning2_trial1, list_learning3_trial1, list_learning4_trial1, list_learning5_trial1, list_learning6_trial1, list_learning7_trial1, list_learning8_trial1, list_learning9_trial1, list_learning10_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
         $list_learning_trial1_scores = array();
         $db->selectRow($query_list_learning_trial1, $list_learning_trial1_scores);
@@ -1277,7 +1276,7 @@ $this->list_recognition_words = $list_recognition;
         $list_learning_trial4_unique_scores = array_unique($list_learning_trial4_scores);
 
 
-$this->subtest_1_word_repetitions = array_fill_keys(array_slice($this->new_list, 1, -1), 0);
+	$this->subtest_1_word_repetitions = array_fill_keys(array_slice($this->new_list, 1, -1), 0);
 
         foreach ($this->subtest_1_word_repetitions as $key => &$value) {
 		if (in_array(strtolower($key),$list_learning_trial1_unique_scores))
@@ -1312,12 +1311,12 @@ $this->subtest_1_word_repetitions = array_fill_keys(array_slice($this->new_list,
 				$scores["list_recall_failure_2"] += 1;
 	}
 
-$scores["list_recall_failure_3"] += $scores["list_recall_failure_4"];
-$scores["list_recall_failure_2"] += $scores["list_recall_failure_3"];
+	$scores["list_recall_failure_3"] += $scores["list_recall_failure_4"];
+	$scores["list_recall_failure_2"] += $scores["list_recall_failure_3"];
 
 
         //10. List Recognition
-$keys = array_keys($this->list_recognition_words);
+	$keys = array_keys($this->list_recognition_words);
 
         for ($i=1; $i<21; $i++) {
             $query_list_recognition = "SELECT list_recognition$i FROM $this->table WHERE CommentID = '$this->commentID'";
@@ -1325,26 +1324,26 @@ $keys = array_keys($this->list_recognition_words);
             if ($list_recognition == $this->list_recognition_answer_key[$i-1]) {
                $scores['list_recognition_score'] += 1; 
 	    }
-if (in_array($i,$this->targets)) {
-	if ($list_recognition == 'yes') {
-		$scores['list_recognition_targets_score'] += 1; 
-	} elseif ($list_recognition == 'no') {
-		if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 4)
-			$scores["list_recognition_failure_4"] += 1;
-		if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 3)
-			$scores["list_recognition_failure_3"] += 1;
-		if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 2)
-			$scores["list_recognition_failure_2"] += 1;			
-	}
-} else {
-	if ($list_recognition == 'no') {
-		$scores['list_recognition_distractors_score'] += 1; 
-	}
-}
-        }
+		if (in_array($i,$this->targets)) {
+			if ($list_recognition == 'yes') {
+				$scores['list_recognition_targets_score'] += 1; 
+			} elseif ($list_recognition == 'no') {
+				if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 4)
+					$scores["list_recognition_failure_4"] += 1;
+				if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 3)
+					$scores["list_recognition_failure_3"] += 1;
+				if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 2)
+					$scores["list_recognition_failure_2"] += 1;			
+			}
+		} else {
+			if ($list_recognition == 'no') {
+				$scores['list_recognition_distractors_score'] += 1; 
+			}
+		}
+			}
 
-$scores["list_recognition_failure_3"] += $scores["list_recall_failure_4"];
-$scores["list_recognition_failure_2"] += $scores["list_recall_failure_3"];
+		$scores["list_recognition_failure_3"] += $scores["list_recall_failure_4"];
+		$scores["list_recognition_failure_2"] += $scores["list_recall_failure_3"];
 
 
         //11. Story Recall
@@ -1385,20 +1384,20 @@ $scores["list_recognition_failure_2"] += $scores["list_recall_failure_3"];
         $scores["story_recall_mid"] = $story_recall_mid;
         $scores["story_recall_recency"] = $story_recall_recency;
 
-for ($i=1; $i<13; $i++) {
-            $query_story_memory_trial1 = "SELECT story_memory{$i}_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
-            $story_memory_trial1 = $db->pselectOne($query_story_memory_trial1);
-            $query_story_memory_trial2 = "SELECT story_memory{$i}_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
-            $story_memory_trial2 = $db->pselectOne($query_story_memory_trial2);
-            $scores["story_memory{$i}_item_score"] = $story_memory_trial1 + $story_memory_trial2;
+	for ($i=1; $i<13; $i++) {
+		    $query_story_memory_trial1 = "SELECT story_memory{$i}_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
+		    $story_memory_trial1 = $db->pselectOne($query_story_memory_trial1);
+		    $query_story_memory_trial2 = "SELECT story_memory{$i}_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
+		    $story_memory_trial2 = $db->pselectOne($query_story_memory_trial2);
+		    $scores["story_memory{$i}_item_score"] = $story_memory_trial1 + $story_memory_trial2;
 
-            $query_story_recall = "SELECT story_recall$i FROM $this->table WHERE CommentID = '$this->commentID'";
-            $story_recall = $db->pselectOne($query_story_recall);
+		    $query_story_recall = "SELECT story_recall$i FROM $this->table WHERE CommentID = '$this->commentID'";
+		    $story_recall = $db->pselectOne($query_story_recall);
 
-	if ($scores["story_memory{$i}_item_score"] == 2 && $story_recall == 0) {
-		$scores["story_recall_failure_2"] += 1;
+		if ($scores["story_memory{$i}_item_score"] == 2 && $story_recall == 0) {
+			$scores["story_recall_failure_2"] += 1;
+		}
 	}
-}
 
 
         //12. Figure Recall
@@ -1442,94 +1441,92 @@ for ($i=1; $i<13; $i++) {
         $scores["attention_index_score"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $digit_span_score . "' AND coding_ts ='". $coding_score . "'");
         $scores["delayed_memory_index_score"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure);
 
-// statistical significance scores
-$scores["ImmMem_VisuospConstr_stat_sig"] = $db->pselectOne("SELECT imm_vis_con from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["ImmMem_Attention_stat_sig"] = $db->pselectOne("SELECT imm_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["ImmMem_Language_stat_sig"] = $db->pselectOne("SELECT imm_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["ImmMem_DelayedMem_stat_sig"] = $db->pselectOne("SELECT imm_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["ImmMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT imm_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["VisuospConstr_Attention_stat_sig"] = $db->pselectOne("SELECT vis_con_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["VisuospConstr_Language_stat_sig"] = $db->pselectOne("SELECT vis_con_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["VisuospConstr_DelayedMem_stat_sig"] = $db->pselectOne("SELECT vis_con_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["VisuospConstr_TotalScale_stat_sig"] = $db->pselectOne("SELECT vis_con_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["Attention_Lang_stat_sig"] = $db->pselectOne("SELECT att_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["Attention_DelayedMem_stat_sig"] = $db->pselectOne("SELECT att_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["Attention_TotalScale_stat_sig"] = $db->pselectOne("SELECT att_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["Language_DelayedMem_stat_sig"] = $db->pselectOne("SELECT lan_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["Language_TotalScale_stat_sig"] = $db->pselectOne("SELECT lan_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-$scores["DelayedMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT del_mem_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	// statistical significance scores
+	$scores["ImmMem_VisuospConstr_stat_sig"] = $db->pselectOne("SELECT imm_vis_con from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["ImmMem_Attention_stat_sig"] = $db->pselectOne("SELECT imm_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["ImmMem_Language_stat_sig"] = $db->pselectOne("SELECT imm_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["ImmMem_DelayedMem_stat_sig"] = $db->pselectOne("SELECT imm_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["ImmMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT imm_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["VisuospConstr_Attention_stat_sig"] = $db->pselectOne("SELECT vis_con_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["VisuospConstr_Language_stat_sig"] = $db->pselectOne("SELECT vis_con_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["VisuospConstr_DelayedMem_stat_sig"] = $db->pselectOne("SELECT vis_con_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["VisuospConstr_TotalScale_stat_sig"] = $db->pselectOne("SELECT vis_con_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["Attention_Lang_stat_sig"] = $db->pselectOne("SELECT att_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["Attention_DelayedMem_stat_sig"] = $db->pselectOne("SELECT att_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["Attention_TotalScale_stat_sig"] = $db->pselectOne("SELECT att_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["Language_DelayedMem_stat_sig"] = $db->pselectOne("SELECT lan_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["Language_TotalScale_stat_sig"] = $db->pselectOne("SELECT lan_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+	$scores["DelayedMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT del_mem_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
 
 
+	if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]))
+		$scores["ImmMem_VisuospConstr_difference"] = $scores["immediate_memory_index_score"]- $scores["visuospatial_constructional_index_score"];
+	if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["attention_index_score"]))
+		$scores["ImmMem_Attention_difference"] = $scores["immediate_memory_index_score"] - $scores["attention_index_score"];
+	if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["language_index_score"]))
+		$scores["ImmMem_Language_difference"] = $scores["immediate_memory_index_score"] - $scores["language_index_score"];
+	if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["delayed_memory_index_score"]))
+		$scores["ImmMem_DelayedMem_difference"] = $scores["immediate_memory_index_score"] - $scores["delayed_memory_index_score"];
 
+	if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"]))
+		$scores["VisuospConstr_Attention_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["attention_index_score"];
+	if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["language_index_score"]))
+		$scores["VisuospConstr_Language_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["language_index_score"];
+	if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["delayed_memory_index_score"]))
+		$scores["VisuospConstr_DelayedMem_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["delayed_memory_index_score"];
 
-if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]))
-        $scores["ImmMem_VisuospConstr_difference"] = $scores["immediate_memory_index_score"]- $scores["visuospatial_constructional_index_score"];
-if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["attention_index_score"]))
-        $scores["ImmMem_Attention_difference"] = $scores["immediate_memory_index_score"] - $scores["attention_index_score"];
-if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["language_index_score"]))
-        $scores["ImmMem_Language_difference"] = $scores["immediate_memory_index_score"] - $scores["language_index_score"];
-if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["delayed_memory_index_score"]))
-        $scores["ImmMem_DelayedMem_difference"] = $scores["immediate_memory_index_score"] - $scores["delayed_memory_index_score"];
+	if(!empty($scores["attention_index_score"]) && !empty($scores["language_index_score"]))
+		$scores["Attention_Lang_difference"] = $scores["attention_index_score"] - $scores["language_index_score"];
+	if(!empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"]))
+		$scores["Attention_DelayedMem_difference"] = $scores["attention_index_score"] - $scores["delayed_memory_index_score"];
 
-if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"]))
-        $scores["VisuospConstr_Attention_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["attention_index_score"];
-if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["language_index_score"]))
-        $scores["VisuospConstr_Language_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["language_index_score"];
-if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["delayed_memory_index_score"]))
-        $scores["VisuospConstr_DelayedMem_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["delayed_memory_index_score"];
+	if(!empty($scores["language_index_score"]) && !empty($scores["delayed_memory_index_score"]))
+		$scores["Language_DelayedMem_difference"] = $scores["language_index_score"] - $scores["delayed_memory_index_score"];
 
-if(!empty($scores["attention_index_score"]) && !empty($scores["language_index_score"]))
-        $scores["Attention_Lang_difference"] = $scores["attention_index_score"] - $scores["language_index_score"];
-if(!empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"]))
-        $scores["Attention_DelayedMem_difference"] = $scores["attention_index_score"] - $scores["delayed_memory_index_score"];
+	// total scale score
+	if(!empty($scores["language_index_score"]) && !empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"])) {
+	$sum_index_scores = $scores["immediate_memory_index_score"] + $scores["visuospatial_constructional_index_score"] + $scores["attention_index_score"] + $scores["language_index_score"] + $scores["delayed_memory_index_score"];
 
-if(!empty($scores["language_index_score"]) && !empty($scores["delayed_memory_index_score"]))
-        $scores["Language_DelayedMem_difference"] = $scores["language_index_score"] - $scores["delayed_memory_index_score"];
+	$sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
 
-// total scale score
-if(!empty($scores["language_index_score"]) && !empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"])) {
-$sum_index_scores = $scores["immediate_memory_index_score"] + $scores["visuospatial_constructional_index_score"] + $scores["attention_index_score"] + $scores["language_index_score"] + $scores["delayed_memory_index_score"];
-
-$sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
-
-        for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
-		if ($sum_index_scores >= $sum_index_scores_ranges[$i]) {
-            		$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i]);
-			break;
+		for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
+			if ($sum_index_scores >= $sum_index_scores_ranges[$i]) {
+		    		$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i]);
+				break;
+			}
 		}
-        }
-}
+	}
 
 
-//total scale differences
-if(!empty($scores["immediate_memory_index_score"]))
-        $scores["ImmMem_TotalScale_difference"] = $scores["immediate_memory_index_score"]- $total_scale;
-if(!empty($scores["visuospatial_constructional_index_score"]))
-        $scores["VisuospConstr_TotalScale_difference"] = $scores["visuospatial_constructional_index_score"] - $total_scale;
-if(!empty($scores["attention_index_score"]))
-        $scores["Attention_TotalScale_difference"] = $scores["attention_index_score"] - $total_scale;
-if(!empty($scores["language_index_score"]))
-        $scores["Language_TotalScale_difference"] = $scores["language_index_score"] - $total_scale;
-if(!empty($scores["delayed_memory_index_score"]))
-        $scores["DelayedMem_TotalScale_difference"] = $scores["delayed_memory_index_score"] - $total_scale;
+	//total scale differences
+	if(!empty($scores["immediate_memory_index_score"]))
+		$scores["ImmMem_TotalScale_difference"] = $scores["immediate_memory_index_score"]- $total_scale;
+	if(!empty($scores["visuospatial_constructional_index_score"]))
+		$scores["VisuospConstr_TotalScale_difference"] = $scores["visuospatial_constructional_index_score"] - $total_scale;
+	if(!empty($scores["attention_index_score"]))
+		$scores["Attention_TotalScale_difference"] = $scores["attention_index_score"] - $total_scale;
+	if(!empty($scores["language_index_score"]))
+		$scores["Language_TotalScale_difference"] = $scores["language_index_score"] - $total_scale;
+	if(!empty($scores["delayed_memory_index_score"]))
+		$scores["DelayedMem_TotalScale_difference"] = $scores["delayed_memory_index_score"] - $total_scale;
 
 
-//freq difference standardization sample
-$scores["ImmMem_VisuospConstr_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_vis_con from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_VisuospConstr_difference"]));
-$scores["ImmMem_Attention_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_attn from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_Attention_difference"]));
-$scores["ImmMem_Language_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_Language_difference"]));
-$scores["ImmMem_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_DelayedMem_difference"]));
-$scores["ImmMem_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_TotalScale_difference"]));
-$scores["VisuospConstr_Attention_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_attn from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_Attention_difference"]));
-$scores["VisuospConstr_Language_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_Language_difference"]));
-$scores["VisuospConstr_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_DelayedMem_difference"]));
-$scores["VisuospConstr_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_TotalScale_difference"]));
-$scores["Attention_Lang_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_Lang_difference"]));
-$scores["Attention_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_DelayedMem_difference"]));
-$scores["Attention_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_TotalScale_difference"]));
-$scores["Language_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT lan_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["Language_DelayedMem_difference"]));
-$scores["Language_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT lan_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["Language_TotalScale_difference"]));
-$scores["DelayedMem_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT del_mem_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["DelayedMem_TotalScale_difference"]));
+	//freq difference standardization sample
+	$scores["ImmMem_VisuospConstr_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_vis_con from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_VisuospConstr_difference"]));
+	$scores["ImmMem_Attention_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_attn from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_Attention_difference"]));
+	$scores["ImmMem_Language_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_Language_difference"]));
+	$scores["ImmMem_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_DelayedMem_difference"]));
+	$scores["ImmMem_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_TotalScale_difference"]));
+	$scores["VisuospConstr_Attention_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_attn from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_Attention_difference"]));
+	$scores["VisuospConstr_Language_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_Language_difference"]));
+	$scores["VisuospConstr_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_DelayedMem_difference"]));
+	$scores["VisuospConstr_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_TotalScale_difference"]));
+	$scores["Attention_Lang_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_Lang_difference"]));
+	$scores["Attention_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_DelayedMem_difference"]));
+	$scores["Attention_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_TotalScale_difference"]));
+	$scores["Language_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT lan_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["Language_DelayedMem_difference"]));
+	$scores["Language_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT lan_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["Language_TotalScale_difference"]));
+	$scores["DelayedMem_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT del_mem_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["DelayedMem_TotalScale_difference"]));
 
 
 
