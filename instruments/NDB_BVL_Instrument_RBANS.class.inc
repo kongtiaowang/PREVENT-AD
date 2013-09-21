@@ -1472,22 +1472,20 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 
         //Freq difference standardization sample
-        $scores["ImmMem_VisuospConstr_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_vis_con from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_VisuospConstr_difference"]));
-        $scores["ImmMem_Attention_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_attn from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_Attention_difference"]));
-        $scores["ImmMem_Language_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_Language_difference"]));
-        $scores["ImmMem_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_DelayedMem_difference"]));
-        $scores["ImmMem_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT imm_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["ImmMem_TotalScale_difference"]));
-        $scores["VisuospConstr_Attention_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_attn from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_Attention_difference"]));
-        $scores["VisuospConstr_Language_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_Language_difference"]));
-        $scores["VisuospConstr_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_DelayedMem_difference"]));
-        $scores["VisuospConstr_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT vis_con_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["VisuospConstr_TotalScale_difference"]));
-        $scores["Attention_Lang_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_lang from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_Lang_difference"]));
-        $scores["Attention_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_DelayedMem_difference"]));
-        $scores["Attention_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT att_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["Attention_TotalScale_difference"]));
-        $scores["Language_DelayedMem_freq_diff_stand_sample"] = $db->pselectOne("SELECT lan_vs_del_mem from freq_diff_standardization_sample where discrepancy = ".abs($scores["Language_DelayedMem_difference"]));
-        $scores["Language_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT lan_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["Language_TotalScale_difference"]));
-        $scores["DelayedMem_TotalScale_freq_diff_stand_sample"] = $db->pselectOne("SELECT del_mem_vs_total_score from freq_diff_standardization_sample where discrepancy = ".abs($scores["DelayedMem_TotalScale_difference"]));
+        $freq_diff_scores = array("ImmMem_VisuospConstr", "ImmMem_Attention", "ImmMem_Language" , "ImmMem_DelayedMem", "ImmMem_TotalScale", "VisuospConstr_Attention", "VisuospConstr_Language", "VisuospConstr_DelayedMem", "VisuospConstr_TotalScale", "Attention_Lang", "Attention_DelayedMem", "Attention_TotalScale", "Language_DelayedMem", "Language_TotalScale", "DelayedMem_TotalScale"); 
+        $stand_sample_scores = array("imm_vs_vis_con", "imm_vs_attn", "imm_vs_lang", "imm_vs_del_mem", "imm_vs_total_score", "vis_con_vs_attn", "vis_con_vs_lang", "vis_con_vs_del_mem", "vis_con_vs_total_score", "att_vs_lang", "att_vs_del_mem", "att_vs_total_score", "lan_vs_del_mem", "lan_vs_total_score", "del_mem_vs_total_score");
 
+        foreach($freq_diff_scores as $freq_diff_score) {
+            $discrepancy = abs($scores[$freq_diff_score."_difference"]);
+            foreach($stand_sample_scores as $stand_sample_score) {
+                if ($discrepancy <= '40') {
+                    $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_score from freq_diff_standardization_sample where discrepancy =:disc", array("disc"=>$discrepancy));
+                } else {
+                    $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_score from freq_diff_standardization_sample where discrepancy =40");
+                }
+            }
+
+        }
 
 
         // save scores
