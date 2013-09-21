@@ -192,7 +192,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->_requiredElements = array('Examiner', 'test_done');
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 
-        $this->localDefaults = array_merge($this->localDefaults, array("trial_1_header"=>"Trial 1", "trial_2_header"=>"Trial 2", "trial_3_header"=>"Trial 3", "trial_4_header"=>"Trial 4", "item_score_header"=>"Item Score", "total_score_header"=>"Total Score", "drawing_header"=>"Drawing", "placement_header"=>"Placement", "first_string_header"=>"First String Score", "second_string_header"=>"Second String Score", "score_header"=>"Score", "difference_header"=>"Difference", "stat_sig_header"=>"Stat. Significance 0.05 Level", "freq_diff_stand_header"=>"Frequency Diff. in Standardization Sample"));
+        $this->localDefaults = array_merge($this->localDefaults, array("trial_1_header"=>"<b>Trial 1</b>", "trial_2_header"=>"<b>Trial 2</b>", "trial_3_header"=>"<b>Trial 3</b>", "trial_4_header"=>"<b>Trial 4</b>", "item_score_header"=>"<b>Item Score</b>", "total_score_header"=>"<b>Total Score</b>", "drawing_header"=>"<b>Drawing</b>", "placement_header"=>"<b>Placement</b>", "first_string_header"=>"<b>1st String Score</b>", "second_string_header"=>"<b>2nd String Score</b>", "score_header"=>"<b>Score</b>", "difference_header"=>"<b>Difference</b>", "stat_sig_header"=>"<b>Stat. Sig. 0.05 Level</b>", "freq_diff_stand_header"=>"<b>Freq. Diff. in Standardization Sample</b>"));
 
         //		$this->localDefaults = array_merge($this->localDefaults, array("index_score_header"=>"<b>Index Score</b>", "percentile_score_header"=>"<b>Percentile Score</b>"));
 
@@ -318,6 +318,30 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "<b>12. Figure Recall Scores</b>");
         $this->form->addElement('static', "figure_recall_score", $this->indent."<b>Total Score (0-20)</b>");
+        $this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', null, "</br>");
+
+        $this->form->addElement('static', null, $this->indent."<b>Index Differences</b>");
+        $this->form->addElement('static', null, "</br>");
+
+        $group[] =&$this->form->createElement("static", "difference_header", "");
+        $group[] =&$this->form->createElement("static", "stat_sig_header", "");
+        $group[] =&$this->form->createElement("static", "freq_diff_stand_header", "");
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $index_diff_items = array("ImmMem_VisuospConstr"=>"Immediate Memory - Visuospatial/Constructional", "ImmMem_Attention"=>"Immediate Memory - Attention", "ImmMem_Language"=>"Immediate Memory - Language", "ImmMem_DelayedMem"=>"Immediate Memory - Delayed Memory", "ImmMem_TotalScale"=>"Immediate Memory - Total Scale", "VisuospConstr_Attention"=>"Visuospatial/Constructional - Attention", "VisuospConstr_Language"=>"Visuospatial/constructional - Language", "VisuospConstr_DelayedMem"=>"Visuospatial/Constructional - Delayed Memory", "VisuospConstr_TotalScale"=>"Visuospatial/Constructional - Total Scale", "Attention_Lang"=>"Attention - Language", "Attention_DelayedMem"=>"Attention - Delayed Memory", "Attention_TotalScale"=>"Attention - Total Scale", "Language_DelayedMem"=>"Language - Delayed Memory", "Language_TotalScale"=>"Language - Total Scale", "DelayedMem_TotalScale"=>"Delayed Memory - Total Scale");
+
+
+        foreach ($index_diff_items as $field=>$value) {
+            $this->form->addElement("static", null, $this->indent."$value");
+            $group[] =&$this->form->createElement("static", "{$field}_difference", "");
+            $group[] =&$this->form->createElement("static", "{$field}_stat_sig", "");
+            $group[] =&$this->form->createElement("static", "{$field}_freq_diff_stand_sample", "");
+            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            unset($group);
+        }
+
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "</br>");
 
