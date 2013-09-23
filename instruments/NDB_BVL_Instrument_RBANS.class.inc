@@ -798,6 +798,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
         $this->form->addElement("select", "total_scale_score", $this->indent . "Total scale:", $toOneSixty);
+
         $this->XINRegisterRule('list_learning_total_score', array('list_learning_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('story_memory_total_score', array('story_memory_total_score{@}=={@}NEVER_REQIURED'));
         $this->XINRegisterRule('immediate_memory_score', array('immediate_memory_score{@}=={@}NEVER_REQUIRED'));
@@ -818,6 +819,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->XINRegisterRule('list_recognition_total_score', array('list_recognition_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('story_recall_total_score', array('story_recall_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('figure_recall_total_score', array('figure_recall_total_score{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule('delayed_memory_score', array('delayed_memory_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('total_scale_score', array('total_scale_score{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
