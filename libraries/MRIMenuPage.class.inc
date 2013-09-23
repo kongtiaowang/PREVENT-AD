@@ -47,8 +47,8 @@ class MRIMenuPage {
                 'First Acq Date' => 'firstAcqDate',
                 'Last QC' => 'lastQCDate',
                 'New Data' => '',
-                'T1 Passed' => '',
-                'T2 Passed' => '',
+//                'T1 Passed' => '',
+//                'T2 Passed' => '',
                 'Links' => '',
                 'No. Acquisitions' => ''
                 );
