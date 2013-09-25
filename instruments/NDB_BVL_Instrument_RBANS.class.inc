@@ -20,13 +20,15 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
     var $subtest_1_word_repetitions = array();
 
     var $scoreLabels = array(
-            //        "test_version",
             "list_learning_trial1_score",
             "list_learning_trial2_score",
             "list_learning_trial3_score",
             "list_learning_trial4_score",
             "list_learning_repetitions",
             "list_learning_intrusions",
+            "list_learning_primacy_trial1", 
+            "list_learning_mid_trial1",
+            "list_learning_recency_trial1",
             "list_learning_primacy", 
             "list_learning_mid",
             "list_learning_recency",
@@ -43,6 +45,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             "story_memory10_item_score", 
             "story_memory11_item_score", 
             "story_memory12_item_score", 
+            "story_memory_primacy_trial1",
+            "story_memory_mid_trial1",
+            "story_memory_recency_trial1",
             "story_memory_primacy",
             "story_memory_mid",
             "story_memory_recency",
@@ -242,18 +247,24 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('header', 'null', "Scores");
         $this->form->addElement("static", null, "<b>1. List Learning Scores</b>");
         $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
-        $this->form->addElement('static', "list_learning_primacy", $this->indent . "<b>Primacy</b>");
-        $this->form->addElement('static', "list_learning_mid", $this->indent . "<b>Middle</b>");
-        $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency</b>");
+        $this->form->addElement('static', "list_learning_primacy_trial1", $this->indent . "<b>Primacy Trial 1</b>");
+        $this->form->addElement('static', "list_learning_mid_trial1", $this->indent . "<b>Middle Trial 1</b>");
+        $this->form->addElement('static', "list_learning_recency_trial1", $this->indent . "<b>Recency Trial 1</b>");
+        $this->form->addElement('static', "list_learning_primacy", $this->indent . "<b>Primacy Total</b>");
+        $this->form->addElement('static', "list_learning_mid", $this->indent . "<b>Middle Total</b>");
+        $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency Total</b>");
         $this->form->addElement('static', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>");
         $this->form->addElement('static', "list_learning_intrusions", $this->indent . "<b>Intrusions</b>");
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement("static", null, "<b>2. Story Memory Scores</b>");
         $this->form->addElement('static', "story_memory_score", $this->indent . "<b>Total Score (0-24)</b>");
-        $this->form->addElement('static', "story_memory_primacy", $this->indent . "<b>Primacy</b>");
-        $this->form->addElement('static', "story_memory_mid", $this->indent . "<b>Middle</b>");
-        $this->form->addElement('static', "story_memory_recency", $this->indent . "<b>Recency</b>");
+        $this->form->addElement('static', "story_memory_primacy_trial1", $this->indent . "<b>Primacy Trial 1</b>");
+        $this->form->addElement('static', "story_memory_mid_trial1", $this->indent . "<b>Middle Trial 1</b>");
+        $this->form->addElement('static', "story_memory_recency_trial1", $this->indent . "<b>Recency Trial 1</b>");
+        $this->form->addElement('static', "story_memory_primacy", $this->indent . "<b>Primacy Total</b>");
+        $this->form->addElement('static', "story_memory_mid", $this->indent . "<b>Middle Total</b>");
+        $this->form->addElement('static', "story_memory_recency", $this->indent . "<b>Recency Total</b>");
         $this->form->addElement('static', "story_memory_intrusions", $this->indent . "<b>Intrusions</b>");
         $this->form->addElement('static', "story_memory_repetitions", $this->indent . "<b>Repetitions</b>");
         $this->form->addElement("static", null, "</br>");
@@ -370,7 +381,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
         $list = array("market"=>"Market", "package"=>"Package", "elbow"=>"Elbow", "apple"=>"Apple", "story"=>"Story", "carpet"=>"Carpet", "bubble"=>"Bubble", "highway"=>"Highway", "saddle"=>"Saddle", "powder"=>"Powder", /*b*/ "candle"=>"Candle", "sugar"=>"Sugar", "wagon"=>"Wagon", "hotel"=>"Hotel", "farmer"=>"Farmer", "village"=>"Village", "sandwich"=>"Sandwich", "feather"=>"Feather", "artist"=>"Artist", "paper"=>"Paper", /*c*/ "sunset"=>"Sunset", "baby"=>"Baby", "perfume"=>"Perfume", "chimney"=>"Chimney", "iron"=>"Iron", "puzzle"=>"Puzzle", "shelter"=>"Shelter", "monkey"=>"Monkey", "football"=>"Football", "penny"=>"Penny", /*d*/ "coffee"=>"Coffee", "jacket"=>"Jacket", "table"=>"Table", "pigeon"=>"Pigeon", "hammer"=>"Hammer", "slipper"=>"Slipper", "barrel"=>"Barrel", "garden"=>"Garden", "wedding"=>"Wedding", "rabbit"=>"Rabbit", /*a french*/ 'mouton'=>'Mouton', 'paquet'=>'Paquet', 'orteil'=>'Orteil', 'melon'=>'Melon', 'recit'=>'Recit', 'tapis'=>'Tapis', 'velo'=>'Velo', 'cadeau'=>'Cadeau', 'cahier'=>'Cahier', 'cousin'=>'Cousin', /*b french*/ 'bougie'=>'Bougie', 'gateau'=>'Gateau', 'wagon'=>'Wagon', 'maison'=>'Maison', 'tracteur'=>'Tracteur', 'soleil'=>'Soleil', 'sandwich'=>'Sandwich', 'oiseau'=>'Oiseau', 'acteur'=>'Acteur', 'raisin'=>'Raisin', /*c french*/ 'soiree'=>'Soiree', 'bebe'=>'Bebe', 'parfum'=>'Parfum', 'requin'=>'Requin', 'couteau'=>'Couteau', 'poupee'=>'Poupee', 'abri'=>'Abri', 'renard'=>'Renard', 'hockey'=>'Hockey', 'cheveux'=>'Cheveux', /*d french*/ 'bleuet'=>'Bleuet', 'manteau'=>'Manteau', 'poteau'=>'Poteau', 'pigeon'=>'Pigeon', 'marteau'=>'Marteau', 'trottoir'=>'Trottoir', 'taxi'=>'Taxi', 'jardin'=>'Jardin', 'noel'=>'Noel', 'lapin'=>'Lapin');
-        //$list = array("market", "package", "elbow", "apple", "story", "carpet", "bubble", "highway", "saddle", "powder", "candle", "sugar", "wagon", "hotel", "farmer", "village", "sandwich", "feather", "artist", "paper", /*c*/ "sunset", "baby", "perfume", "chimney", "iron", "puzzle", "shelter", "monkey", "football", "penny", /*d*/ "coffee", "jacket", "table", "pigeon", "hammer", "slipper", "barrel", "garden", "wedding", "rabbit", "other");
 
         $db =& Database::singleton();
         $this->candidate_age = floor(($db->pselectOne("select Candidate_Age from RBANS where CommentId=:cid", array('cid'=>$this->commentID)))/12);
@@ -385,11 +395,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
 
-        for ($i=1; $i<=10; $i++) {
+        //depending on test version, select the appropriate words that make up that list
+        for ($i=1; $i<=11; $i++) {
             if ($test_version == 'A') {
                 if ($test_language == 'English') {
                     $j=$i-1;
-                    //depending on test version, select the appropriate words that make up that list
                     $this->new_list = array(null=>"") + array_slice($list, 0, 10) + array("other"=>"Other");
                 }
                 elseif ($test_language == 'French') {
@@ -436,7 +446,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addElement("static", null, $this->indent . "$word");
 
             for ($trial=1; $trial<=4; $trial++) {
-                $group[] =&$this->form->createElement("select", "list_learning{$i}_trial$trial", "", $this->new_list);
+                if ($i<11) {
+                    $group[] =&$this->form->createElement("select", "list_learning{$i}_trial$trial", "", $this->new_list);
+                }
             }
 
             $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
@@ -444,10 +456,13 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         }
 
-        $this->primacy_array = array_slice($list, $j-10, 3);
-        $this->mid_array = array_slice($list, $j+3-10, 4);
-        $this->recency_array = array_slice($list, $j+7-10, 3);
+        $index = $j-10;
+        if ($index<0) { $index =0; }
+        $this->primacy_array = array_slice($list, $index, 3);
+        $this->mid_array = array_slice($list, $index+3, 4);
+        $this->recency_array = array_slice($list, $index+7, 3);
 
+        $this->form->addElement('static', null, "</br>");
         $this->form->addElement("static", null, $this->indent . "# correct per trial");
         $group[] =&$this->form->createElement("static", "list_learning_trial1_score", "", "T1");
         $group[] =&$this->form->createElement("static", "list_learning_trial2_score", "", "T2");
@@ -457,10 +472,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         unset($group);
 
 
+        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
-        $this->form->addElement('static', "list_learning_primacy", $this->indent . "<b>Primacy</b>");
-        $this->form->addElement('static', "list_learning_mid", $this->indent . "<b>Middle</b>");
-        $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency</b>");
+        $this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', "list_learning_primacy_trial1", $this->indent . "<b>Primacy Trial 1</b>");
+        $this->form->addElement('static', "list_learning_mid_trial1", $this->indent . "<b>Middle Trial 1</b>");
+        $this->form->addElement('static', "list_learning_recency_trial1", $this->indent . "<b>Recency Trial 1 </b>");
+        $this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', "list_learning_primacy", $this->indent . "<b>Primacy Total</b>");
+        $this->form->addElement('static', "list_learning_mid", $this->indent . "<b>Middle Total</b>");
+        $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency Total</b>");
         $this->form->addElement('static', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>");
         $this->form->addElement('static', "list_learning_intrusions", $this->indent . "<b>Intrusions</b>");
 
@@ -489,9 +510,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 
         $this->form->addElement('static', "story_memory_score", $this->indent . "<b>Total Score (0-24)</b>");
-        $this->form->addElement('static', "story_memory_primacy", $this->indent . "<b>Primacy</b>");
-        $this->form->addElement('static', "story_memory_mid", $this->indent . "<b>Middle</b>");
-        $this->form->addElement('static', "story_memory_recency", $this->indent . "<b>Recency</b>");
+        $this->form->addElement('static', "story_memory_primacy_trial1", $this->indent . "<b>Primacy Trial 1</b>");
+        $this->form->addElement('static', "story_memory_mid_trial1", $this->indent . "<b>Middle Trial 1</b>");
+        $this->form->addElement('static', "story_memory_recency_trial1", $this->indent . "<b>Recency Trial 1</b>");
+        $this->form->addElement('static', "story_memory_primacy", $this->indent . "<b>Primacy Total</b>");
+        $this->form->addElement('static', "story_memory_mid", $this->indent . "<b>Middle Total</b>");
+        $this->form->addElement('static', "story_memory_recency", $this->indent . "<b>Recency Total</b>");
         $this->form->addElement('select', "story_memory_intrusions", $this->indent . "<b>Intrusions</b>", $this->toTwelve);
         $this->form->addElement('select', "story_memory_repetitions", $this->indent . "<b>Repetitions</b>", $this->toTwelve);
 
@@ -717,10 +741,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "</br>");
 
-        /*
-           }
-
-           function _page3() {*/
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>Index Scores</b>");
         $this->form->addElement('static', null, "</br>");
@@ -765,7 +785,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $toOneSixty = array(null=>"") + $oneSixty + array("not_answered"=>"Not Answered");
 
         $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "<b>------------(Old Section - do not fill out for new participants)-------------</b>");
+        $this->form->addElement('static', null, "<b>-----------(Old Section - do not fill out for new participants)-----------</b>");
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>Raw and Index Scores</b>");
         $this->form->addElement('static', null, "</br>");
@@ -949,16 +969,20 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         if (PEAR::isError($list_learning_trial1_scores)) {
             return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
         }
+        $submitted_answers = array();
+
         $list_learning_trial1_unique_scores = array_unique($list_learning_trial1_scores);
         foreach ($list_learning_trial1_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && $answer != 'other')
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other')  
                 $list_learning_trial1++;
+            array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial1_scores as $answer) {
             if ($answer == 'other')
                 $list_learning_trial1_other++;
         }        
         $repetitions_trial1 = 10 - $list_learning_trial1 - $list_learning_trial1_other; 
+        unset($submitted_answers);
 
         $query_list_learning_trial2 = "SELECT list_learning1_trial2, list_learning2_trial2, list_learning3_trial2, list_learning4_trial2, list_learning5_trial2, list_learning6_trial2, list_learning7_trial2, list_learning8_trial2, list_learning9_trial2, list_learning10_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
 
@@ -970,14 +994,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial2_unique_scores = array_unique($list_learning_trial2_scores);
         foreach ($list_learning_trial2_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && $answer != 'other')
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other') 
                 $list_learning_trial2++;
+            array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial2_scores as $answer) {
             if ($answer == 'other')
                 $list_learning_trial2_other++;
         }        
         $repetitions_trial2 = 10 - $list_learning_trial2 - $list_learning_trial2_other; 
+        unset($submitted_answers);
 
         $query_list_learning_trial3 = "SELECT list_learning1_trial3, list_learning2_trial3, list_learning3_trial3, list_learning4_trial3, list_learning5_trial3, list_learning6_trial3, list_learning7_trial3, list_learning8_trial3, list_learning9_trial3, list_learning10_trial3 FROM $this->table WHERE CommentID = '$this->commentID'";
 
@@ -989,14 +1015,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial3_unique_scores = array_unique($list_learning_trial3_scores);
         foreach ($list_learning_trial3_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && $answer != 'other')
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other') 
                 $list_learning_trial3++;
+            array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial3_scores as $answer) {
             if ($answer == 'other')
                 $list_learning_trial3_other++;
         }        
         $repetitions_trial3 = 10 - $list_learning_trial3 - $list_learning_trial3_other; 
+        unset($submitted_answers);
 
         $query_list_learning_trial4 = "SELECT list_learning1_trial4, list_learning2_trial4, list_learning3_trial4, list_learning4_trial4, list_learning5_trial4, list_learning6_trial4, list_learning7_trial4, list_learning8_trial4, list_learning9_trial4, list_learning10_trial4 FROM $this->table WHERE CommentID = '$this->commentID'";
 
@@ -1008,8 +1036,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial4_unique_scores = array_unique($list_learning_trial4_scores);
         foreach ($list_learning_trial4_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && $answer != 'other')
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other') 
                 $list_learning_trial4++;
+            array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial4_scores as $answer) {
             if ($answer == 'other')
@@ -1017,6 +1046,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }   
 
         $repetitions_trial4 = 10 - $list_learning_trial4 - $list_learning_trial4_other; 
+        unset($submitted_answers);
+
 
         $scores["list_learning_trial1_score"] = $list_learning_trial1;
         $scores["list_learning_trial2_score"] = $list_learning_trial2;
@@ -1027,18 +1058,27 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["list_learning_intrusions"] = $list_learning_trial1_other + $list_learning_trial2_other + $list_learning_trial3_other + $list_learning_trial4_other;
 
 
+        $list_learning_primacy1 = 0;
+        $list_learning_mid1 = 0;
+        $list_learning_recency1 = 0;
         $list_learning_primacy = 0;
         $list_learning_mid = 0;
         $list_learning_recency = 0;
 
         foreach ($list_learning_trial1_unique_scores as $answer) {
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other') {
+                $list_learning_primacy1++;
                 $list_learning_primacy++;
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+            }
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other') {
+                $list_learning_mid1++;
                 $list_learning_mid++;
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+            }
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other') {
+                $list_learning_recency1++;
                 $list_learning_recency++;
+            }
         }
         foreach ($list_learning_trial2_unique_scores as $answer) {
             //check primacy/mid/recency answers
@@ -1068,6 +1108,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
                 $list_learning_recency++;
         }
 
+        $scores["list_learning_primacy_trial1"] = round($list_learning_primacy1/3 * 100);
+        $scores["list_learning_mid_trial1"] = round($list_learning_mid1/4 * 100);
+        $scores["list_learning_recency_trial1"] = round($list_learning_recency1/3 * 100);
         $scores["list_learning_primacy"] = round($list_learning_primacy/12 * 100);
         $scores["list_learning_mid"] = round($list_learning_mid/16 * 100);
         $scores["list_learning_recency"] = round($list_learning_recency/12 * 100);
@@ -1082,9 +1125,19 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $scores["story_memory_score"] += $scores["story_memory{$i}_item_score"];
         }
 
+        $story_memory_primacy1 = 0;
+        $story_memory_mid1 = 0;
+        $story_memory_recency1 = 0;
         $story_memory_primacy = 0;
         $story_memory_mid = 0;
         $story_memory_recency = 0;
+
+        $query_story_memory_primacy1 = "SELECT story_memory1_trial1, story_memory2_trial1, story_memory3_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $story_memory_p1 = $db->pselectRow($query_story_memory_primacy1);
+        $query_story_memory_mid1 = "SELECT story_memory4_trial1, story_memory5_trial1, story_memory6_trial1, story_memory7_trial1, story_memory8_trial1, story_memory9_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $story_memory_m1 = $db->pselectRow($query_story_memory_mid1);
+        $query_story_memory_recency1 = "SELECT story_memory10_trial1, story_memory11_trial1, story_memory12_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $story_memory_r1 = $db->pselectRow($query_story_memory_recency1);
 
         $query_story_memory_primacy = "SELECT story_memory1_trial1, story_memory1_trial2, story_memory2_trial1, story_memory2_trial2, story_memory3_trial1, story_memory3_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
         $story_memory_p = $db->pselectRow($query_story_memory_primacy);
@@ -1093,7 +1146,26 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $query_story_memory_recency = "SELECT story_memory10_trial1, story_memory10_trial2, story_memory11_trial1, story_memory11_trial2, story_memory12_trial1, story_memory12_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
         $story_memory_r = $db->pselectRow($query_story_memory_recency);
 
-        //check primacy/mid/recency answers
+    
+        //check primacy/mid/recency answers for trial 1
+        foreach ($story_memory_p1 as $field=>$score){
+            $story_memory_primacy1 += $score;
+        }
+        $story_memory_primacy1 = round($story_memory_primacy1/(3*2) * 100, 0);
+
+        foreach ($story_memory_m1 as $field=>$score){
+            $story_memory_mid1 += $score;
+        }
+        $story_memory_mid1 = round($story_memory_mid1/(6*2) * 100, 0);
+
+        foreach ($story_memory_r1 as $field=>$score){
+            $story_memory_recency1 += $score;
+        }
+        $story_memory_recency1 = round($story_memory_recency1/(3*2) * 100,0);
+
+
+
+        //check primacy/mid/recency answers total
         foreach ($story_memory_p as $field=>$score){
             $story_memory_primacy += $score;
         }
@@ -1109,6 +1181,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
         $story_memory_recency = round($story_memory_recency/(3*2) * 100,0);
 
+        $scores["story_memory_primacy_trial1"] = $story_memory_primacy1;
+        $scores["story_memory_mid_trial1"] = $story_memory_mid1;
+        $scores["story_memory_recency_trial1"] = $story_memory_recency1;
         $scores["story_memory_primacy"] = $story_memory_primacy;
         $scores["story_memory_mid"] = $story_memory_mid;
         $scores["story_memory_recency"] = $story_memory_recency;
@@ -1209,7 +1284,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
                 $list_recall_recency++;
         }
-        print_r($primacy_array);
         foreach ($list_recall_scores as $answer) {
             if ($answer == 'other')
                 $list_recall_other++;
