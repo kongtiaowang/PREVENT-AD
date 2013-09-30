@@ -99,6 +99,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             "figure_recall_score8",
             "figure_recall_score9",
             "figure_recall_score10",
+            "figure_recall_drawing_score",
+            "figure_recall_placement_score",
             "figure_recall_score",
             "immediate_memory_index_score",
             "visuospatial_constructional_index_score", 
@@ -741,7 +743,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             unset($group);
         }
 
-        $this->form->addElement('static', null, "</br>");
+        $this->form->addElement("static", null, $this->indent . "<b>Total Drawing and Placement Scores (0-10)</b>");
+        $group[] =&$this->form->createElement("static", "figure_recall_drawing_score", ""); //, $zeroToOne);
+        $group[] =&$this->form->createElement("static", "figure_recall_placement_score", ""); //, "", $zeroToOne);
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
         $this->form->addElement('static', "figure_recall_score", $this->indent."<b>Total Score (0-20)</b>");
 
         $this->form->addElement('static', null, "</br>");
@@ -1472,8 +1479,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         for ($i=1; $i<11; $i++) {
             $query_figure_recall_drawing = "SELECT figure_recall_drawing$i FROM $this->table WHERE CommentID = '$this->commentID'";
             $figure_recall_drawing = $db->pselectOne($query_figure_recall_drawing);
+            $scores['figure_recall_drawing_score'] += $figure_recall_drawing;
             $query_figure_recall_placement = "SELECT figure_recall_placement$i FROM $this->table WHERE CommentID = '$this->commentID'";
             $figure_recall_placement = $db->pselectOne($query_figure_recall_placement);
+            $scores['figure_recall_placement_score'] += $figure_recall_placement;
             $scores["figure_recall_score$i"] = $figure_recall_drawing + $figure_recall_placement;
         }
 
