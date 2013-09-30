@@ -247,7 +247,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
-        
         $this->form->addElement('header', 'null', "Scores");
         $this->form->addElement("static", null, "<b>1. List Learning Scores</b>");
         $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
@@ -453,7 +452,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
                     $group[] =&$this->form->createElement("select", "list_learning{$i}_trial$trial", "", $this->new_list);
             }
 
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            //naming group and making the fields in each group(row) required and to show the warning message
+            $this->form->addGroup($group, "list_learning{$i}", "", $this->_GUIDelimiter, false);
+            for ($trial=1; $trial<=4; $trial++) {
+            	$this->XINRegisterRule("list_learning{$i}_trial$trial", array("list_learning{$i}_trial$trial{@}=={@}"),"All fields in this row are required","list_learning{$i}");
+            }
+
             unset($group);
 
         }
