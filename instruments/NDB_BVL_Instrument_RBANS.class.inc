@@ -990,7 +990,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial1_unique_scores = array_unique($list_learning_trial1_scores);
         foreach ($list_learning_trial1_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other')  
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered')  
                 $list_learning_trial1++;
             array_push($submitted_answers, $answer);
         }
@@ -1011,7 +1011,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial2_unique_scores = array_unique($list_learning_trial2_scores);
         foreach ($list_learning_trial2_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other') 
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
                 $list_learning_trial2++;
             array_push($submitted_answers, $answer);
         }
@@ -1032,7 +1032,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial3_unique_scores = array_unique($list_learning_trial3_scores);
         foreach ($list_learning_trial3_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other') 
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
                 $list_learning_trial3++;
             array_push($submitted_answers, $answer);
         }
@@ -1053,7 +1053,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial4_unique_scores = array_unique($list_learning_trial4_scores);
         foreach ($list_learning_trial4_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other') 
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
                 $list_learning_trial4++;
             array_push($submitted_answers, $answer);
         }
@@ -1084,44 +1084,44 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         foreach ($list_learning_trial1_unique_scores as $answer) {
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other') {
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered') {
                 $list_learning_primacy1++;
                 $list_learning_primacy++;
             }
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other') {
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered') {
                 $list_learning_mid1++;
                 $list_learning_mid++;
             }
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other') {
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered') {
                 $list_learning_recency1++;
                 $list_learning_recency++;
             }
         }
         foreach ($list_learning_trial2_unique_scores as $answer) {
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_primacy++;
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_mid++;
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_recency++;
         }
         foreach ($list_learning_trial3_unique_scores as $answer) {
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_primacy++;
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_mid++;
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_recency++;
         }
         foreach ($list_learning_trial4_unique_scores as $answer) {
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_primacy++;
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_mid++;
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_recency++;
         }
 
