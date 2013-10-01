@@ -99,6 +99,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             "figure_recall_score8",
             "figure_recall_score9",
             "figure_recall_score10",
+            "figure_recall_drawing_score",
+            "figure_recall_placement_score",
             "figure_recall_score",
             "immediate_memory_index_score",
             "visuospatial_constructional_index_score", 
@@ -245,7 +247,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
-        
         $this->form->addElement('header', 'null', "Scores");
         $this->form->addElement("static", null, "<b>1. List Learning Scores</b>");
         $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
@@ -451,7 +452,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
                     $group[] =&$this->form->createElement("select", "list_learning{$i}_trial$trial", "", $this->new_list);
             }
 
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            //naming group and making the fields in each group(row) required and to show the warning message
+            $this->form->addGroup($group, "list_learning{$i}", "", $this->_GUIDelimiter, false);
+            for ($trial=1; $trial<=4; $trial++) {
+            	$this->XINRegisterRule("list_learning{$i}_trial$trial", array("list_learning{$i}_trial$trial{@}=={@}"),"All fields in this row are required","list_learning{$i}");
+            }
+
             unset($group);
 
         }
@@ -741,7 +747,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             unset($group);
         }
 
-        $this->form->addElement('static', null, "</br>");
+        $this->form->addElement("static", null, $this->indent . "<b>Total Drawing and Placement Scores (0-10)</b>");
+        $group[] =&$this->form->createElement("static", "figure_recall_drawing_score", ""); //, $zeroToOne);
+        $group[] =&$this->form->createElement("static", "figure_recall_placement_score", ""); //, "", $zeroToOne);
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
         $this->form->addElement('static', "figure_recall_score", $this->indent."<b>Total Score (0-20)</b>");
 
         $this->form->addElement('static', null, "</br>");
@@ -979,7 +990,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial1_unique_scores = array_unique($list_learning_trial1_scores);
         foreach ($list_learning_trial1_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other')  
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered')  
                 $list_learning_trial1++;
             array_push($submitted_answers, $answer);
         }
@@ -1000,7 +1011,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial2_unique_scores = array_unique($list_learning_trial2_scores);
         foreach ($list_learning_trial2_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other') 
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
                 $list_learning_trial2++;
             array_push($submitted_answers, $answer);
         }
@@ -1021,7 +1032,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial3_unique_scores = array_unique($list_learning_trial3_scores);
         foreach ($list_learning_trial3_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other') 
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
                 $list_learning_trial3++;
             array_push($submitted_answers, $answer);
         }
@@ -1042,7 +1053,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial4_unique_scores = array_unique($list_learning_trial4_scores);
         foreach ($list_learning_trial4_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other') 
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
                 $list_learning_trial4++;
             array_push($submitted_answers, $answer);
         }
@@ -1073,44 +1084,44 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         foreach ($list_learning_trial1_unique_scores as $answer) {
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other') {
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered') {
                 $list_learning_primacy1++;
                 $list_learning_primacy++;
             }
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other') {
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered') {
                 $list_learning_mid1++;
                 $list_learning_mid++;
             }
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other') {
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered') {
                 $list_learning_recency1++;
                 $list_learning_recency++;
             }
         }
         foreach ($list_learning_trial2_unique_scores as $answer) {
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_primacy++;
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_mid++;
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_recency++;
         }
         foreach ($list_learning_trial3_unique_scores as $answer) {
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_primacy++;
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_mid++;
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_recency++;
         }
         foreach ($list_learning_trial4_unique_scores as $answer) {
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_primacy++;
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_mid++;
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_learning_recency++;
         }
 
@@ -1472,8 +1483,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         for ($i=1; $i<11; $i++) {
             $query_figure_recall_drawing = "SELECT figure_recall_drawing$i FROM $this->table WHERE CommentID = '$this->commentID'";
             $figure_recall_drawing = $db->pselectOne($query_figure_recall_drawing);
+            $scores['figure_recall_drawing_score'] += $figure_recall_drawing;
             $query_figure_recall_placement = "SELECT figure_recall_placement$i FROM $this->table WHERE CommentID = '$this->commentID'";
             $figure_recall_placement = $db->pselectOne($query_figure_recall_placement);
+            $scores['figure_recall_placement_score'] += $figure_recall_placement;
             $scores["figure_recall_score$i"] = $figure_recall_drawing + $figure_recall_placement;
         }
 
