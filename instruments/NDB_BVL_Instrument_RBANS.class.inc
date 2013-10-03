@@ -595,6 +595,19 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>7. Digit Span</b>");
         $this->form->addElement('static', null, "</br>");
 
+        $this->form->addElement('static', null, 
+		'<script type="text/javascript">
+			$("body").delegate("[name^=digit_span]", "change", function () {
+				if ($(this).val() == 2) {
+					document.getElementsByName($(this).attr("name").slice(0,-1)+"2")[0].value = 0;
+					document.getElementsByName($(this).attr("name").slice(0,-1)+"2")[0].disabled=true;
+				} else {
+					document.getElementsByName($(this).attr("name").slice(0,-1)+"2")[0].disabled=false;
+				}
+			});
+		</script>'
+	);
+
         $group[] =&$this->form->createElement("static", "first_string_header", null);
         $group[] =&$this->form->createElement("static", "second_string_header", null);
         $group[] =&$this->form->createElement("static", "item_score_header", null);
