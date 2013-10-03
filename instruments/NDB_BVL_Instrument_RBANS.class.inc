@@ -1170,17 +1170,17 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         foreach ($story_memory_p1 as $field=>$score){
             $story_memory_primacy1 += $score;
         }
-        $story_memory_primacy1 = round($story_memory_primacy1/(3*2) * 100, 0);
+        $story_memory_primacy1 = round($story_memory_primacy1/(3) * 100, 0);
 
         foreach ($story_memory_m1 as $field=>$score){
             $story_memory_mid1 += $score;
         }
-        $story_memory_mid1 = round($story_memory_mid1/(6*2) * 100, 0);
+        $story_memory_mid1 = round($story_memory_mid1/(6) * 100, 0);
 
         foreach ($story_memory_r1 as $field=>$score){
             $story_memory_recency1 += $score;
         }
-        $story_memory_recency1 = round($story_memory_recency1/(3*2) * 100,0);
+        $story_memory_recency1 = round($story_memory_recency1/(3) * 100,0);
 
 
 
