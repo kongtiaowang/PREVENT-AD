@@ -1261,7 +1261,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $digit_span1 = $db->pselectOne($query_digit_span1);
             $query_digit_span2 = "SELECT digit_span{$i}_string2 FROM $this->table WHERE CommentID = '$this->commentID'";
             $digit_span2 = $db->pselectOne($query_digit_span2);
-            $scores["digit_span{$i}_item_score"] = $digit_span1 + $digit_span2;
+            if ($digit_span1 == '2')
+                $scores["digit_span{$i}_item_score"] = $digit_span1;
+            else 
+                $scores["digit_span{$i}_item_score"] = $digit_span2;
             $scores["digit_span_score"] += $scores["digit_span{$i}_item_score"];
 
             if ($i > 1) {
