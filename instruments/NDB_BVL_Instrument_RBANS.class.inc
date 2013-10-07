@@ -443,6 +443,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
                 }
             }
 
+            //null commentID therefore no test_version nor test_language [purpose for ip_output.txt to not break]
+            if (empty($test_version) && empty($test_language)) {
+                    $this->new_list = array(null=>"") + $list + array("other"=>"Other", "not_answered"=>"Not Answered");
+            }
+
 
             //get numeric keys of the list
             $keys = array_keys($list);
