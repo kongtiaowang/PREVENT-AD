@@ -381,7 +381,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('header', 'instrument_title', "RBANS");
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>1. List Learning</b>");
-        $this->form->addElement('static', null, "</br>");
 
         $list = array("market"=>"Market", "package"=>"Package", "elbow"=>"Elbow", "apple"=>"Apple", "story"=>"Story", "carpet"=>"Carpet", "bubble"=>"Bubble", "highway"=>"Highway", "saddle"=>"Saddle", "powder"=>"Powder", /*b*/ "candle"=>"Candle", "sugar"=>"Sugar", "wagon"=>"Wagon", "hotel"=>"Hotel", "farmer"=>"Farmer", "village"=>"Village", "sandwich"=>"Sandwich", "feather"=>"Feather", "artist"=>"Artist", "paper"=>"Paper", /*c*/ "sunset"=>"Sunset", "baby"=>"Baby", "perfume"=>"Perfume", "chimney"=>"Chimney", "iron"=>"Iron", "puzzle"=>"Puzzle", "shelter"=>"Shelter", "monkey"=>"Monkey", "football"=>"Football", "penny"=>"Penny", /*d*/ "coffee"=>"Coffee", "jacket"=>"Jacket", "table"=>"Table", "pigeon"=>"Pigeon", "hammer"=>"Hammer", "slipper"=>"Slipper", "barrel"=>"Barrel", "garden"=>"Garden", "wedding"=>"Wedding", "rabbit"=>"Rabbit", /*a french*/ 'mouton'=>'Mouton', 'paquet'=>'Paquet', 'orteil'=>'Orteil', 'melon'=>'Melon', 'recit'=>'Recit', 'tapis'=>'Tapis', 'velo'=>'Velo', 'cadeau'=>'Cadeau', 'cahier'=>'Cahier', 'cousin'=>'Cousin', /*b french*/ 'bougie'=>'Bougie', 'gateau'=>'Gateau', 'wagon2'=>'Wagon', 'maison'=>'Maison', 'tracteur'=>'Tracteur', 'soleil'=>'Soleil', 'sandwich2'=>'Sandwich', 'oiseau'=>'Oiseau', 'acteur'=>'Acteur', 'raisin'=>'Raisin', /*c french*/ 'soiree'=>'Soiree', 'bebe'=>'Bebe', 'parfum'=>'Parfum', 'requin'=>'Requin', 'couteau'=>'Couteau', 'poupee'=>'Poupee', 'abri'=>'Abri', 'renard'=>'Renard', 'hockey'=>'Hockey', 'cheveux'=>'Cheveux', /*d french*/ 'bleuet'=>'Bleuet', 'manteau'=>'Manteau', 'poteau'=>'Poteau', 'pigeon2'=>'Pigeon', 'marteau'=>'Marteau', 'trottoir'=>'Trottoir', 'taxi'=>'Taxi', 'jardin'=>'Jardin', 'noel'=>'Noel', 'lapin'=>'Lapin');
 
@@ -391,7 +390,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         	$this->candidate_age = floor(($query_candidate_age)/12);
         $test_version = $db->pselectOne("SELECT test_version from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
         $test_language = $db->pselectOne("SELECT test_language from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
-        $this->form->addElement('static', null, "</br>");
 
         $group[] =&$this->form->createElement("static", "trial_1_header", null);
         $group[] =&$this->form->createElement("static", "trial_2_header", null);
@@ -453,14 +451,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $keys = array_keys($list);
             $word = $list[$keys[$j-1]];
 
-            $this->form->addElement("static", null, $this->indent . "$word");
-
             for ($trial=1; $trial<=4; $trial++) {
                     $group[] =&$this->form->createElement("select", "list_learning{$i}_trial$trial", "", $this->new_list);
             }
 
             //naming group and making the fields in each group(row) required and to show the warning message
-            $this->form->addGroup($group, "list_learning{$i}", "", $this->_GUIDelimiter, false);
+            $this->form->addGroup($group, "list_learning{$i}", "$word", $this->_GUIDelimiter, false);
             for ($trial=1; $trial<=4; $trial++) {
             	$this->XINRegisterRule("list_learning{$i}_trial$trial", array("list_learning{$i}_trial$trial{@}=={@}"),"All fields in this row are required","list_learning{$i}");
             }
@@ -476,22 +472,19 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->recency_array = array_slice($list, $index+7, 3);
 
         $this->form->addElement('static', null, "</br>");
-        $this->form->addElement("static", null, $this->indent . "# correct per trial");
         $group[] =&$this->form->createElement("static", "list_learning_trial1_score", "", "T1");
         $group[] =&$this->form->createElement("static", "list_learning_trial2_score", "", "T2");
         $group[] =&$this->form->createElement("static", "list_learning_trial3_score", "", "T3");
         $group[] =&$this->form->createElement("static", "list_learning_trial4_score", "", "T4");
-        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+	$this->form->addGroup($group, null, "# correct per trial", $this->_GUIDelimiter, false);
         unset($group);
 
 
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
-        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "list_learning_primacy_trial1", $this->indent . "<b>Primacy Trial 1</b>");
         $this->form->addElement('static', "list_learning_mid_trial1", $this->indent . "<b>Middle Trial 1</b>");
         $this->form->addElement('static', "list_learning_recency_trial1", $this->indent . "<b>Recency Trial 1 </b>");
-        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "list_learning_primacy", $this->indent . "<b>Primacy Total</b>");
         $this->form->addElement('static', "list_learning_mid", $this->indent . "<b>Middle Total</b>");
         $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency Total</b>");
@@ -501,7 +494,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>2. Story Memory</b>");
-        $this->form->addElement('static', null, "</br>");
 
         $group[] =&$this->form->createElement("static", "trial_1_header", null);
         $group[] =&$this->form->createElement("static", "trial_2_header", null);
@@ -513,14 +505,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $zeroToTwo = array("0"=>"0", "1"=>"1", "2"=>"2");
 
         for ($i=1; $i<=12; $i++) {
-            $this->form->addElement("static", null, $this->indent . "$i");
             $group[] =&$this->form->createElement("select", "story_memory{$i}_trial1", "", $zeroToOne);
             $group[] =&$this->form->createElement("select", "story_memory{$i}_trial2", "", $zeroToOne);
             $group[] =&$this->form->createElement("static", "story_memory{$i}_item_score", "");
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
         }
-
 
         $this->form->addElement('static', "story_memory_score", $this->indent . "<b>Total Score (0-24)</b>");
         $this->form->addElement('static', "story_memory_primacy_trial1", $this->indent . "<b>Primacy Trial 1</b>");
@@ -535,7 +525,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
         $this->form->addElement('static', null, "<b>3. Figure Copy</b>");
-        $this->form->addElement('static', null, "</br>");
 
         $group[] =&$this->form->createElement("static", "drawing_header", "");
         $group[] =&$this->form->createElement("static", "placement_header", "");
@@ -544,18 +533,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         unset($group);
 
         for ($i=1; $i<=10; $i++) {
-            $this->form->addElement("static", null, $this->indent . "$i");
             $group[] =&$this->form->createElement("select", "figure_copy_drawing{$i}", "", $zeroToOne);
             $group[] =&$this->form->createElement("select", "figure_copy_placement{$i}", "", $zeroToOne);
             $group[] =&$this->form->createElement("static", "figure_copy_score{$i}", ""); 
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
         }
 
-        $this->form->addElement("static", null, $this->indent . "<b>Total Drawing and Placement Scores (0-10)</b>");
         $group[] =&$this->form->createElement("static", "figure_copy_drawing_score", ""); //, $zeroToOne);
         $group[] =&$this->form->createElement("static", "figure_copy_placement_score", ""); //, "", $zeroToOne);
-        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Drawing and Placement Scores (0-10)</b>", $this->_GUIDelimiter, false);
         unset($group);
 
         $this->form->addElement('static', "figure_copy_score", $this->indent . "<b>Total Score (0-20)</b>");
@@ -569,7 +556,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addElement('select', "line_orientation$i", $this->indent . "$i", $zeroToTwo);
         }
 
-        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "line_orientation_score", $this->indent . "<b>Total Score (0-20)</b>");
         $this->form->addElement('static', null, "</br>");
 
@@ -581,7 +567,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addElement('select', "picture_naming$i", $this->indent . "$i", $zeroToOne);
         }
 
-        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "picture_naming_score", $this->indent . "<b>Total Score (0-10)</b>");
         $this->form->addElement('static', null, "</br>");
 
@@ -598,7 +583,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         //7. Digit Span
         $this->form->addElement('static', null, "<b>7. Digit Span</b>");
-        $this->form->addElement('static', null, "</br>");
 
         $group[] =&$this->form->createElement("static", "first_string_header", null);
         $group[] =&$this->form->createElement("static", "second_string_header", null);
@@ -609,15 +593,13 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $zeroTwo = array('0'=>'0', '2'=>'2');
 
         for ($i=1; $i<=8; $i++) {
-            $this->form->addElement("static", null, $this->indent . "$i");
             $group[] =&$this->form->createElement('select', "digit_span{$i}_string1", "", $zeroTwo);
             $group[] =&$this->form->createElement('select', "digit_span{$i}_string2", "", $zeroToOne);
             $group[] =&$this->form->createElement('static', "digit_span{$i}_item_score", "");
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
         }
 
-        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "digit_span_score", $this->indent . "<b>Total Score (0-16)</b>");
         $this->form->addElement('static', "digit_span", $this->indent . "<b>Digit Span</b>");
         $this->form->addElement('static', null, "</br>");
@@ -646,8 +628,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $k++;
         }
 
-
-        $this->form->addElement('static', null, "</br>");
         $this->form->addElement("static", "list_recall_score", $this->indent . "<b>Total Score (0-10)</b>");
         $this->form->addElement("static", "list_recall_intrusions", $this->indent . "<b>Intrusions</b>");
         $this->form->addElement("static", "list_recall_repetitions", $this->indent . "<b>Repetitions</b>");
@@ -707,7 +687,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addElement("select", "list_recognition$i", $this->indent . $label, $this->yesNo);
         }
 
-        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "list_recognition_score", $this->indent . "<b>Total Score</b>");
         $this->form->addElement('static', "list_recognition_targets_score", $this->indent . "<b>Targets</b>");
         $this->form->addElement('static', "list_recognition_distractors_score", $this->indent . "<b>Distractors</b>");
@@ -719,11 +698,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         //11. Story Recall
         $this->form->addElement('static', null, "<b>11. Story Recall</b>");
         for ($i=1; $i<13; $i++) {
-            $this->form->addElement('static', null, "</br>");
             $this->form->addElement("select", "story_recall$i", $this->indent . $i, $zeroToOne);
         }
 
-        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "story_recall_score", $this->indent."<b>Total Score (0-12)</b>");
         $this->form->addElement('static', "story_recall_primacy", $this->indent."<b>Primacy</b>");
         $this->form->addElement('static', "story_recall_mid", $this->indent."<b>Middle</b>");
@@ -746,18 +723,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 
         for ($i=1; $i<=10; $i++) {
-            $this->form->addElement("static", null, $this->indent."$i");
             $group[] =&$this->form->createElement("select", "figure_recall_drawing{$i}", "", $zeroToOne);
             $group[] =&$this->form->createElement("select", "figure_recall_placement{$i}", "", $zeroToOne);
             $group[] =&$this->form->createElement("static", "figure_recall_score{$i}"); 
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
         }
 
-        $this->form->addElement("static", null, $this->indent . "<b>Total Drawing and Placement Scores (0-10)</b>");
         $group[] =&$this->form->createElement("static", "figure_recall_drawing_score", ""); //, $zeroToOne);
         $group[] =&$this->form->createElement("static", "figure_recall_placement_score", ""); //, "", $zeroToOne);
-        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Drawing and Placement Scores (0-10)</b>", $this->_GUIDelimiter, false);
         unset($group);
 
         $this->form->addElement('static', "figure_recall_score", $this->indent."<b>Total Score (0-20)</b>");
@@ -793,11 +768,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 
         foreach ($index_diff_items as $field=>$value) {
-            $this->form->addElement("static", null, "$value");
             $group[] =&$this->form->createElement("static", "{$field}_difference", "");
             $group[] =&$this->form->createElement("static", "{$field}_stat_sig", "");
             $group[] =&$this->form->createElement("static", "{$field}_freq_diff_stand_sample", "");
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            $this->form->addGroup($group, null, "$value", $this->_GUIDelimiter, false);
             unset($group);
         }
 
@@ -808,6 +782,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $oneSixty = array_combine(range(0, 160), range(0, 160));
         $toOneSixty = array(null=>"") + $oneSixty + array("not_answered"=>"Not Answered");
 
+        $this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>-----------(Old Section - manually entered scores)-----------</b>");
         $this->form->addElement('static', null, "</br>");
