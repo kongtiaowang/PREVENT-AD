@@ -791,34 +791,34 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>Raw and Index Scores</b>");
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>Immediate Memory</b>");
-        $this->form->addElement("static", "list_learning_total_score", $this->indent . "List learning total score:", $toOneSixty);
-        $this->form->addElement("static", "story_memory_total_score", $this->indent . "Story memory total score:", $toOneSixty);
-        $this->form->addElement("static", "immediate_memory_score", $this->indent . "Immediate memory:", $toOneSixty);
+        $this->form->addElement("static", "list_learning_total_score", $this->indent . "List learning total score:");
+        $this->form->addElement("static", "story_memory_total_score", $this->indent . "Story memory total score:");
+        $this->form->addElement("static", "immediate_memory_score", $this->indent . "Immediate memory:");
 
         $this->form->addElement('static', null, "<b>Visuospatial/Constructional</b>");
-        $this->form->addElement("static", "figure_copy_total_score", $this->indent . "Figure copy total score:", $toOneSixty);
-        $this->form->addElement("static", "line_orientation_total_score", $this->indent . "Line orientation total score:", $toOneSixty);
-        $this->form->addElement("static", "visuospatial_constructional_score", $this->indent . "Visuospatial/constructional:", $toOneSixty);
+        $this->form->addElement("static", "figure_copy_total_score", $this->indent . "Figure copy total score:");
+        $this->form->addElement("static", "line_orientation_total_score", $this->indent . "Line orientation total score:");
+        $this->form->addElement("static", "visuospatial_constructional_score", $this->indent . "Visuospatial/constructional:");
 
         $this->form->addElement('static', null, "<b>Language</b>");
-        $this->form->addElement("static", "picture_naming_total_score", $this->indent . "Picture naming total score:", $toOneSixty);
-        $this->form->addElement("static", "semantic_fluency_total_score", $this->indent . "Semantic fluency total score:", $toOneSixty);
-        $this->form->addElement("static", "language_score", $this->indent . "Language:", $toOneSixty);
+        $this->form->addElement("static", "picture_naming_total_score", $this->indent . "Picture naming total score:");
+        $this->form->addElement("static", "semantic_fluency_total_score", $this->indent . "Semantic fluency total score:");
+        $this->form->addElement("static", "language_score", $this->indent . "Language:");
 
         $this->form->addElement('static', null, "<b>Attention</b>");
-        $this->form->addElement("static", "digit_span_total_score", $this->indent . "Digit span total score:", $toOneSixty);
-        $this->form->addElement("static", "coding_total_score", $this->indent . "Coding total score:", $toOneSixty);
-        $this->form->addElement("static", "attention_score", $this->indent . "Attention:", $toOneSixty);
+        $this->form->addElement("static", "digit_span_total_score", $this->indent . "Digit span total score:");
+        $this->form->addElement("static", "coding_total_score", $this->indent . "Coding total score:");
+        $this->form->addElement("static", "attention_score", $this->indent . "Attention:");
 
         $this->form->addElement('static', null, "<b>Delayed Memory</b>");
-        $this->form->addElement("static", "list_recall_total_score", $this->indent . "List recall total score:", $toOneSixty);
-        $this->form->addElement("static", "list_recognition_total_score", $this->indent . "List recognition total score:", $toOneSixty);
-        $this->form->addElement("static", "story_recall_total_score", $this->indent . "Story recall total score:", $toOneSixty);
-        $this->form->addElement("static", "figure_recall_total_score", $this->indent . "Figure recall total score:", $toOneSixty);
-        $this->form->addElement("static", "delayed_memory_score", $this->indent . "Delayed memory:", $toOneSixty);
+        $this->form->addElement("static", "list_recall_total_score", $this->indent . "List recall total score:");
+        $this->form->addElement("static", "list_recognition_total_score", $this->indent . "List recognition total score:");
+        $this->form->addElement("static", "story_recall_total_score", $this->indent . "Story recall total score:");
+        $this->form->addElement("static", "figure_recall_total_score", $this->indent . "Figure recall total score:");
+        $this->form->addElement("static", "delayed_memory_score", $this->indent . "Delayed memory:");
         $this->form->addElement('static', null, "</br>");
 
-        $this->form->addElement("static", "total_scale_score", $this->indent . "Total scale:", $toOneSixty);
+        $this->form->addElement("static", "total_scale_score", $this->indent . "Total scale:");
 
         $this->XINRegisterRule('list_learning_total_score', array('list_learning_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('story_memory_total_score', array('story_memory_total_score{@}=={@}NEVER_REQIURED'));
@@ -846,61 +846,61 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>1. List Learning, 1st trial</b>");
-        $this->form->addElement("static", "1_list_learning_prim_effect", $this->indent . "List learning primacy effect:", $percentages);
-        $this->form->addElement("static", "1_list_learning_middle", $this->indent . "List learning middle:", $percentages);
-        $this->form->addElement("static", "1_list_learning_recency", $this->indent . "List learning recency:", $percentages);
+        $this->form->addElement("static", "1_list_learning_prim_effect", $this->indent . "List learning primacy effect:");
+        $this->form->addElement("static", "1_list_learning_middle", $this->indent . "List learning middle:");
+        $this->form->addElement("static", "1_list_learning_recency", $this->indent . "List learning recency:");
         $this->XINRegisterRule('1_list_learning_prim_effect', array('1_list_learning_prim_effect{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('1_list_learning_middle', array('1_list_learning_middle{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('1_list_learning_recency', array('1_list_learning_recency{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>1. List Learning, total</b>");
-        $this->form->addElement("static", "1_list_learning_prim_effect_total", $this->indent . "List learning primacy effect:", $percentages);
-        $this->form->addElement("static", "1_list_learning_middle_total", $this->indent . "List learning middle:", $percentages);
-        $this->form->addElement("static", "1_list_learning_recency_total", $this->indent . "List learning recency:", $percentages);
+        $this->form->addElement("static", "1_list_learning_prim_effect_total", $this->indent . "List learning primacy effect:");
+        $this->form->addElement("static", "1_list_learning_middle_total", $this->indent . "List learning middle:");
+        $this->form->addElement("static", "1_list_learning_recency_total", $this->indent . "List learning recency:");
         $this->XINRegisterRule('1_list_learning_prim_effect_total', array('1_list_learning_prim_effect_total{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('1_list_learning_middle_total', array('1_list_learning_middle_total{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('1_list_learning_recency_total', array('1_list_learning_recency_total{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>2. Story Memory, 1st trial</b>");
-        $this->form->addElement("static", "2_story_memory_prim_effect", $this->indent . "Story memory primacy effect:", $percentages);
-        $this->form->addElement("static", "2_story_memory_middle", $this->indent . "Story memory middle:", $percentages);
-        $this->form->addElement("static", "2_story_memory_recency", $this->indent . "Story memory recency:", $percentages);
+        $this->form->addElement("static", "2_story_memory_prim_effect", $this->indent . "Story memory primacy effect:");
+        $this->form->addElement("static", "2_story_memory_middle", $this->indent . "Story memory middle:");
+        $this->form->addElement("static", "2_story_memory_recency", $this->indent . "Story memory recency:");
         $this->XINRegisterRule('2_story_memory_prim_effect', array('2_story_memory_prim_effect{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('2_story_memory_middle', array('2_story_memory_middle{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('2_story_memory_recency', array('2_story_memory_recency{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>2. Story Memory, total</b>");
-        $this->form->addElement("static", "2_story_memory_prim_effect_total", $this->indent . "Story memory primacy effect:", $percentages);
-        $this->form->addElement("static", "2_story_memory_middle_total", $this->indent . "Story memory middle:", $percentages);
-        $this->form->addElement("static", "2_story_memory_recency_total", $this->indent . "Story memory recency:", $percentages);
+        $this->form->addElement("static", "2_story_memory_prim_effect_total", $this->indent . "Story memory primacy effect:");
+        $this->form->addElement("static", "2_story_memory_middle_total", $this->indent . "Story memory middle:");
+        $this->form->addElement("static", "2_story_memory_recency_total", $this->indent . "Story memory recency:");
         $this->XINRegisterRule('2_story_memory_prim_effect_total', array('2_story_memory_prim_effect_total{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('2_story_memory_middle_total', array('2_story_memory_middle_total{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('2_story_memory_recency_total', array('2_story_memory_recency_total{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>9. List Recall, total</b>");
-        $this->form->addElement("static", "9_list_recall_prim_effect", $this->indent . "List recall primacy effect:", $percentages);
-        $this->form->addElement("static", "9_list_recall_middle", $this->indent . "List recall middle:", $percentages);
-        $this->form->addElement("static", "9_list_recall_recency", $this->indent . "List recall recency:", $percentages);
+        $this->form->addElement("static", "9_list_recall_prim_effect", $this->indent . "List recall primacy effect:");
+        $this->form->addElement("static", "9_list_recall_middle", $this->indent . "List recall middle:");
+        $this->form->addElement("static", "9_list_recall_recency", $this->indent . "List recall recency:");
         $this->XINRegisterRule('9_list_recall_prim_effect', array('9_list_recall_prim_effect{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('9_list_recall_middle', array('9_list_recall_middle{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('9_list_recall_recency', array('9_list_recall_recency{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>10. List Recognition</b>");
-        $this->form->addElement("static", "10_list_recognition_target", $this->indent . "List recognition target:", $this->toTen);
-        $this->form->addElement("static", "10_list_recognition_n_target", $this->indent . "List recognition n-target:", $this->toTen);
+        $this->form->addElement("static", "10_list_recognition_target", $this->indent . "List recognition target:");
+        $this->form->addElement("static", "10_list_recognition_n_target", $this->indent . "List recognition n-target:");
         $this->XINRegisterRule('10_list_recognition_target', array('10_list_recognition_target{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('10_list_recognition_n_target', array('10_list_recognition_n_target{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>11. Story Recall, total</b>");
-        $this->form->addElement("static", "11_story_recall_prim_effect_total", $this->indent . "Story recall primacy effect:", $percentages);
-        $this->form->addElement("static", "11_story_recall_middle_total", $this->indent . "Story recall middle:", $percentages);
-        $this->form->addElement("static", "11_story_recall_recency_total", $this->indent . "Story recall recency:", $percentages);
+        $this->form->addElement("static", "11_story_recall_prim_effect_total", $this->indent . "Story recall primacy effect:");
+        $this->form->addElement("static", "11_story_recall_middle_total", $this->indent . "Story recall middle:");
+        $this->form->addElement("static", "11_story_recall_recency_total", $this->indent . "Story recall recency:");
         $this->XINRegisterRule('11_story_recall_prim_effect_total', array('test_done{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('11_story_recall_middle_total', array('test_done{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('11_story_recall_recency_total', array('test_done{@}=={@}NEVER_REQUIRED')); 
@@ -908,24 +908,24 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement('static', null, "<b>From working memory to long term memory</b>");
         $this->form->addElement('static', null, "<i>Specify number of words</i>");
-        $this->form->addElement("static", "9_failure_recall", $this->indent . "Failure to recall (subtest 9) words repeated at least twice in the learning (subtest 1)", $this->toTen);
-        $this->form->addElement("static", "10_failure_recognize", $this->indent . "Failure to recognize (subtest 10) words repeated at least twice in the learning (subtest 1)", $this->toTen);
-        $this->form->addElement("static", "11_failure_recall", $this->indent . "Failure to recall (subtest 11) words repeated twice in the learning (subtest 2)", $this->toTwelve);
+        $this->form->addElement("static", "9_failure_recall", $this->indent . "Failure to recall (subtest 9) words repeated at least twice in the learning (subtest 1)");
+        $this->form->addElement("static", "10_failure_recognize", $this->indent . "Failure to recognize (subtest 10) words repeated at least twice in the learning (subtest 1)");
+        $this->form->addElement("static", "11_failure_recall", $this->indent . "Failure to recall (subtest 11) words repeated twice in the learning (subtest 2)");
         $this->XINRegisterRule('9_failure_recall', array('9_failure_recall{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('10_failure_recognize', array('10_failure_recognize{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('11_failure_recall', array('11_failure_recall{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>6. Semantic Fluency Intrusions and Repetitions</b>");
-        $this->form->addElement("static", "6_semantic_fluency_num_intrusions", $this->indent . "Semantic fluency # intrusions:", $percentages);
-        $this->form->addElement("static", "6_semantic_fluency_num_repetitions", $this->indent . "Semantic fluency # repetitions:", $percentages);
+        $this->form->addElement("static", "6_semantic_fluency_num_intrusions", $this->indent . "Semantic fluency # intrusions:");
+        $this->form->addElement("static", "6_semantic_fluency_num_repetitions", $this->indent . "Semantic fluency # repetitions:");
         $this->XINRegisterRule('6_semantic_fluency_num_intrusions', array('6_semantic_fluency_num_intrusions{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('6_semantic_fluency_num_repetitions', array('6_semantic_fluency_num_repetitions{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions</b>");
-        $this->form->addElement("static", "total_verbal_num_intrusions", $this->indent . "Total verbal # intrusions:", $percentages);
-        $this->form->addElement("static", "total_verbal_num_repetitions", $this->indent . "Total verbal # repetitions:", $percentages);
+        $this->form->addElement("static", "total_verbal_num_intrusions", $this->indent . "Total verbal # intrusions:");
+        $this->form->addElement("static", "total_verbal_num_repetitions", $this->indent . "Total verbal # repetitions:");
         $this->XINRegisterRule('total_verbal_num_intrusions', array('total_verbal_num_intrusions{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('total_verbal_num_repetitions', array('total_verbal_num_repetitions{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
