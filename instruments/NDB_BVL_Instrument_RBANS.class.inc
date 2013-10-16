@@ -1119,9 +1119,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         //2. Story Memory
         for ($i=1; $i<13; $i++) {
             $query_story_memory_trial1 = "SELECT story_memory{$i}_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
-            $story_memory_trial1 = $db->pselectOne($query_story_memory_trial1);
+            $story_memory_trial1 = $db->pselectOne($query_story_memory_trial1,null);
             $query_story_memory_trial2 = "SELECT story_memory{$i}_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
-            $story_memory_trial2 = $db->pselectOne($query_story_memory_trial2);
+            $story_memory_trial2 = $db->pselectOne($query_story_memory_trial2,null);
             $scores["story_memory{$i}_item_score"] = $story_memory_trial1 + $story_memory_trial2;
             $scores["story_memory_score"] += $scores["story_memory{$i}_item_score"];
         }
@@ -1134,18 +1134,18 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $story_memory_recency = 0;
 
         $query_story_memory_primacy1 = "SELECT story_memory1_trial1, story_memory2_trial1, story_memory3_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $story_memory_p1 = $db->pselectRow($query_story_memory_primacy1);
+        $story_memory_p1 = $db->pselectRow($query_story_memory_primacy1,null);
         $query_story_memory_mid1 = "SELECT story_memory4_trial1, story_memory5_trial1, story_memory6_trial1, story_memory7_trial1, story_memory8_trial1, story_memory9_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $story_memory_m1 = $db->pselectRow($query_story_memory_mid1);
+        $story_memory_m1 = $db->pselectRow($query_story_memory_mid1,null);
         $query_story_memory_recency1 = "SELECT story_memory10_trial1, story_memory11_trial1, story_memory12_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $story_memory_r1 = $db->pselectRow($query_story_memory_recency1);
+        $story_memory_r1 = $db->pselectRow($query_story_memory_recency1,null);
 
         $query_story_memory_primacy = "SELECT story_memory1_trial1, story_memory1_trial2, story_memory2_trial1, story_memory2_trial2, story_memory3_trial1, story_memory3_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $story_memory_p = $db->pselectRow($query_story_memory_primacy);
+        $story_memory_p = $db->pselectRow($query_story_memory_primacy,null);
         $query_story_memory_mid = "SELECT story_memory4_trial1, story_memory4_trial2, story_memory5_trial1, story_memory5_trial2, story_memory6_trial1, story_memory6_trial2, story_memory7_trial1, story_memory7_trial2, story_memory8_trial1, story_memory8_trial2, story_memory9_trial1, story_memory9_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $story_memory_m = $db->pselectRow($query_story_memory_mid);
+        $story_memory_m = $db->pselectRow($query_story_memory_mid,null);
         $query_story_memory_recency = "SELECT story_memory10_trial1, story_memory10_trial2, story_memory11_trial1, story_memory11_trial2, story_memory12_trial1, story_memory12_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $story_memory_r = $db->pselectRow($query_story_memory_recency);
+        $story_memory_r = $db->pselectRow($query_story_memory_recency,null);
 
     
         //check primacy/mid/recency answers for trial 1
@@ -1193,10 +1193,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         //3. Figure Copy
         for ($i=1; $i<11; $i++) {
             $query_figure_copy_drawing = "SELECT figure_copy_drawing$i FROM $this->table WHERE CommentID = '$this->commentID'";
-            $figure_copy_drawing = $db->pselectOne($query_figure_copy_drawing);
+            $figure_copy_drawing = $db->pselectOne($query_figure_copy_drawing,null);
             $scores['figure_copy_drawing_score'] += $figure_copy_drawing;
             $query_figure_copy_placement = "SELECT figure_copy_placement$i FROM $this->table WHERE CommentID = '$this->commentID'";
-            $figure_copy_placement = $db->pselectOne($query_figure_copy_placement);
+            $figure_copy_placement = $db->pselectOne($query_figure_copy_placement,null);
             $scores['figure_copy_placement_score'] += $figure_copy_placement;
             $scores["figure_copy_score$i"] = $figure_copy_drawing + $figure_copy_placement;
         }
@@ -1240,9 +1240,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $prev_score = false;
         for ($i=1; $i<=8; $i++) {
             $query_digit_span1 = "SELECT digit_span{$i}_string1 FROM $this->table WHERE CommentID = '$this->commentID'";
-            $digit_span1 = $db->pselectOne($query_digit_span1);
+            $digit_span1 = $db->pselectOne($query_digit_span1,null);
             $query_digit_span2 = "SELECT digit_span{$i}_string2 FROM $this->table WHERE CommentID = '$this->commentID'";
-            $digit_span2 = $db->pselectOne($query_digit_span2);
+            $digit_span2 = $db->pselectOne($query_digit_span2,null);
             if ($digit_span1 == '2')
                 $scores["digit_span{$i}_item_score"] = $digit_span1;
             else 
@@ -1251,7 +1251,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
             if ($i > 1) {
                 $j = $i-1;
-                $prev_score = $db->pselectOne("SELECT digit_span{$j}_string1 FROM $this->table WHERE CommentID = '$this->commentID'");
+                $prev_score = $db->pselectOne("SELECT digit_span{$j}_string1 FROM $this->table WHERE CommentID = '$this->commentID'",null);
             } else {
                 $prev_score = $digit_span1;
             }
@@ -1386,7 +1386,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         for ($i=1; $i<21; $i++) {
             $query_list_recognition = "SELECT list_recognition$i FROM $this->table WHERE CommentID = '$this->commentID'";
-            $list_recognition = $db->pselectOne($query_list_recognition);
+            $list_recognition = $db->pselectOne($query_list_recognition,null);
             if ($list_recognition == $this->list_recognition_answer_key[$i-1]) {
                 $scores['list_recognition_score'] += 1; 
             }
@@ -1415,7 +1415,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         //11. Story Recall
         for ($i=1; $i<13; $i++) {
             $query_story_recall = "SELECT story_recall$i FROM $this->table WHERE CommentID = '$this->commentID'";
-            $story_recall = $db->pselectOne($query_story_recall);
+            $story_recall = $db->pselectOne($query_story_recall,null);
             $scores["story_recall_score"] += $story_recall;
         }
 
@@ -1424,11 +1424,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $story_recall_recency = 0;
 
         $query_story_recall_primacy = "SELECT story_recall1, story_recall2, story_recall3 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $story_recall_p = $db->pselectRow($query_story_recall_primacy);
+        $story_recall_p = $db->pselectRow($query_story_recall_primacy,null);
         $query_story_recall_mid = "SELECT story_recall4, story_recall5, story_recall6, story_recall7, story_recall8, story_recall9 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $story_recall_m = $db->pselectRow($query_story_recall_mid);
+        $story_recall_m = $db->pselectRow($query_story_recall_mid,null);
         $query_story_recall_recency = "SELECT story_recall10, story_recall11, story_recall12 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $story_recall_r = $db->pselectRow($query_story_recall_recency);
+        $story_recall_r = $db->pselectRow($query_story_recall_recency,null);
 
         //check primacy/mid/recency answers
         foreach ($story_recall_p as $field=>$score){
@@ -1452,13 +1452,13 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         for ($i=1; $i<13; $i++) {
             $query_story_memory_trial1 = "SELECT story_memory{$i}_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
-            $story_memory_trial1 = $db->pselectOne($query_story_memory_trial1);
+            $story_memory_trial1 = $db->pselectOne($query_story_memory_trial1,null);
             $query_story_memory_trial2 = "SELECT story_memory{$i}_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
-            $story_memory_trial2 = $db->pselectOne($query_story_memory_trial2);
+            $story_memory_trial2 = $db->pselectOne($query_story_memory_trial2,null);
             $scores["story_memory{$i}_item_score"] = $story_memory_trial1 + $story_memory_trial2;
 
             $query_story_recall = "SELECT story_recall$i FROM $this->table WHERE CommentID = '$this->commentID'";
-            $story_recall = $db->pselectOne($query_story_recall);
+            $story_recall = $db->pselectOne($query_story_recall,null);
 
             if ($scores["story_memory{$i}_item_score"] == 2 && $story_recall == 0) {
                 $scores["story_recall_failure_2"] += 1;
@@ -1469,10 +1469,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         //12. Figure Recall
         for ($i=1; $i<11; $i++) {
             $query_figure_recall_drawing = "SELECT figure_recall_drawing$i FROM $this->table WHERE CommentID = '$this->commentID'";
-            $figure_recall_drawing = $db->pselectOne($query_figure_recall_drawing);
+            $figure_recall_drawing = $db->pselectOne($query_figure_recall_drawing,null);
             $scores['figure_recall_drawing_score'] += $figure_recall_drawing;
             $query_figure_recall_placement = "SELECT figure_recall_placement$i FROM $this->table WHERE CommentID = '$this->commentID'";
-            $figure_recall_placement = $db->pselectOne($query_figure_recall_placement);
+            $figure_recall_placement = $db->pselectOne($query_figure_recall_placement,null);
             $scores['figure_recall_placement_score'] += $figure_recall_placement;
             $scores["figure_recall_score$i"] = $figure_recall_drawing + $figure_recall_placement;
         }
@@ -1498,33 +1498,33 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
 
 
-        $digit_span_score = $db->pselectOne("SELECT digit_span_score FROM RBANS WHERE CommentID = '$this->commentID'");
-        $coding_score = $db->pselectOne("SELECT coding_score FROM RBANS WHERE CommentID = '$this->commentID'");
-        $semantic_fluency_score = $db->pselectOne("SELECT semantic_fluency_score FROM RBANS WHERE CommentID = '$this->commentID'");
+        $digit_span_score = $db->pselectOne("SELECT digit_span_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
+        $coding_score = $db->pselectOne("SELECT coding_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
+        $semantic_fluency_score = $db->pselectOne("SELECT semantic_fluency_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
         $list_story_figure = $scores['list_recall_score'] + $scores['story_recall_score'] + $scores['figure_recall_score'];
 
-        $scores["immediate_memory_index_score"] = $db->pselectOne("SELECT score FROM immediate_memory_index_scores_$age_range where list_learning_ts ='" . $scores['list_learning_score'] . "' AND story_memory_ts ='". $scores['story_memory_score'] . "'");
-        $scores["visuospatial_constructional_index_score"] =  $db->pselectOne("SELECT score FROM visuospatial_constructional_index_scores_$age_range where figure_copy_ts ='" . $scores['figure_copy_score'] . "' AND line_orientation_ts ='". $scores['line_orientation_score'] . "'");
-        $scores["language_index_score"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND semantic_fluency_ts ='". $semantic_fluency_score . "'");
-        $scores["attention_index_score"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $digit_span_score . "' AND coding_ts ='". $coding_score . "'");
-        $scores["delayed_memory_index_score"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure);
+        $scores["immediate_memory_index_score"] = $db->pselectOne("SELECT score FROM immediate_memory_index_scores_$age_range where list_learning_ts ='" . $scores['list_learning_score'] . "' AND story_memory_ts ='". $scores['story_memory_score'] . "'",null);
+        $scores["visuospatial_constructional_index_score"] =  $db->pselectOne("SELECT score FROM visuospatial_constructional_index_scores_$age_range where figure_copy_ts ='" . $scores['figure_copy_score'] . "' AND line_orientation_ts ='". $scores['line_orientation_score'] . "'",null);
+        $scores["language_index_score"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND semantic_fluency_ts ='". $semantic_fluency_score . "'",null);
+        $scores["attention_index_score"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $digit_span_score . "' AND coding_ts ='". $coding_score . "'",null);
+        $scores["delayed_memory_index_score"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure,null);
 
         // statistical significance scores
-        $scores["ImmMem_VisuospConstr_stat_sig"] = $db->pselectOne("SELECT imm_vis_con from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["ImmMem_Attention_stat_sig"] = $db->pselectOne("SELECT imm_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["ImmMem_Language_stat_sig"] = $db->pselectOne("SELECT imm_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["ImmMem_DelayedMem_stat_sig"] = $db->pselectOne("SELECT imm_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["ImmMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT imm_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["VisuospConstr_Attention_stat_sig"] = $db->pselectOne("SELECT vis_con_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["VisuospConstr_Language_stat_sig"] = $db->pselectOne("SELECT vis_con_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["VisuospConstr_DelayedMem_stat_sig"] = $db->pselectOne("SELECT vis_con_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["VisuospConstr_TotalScale_stat_sig"] = $db->pselectOne("SELECT vis_con_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["Attention_Lang_stat_sig"] = $db->pselectOne("SELECT att_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["Attention_DelayedMem_stat_sig"] = $db->pselectOne("SELECT att_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["Attention_TotalScale_stat_sig"] = $db->pselectOne("SELECT att_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["Language_DelayedMem_stat_sig"] = $db->pselectOne("SELECT lan_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["Language_TotalScale_stat_sig"] = $db->pselectOne("SELECT lan_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
-        $scores["DelayedMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT del_mem_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05");
+        $scores["ImmMem_VisuospConstr_stat_sig"] = $db->pselectOne("SELECT imm_vis_con from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["ImmMem_Attention_stat_sig"] = $db->pselectOne("SELECT imm_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["ImmMem_Language_stat_sig"] = $db->pselectOne("SELECT imm_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["ImmMem_DelayedMem_stat_sig"] = $db->pselectOne("SELECT imm_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["ImmMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT imm_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["VisuospConstr_Attention_stat_sig"] = $db->pselectOne("SELECT vis_con_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["VisuospConstr_Language_stat_sig"] = $db->pselectOne("SELECT vis_con_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["VisuospConstr_DelayedMem_stat_sig"] = $db->pselectOne("SELECT vis_con_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["VisuospConstr_TotalScale_stat_sig"] = $db->pselectOne("SELECT vis_con_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["Attention_Lang_stat_sig"] = $db->pselectOne("SELECT att_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["Attention_DelayedMem_stat_sig"] = $db->pselectOne("SELECT att_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["Attention_TotalScale_stat_sig"] = $db->pselectOne("SELECT att_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["Language_DelayedMem_stat_sig"] = $db->pselectOne("SELECT lan_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["Language_TotalScale_stat_sig"] = $db->pselectOne("SELECT lan_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
+        $scores["DelayedMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT del_mem_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
 
 
         if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]))
@@ -1559,7 +1559,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
             for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
                 if ($sum_index_scores >= $sum_index_scores_ranges[$i]) {
-                    $total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i]);
+                    $total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i],null);
                     break;
                 }
             }
@@ -1589,7 +1589,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
                 if ($discrepancy <= '40') {
                     $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_score from freq_diff_standardization_sample where discrepancy =:disc", array("disc"=>$discrepancy));
                 } else {
-                    $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_score from freq_diff_standardization_sample where discrepancy =40");
+                    $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_score from freq_diff_standardization_sample where discrepancy =40",null);
                 }
             }
 
