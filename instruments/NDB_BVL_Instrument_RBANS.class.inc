@@ -970,6 +970,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         if (PEAR::isError($list_learning_trial1_scores)) {
             return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
         }
+
         $submitted_answers = array();
 
         $list_learning_trial1_unique_scores = array_unique($list_learning_trial1_scores);
@@ -993,6 +994,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
         }
 
+        $submitted_answers = array();
+
         $list_learning_trial2_unique_scores = array_unique($list_learning_trial2_scores);
         foreach ($list_learning_trial2_unique_scores as $answer) {
             if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
@@ -1014,6 +1017,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
         }
 
+        $submitted_answers = array();
+
         $list_learning_trial3_unique_scores = array_unique($list_learning_trial3_scores);
         foreach ($list_learning_trial3_unique_scores as $answer) {
             if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
@@ -1034,6 +1039,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         if (PEAR::isError($list_learning_trial4_scores)) {
             return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
         }
+
+        $submitted_answers = array();
 
         $list_learning_trial4_unique_scores = array_unique($list_learning_trial4_scores);
         foreach ($list_learning_trial4_unique_scores as $answer) {
