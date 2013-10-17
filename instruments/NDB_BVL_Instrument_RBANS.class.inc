@@ -575,7 +575,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
         $this->form->addElement('static', null, $this->indent."<b>Index Differences</b>");
-        $this->form->addElement('static', null, "</br>");
 
         $group[] =&$this->form->createElement("static", "difference_header", "");
         $group[] =&$this->form->createElement("static", "stat_sig_header", "");
@@ -597,6 +596,24 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "</br>");
+
+        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions</b>");
+        $this->form->addElement('static', null, "</br>");
+
+//        $this->form->addElement("static", "verbal_memory_total_intrusions", $this->indent . "Total verbal # intrusions:");
+            $group[] =&$this->form->createElement('static', "verbal_memory_total_intrusions", "");
+            $group[] =&$this->form->createElement("static", "total_verbal_num_intrusions", "");
+            $this->form->addGroup($group, null, $this->indent . "Total verbal # intrusions:", $this->_GUIDelimiter, false);
+            unset($group);
+
+//        $this->form->addElement("static", "verbal_memory_total_repetitions", $this->indent . "Total verbal # repetitions:");
+            $group[] =&$this->form->createElement('static', "verbal_memory_total_repetitions", "");
+            $group[] =&$this->form->createElement("static", "total_verbal_num_repetitions", "");
+            $this->form->addGroup($group, null, $this->indent . "Total verbal # repetitions:", $this->_GUIDelimiter, false);
+            unset($group);
+
+
+
 
     }
 
@@ -1013,6 +1030,14 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addGroup($group, null, "$value", $this->_GUIDelimiter, false);
             unset($group);
         }
+
+        $this->form->addElement('static', null, "</br>");
+        $this->form->addElement('static', null, "</br>");
+
+        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions</b>");
+        $this->form->addElement("static", "verbal_memory_total_intrusions", $this->indent . "Total verbal # intrusions:");
+        $this->form->addElement("static", "verbal_memory_total_repetitions", $this->indent . "Total verbal # repetitions:");
+
 
 
         //old
