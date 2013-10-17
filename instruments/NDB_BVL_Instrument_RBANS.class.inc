@@ -198,7 +198,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->_selectMultipleElements = array();
 
         // required fields for data entry completion status
-        $this->_requiredElements = array('Examiner', 'test_done');
+        $this->_requiredElements = array('Examiner');//, 'test_done');
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 
         $this->localDefaults = array_merge($this->localDefaults, array("trial_1_header"=>"<b>Trial 1</b>", "trial_2_header"=>"<b>Trial 2</b>", "trial_3_header"=>"<b>Trial 3</b>", "trial_4_header"=>"<b>Trial 4</b>", "item_score_header"=>"<b>Item Score</b>", "total_score_header"=>"<b>Total Score</b>", "drawing_header"=>"<b>Drawing</b>", "placement_header"=>"<b>Placement</b>", "first_string_header"=>"<b>1st String Score</b>", "second_string_header"=>"<b>2nd String Score</b>", "score_header"=>"<b>Score</b>", "difference_header"=>"<b>Difference</b>", "stat_sig_header"=>"<b>Stat. Sig. 0.05 Level</b>", "freq_diff_stand_header"=>"<b>Freq. Diff. in Standardization Sample</b>"));
@@ -366,8 +366,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('header', 'instrument_title', "RBANS");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("select", "test_done", "Was this test done at this visit?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
-        $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
+//        $this->form->addElement("select", "test_done", "Was this test done at this visit?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
+//        $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
         $this->form->addElement("static", null, "<i>Answer the following 2 questions and click save to populate subsequent questions with the appropriate options</i>");
         $this->form->addElement("select", "test_version", "Which version of this test was administered?", array(null=>"", "A"=>"A", "B"=>"B", "C"=>"C", "D"=>"D")); 
         $this->form->addElement("select", "test_language", "Which language was this test administered in?", array(null=>"", "English"=>"English", "French"=>"French")); 
