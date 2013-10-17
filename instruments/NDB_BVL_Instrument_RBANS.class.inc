@@ -565,6 +565,13 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement('static', null, "</br>");
 
+//        $this->form->addElement('static', "total_scale_index_score", "Total Scale Score:");
+            $group[] =&$this->form->createElement('static', "total_scale_index_score", "");
+            $group[] =&$this->form->createElement("static", "total_scale_score", "");
+            $this->form->addGroup($group, null, $this->indent . "Total Scale Score:", $this->_GUIDelimiter, false);
+            unset($group);
+
+        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "</br>");
 
         $this->form->addElement('static', null, $this->indent."<b>Index Differences</b>");
@@ -981,10 +988,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', "attention_index_score", "4. Attention");
         $this->form->addElement('static', "delayed_memory_index_score", "5. Delayed Memory");
         $this->form->addElement('static', null, "</br>");
+
+        $this->form->addElement('static', "total_scale_index_score", "Total Scale Score:");
+
         $this->form->addElement('static', null, "</br>");
-
-
-
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>Index Differences</b>");
         $this->form->addElement('static', null, "</br>");
@@ -1802,6 +1809,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
                     break;
                 }
             }
+            $scores["total_scale_index_score"] = $total_scale;
         }
 
 
