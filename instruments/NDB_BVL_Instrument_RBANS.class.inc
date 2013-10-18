@@ -1867,6 +1867,22 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         }
 
+	//Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions
+	$list_learning_instrusions_score = $db->pselectOne("select list_learning_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	$story_memory_intrusions_score = $db->pselectOne("select story_memory_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	$list_recall_intrusions_score = $db->pselectOne("select list_recall_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	$story_recall_intrusions_score = $db->pselectOne("select story_recall_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+
+        if(!empty($list_learning_instrusions_score) && !empty($story_memory_intrusions_score) && !empty($list_recall_intrusions_score) && !empty($story_recall_intrusions_score))
+		$scores["verbal_memory_total_intrusions"] = $list_learning_instrusions_score + $story_memory_intrusions_score + $list_recall_intrusions_score + $story_recall_intrusions_score;
+
+	$list_learning_repetitions_score = $db->pselectOne("select list_learning_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	$story_memory_repetitions_score = $db->pselectOne("select story_memory_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	$list_recall_repetitions_score = $db->pselectOne("select list_recall_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	$story_recall_repetitions_score = $db->pselectOne("select story_recall_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+
+        if(!empty($list_learning_repetitions_score) && !empty($story_memory_repetitions_score) && !empty($list_recall_repetitions_score) && !empty($story_recall_repetitions_score))
+	$scores["verbal_memory_total_repetitions"] = $list_learning_repetitions_score + $story_memory_repetitions_score + $list_recall_repetitions_score + $story_recall_repetitions_score;
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
