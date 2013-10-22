@@ -84,7 +84,13 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             "list_recall_primacy", 
             "list_recall_mid", 
             "list_recall_recency",
+            "list_recall_failure_4",
+            "list_recall_failure_3",
+            "list_recall_failure_2",
             "list_recognition_score",
+            "list_recognition_failure_4",
+            "list_recognition_failure_3",
+            "list_recognition_failure_2",
             "story_recall_primacy",
             "story_recall_mid",
             "story_recall_recency",
@@ -1206,7 +1212,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         //              return;
 
         //null scores
-        //        $this->_nullScores($this->scoreLabels);
+                $this->_nullScores($this->scoreLabels);
 
         //get the saved scores
         $db =& Database::singleton();
@@ -1244,7 +1250,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial1_scores as $answer) {
-            if ($answer == 'other')
+            if ($answer == 'other' || $answer == 'not_answered')
                 $list_learning_trial1_other++;
         }        
         $repetitions_trial1 = 10 - $list_learning_trial1 - $list_learning_trial1_other; 
@@ -1267,7 +1273,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial2_scores as $answer) {
-            if ($answer == 'other')
+            if ($answer == 'other' || $answer == 'not_answered')
                 $list_learning_trial2_other++;
         }        
         $repetitions_trial2 = 10 - $list_learning_trial2 - $list_learning_trial2_other; 
@@ -1290,7 +1296,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial3_scores as $answer) {
-            if ($answer == 'other')
+            if ($answer == 'other' || $answer == 'not_answered')
                 $list_learning_trial3_other++;
         }        
         $repetitions_trial3 = 10 - $list_learning_trial3 - $list_learning_trial3_other; 
@@ -1313,7 +1319,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial4_scores as $answer) {
-            if ($answer == 'other')
+            if ($answer == 'other' || $answer == 'not_answered')
                 $list_learning_trial4_other++;
         }   
 
@@ -1551,7 +1557,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $list_recall_unique_scores = array_unique($list_recall_scores);
         foreach ($list_recall_unique_scores as $answer) {
             //check if answer is one of the options
-            if (array_key_exists($answer, $this->new_list) && $answer != 'other')
+            if (array_key_exists($answer, $this->new_list) && $answer != 'other' && $answer != 'not_answered')
                 $list_recall++;
             //check primacy/mid/recency answers
             if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
@@ -1562,7 +1568,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
                 $list_recall_recency++;
         }
         foreach ($list_recall_scores as $answer) {
-            if ($answer == 'other')
+            if ($answer == 'other' || $answer == 'not_answered')
                 $list_recall_other++;
         }
 
@@ -1635,6 +1641,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
         }
 
+	$scores["list_recall_failure_4"] = 0;
+	$scores["list_recall_failure_3"] = 0;
+	$scores["list_recall_failure_2"] = 0;
 
         foreach ($this->subtest_1_word_repetitions as $key => $value) {
             if ($value == 4)
@@ -1654,6 +1663,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         //10. List Recognition
         $keys = array_keys($this->list_recognition_words);
+
+	$scores["list_recognition_failure_4"] = 0;
+	$scores["list_recognition_failure_3"] = 0;
+	$scores["list_recognition_failure_2"] = 0;
 
         for ($i=1; $i<21; $i++) {
             $query_list_recognition = "SELECT list_recognition$i FROM $this->table WHERE CommentID = '$this->commentID'";
@@ -1694,6 +1707,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $story_recall_mid = 0;
         $story_recall_recency = 0;
 
+	$story_recall_failure_2 = 0;
+
         $query_story_recall_primacy = "SELECT story_recall1, story_recall2, story_recall3 FROM $this->table WHERE CommentID = '$this->commentID'";
         $story_recall_p = $db->pselectRow($query_story_recall_primacy,null);
         $query_story_recall_mid = "SELECT story_recall4, story_recall5, story_recall6, story_recall7, story_recall8, story_recall9 FROM $this->table WHERE CommentID = '$this->commentID'";
@@ -1720,6 +1735,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["story_recall_primacy"] = $story_recall_primacy;
         $scores["story_recall_mid"] = $story_recall_mid;
         $scores["story_recall_recency"] = $story_recall_recency;
+        $scores["story_recall_failure_2"] = $story_recall_failure_2;
 
         for ($i=1; $i<13; $i++) {
             $query_story_memory_trial1 = "SELECT story_memory{$i}_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
