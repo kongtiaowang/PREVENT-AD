@@ -77,7 +77,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             "digit_span8_item_score",
             "digit_span_score",
             "digit_span",
-            "coding_score",
+//            "coding_score",
             "list_recall_score", 
             "list_recall_intrusions", 
             "list_recall_repetitions", 
@@ -91,10 +91,13 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             "list_recognition_failure_4",
             "list_recognition_failure_3",
             "list_recognition_failure_2",
+            "list_recognition_targets_score",
+            "list_recognition_distractors_score",
             "story_recall_primacy",
             "story_recall_mid",
             "story_recall_recency",
             "story_recall_score",
+            "story_recall_failure_2",
             "figure_recall_score1",
             "figure_recall_score2",
             "figure_recall_score3",
@@ -158,6 +161,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             "Language_DelayedMem_freq_diff_stand_sample", 
             "Language_TotalScale_freq_diff_stand_sample", 
             "DelayedMem_TotalScale_freq_diff_stand_sample",
+            "total_scale_index_score",
+            "verbal_memory_total_intrusions",
+            "verbal_memory_total_repetitions",
             );
 
 
