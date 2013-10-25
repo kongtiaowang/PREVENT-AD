@@ -609,7 +609,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "</br>");
 
-        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions</b>");
+        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11)</b>");
         $this->form->addElement('static', null, "</br>");
 
 //        $this->form->addElement("static", "verbal_memory_total_intrusions", $this->indent . "Total verbal # intrusions:");
@@ -1046,7 +1046,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "</br>");
 
-        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions</b>");
+        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11)</b>");
         $this->form->addElement("static", "verbal_memory_total_intrusions", $this->indent . "Total verbal # intrusions:");
         $this->form->addElement("static", "verbal_memory_total_repetitions", $this->indent . "Total verbal # repetitions:");
 
@@ -1199,7 +1199,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->XINRegisterRule('6_semantic_fluency_num_repetitions', array('6_semantic_fluency_num_repetitions{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions</b>");
+        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11)</b>");
         $this->form->addElement("static", "total_verbal_num_intrusions", $this->indent . "Total verbal # intrusions:");
         $this->form->addElement("static", "total_verbal_num_repetitions", $this->indent . "Total verbal # repetitions:");
         $this->XINRegisterRule('total_verbal_num_intrusions', array('total_verbal_num_intrusions{@}=={@}NEVER_REQUIRED'));
@@ -1809,7 +1809,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
 
 
-        $digit_span_score = $db->pselectOne("SELECT digit_span_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
+//        $digit_span_score = $db->pselectOne("SELECT digit_span_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
         $coding_score = $db->pselectOne("SELECT coding_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
         $semantic_fluency_score = $db->pselectOne("SELECT semantic_fluency_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
         $list_story_figure = $scores['list_recall_score'] + $scores['story_recall_score'] + $scores['figure_recall_score'];
@@ -1817,7 +1817,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["immediate_memory_index_score"] = $db->pselectOne("SELECT score FROM immediate_memory_index_scores_$age_range where list_learning_ts ='" . $scores['list_learning_score'] . "' AND story_memory_ts ='". $scores['story_memory_score'] . "'",null);
         $scores["visuospatial_constructional_index_score"] =  $db->pselectOne("SELECT score FROM visuospatial_constructional_index_scores_$age_range where figure_copy_ts ='" . $scores['figure_copy_score'] . "' AND line_orientation_ts ='". $scores['line_orientation_score'] . "'",null);
         $scores["language_index_score"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND semantic_fluency_ts ='". $semantic_fluency_score . "'",null);
-        $scores["attention_index_score"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $digit_span_score . "' AND coding_ts ='". $coding_score . "'",null);
+        $scores["attention_index_score"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $scores["digit_span_score"] . "' AND coding_ts ='". $coding_score . "'",null);
         $scores["delayed_memory_index_score"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure,null);
 
         // statistical significance scores
