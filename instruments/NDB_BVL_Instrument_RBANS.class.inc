@@ -609,7 +609,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "</br>");
 
-        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11)</b>");
+        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>");
         $this->form->addElement('static', null, "</br>");
 
 //        $this->form->addElement("static", "verbal_memory_total_intrusions", $this->indent . "Total verbal # intrusions:");
@@ -731,6 +731,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
             unset($group);
 
+            $this->form->addElement('static', null, "<hr>");
+
         }
 
         $index = $j-10;
@@ -778,6 +780,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $group[] =&$this->form->createElement("static", "story_memory{$i}_item_score", "");
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
+
+            $this->form->addElement('static', null, "<hr>");
         }
 
         $this->form->addElement('static', "story_memory_score", $this->indent . "<b>Total Score (0-24)</b>");
@@ -806,6 +810,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $group[] =&$this->form->createElement("static", "figure_copy_score{$i}", ""); 
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
+
+            $this->form->addElement('static', null, "<hr>");
         }
 
         $group[] =&$this->form->createElement("static", "figure_copy_drawing_score", ""); //, $zeroToOne);
@@ -822,6 +828,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         for ($i=1; $i<=10; $i++) {
             $this->form->addElement('select', "line_orientation$i", $this->indent . "$i", $zeroToTwo);
+
+            $this->form->addElement('static', null, "<hr>");
         }
 
         $this->form->addElement('static', "line_orientation_score", $this->indent . "<b>Total Score (0-20)</b>");
@@ -833,6 +841,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         for ($i=1; $i<=10; $i++) {
             $this->form->addElement('select', "picture_naming$i", $this->indent . "$i", $zeroToOne);
+
+            $this->form->addElement('static', null, "<hr>");
         }
 
         $this->form->addElement('static', "picture_naming_score", $this->indent . "<b>Total Score (0-10)</b>");
@@ -866,6 +876,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $group[] =&$this->form->createElement('static', "digit_span{$i}_item_score", "");
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
+
+            $this->form->addElement('static', null, "<hr>");
         }
 
         $this->form->addElement('static', "digit_span_score", $this->indent . "<b>Total Score (0-16)</b>");
@@ -894,6 +906,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addElement("select", "list_recall{$i}", $this->indent . "$word", $this->new_list);
 //            $this->XINRegisterRule("list_recall{$i}", array("list_recall{$i}{@}=={@}NEVER_REQUIRED"));
             $k++;
+
+            $this->form->addElement('static', null, "<hr>");
         }
 
         $this->form->addElement("static", "list_recall_score", $this->indent . "<b>Total Score (0-10)</b>");
@@ -953,6 +967,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         for ($i=1; $i<21; $i++) {
             $label = $list_recognition[$keys[$i-1]];
             $this->form->addElement("select", "list_recognition$i", $this->indent . $label, $this->yesNo);
+            $this->form->addElement('static', null, "<hr>");
         }
 
         $this->form->addElement('static', "list_recognition_score", $this->indent . "<b>Total Score</b>");
@@ -967,6 +982,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>11. Story Recall</b>");
         for ($i=1; $i<13; $i++) {
             $this->form->addElement("select", "story_recall$i", $this->indent . $i, $zeroToOne);
+
+            $this->form->addElement('static', null, "<hr>");
         }
 
         $this->form->addElement('static', "story_recall_score", $this->indent."<b>Total Score (0-12)</b>");
@@ -996,6 +1013,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $group[] =&$this->form->createElement("static", "figure_recall_score{$i}"); 
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
+
+            $this->form->addElement('static', null, "<hr>");
         }
 
         $group[] =&$this->form->createElement("static", "figure_recall_drawing_score", ""); //, $zeroToOne);
@@ -1046,7 +1065,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "</br>");
 
-        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11)</b>");
+        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>");
         $this->form->addElement("static", "verbal_memory_total_intrusions", $this->indent . "Total verbal # intrusions:");
         $this->form->addElement("static", "verbal_memory_total_repetitions", $this->indent . "Total verbal # repetitions:");
 
@@ -1199,7 +1218,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->XINRegisterRule('6_semantic_fluency_num_repetitions', array('6_semantic_fluency_num_repetitions{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11)</b>");
+        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>");
         $this->form->addElement("static", "total_verbal_num_intrusions", $this->indent . "Total verbal # intrusions:");
         $this->form->addElement("static", "total_verbal_num_repetitions", $this->indent . "Total verbal # repetitions:");
         $this->XINRegisterRule('total_verbal_num_intrusions', array('total_verbal_num_intrusions{@}=={@}NEVER_REQUIRED'));
