@@ -132,8 +132,7 @@ class NDB_BVL_Instrument_navigational_task_session_2 extends NDB_BVL_Instrument
 		$this->form->addElement("static", "RAVLTTotalRecall", "Total Recall" . $this->indent);
 		$this->form->addElement("static", "RAVLTListBRecall", "List B Recall" . $this->indent);
 		$this->form->addElement("static", "RAVLTInterferenceRecall", "Interference Recall" . $this->indent);
-		$this->form->addElement("static", "MinuteDelayRecall", "Minute Delay Recall" . $this->indent);
-		$this->form->addElement("static", "RAVLT30", "RAVLT 30" . $this->indent);
+		$this->form->addElement("static", "RAVLT30MinuteDelayRecall", "Minute Delay Recall" . $this->indent);
 		$this->form->addElement("static", "RAVLTRecognitionListA", "Recognition List A" . $this->indent);
 		$this->form->addElement("static", "RAVLTRecognitionListB", "Recognition List B" . $this->indent);
 		$this->form->addElement("static", "RAVLTMisattributions", "Misattributions" . $this->indent);
