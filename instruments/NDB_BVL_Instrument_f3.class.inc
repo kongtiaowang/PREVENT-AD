@@ -316,21 +316,29 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
         $this->form->addElement("header", null, "Follow-up Visit (" .substr($this->timepoint, 1, 1). "mo) 3");
         $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("static", null, "3. Medical questionnaire"); 
-        $this->form->addElement("static", null, $this->indent . "Since last visit, has the participant:"); 
-        $this->form->addElement("select", "3_medical_questionnaire_a", $this->indent . "a. Had any signs or symptoms suggestive of an ulcer", $this->yesNo); 
-        $this->form->addElement("select", "3_medical_questionnaire_b", $this->indent . "b. Been diagnosed with an uncomplicated ulcer", $this->yesNo); 
-        $this->form->addElement("select", "3_medical_questionnaire_c", $this->indent . "c. Had a peptic ulcer complicated by peforation, hemorrhage or obstruction", $this->yesNo); 
-        $this->form->addElement("static", "3_medical_questionnaire_d", $this->indent . "d. If the participant is currently experiencing any of the following symptoms or has experienced them since last visit, please select yes");
-        $this->form->addElement("static", null, "</br>");
-        $symptoms = array("drug_allergy"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "smell_loss"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_of_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "unexplained_weight_gain"=>"Unexplained weight gain", "unexplained_weight_loss"=>"Unexplained weight loss", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "acid_reflux"=>"Acid reflux", "other_abdominal_pain"=>"Other abdominal pain", "stomatitis_pharyngitis"=>"Stomatitis/pharyngitis", "vomiting"=>"Vomiting", "diarrhea"=>"Diarrhea", "costovertebral_tenderness_back"=>"Costovertebral angle tenderness in back", "lower_back_pain"=>"Lower back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness_tingling"=>"Numbness/tingling", "tremor_shakiness"=>"Tremor/shakiness", "falls"=>"Falls", "fainting_syncopy"=>"Fainting/syncopy", "uncontrolled_high_blood_pressure"=>"Uncontrolled high blood pressure", "uncontrolled_hyperglycemia"=>"Uncontrolled hyperglycemia", "other_symptom1"=>"Other symptom #1:", "other_symptom2"=>"Other symptom #2:", "other_symptom3"=>"Other symptom #3:", "other_symptom4"=>"Other symptom #4:"); 
 
 
-        foreach($symptoms as $s=>$t) {
-            $this->form->addElement("select", $s, $this->indent. $this->indent . $t, array("no"=>"No", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "not_answered"=>"Not Answered"));
-            if ($s == "hemorrhage" || preg_match('/other_symptom/', $s))
-                $this->addTextAreaElement("{$s}_specify", $this->indent . $this->indent . $this->indent . "Specify:", array("{$s}{@}!={@}no"), "Specify symptom if it has been present");
-        }
+	$db =& Database::singleton();
+//differentiating PRE vs NAP form
+	$visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
+	if ($visit_label != 'PREFU12') {
+
+		$this->form->addElement("static", null, "3. Medical questionnaire"); 
+		$this->form->addElement("static", null, $this->indent . "Since last visit, has the participant:"); 
+		$this->form->addElement("select", "3_medical_questionnaire_a", $this->indent . "a. Had any signs or symptoms suggestive of an ulcer", $this->yesNo); 
+		$this->form->addElement("select", "3_medical_questionnaire_b", $this->indent . "b. Been diagnosed with an uncomplicated ulcer", $this->yesNo); 
+		$this->form->addElement("select", "3_medical_questionnaire_c", $this->indent . "c. Had a peptic ulcer complicated by peforation, hemorrhage or obstruction", $this->yesNo); 
+		$this->form->addElement("static", "3_medical_questionnaire_d", $this->indent . "d. If the participant is currently experiencing any of the following symptoms or has experienced them since last visit, please select yes");
+		$this->form->addElement("static", null, "</br>");
+		$symptoms = array("drug_allergy"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "smell_loss"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_of_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "unexplained_weight_gain"=>"Unexplained weight gain", "unexplained_weight_loss"=>"Unexplained weight loss", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "acid_reflux"=>"Acid reflux", "other_abdominal_pain"=>"Other abdominal pain", "stomatitis_pharyngitis"=>"Stomatitis/pharyngitis", "vomiting"=>"Vomiting", "diarrhea"=>"Diarrhea", "costovertebral_tenderness_back"=>"Costovertebral angle tenderness in back", "lower_back_pain"=>"Lower back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness_tingling"=>"Numbness/tingling", "tremor_shakiness"=>"Tremor/shakiness", "falls"=>"Falls", "fainting_syncopy"=>"Fainting/syncopy", "uncontrolled_high_blood_pressure"=>"Uncontrolled high blood pressure", "uncontrolled_hyperglycemia"=>"Uncontrolled hyperglycemia", "other_symptom1"=>"Other symptom #1:", "other_symptom2"=>"Other symptom #2:", "other_symptom3"=>"Other symptom #3:", "other_symptom4"=>"Other symptom #4:"); 
+
+
+		foreach($symptoms as $s=>$t) {
+		    $this->form->addElement("select", $s, $this->indent. $this->indent . $t, array("no"=>"No", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "not_answered"=>"Not Answered"));
+		    if ($s == "hemorrhage" || preg_match('/other_symptom/', $s))
+		        $this->addTextAreaElement("{$s}_specify", $this->indent . $this->indent . $this->indent . "Specify:", array("{$s}{@}!={@}no"), "Specify symptom if it has been present");
+		}
+	}
 
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "4. Since last visit, has the participant:");
@@ -449,58 +457,116 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
             $this->form->addElement("static", null, "</br>");
         }
 
-        $this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
-        $this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
-        $this->form->addElement("static", null, "</br>");
+//differentiating PRE vs NAP form
+//5_continue_trial placed at the end for PREFU12 forms
+	$visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
+	if ($visit_label == 'PREFU12') {
 
-        $this->form->addElement("select", "6_blood_labs", "6. Was blood collected for routine labs at this visit?", $this->yesNo);
-        $this->addTextAreaElement("6_blood_labs_reason", $this->indent . "If no, reason:", array("6_blood_labs{@}=={@}no"), "Please specify a reason");
-        $this->form->addElement("select", "6_blood_biosamples", "Was blood collected for biosamples at this visit?", $this->yesNo);
-        $this->addTextAreaElement("6_blood_biosamples_reason", $this->indent . "If no, reason:", array("6_blood_biosamples{@}=={@}no"), "Please Specify a reason");
-        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("select", "6_blood_labs", "5. Was blood collected for routine labs at this visit?", $this->yesNo);
+		$this->addTextAreaElement("6_blood_labs_reason", $this->indent . "If no, reason:", array("6_blood_labs{@}=={@}no"), "Please specify a reason");
+		$this->form->addElement("select", "6_blood_biosamples", "Was blood collected for biosamples at this visit?", $this->yesNo);
+		$this->addTextAreaElement("6_blood_biosamples_reason", $this->indent . "If no, reason:", array("6_blood_biosamples{@}=={@}no"), "Please Specify a reason");
+		$this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement("select", "7_urinalysis_chemstrip", "7. Was urinalysis by Chemstrip done at this visit?", $this->yesNo);
-        $this->addTextAreaElement("7_urinalysis_chemstrip_reason", $this->indent . "If no, reason:", array("7_urinalysis_chemstrip{@}=={@}no"), "Please specify a reason");
-        $this->form->addElement("select", "7_urine_biosamples", "Was urine collected for biosamples at this visit?", $this->yesNo);
-        $this->addTextAreaElement("7_urine_biosamples_reason", $this->indent . "If no, reason:", array("7_urine_biosamples{@}=={@}no"), "Please specify a reason");
-        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("select", "7_urinalysis_chemstrip", "6. Was urinalysis by Chemstrip done at this visit?", $this->yesNo);
+		$this->addTextAreaElement("7_urinalysis_chemstrip_reason", $this->indent . "If no, reason:", array("7_urinalysis_chemstrip{@}=={@}no"), "Please specify a reason");
+		$this->form->addElement("select", "7_urine_biosamples", "Was urine collected for biosamples at this visit?", $this->yesNo);
+		$this->addTextAreaElement("7_urine_biosamples_reason", $this->indent . "If no, reason:", array("7_urine_biosamples{@}=={@}no"), "Please specify a reason");
+		$this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement("select", "7_glucose", $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "300"=>"300mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
-        $this->form->addElement("select", "7_protein", $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
-        $this->XINRegisterRule("7_glucose", array("7_urine_biosamples{@}=={@}yes"), "Required if urinalysis done");
-        $this->XINRegisterRule("7_protein", array("7_urine_biosamples{@}=={@}yes"), "Required if urinalysis done");
-        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("select", "7_glucose", $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "300"=>"300mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "7_protein", $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+		$this->XINRegisterRule("7_glucose", array("7_urine_biosamples{@}=={@}yes"), "Required if urinalysis done");
+		$this->XINRegisterRule("7_protein", array("7_urine_biosamples{@}=={@}yes"), "Required if urinalysis done");
+		$this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement("select", "8_EKG", "8. Was resting EKG done at this visit?", $this->yesNo);
-        $this->addTextAreaElement("8_EKG_no_reason", $this->indent . "If no, reason:", array("8_EKG{@}=={@}no"), "Please specify a reason"); 
-        $this->form->addElement("select", "8_EKG_result", $this->indent . "If yes, is resting EKG:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered")); 
-        $this->XINRegisterRule("8_EKG_result", array("8_EKG{@}=={@}yes"), "Required if EKG done");
-        $this->addTextAreaElement("8_EKG_abnormal", $this->indent . "If abnormal, interpretation:", array("8_EKG_result{@}=={@}abnormal"), "Required if abnormal result"); 
-        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("select", "8_EKG", "7. Was resting EKG done at this visit?", $this->yesNo);
+		$this->addTextAreaElement("8_EKG_no_reason", $this->indent . "If no, reason:", array("8_EKG{@}=={@}no"), "Please specify a reason"); 
+		$this->form->addElement("select", "8_EKG_result", $this->indent . "If yes, is resting EKG:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered")); 
+		$this->XINRegisterRule("8_EKG_result", array("8_EKG{@}=={@}yes"), "Required if EKG done");
+		$this->addTextAreaElement("8_EKG_abnormal", $this->indent . "If abnormal, interpretation:", array("8_EKG_result{@}=={@}abnormal"), "Required if abnormal result"); 
+		$this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement("static", null, "9. Blood pressure:");
-        $this->addTextElement("9_systolic_bp", $this->indent . "Systolic:");
-        $this->addTextElement("9_diastolic_bp", $this->indent . "Diastolic:");
-        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("static", null, "8. Blood pressure:");
+		$this->addTextElement("9_systolic_bp", $this->indent . "Systolic:");
+		$this->addTextElement("9_diastolic_bp", $this->indent . "Diastolic:");
+		$this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement("select", "10_bp_range", "10. Are the BP values recorded considered to be in the normal range?", $this->yesNo);
-        $this->form->addElement("static", null, $this->indent . "<i>If no, record as an AE</i>");
-        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("select", "10_bp_range", "9. Are the BP values recorded considered to be in the normal range?", $this->yesNo);
+		$this->form->addElement("static", null, $this->indent . "<i>If no, record as an AE</i>");
+		$this->form->addElement("static", null, "</br>");
 
-        $this->addTextElement("11_pulse", "11. Pulse (/min):");
-        $this->form->addElement("select", "11_pulse_regularity", $this->indent . "Is pulse regular or irregular?", array(null=>"", "regular"=>"Regular", "irregular"=>"Irregular", "not_answered"=>"Not Answered"));
-        $this->form->addElement("static", null, "</br>");
+		$this->addTextElement("11_pulse", "10. Pulse (/min):");
+		$this->form->addElement("select", "11_pulse_regularity", $this->indent . "Is pulse regular or irregular?", array(null=>"", "regular"=>"Regular", "irregular"=>"Irregular", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", null, "</br>");
 
-        $this->addTextElement("12_weight", "12. Weight:");
-        $this->form->addElement("select", "12_weight_units", $this->indent . "Kg/Lbs?", array(null=>"", "kg"=>"kg", "lbs"=>"lbs", "not_answered"=>"Not Answered"));
-        $this->form->addElement("static", null, "</br>");
+		$this->addTextElement("12_weight", "11. Weight:");
+		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg/Lbs?", array(null=>"", "kg"=>"kg", "lbs"=>"lbs", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", null, "</br>");
 
-        $this->addTextAreaElement("comments", "Comments:");
-        $this->XINRegisterRule("comments", array("comments{@}=={@}NEVER_REQUIRED"));
-        $this->form->addElement("static", null, "</br>");
 
-        $this->addTextElement("compliance_evaluation", "Compliance evaluation (%):");
-        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("select", "5_continue_trial", "12. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", $this->yesNo);
+		$this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
+		$this->form->addElement("static", null, "</br>");
+
+		$this->addTextAreaElement("comments", "Comments:");
+		$this->XINRegisterRule("comments", array("comments{@}=={@}NEVER_REQUIRED"));
+		$this->form->addElement("static", null, "</br>");
+
+	} else {
+		$this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
+		$this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
+		$this->form->addElement("static", null, "</br>");
+
+		$this->form->addElement("select", "6_blood_labs", "6. Was blood collected for routine labs at this visit?", $this->yesNo);
+		$this->addTextAreaElement("6_blood_labs_reason", $this->indent . "If no, reason:", array("6_blood_labs{@}=={@}no"), "Please specify a reason");
+		$this->form->addElement("select", "6_blood_biosamples", "Was blood collected for biosamples at this visit?", $this->yesNo);
+		$this->addTextAreaElement("6_blood_biosamples_reason", $this->indent . "If no, reason:", array("6_blood_biosamples{@}=={@}no"), "Please Specify a reason");
+		$this->form->addElement("static", null, "</br>");
+
+		$this->form->addElement("select", "7_urinalysis_chemstrip", "7. Was urinalysis by Chemstrip done at this visit?", $this->yesNo);
+		$this->addTextAreaElement("7_urinalysis_chemstrip_reason", $this->indent . "If no, reason:", array("7_urinalysis_chemstrip{@}=={@}no"), "Please specify a reason");
+		$this->form->addElement("select", "7_urine_biosamples", "Was urine collected for biosamples at this visit?", $this->yesNo);
+		$this->addTextAreaElement("7_urine_biosamples_reason", $this->indent . "If no, reason:", array("7_urine_biosamples{@}=={@}no"), "Please specify a reason");
+		$this->form->addElement("static", null, "</br>");
+
+		$this->form->addElement("select", "7_glucose", $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "300"=>"300mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "7_protein", $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+		$this->XINRegisterRule("7_glucose", array("7_urine_biosamples{@}=={@}yes"), "Required if urinalysis done");
+		$this->XINRegisterRule("7_protein", array("7_urine_biosamples{@}=={@}yes"), "Required if urinalysis done");
+		$this->form->addElement("static", null, "</br>");
+
+		$this->form->addElement("select", "8_EKG", "8. Was resting EKG done at this visit?", $this->yesNo);
+		$this->addTextAreaElement("8_EKG_no_reason", $this->indent . "If no, reason:", array("8_EKG{@}=={@}no"), "Please specify a reason"); 
+		$this->form->addElement("select", "8_EKG_result", $this->indent . "If yes, is resting EKG:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered")); 
+		$this->XINRegisterRule("8_EKG_result", array("8_EKG{@}=={@}yes"), "Required if EKG done");
+		$this->addTextAreaElement("8_EKG_abnormal", $this->indent . "If abnormal, interpretation:", array("8_EKG_result{@}=={@}abnormal"), "Required if abnormal result"); 
+		$this->form->addElement("static", null, "</br>");
+
+		$this->form->addElement("static", null, "9. Blood pressure:");
+		$this->addTextElement("9_systolic_bp", $this->indent . "Systolic:");
+		$this->addTextElement("9_diastolic_bp", $this->indent . "Diastolic:");
+		$this->form->addElement("static", null, "</br>");
+
+		$this->form->addElement("select", "10_bp_range", "10. Are the BP values recorded considered to be in the normal range?", $this->yesNo);
+		$this->form->addElement("static", null, $this->indent . "<i>If no, record as an AE</i>");
+		$this->form->addElement("static", null, "</br>");
+
+		$this->addTextElement("11_pulse", "11. Pulse (/min):");
+		$this->form->addElement("select", "11_pulse_regularity", $this->indent . "Is pulse regular or irregular?", array(null=>"", "regular"=>"Regular", "irregular"=>"Irregular", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", null, "</br>");
+
+		$this->addTextElement("12_weight", "12. Weight:");
+		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg/Lbs?", array(null=>"", "kg"=>"kg", "lbs"=>"lbs", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", null, "</br>");
+
+		$this->addTextAreaElement("comments", "Comments:");
+		$this->XINRegisterRule("comments", array("comments{@}=={@}NEVER_REQUIRED"));
+		$this->form->addElement("static", null, "</br>");
+
+		$this->addTextElement("compliance_evaluation", "Compliance evaluation (%):");
+		$this->form->addElement("static", null, "</br>");
+	}
 
         $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
 
