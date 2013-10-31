@@ -7,7 +7,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
     var $scoreOptions = array(null=>"", "0"=>"0", "1"=>"1", "not_answered"=>"Not Answered");
-
+    var $education;
 
     var $scoreLabels = array(
     "visuospatial_score",
@@ -69,7 +69,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 		$this->_selectMultipleElements = array();
 
 		// required fields for data entry completion status
-		$this->_requiredElements = array('Examiner', 'education');
+		$this->_requiredElements = array('Examiner', '1_trace');
 		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', "7_memory", "15_recall_comments", 'visuospatial_score', 'naming_score', 'attention_numbers_score', 'attention_letters_score', 'attention_subtractions_score', 'attention_total_score', 'language_repeat_score', 'language_fluency_score', 'language_total_score', 'abstraction_score', 'delayed_recall_score', 'orientation_score', 'total_score');
 		
 		// setup the form
@@ -92,6 +92,12 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 
 		//Defines the call back function for HTML Quickform to use when validating the form.
 		$this->form->addFormRule(array(&$this,'XINValidate'));
+	}
+
+	function pre_populate_education_years() {
+		$db =& Database::singleton();
+	 	$general_information_commentID = $db->pselectOne("SELECT CommentID from flag where test_name = 'general_information' and sessionID=:sid",array('sid'=>$this->getSessionID()));
+		$this->education = $db->pselectOne("SELECT 4_education from general_information where CommentID =:cid",array("cid"=>$general_information_commentID));
 	}
 
 	/**
@@ -119,7 +125,10 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 		$this->form->addElement('header', 'instrument_title', "MOCA");
         	$this->form->addElement("static", null, "</br>");
         	$this->form->addElement("static", null, "</br>");
-		$this->addNumericElement("education", "Participant education (years):");
+		//$this->addNumericElement("education", "Participant education (years):");
+		//pre-populate education years from General Information
+		$this->pre_populate_education_years();
+		$this->form->addElement("static", null, "Participant education (years pre-populated from General Information): " . $this->indent . $this->education);
 
 		$this->form->addElement('header', null, "Visuospatial/Executive");
 		$this->form->addElement("select", "1_trace", "1. Trace", $this->scoreOptions);
@@ -322,7 +331,8 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
                 return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
         }
 
-	$education = $db->selectOne("SELECT education from MOCA where CommentID = '$this->commentID'"); 
+//$education is no longer asked, it is now retrieved from General Information(see code above)
+	//$education = $db->selectOne("SELECT education from MOCA where CommentID = '$this->commentID'");
 
         $scores["visuospatial_score"] = $this->countScores($record_visuospatial); 
         $scores["naming_score"] = $this->countScores($record_naming); 
@@ -338,7 +348,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
         $scores["orientation_score"] = $this->countScores($record_orientation);
         $scores["total_score"] =  $scores["visuospatial_score"] + $scores["naming_score"] + $scores["attention_numbers_score"] + $scores["attention_letters_score"] + $scores["attention_subtractions_score"] + $scores["language_repeat_score"] + $scores["language_fluency_score"] + $scores["abstraction_score"] + $scores["delayed_recall_score"] + $scores["orientation_score"]; 
 	
-	if ($education <= '12' && $scores["total_score"] < 30)
+	if ($this->education <= '12' && $scores["total_score"] < 30)
 		$scores["total_score"] += 1;
 
 
