@@ -311,8 +311,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addGroup($group, null, $this->indent . "<b>Recency Total</b>", $this->_GUIDelimiter, false);
             unset($group);
 
-        $this->form->addElement('static', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>");
         $this->form->addElement('static', "list_learning_intrusions", $this->indent . "<b>Intrusions</b>");
+        $this->form->addElement('static', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>");
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement("static", null, "<b>2. Story Memory Scores</b>");
@@ -758,8 +758,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', "list_learning_primacy", $this->indent . "<b>Primacy Total</b>");
         $this->form->addElement('static', "list_learning_mid", $this->indent . "<b>Middle Total</b>");
         $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency Total</b>");
-        $this->form->addElement('static', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>");
         $this->form->addElement('static', "list_learning_intrusions", $this->indent . "<b>Intrusions</b>");
+        $this->form->addElement('static', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>");
 
 
         $this->form->addElement('static', null, "</br>");
@@ -1591,6 +1591,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_recall = 0;
         $list_recall_other = 0;
+	$list_recall_not_answered = 0;
         $list_recall_repetitions = 0;
         $list_recall_primacy = 0;
         $list_recall_mid = 0;
@@ -1611,11 +1612,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
                 $list_recall_recency++;
         }
         foreach ($list_recall_scores as $answer) {
-            if ($answer == 'other' || $answer == 'not_answered')
+            if ($answer == 'other')
                 $list_recall_other++;
         }
 
-        $list_recall_repetitions = 10 - $list_recall - $list_recall_other; 
+        foreach ($list_recall_scores as $answer) {
+            if ($answer == 'not_answered')
+                $list_recall_not_answered++;
+        }
+
+        $list_recall_repetitions = 10 - $list_recall - $list_recall_other - $list_recall_not_answered; 
         $scores["list_recall_score"] = $list_recall;
         $scores["list_recall_repetitions"] = $list_recall_repetitions;
         $scores["list_recall_intrusions"] = $list_recall_other;
