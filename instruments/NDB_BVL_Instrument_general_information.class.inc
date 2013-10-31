@@ -137,6 +137,8 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, $this->indent . "<b>If less than 6 years, not eligible. Stop.");
         $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("select", "level_of_education", $this->indent . "Level of education", array(null=>"", "some_elementary"=>"Some Elementary", "elementary"=>"Elementary", "some_highschool"=>"Some High School", "highschool"=>"High School", "some_collegeclassic"=>"Some College/Classic", "collegeclassic"=>"College/Classic", "some_undergraduate"=>"Some Undergraduate", "undergraduate"=>"Undergraduate", "some_postgraduate"=>"Some Post Graduate", "postgraduate"=>"Post Graduate", "not_answered"=>"Not Answered"));
+        $this->form->addElement("static", null, "</br>");
 
 
         $this->addTextAreaElement("5_work", "5. What kind of work/profession do you have/have you had?", array("4_education{@}>={@}6"), "This field is required");
