@@ -46,7 +46,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 
 		//The array of dates/timestamps to convert to database dates/timestamps
 		//Any HTML_Quickform date elements must be listed here
-		$this->dateTimeFields=array("Date_taken", '1_start_date', '1_end_date', '2_start_date', '2_end_date', '3_start_date', '3_end_date', '4_start_date', '4_end_date', '5_start_date', '5_end_date', '6_start_date', '6_end_date', '7_start_date', '7_end_date', '8_start_date', '8_end_date', '9_start_date', '9_end_date', '10_start_date', '10_end_date', '11_start_date', '11_end_date', '12_start_date', '12_end_date', '13_start_date', '13_end_date', '14_start_date', '14_end_date', '15_start_date', '15_end_date');
+		$this->dateTimeFields=array("Date_taken", '1_start_date', '1_end_date', '2_start_date', '2_end_date', '3_start_date', '3_end_date', '4_start_date', '4_end_date', '5_start_date', '5_end_date', '6_start_date', '6_end_date', '7_start_date', '7_end_date', '8_start_date', '8_end_date', '9_start_date', '9_end_date', '10_start_date', '10_end_date', '11_start_date', '11_end_date', '12_start_date', '12_end_date', '13_start_date', '13_end_date', '14_start_date', '14_end_date', '15_start_date', '15_end_date', '16_start_date', '16_end_date', '17_start_date', '17_end_date', '18_start_date', '18_end_date', '19_start_date', '19_end_date', '20_start_date', '20_end_date', '21_start_date', '21_end_date', '22_start_date', '22_end_date', '23_start_date', '23_end_date', '24_start_date', '24_end_date', '25_start_date', '25_end_date');
 
 		//The array of selects with multiple answers allowed
 		//Any HTML_Quickform multiple selects must be listed here
@@ -119,7 +119,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         $this->addTextAreaElement('event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
         $this->form->addElement("static", null, "</br>");
 
-		for ($i = 1; $i<16; $i++)
+		for ($i = 1; $i<26; $i++)
 		{
 			$this->form->addElement("header",null, "Adverse Event $i");
 			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
