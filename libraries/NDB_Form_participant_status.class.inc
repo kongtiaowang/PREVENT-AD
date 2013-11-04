@@ -166,9 +166,9 @@ class NDB_Form_participant_status extends NDB_Form
 
         // Selections array (standard template for questions selections)
         $notAns4 = array(
-            "dnk"            => "Don't know", 
-            "not_applicable" => "Not applicable",
-//            "refusal"        => "Refusal",
+//            "dnk"            => "Don't know", 
+//            "not_applicable" => "Not applicable",
+////            "refusal"        => "Refusal",
             "not_answered"   => "Not Answered"
         );
 
@@ -178,7 +178,7 @@ class NDB_Form_participant_status extends NDB_Form
         $this->addSelect(
             'participant_status', 
             "Participant Status", 
-            array('') + $options + $notAns4
+            array('') + $options //+ $notAns4
         );
 
         $this->addTextAreaGroup(
