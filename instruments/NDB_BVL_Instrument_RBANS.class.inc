@@ -1568,17 +1568,33 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             else 
                 $scores["digit_span{$i}_item_score"] = $digit_span2;
             $scores["digit_span_score"] += $scores["digit_span{$i}_item_score"];
+	}
 
-            if ($i > 1) {
-                $j = $i-1;
-                $prev_score = $db->pselectOne("SELECT digit_span{$j}_string1 FROM $this->table WHERE CommentID = '$this->commentID'",null);
-            } else {
-                $prev_score = $digit_span1;
+	//old digit span algorithm
+        //    if ($i > 1) {
+        //        $j = $i-1;
+        //        $prev_score = $db->pselectOne("SELECT digit_span{$j}_string1 FROM $this->table WHERE CommentID = '$this->commentID'",null);
+        //    } else {
+        //        $prev_score = $digit_span1;
+        //    }
+        //    if ($digit_span1 == 0 && $prev_score == 2) {
+        //        $scores["digit_span"] = $i-1;
+        //    }
+           
+	//updated digit span algorithm
+        for ($i=1; $i<=8; $i++) {
+            $query_digit_span1 = "SELECT digit_span{$i}_string1 FROM $this->table WHERE CommentID = '$this->commentID'";
+            $digit_span1 = $db->pselectOne($query_digit_span1,null);
+            $query_digit_span2 = "SELECT digit_span{$i}_string2 FROM $this->table WHERE CommentID = '$this->commentID'";
+            $digit_span2 = $db->pselectOne($query_digit_span2,null);
+            if ($digit_span1 == '0' && $digit_span2 == '0' && $i>1) {
+                $scores["digit_span"] = $i;
+		break;
+            } else if ($digit_span1 == '0' && $digit_span2 == '0' && $i==1) {
+		$scores["digit_span"] = 0;
             }
-            if ($digit_span1 == 0 && $prev_score == 2) {
-                $scores["digit_span"] = $i-1;
-            }
-        }
+	}
+
 
 
         //9. List Recall
