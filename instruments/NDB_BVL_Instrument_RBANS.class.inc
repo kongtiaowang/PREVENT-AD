@@ -330,13 +330,13 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             unset($group);
 
 //        $this->form->addElement('static', "story_memory_mid_trial1", $this->indent . "<b>Middle Trial 1</b>");
-            $group[] =&$this->form->createElement('static', "story_memory_primacy_trial1", "");
+            $group[] =&$this->form->createElement('static', "story_memory_mid_trial1", "");
             $group[] =&$this->form->createElement("static", "2_story_memory_middle", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Middle Trial 1</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "story_memory_recency_trial1", $this->indent . "<b>Recency Trial 1</b>");
-            $group[] =&$this->form->createElement('static', "story_memory_primacy_trial1", "");
+            $group[] =&$this->form->createElement('static', "story_memory_recency_trial1", "");
             $group[] =&$this->form->createElement("static", "2_story_memory_recency", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Recency Trial 1</b>", $this->_GUIDelimiter, false);
             unset($group);
@@ -1620,11 +1620,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             if (array_key_exists($answer, $this->new_list) && $answer != 'other' && $answer != 'not_answered')
                 $list_recall++;
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_recall_primacy++;
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_recall_mid++;
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other')
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered')
                 $list_recall_recency++;
         }
         foreach ($list_recall_scores as $answer) {
@@ -1641,8 +1641,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["list_recall_score"] = $list_recall;
         $scores["list_recall_repetitions"] = $list_recall_repetitions;
         $scores["list_recall_intrusions"] = $list_recall_other;
-        $scores["list_recall_primacy"] = $list_recall_primacy/3 * 100;
-        $scores["list_recall_mid"] = $list_recall_mid/4 * 100;
+        $scores["list_recall_primacy"] = round($list_recall_primacy/3 * 100,0);
+        $scores["list_recall_mid"] = round($list_recall_mid/4 * 100,0);
         $scores["list_recall_recency"] = round($list_recall_recency/3 * 100,0);
 
 
@@ -1757,8 +1757,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             }
         }
 
-        $scores["list_recognition_failure_3"] += $scores["list_recall_failure_4"];
-        $scores["list_recognition_failure_2"] += $scores["list_recall_failure_3"];
+        $scores["list_recognition_failure_3"] += $scores["list_recognition_failure_4"];
+        $scores["list_recognition_failure_2"] += $scores["list_recognition_failure_3"];
 
 
         //11. Story Recall
@@ -1936,15 +1936,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $freq_diff_scores = array("ImmMem_VisuospConstr", "ImmMem_Attention", "ImmMem_Language" , "ImmMem_DelayedMem", "ImmMem_TotalScale", "VisuospConstr_Attention", "VisuospConstr_Language", "VisuospConstr_DelayedMem", "VisuospConstr_TotalScale", "Attention_Lang", "Attention_DelayedMem", "Attention_TotalScale", "Language_DelayedMem", "Language_TotalScale", "DelayedMem_TotalScale"); 
         $stand_sample_scores = array("imm_vs_vis_con", "imm_vs_attn", "imm_vs_lang", "imm_vs_del_mem", "imm_vs_total_score", "vis_con_vs_attn", "vis_con_vs_lang", "vis_con_vs_del_mem", "vis_con_vs_total_score", "att_vs_lang", "att_vs_del_mem", "att_vs_total_score", "lan_vs_del_mem", "lan_vs_total_score", "del_mem_vs_total_score");
 
-        foreach($freq_diff_scores as $freq_diff_score) {
+	//'$index' to include double array'd foreach loop 
+        foreach($freq_diff_scores as $index=>$freq_diff_score) {
             $discrepancy = abs($scores[$freq_diff_score."_difference"]);
-            foreach($stand_sample_scores as $stand_sample_score) {
+            //foreach($stand_sample_scores as $stand_sample_score) {
                 if ($discrepancy <= '40') {
-                    $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_score from freq_diff_standardization_sample where discrepancy =:disc", array("disc"=>$discrepancy));
+                    $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_scores[$index] from freq_diff_standardization_sample where discrepancy =:disc", array(':disc'=>$discrepancy));
                 } else {
-                    $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_score from freq_diff_standardization_sample where discrepancy =40",null);
+                    $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_scores[$index] from freq_diff_standardization_sample where discrepancy =40",null);
                 }
-            }
+            //}
 
         }
 
