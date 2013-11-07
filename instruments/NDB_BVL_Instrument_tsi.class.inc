@@ -8,6 +8,7 @@ class NDB_BVL_Instrument_tsi extends NDB_BVL_Instrument
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
 	var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+	var $yesNoNotapplicable = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_applicable"=>"Not Applicable", "not_answered"=>"Not Answered");
 	var $dateOptions = array();
 /*
 	var $education_choices = array(null => "", "not_answered" => "Not Answered", "j_high" => "Junior High", "some_hs" => "Some Highschool", "some_college_12yr_degree" => "Some College 12yr Degree", "college_degree" => "College Degree", "some_grad_level" => "Some Graduate Level", "grad_degree" => "Graduate Degree");
@@ -192,7 +193,7 @@ class NDB_BVL_Instrument_tsi extends NDB_BVL_Instrument
 		$this->XINRegisterRule("family_trouble_worsen_nature", array("family_trouble_worsen{@}=={@}yes"), "Required if specified 'yes'"); 
 		$this->form->addElement("select", "family_trouble_doctor", "Did your relative ever see a doctor about his/her memory trouble?", $this->yesNo);
 		$this->addTextAreaElement("family_trouble_reason", $this->indent . "If yes, what did the doctor say was the cause of the trouble?", array("family_trouble_doctor{@}=={@}yes"), "Required if specified 'yes'");
-		$this->form->addElement("select", "family_deceased_autopsy", "If deceased, was an autopsy performed?", $this->yesNo);
+		$this->form->addElement("select", "family_deceased_autopsy", "If deceased, was an autopsy performed?", $this->yesNoNotapplicable);
 		$this->XINRegisterRule("family_deceased_autopsy", array("family_deceased_autopsy{@}=={@}NEVER_REQUIRED"));
 		$this->addTextAreaElement("family_autopsy_diagnosis", $this->indent . "If yes, what was the autopsy diagnosis?", array("family_deceased_autopsy{@}=={@}yes"), "Required if specified 'yes'");
         $this->form->addElement("static", null, "</br>");
