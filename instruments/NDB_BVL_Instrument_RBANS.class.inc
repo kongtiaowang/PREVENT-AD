@@ -675,11 +675,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 
         foreach ($index_diff_items as $field=>$value) {
-            $this->form->addElement("static", null, $this->indent."$value");
+//            $this->form->addElement("static", null, $this->indent."$value");
             $group[] =&$this->form->createElement("static", "{$field}_difference", "");
             $group[] =&$this->form->createElement("static", "{$field}_stat_sig", "");
             $group[] =&$this->form->createElement("static", "{$field}_freq_diff_stand_sample", "");
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+            $this->form->addGroup($group, null, "$value", $this->_GUIDelimiter, false);
             unset($group);
         }
 
