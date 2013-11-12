@@ -18,6 +18,14 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
     var $candidate_age = 0;
     var $targets = array(1,3,4,8,10,11,13,16,17,19);
     var $subtest_1_word_repetitions = array();
+    var $wordlist = array();
+    var $test_version = '';
+    var $test_language = '';
+    var $keys = '';
+    var $zeroToOne = array("0"=>"0", "1"=>"1");
+    var $zeroToTwo = array("0"=>"0", "1"=>"1", "2"=>"2");
+    var $j = 0;
+
 
     var $scoreLabels = array(
             "list_learning_trial1_score",
@@ -166,6 +174,72 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             "verbal_memory_total_repetitions",
             );
 
+    function setupRBANS(){
+
+	$db =& Database::singleton();
+
+        $this->wordlist = array("market"=>"Market", "package"=>"Package", "elbow"=>"Elbow", "apple"=>"Apple", "story"=>"Story", "carpet"=>"Carpet", "bubble"=>"Bubble", "highway"=>"Highway", "saddle"=>"Saddle", "powder"=>"Powder", /*b*/ "candle"=>"Candle", "sugar"=>"Sugar", "wagon"=>"Wagon", "hotel"=>"Hotel", "farmer"=>"Farmer", "village"=>"Village", "sandwich"=>"Sandwich", "feather"=>"Feather", "artist"=>"Artist", "paper"=>"Paper", /*c*/ "sunset"=>"Sunset", "baby"=>"Baby", "perfume"=>"Perfume", "chimney"=>"Chimney", "iron"=>"Iron", "puzzle"=>"Puzzle", "shelter"=>"Shelter", "monkey"=>"Monkey", "football"=>"Football", "penny"=>"Penny", /*d*/ "coffee"=>"Coffee", "jacket"=>"Jacket", "table"=>"Table", "pigeon"=>"Pigeon", "hammer"=>"Hammer", "slipper"=>"Slipper", "barrel"=>"Barrel", "garden"=>"Garden", "wedding"=>"Wedding", "rabbit"=>"Rabbit", /*a french*/ 'mouton'=>'Mouton', 'paquet'=>'Paquet', 'orteil'=>'Orteil', 'melon'=>'Melon', 'recit'=>'Recit', 'tapis'=>'Tapis', 'velo'=>'Velo', 'cadeau'=>'Cadeau', 'cahier'=>'Cahier', 'cousin'=>'Cousin', /*b french*/ 'bougie'=>'Bougie', 'gateau'=>'Gateau', 'wagon2'=>'Wagon', 'maison'=>'Maison', 'tracteur'=>'Tracteur', 'soleil'=>'Soleil', 'sandwich2'=>'Sandwich', 'oiseau'=>'Oiseau', 'acteur'=>'Acteur', 'raisin'=>'Raisin', /*c french*/ 'soiree'=>'Soiree', 'bebe'=>'Bebe', 'parfum'=>'Parfum', 'requin'=>'Requin', 'couteau'=>'Couteau', 'poupee'=>'Poupee', 'abri'=>'Abri', 'renard'=>'Renard', 'hockey'=>'Hockey', 'cheveux'=>'Cheveux', /*d french*/ 'bleuet'=>'Bleuet', 'manteau'=>'Manteau', 'poteau'=>'Poteau', 'pigeon2'=>'Pigeon', 'marteau'=>'Marteau', 'trottoir'=>'Trottoir', 'taxi'=>'Taxi', 'jardin'=>'Jardin', 'noel'=>'Noel', 'lapin'=>'Lapin');
+
+	$query_candidate_age = $db->pselectOne("select Candidate_Age from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	if (!empty($query_candidate_age))
+        	$this->candidate_age = floor(($query_candidate_age)/12);
+        $this->test_version = $db->pselectOne("SELECT test_version from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
+        $this->test_language = $db->pselectOne("SELECT test_language from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
+
+        //depending on test version, select the appropriate words that make up that list
+        for ($i=1; $i<=10; $i++) {
+            if ($this->test_version == 'A') {
+                if ($this->test_language == 'English') {
+                    $this->j=$i;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 0, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                }
+                elseif ($this->test_language == 'French') {
+                    $this->j=$i+40;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 40, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                }
+            }
+            if ($this->test_version == 'B') {
+                if ($this->test_language == 'English') {
+                    $this->j=$i+10;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 10, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                }
+                elseif ($this->test_language == 'French') {
+                    $this->j=$i+50;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 50, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                }
+            }
+            if ($this->test_version == 'C') {
+                if ($this->test_language == 'English') {
+                    $this->j=$i+20;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 20, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                }
+                elseif ($this->test_language == 'French') {
+                    $this->j=$i+60;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 60, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                }
+            }
+            if ($this->test_version == 'D') {
+                if ($this->test_language == 'English') {
+                    $this->j=$i+30;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 30, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                }
+                elseif ($this->test_language == 'French') {
+                    $this->j=$i+70;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 70, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                }
+            }
+
+            //null commentID therefore no test_version nor test_language [purpose for ip_output.txt to not break]
+            if (empty($this->test_version) && empty($this->test_language)) {
+                    $this->new_list = array(null=>"") + $this->wordlist + array("other"=>"Other", "not_answered"=>"Not Answered");
+            }
+
+            $this->keys = array_keys($this->wordlist);
+
+	}
+
+    }
+
 
     /*
        insert into test_names values('', 'RBANS', 'Neuropsychometric Testing', '0', '1', NULL);
@@ -210,13 +284,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->_selectMultipleElements = array();
 
         // required fields for data entry completion status
-        $this->_requiredElements = array('Examiner');//, 'test_done');
+        $this->_requiredElements = array('Examiner','list_learning1_trial1','line_orientation1','digit_span1_string1','list_recognition1');//, 'test_done');
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 
         $this->localDefaults = array_merge($this->localDefaults, array("current_scores_header"=>"<b>Current Scores</b>", "old_scores_header"=>"<b>Old Scores</b>", "trial_1_header"=>"<b>Trial 1</b>", "trial_2_header"=>"<b>Trial 2</b>", "trial_3_header"=>"<b>Trial 3</b>", "trial_4_header"=>"<b>Trial 4</b>", "item_score_header"=>"<b>Item Score</b>", "total_score_header"=>"<b>Total Score</b>", "drawing_header"=>"<b>Drawing</b>", "placement_header"=>"<b>Placement</b>", "first_string_header"=>"<b>1st String Score</b>", "second_string_header"=>"<b>2nd String Score</b>", "score_header"=>"<b>Score</b>", "difference_header"=>"<b>Difference</b>", "stat_sig_header"=>"<b>Stat. Sig. 0.05 Level</b>", "freq_diff_stand_header"=>"<b>Freq. Diff. in Standardization Sample</b>"));
 
         //		$this->localDefaults = array_merge($this->localDefaults, array("index_score_header"=>"<b>Index Score</b>", "percentile_score_header"=>"<b>Percentile Score</b>"));
 
+
+	// setup variables for RBANS form
+	$this->setupRBANS();
 
         // setup the form
         $this->_setupForm();
@@ -643,21 +720,20 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
     }
 
 
-
     function _page2(){
 
         $this->form->addElement('header', 'instrument_title', "RBANS");
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>1. List Learning</b>");
 
-        $list = array("market"=>"Market", "package"=>"Package", "elbow"=>"Elbow", "apple"=>"Apple", "story"=>"Story", "carpet"=>"Carpet", "bubble"=>"Bubble", "highway"=>"Highway", "saddle"=>"Saddle", "powder"=>"Powder", /*b*/ "candle"=>"Candle", "sugar"=>"Sugar", "wagon"=>"Wagon", "hotel"=>"Hotel", "farmer"=>"Farmer", "village"=>"Village", "sandwich"=>"Sandwich", "feather"=>"Feather", "artist"=>"Artist", "paper"=>"Paper", /*c*/ "sunset"=>"Sunset", "baby"=>"Baby", "perfume"=>"Perfume", "chimney"=>"Chimney", "iron"=>"Iron", "puzzle"=>"Puzzle", "shelter"=>"Shelter", "monkey"=>"Monkey", "football"=>"Football", "penny"=>"Penny", /*d*/ "coffee"=>"Coffee", "jacket"=>"Jacket", "table"=>"Table", "pigeon"=>"Pigeon", "hammer"=>"Hammer", "slipper"=>"Slipper", "barrel"=>"Barrel", "garden"=>"Garden", "wedding"=>"Wedding", "rabbit"=>"Rabbit", /*a french*/ 'mouton'=>'Mouton', 'paquet'=>'Paquet', 'orteil'=>'Orteil', 'melon'=>'Melon', 'recit'=>'Recit', 'tapis'=>'Tapis', 'velo'=>'Velo', 'cadeau'=>'Cadeau', 'cahier'=>'Cahier', 'cousin'=>'Cousin', /*b french*/ 'bougie'=>'Bougie', 'gateau'=>'Gateau', 'wagon2'=>'Wagon', 'maison'=>'Maison', 'tracteur'=>'Tracteur', 'soleil'=>'Soleil', 'sandwich2'=>'Sandwich', 'oiseau'=>'Oiseau', 'acteur'=>'Acteur', 'raisin'=>'Raisin', /*c french*/ 'soiree'=>'Soiree', 'bebe'=>'Bebe', 'parfum'=>'Parfum', 'requin'=>'Requin', 'couteau'=>'Couteau', 'poupee'=>'Poupee', 'abri'=>'Abri', 'renard'=>'Renard', 'hockey'=>'Hockey', 'cheveux'=>'Cheveux', /*d french*/ 'bleuet'=>'Bleuet', 'manteau'=>'Manteau', 'poteau'=>'Poteau', 'pigeon2'=>'Pigeon', 'marteau'=>'Marteau', 'trottoir'=>'Trottoir', 'taxi'=>'Taxi', 'jardin'=>'Jardin', 'noel'=>'Noel', 'lapin'=>'Lapin');
+//        $this->wordlist = array("market"=>"Market", "package"=>"Package", "elbow"=>"Elbow", "apple"=>"Apple", "story"=>"Story", "carpet"=>"Carpet", "bubble"=>"Bubble", "highway"=>"Highway", "saddle"=>"Saddle", "powder"=>"Powder", /*b*/ "candle"=>"Candle", "sugar"=>"Sugar", "wagon"=>"Wagon", "hotel"=>"Hotel", "farmer"=>"Farmer", "village"=>"Village", "sandwich"=>"Sandwich", "feather"=>"Feather", "artist"=>"Artist", "paper"=>"Paper", /*c*/ "sunset"=>"Sunset", "baby"=>"Baby", "perfume"=>"Perfume", "chimney"=>"Chimney", "iron"=>"Iron", "puzzle"=>"Puzzle", "shelter"=>"Shelter", "monkey"=>"Monkey", "football"=>"Football", "penny"=>"Penny", /*d*/ "coffee"=>"Coffee", "jacket"=>"Jacket", "table"=>"Table", "pigeon"=>"Pigeon", "hammer"=>"Hammer", "slipper"=>"Slipper", "barrel"=>"Barrel", "garden"=>"Garden", "wedding"=>"Wedding", "rabbit"=>"Rabbit", /*a french*/ 'mouton'=>'Mouton', 'paquet'=>'Paquet', 'orteil'=>'Orteil', 'melon'=>'Melon', 'recit'=>'Recit', 'tapis'=>'Tapis', 'velo'=>'Velo', 'cadeau'=>'Cadeau', 'cahier'=>'Cahier', 'cousin'=>'Cousin', /*b french*/ 'bougie'=>'Bougie', 'gateau'=>'Gateau', 'wagon2'=>'Wagon', 'maison'=>'Maison', 'tracteur'=>'Tracteur', 'soleil'=>'Soleil', 'sandwich2'=>'Sandwich', 'oiseau'=>'Oiseau', 'acteur'=>'Acteur', 'raisin'=>'Raisin', /*c french*/ 'soiree'=>'Soiree', 'bebe'=>'Bebe', 'parfum'=>'Parfum', 'requin'=>'Requin', 'couteau'=>'Couteau', 'poupee'=>'Poupee', 'abri'=>'Abri', 'renard'=>'Renard', 'hockey'=>'Hockey', 'cheveux'=>'Cheveux', /*d french*/ 'bleuet'=>'Bleuet', 'manteau'=>'Manteau', 'poteau'=>'Poteau', 'pigeon2'=>'Pigeon', 'marteau'=>'Marteau', 'trottoir'=>'Trottoir', 'taxi'=>'Taxi', 'jardin'=>'Jardin', 'noel'=>'Noel', 'lapin'=>'Lapin');
 
         $db =& Database::singleton();
-	$query_candidate_age = $db->pselectOne("select Candidate_Age from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-	if (!empty($query_candidate_age))
-        	$this->candidate_age = floor(($query_candidate_age)/12);
-        $test_version = $db->pselectOne("SELECT test_version from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
-        $test_language = $db->pselectOne("SELECT test_language from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
+//	$query_candidate_age = $db->pselectOne("select Candidate_Age from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+//	if (!empty($query_candidate_age))
+//        	$this->candidate_age = floor(($query_candidate_age)/12);
+//        $this->test_version = $db->pselectOne("SELECT test_version from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
+//        $this->test_language = $db->pselectOne("SELECT test_language from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
 
         $group[] =&$this->form->createElement("static", "trial_1_header", null);
         $group[] =&$this->form->createElement("static", "trial_2_header", null);
@@ -666,58 +742,59 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
 
+
         //depending on test version, select the appropriate words that make up that list
         for ($i=1; $i<=10; $i++) {
-            if ($test_version == 'A') {
-                if ($test_language == 'English') {
-                    $j=$i;
-                    $this->new_list = array(null=>"") + array_slice($list, 0, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+            if ($this->test_version == 'A') {
+                if ($this->test_language == 'English') {
+                    $this->j=$i;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 0, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
                 }
-                elseif ($test_language == 'French') {
-                    $j=$i+40;
-                    $this->new_list = array(null=>"") + array_slice($list, 40, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
-                }
-            }
-            if ($test_version == 'B') {
-                if ($test_language == 'English') {
-                    $j=$i+10;
-                    $this->new_list = array(null=>"") + array_slice($list, 10, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
-                }
-                elseif ($test_language == 'French') {
-                    $j=$i+50;
-                    $this->new_list = array(null=>"") + array_slice($list, 50, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                elseif ($this->test_language == 'French') {
+                    $this->j=$i+40;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 40, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
                 }
             }
-            if ($test_version == 'C') {
-                if ($test_language == 'English') {
-                    $j=$i+20;
-                    $this->new_list = array(null=>"") + array_slice($list, 20, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+            if ($this->test_version == 'B') {
+                if ($this->test_language == 'English') {
+                    $this->j=$i+10;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 10, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
                 }
-                elseif ($test_language == 'French') {
-                    $j=$i+60;
-                    $this->new_list = array(null=>"") + array_slice($list, 60, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                elseif ($this->test_language == 'French') {
+                    $this->j=$i+50;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 50, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
                 }
             }
-            if ($test_version == 'D') {
-                if ($test_language == 'English') {
-                    $j=$i+30;
-                    $this->new_list = array(null=>"") + array_slice($list, 30, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+            if ($this->test_version == 'C') {
+                if ($this->test_language == 'English') {
+                    $this->j=$i+20;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 20, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
                 }
-                elseif ($test_language == 'French') {
-                    $j=$i+70;
-                    $this->new_list = array(null=>"") + array_slice($list, 70, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                elseif ($this->test_language == 'French') {
+                    $this->j=$i+60;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 60, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                }
+            }
+            if ($this->test_version == 'D') {
+                if ($this->test_language == 'English') {
+                    $this->j=$i+30;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 30, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
+                }
+                elseif ($this->test_language == 'French') {
+                    $this->j=$i+70;
+                    $this->new_list = array(null=>"") + array_slice($this->wordlist, 70, 10) + array("other"=>"Other", "not_answered"=>"Not Answered");
                 }
             }
 
             //null commentID therefore no test_version nor test_language [purpose for ip_output.txt to not break]
-            if (empty($test_version) && empty($test_language)) {
-                    $this->new_list = array(null=>"") + $list + array("other"=>"Other", "not_answered"=>"Not Answered");
+            if (empty($this->test_version) && empty($this->test_language)) {
+                    $this->new_list = array(null=>"") + $this->wordlist + array("other"=>"Other", "not_answered"=>"Not Answered");
             }
 
 
             //get numeric keys of the list
-            $keys = array_keys($list);
-            $word = $list[$keys[$j-1]];
+            $this->keys = array_keys($this->wordlist);
+            $word = $this->wordlist[$this->keys[$this->j-1]];
 
             for ($trial=1; $trial<=4; $trial++) {
                     $group[] =&$this->form->createElement("select", "list_learning{$i}_trial$trial", "", $this->new_list);
@@ -735,11 +812,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         }
 
-        $index = $j-10;
+        $index = $this->j-10;
         if ($index<0) { $index =0; }
-        $this->primacy_array = array_slice($list, $index, 3);
-        $this->mid_array = array_slice($list, $index+3, 4);
-        $this->recency_array = array_slice($list, $index+7, 3);
+        $this->primacy_array = array_slice($this->wordlist, $index, 3);
+        $this->mid_array = array_slice($this->wordlist, $index+3, 4);
+        $this->recency_array = array_slice($this->wordlist, $index+7, 3);
 
         $this->form->addElement('static', null, "</br>");
         $group[] =&$this->form->createElement("static", "list_learning_trial1_score", "", "T1");
@@ -771,12 +848,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
 
-        $zeroToOne = array("0"=>"0", "1"=>"1");
-        $zeroToTwo = array("0"=>"0", "1"=>"1", "2"=>"2");
 
         for ($i=1; $i<=12; $i++) {
-            $group[] =&$this->form->createElement("select", "story_memory{$i}_trial1", "", $zeroToOne);
-            $group[] =&$this->form->createElement("select", "story_memory{$i}_trial2", "", $zeroToOne);
+            $group[] =&$this->form->createElement("select", "story_memory{$i}_trial1", "", $this->zeroToOne);
+            $group[] =&$this->form->createElement("select", "story_memory{$i}_trial2", "", $this->zeroToOne);
             $group[] =&$this->form->createElement("static", "story_memory{$i}_item_score", "");
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
@@ -805,8 +880,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         unset($group);
 
         for ($i=1; $i<=10; $i++) {
-            $group[] =&$this->form->createElement("select", "figure_copy_drawing{$i}", "", $zeroToOne);
-            $group[] =&$this->form->createElement("select", "figure_copy_placement{$i}", "", $zeroToOne);
+            $group[] =&$this->form->createElement("select", "figure_copy_drawing{$i}", "", $this->zeroToOne);
+            $group[] =&$this->form->createElement("select", "figure_copy_placement{$i}", "", $this->zeroToOne);
             $group[] =&$this->form->createElement("static", "figure_copy_score{$i}", ""); 
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
@@ -822,12 +897,15 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', "figure_copy_score", $this->indent . "<b>Total Score (0-20)</b>");
         $this->form->addElement('static', null, "</br>");
 
+	}
+
+	function _page3(){
         //4. Line Orientation
         $this->form->addElement('static', null, "<b>4. Line Orientation</b>");
         $this->form->addElement('static', null, "</br>");
 
         for ($i=1; $i<=10; $i++) {
-            $this->form->addElement('select', "line_orientation$i", $this->indent . "$i", $zeroToTwo);
+            $this->form->addElement('select', "line_orientation$i", $this->indent . "$i", $this->zeroToTwo);
 
             $this->form->addElement('static', null, "<hr>");
         }
@@ -840,7 +918,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
         for ($i=1; $i<=10; $i++) {
-            $this->form->addElement('select', "picture_naming$i", $this->indent . "$i", $zeroToOne);
+            $this->form->addElement('select', "picture_naming$i", $this->indent . "$i", $this->zeroToOne);
 
             $this->form->addElement('static', null, "<hr>");
         }
@@ -859,6 +937,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("select", "semantic_fluency_repetitions", $this->indent . "<b>Repetitions</b>", $this->toTen);
         $this->form->addElement('static', null, "</br>");
 
+	}
+
+	function _page4(){
         //7. Digit Span
         $this->form->addElement('static', null, "<b>7. Digit Span</b>");
 
@@ -872,7 +953,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         for ($i=1; $i<=8; $i++) {
             $group[] =&$this->form->createElement('select', "digit_span{$i}_string1", "", $zeroTwo);
-            $group[] =&$this->form->createElement('select', "digit_span{$i}_string2", "", $zeroToOne);
+            $group[] =&$this->form->createElement('select', "digit_span{$i}_string2", "", $this->zeroToOne);
             $group[] =&$this->form->createElement('static', "digit_span{$i}_item_score", "");
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
@@ -899,10 +980,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 
         //get numeric keys of the list
-
-        $k = $j-10;
+        $k = $this->j-10;
         for ($i=1; $i<=10; $i++) {
-            $word = $list[$keys[$k]];
+            $word = $this->wordlist[$this->keys[$k]];
             $this->form->addElement("select", "list_recall{$i}", $this->indent . "$word", $this->new_list);
 //            $this->XINRegisterRule("list_recall{$i}", array("list_recall{$i}{@}=={@}NEVER_REQUIRED"));
             $k++;
@@ -921,41 +1001,44 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", "list_recall_failure_4", $this->indent . "<b>Failure to recall words said at least 4 times in subtest 1</b>");
         $this->form->addElement('static', null, "</br>");
 
+	}
+
+	function _page5(){
         //10. List Recognition
         $this->form->addElement('static', null, "<b>10. List Recognition</b>");
         $this->form->addElement('static', null, "</br>");
 
 
-        if ($test_version == 'A') {
-            if ($test_language == 'English') {
+        if ($this->test_version == 'A') {
+            if ($this->test_language == 'English') {
                 //depending on test version, select the appropriate words that make up that list
                 $list_recognition = array("apple"=>"Apple", "honey"=>"Honey", "market"=>"Market", "story"=>"story", "fabric"=>"Fabric", "sailor"=>"Sailor", "velvet"=>"Velvet", "carpet"=>"Carpet", "valley"=>"Valley", "elbow"=>"Elbow", "bubble"=>"Bubble", "prairie"=>"Prairie", "highway"=>"Highway", "oyster"=>"Oyster", "student"=>"Student", "saddle"=>"Saddle", "powder"=>"Powder", "angel"=>"Angel", "package"=>"Package", "meadow"=>"Meadow"); 
             }
-            elseif ($test_language == 'French') {
+            elseif ($this->test_language == 'French') {
                 $list_recognition = array("melon"=>"Melon", "yogourt"=>"Yogourt", "mouton"=>"Mouton", "recit"=>"Recit", "tissu"=>"Tissu", "canard"=>"Canard", "velours"=>"Velours", "tapis"=>"Tapis", "vallee"=>"Vallee", "orteil"=>"Orteil", "velo"=>"Velo", "prairie"=>"Prairie", "cadeau"=>"Cadeau", "poisson"=>"Poisson", "enfant"=>"Enfant", "cahier"=>"Cahier", "cousin"=>"Cousin", "genou"=>"Genou", "paquet"=>"Paquet", "verger"=>"Verger"); 
             }
         }
-        if ($test_version == 'B') {
-            if ($test_language == 'English') {
+        if ($this->test_version == 'B') {
+            if ($this->test_language == 'English') {
                 $list_recognition = array("candle"=>"Candle", "metal"=>"Metal", "farmer"=>"Farmer", "paper"=>"Paper", "purple"=>"Purple", "season"=>"Season", "building"=>"Building", "wagon"=>"Wagon", "mirror"=>"Mirror", "sugar"=>"Sugar", "hotel"=>"Hotel", "pupil"=>"Pupil", "artist"=>"Artist", "party"=>"Party", "castle"=>"Castle", "sandwich"=>"Sandwich", "feather"=>"Feather", "summer"=>"Summer", "village"=>"Village", "insect"=>"Insect"); 
             }
-            elseif ($test_language == 'French') {
+            elseif ($this->test_language == 'French') {
                 $list_recognition = array("bougie"=>"Bougie", "metal"=>"Metal", "tracteur"=>"Tracteur", "raisin"=>"Raisin", "menton"=>"Menton", "saison"=>"Saison", "plafond"=>"Plafond", "wagon"=>"Wagon", "miroir"=>"Miroir", "gateau"=>"Gateau", "maison"=>"Maison", "ami"=>"Ami", "acteur"=>"Acteur", "jambon"=>"Jambon", "chateau"=>"Chateau", "sandwich"=>"Sandwich", "oiseau"=>"Oiseau", "printemps"=>"Printemps", "soleil"=>"Soleil", "fourmi"=>"Fourmi"); 
             }
         }
-        if ($test_version == 'C') {
-            if ($test_language == 'English') {
+        if ($this->test_version == 'C') {
+            if ($this->test_language == 'English') {
                 $list_recognition = array("football"=>"Football", "water"=>"Water", "chimney"=>"Chimney", "monkey"=>"Monkey", "island"=>"Island", "shower"=>"Shower", "button"=>"Button", "iron"=>"Iron", "closet"=>"Closet", "perfume"=>"Perfume", "shelter"=>"Shelter", "quarter"=>"Quarter", "sunset"=>"Sunset", "weapon"=>"Weapon", "supper"=>"Supper", "baby"=>"Baby", "puzzle"=>"Puzzle", "fountain"=>"Fountain", "penny"=>"Penny", "motor"=>"Motor"); 
             }
-            elseif ($test_language == 'French') {
+            elseif ($this->test_language == 'French') {
                 $list_recognition = array("hockey"=>"Hockey", "radeau"=>"Radeau", "requin"=>"Requin", "renard"=>"Renard", "auto"=>"Auto", "maman"=>"Maman", "bouton"=>"Bouton", "couteau"=>"Couteau", "chandail"=>"Chandail", "parfum"=>"Parfum", "abri"=>"Abri", "terrain"=>"Terrain", "soiree"=>"Soiree", "fusil"=>"Fusil", "repas"=>"Repas", "bebe"=>"Bebe", "poupee"=>"Poupee", "gazon"=>"Gazon", "cheveux"=>"cheveux", "moteur"=>"Moteur"); 
             }
         }
-        if ($test_version == 'D') {
-            if ($test_language == 'English') {
+        if ($this->test_version == 'D') {
+            if ($this->test_language == 'English') {
                 $list_recognition = array("coffee"=>"Coffee", "rattle"=>"Rattle", "jacket"=>"Jacket", "garden"=>"Garden", "teacher"=>"Teacher", "soldier"=>"Soldier", "pillow"=>"Pillow", "hammer"=>"Hammer", "kitchen"=>"Kitchen", "pigeon"=>"Pigeon", "slipper"=>"Slipper", "navy"=>"Navy", "table"=>"Table", "candy"=>"Candy", "winter"=>"Winter", "barrel"=>"Barrel", "rabbit"=>"Rabbit", "nephew"=>"Nephew", "wedding"=>"Wedding", "crystal"=>"Crystal"); 
             }
-            elseif ($test_language == 'French') {
+            elseif ($this->test_language == 'French') {
                 $list_recognition = array("bleuet"=>"Bleuet", "stylo"=>"Stylo", "manteau"=>"Manteau", "jardin"=>"Jardin", "papa"=>"Papa", "soldat"=>"Soldat", "cheval"=>"Cheval", "marteau"=>"Marteau", "divan"=>"Divan", "pigeon"=>"Pigeon", "trottoir"=>"Trottoir", "armee"=>"armee", "poteau"=>"Poteau", "bonbon"=>"Bonbon", "hiver"=>"Hiver", "taxi"=>"Taxi", "lapin"=>"Lapin", "neveu"=>"Neveu", "noel"=>"Noel", "cristal"=>"Cristal"); 
             }
         }
@@ -963,9 +1046,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->list_recognition_words = $list_recognition;
 
 
-        $keys = array_keys($list_recognition);
+        $this->keys = array_keys($list_recognition);
         for ($i=1; $i<21; $i++) {
-            $label = $list_recognition[$keys[$i-1]];
+            $label = $list_recognition[$this->keys[$i-1]];
             $this->form->addElement("select", "list_recognition$i", $this->indent . $label, $this->yesNo);
             $this->form->addElement('static', null, "<hr>");
         }
@@ -981,7 +1064,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         //11. Story Recall
         $this->form->addElement('static', null, "<b>11. Story Recall</b>");
         for ($i=1; $i<13; $i++) {
-            $this->form->addElement("select", "story_recall$i", $this->indent . $i, $zeroToOne);
+            $this->form->addElement("select", "story_recall$i", $this->indent . $i, $this->zeroToOne);
 
             $this->form->addElement('static', null, "<hr>");
         }
@@ -1008,8 +1091,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 
         for ($i=1; $i<=10; $i++) {
-            $group[] =&$this->form->createElement("select", "figure_recall_drawing{$i}", "", $zeroToOne);
-            $group[] =&$this->form->createElement("select", "figure_recall_placement{$i}", "", $zeroToOne);
+            $group[] =&$this->form->createElement("select", "figure_recall_drawing{$i}", "", $this->zeroToOne);
+            $group[] =&$this->form->createElement("select", "figure_recall_placement{$i}", "", $this->zeroToOne);
             $group[] =&$this->form->createElement("static", "figure_recall_score{$i}"); 
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
@@ -1233,8 +1316,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
     function score()
     {
 
-        //       if($this->_determineDataEntryCompletionStatus() == "Incomplete") 
-        //              return;
+        if($this->_determineDataEntryCompletionStatus() == "Incomplete") 
+		return;
 
         //null scores
                 $this->_nullScores($this->scoreLabels);
@@ -1727,7 +1810,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 
         //10. List Recognition
-        $keys = array_keys($this->list_recognition_words);
+        $this->keys = array_keys($this->list_recognition_words);
 
 	$scores["list_recognition_failure_4"] = 0;
 	$scores["list_recognition_failure_3"] = 0;
@@ -1743,11 +1826,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
                 if ($list_recognition == 'yes') {
                     $scores['list_recognition_targets_score'] += 1; 
                 } elseif ($list_recognition == 'no') {
-                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 4)
+                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$this->keys[$i-1]]] == 4)
                         $scores["list_recognition_failure_4"] += 1;
-                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 3)
+                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$this->keys[$i-1]]] == 3)
                         $scores["list_recognition_failure_3"] += 1;
-                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$keys[$i-1]]] == 2)
+                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$this->keys[$i-1]]] == 2)
                         $scores["list_recognition_failure_2"] += 1;			
                 }
             } else {
