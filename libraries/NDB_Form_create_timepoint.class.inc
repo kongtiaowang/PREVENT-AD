@@ -170,4 +170,3 @@ class NDB_Form_create_timepoint extends NDB_Form
 
 }
 ?>
-vv
