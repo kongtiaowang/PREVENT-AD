@@ -346,6 +346,17 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "<b>1. List Learning Scores</b>");
 
+/*
+        $this->form->addElement("static", null, "
+<style>
+td:nth-child(2) 
+{
+color:red;
+}
+</style>
+");
+*/
+
 //        $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
             $group[] =&$this->form->createElement('static', "list_learning_score", "");
             $group[] =&$this->form->createElement("static", "list_learning_total_score", "");

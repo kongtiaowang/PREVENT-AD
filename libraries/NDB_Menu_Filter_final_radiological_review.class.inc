@@ -76,7 +76,7 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
                                'Finalized',
                                'Comments'
         );
-$this->EqualityFilters = array('r.Final_Exclusionary', 'r.Final_Review_Results');
+	$this->EqualityFilters = array('r.Final_Exclusionary', 'r.Final_Review_Results');
         $this->validFilters = array('c.CandID', 'r.DICOM_ID', 's.Visit_label', 'c.PSCID', 'r.Final_Review_Results', 'COALESCE(r.Review_Done, False)', /*'r.sas', 'r.pvs',*/ 'r.Final_Exclusionary', /*$conflict_condition1,*/ $conflict_condition2, 'r.Finalized', 'c.CenterID');
         $this->formToFilter = array (
                                     //'folder' => 'substring_index(t.sourcelocation, \'/\', -1)',

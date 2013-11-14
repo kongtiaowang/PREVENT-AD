@@ -348,7 +348,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
         {
             return true;
         }
-
         $DB =& Database::singleton();
         if(isset($this->identifier))
         {
