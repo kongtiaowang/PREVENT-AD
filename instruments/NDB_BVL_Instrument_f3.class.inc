@@ -62,9 +62,9 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
 //differentiating PRE vs NAP form
 	$visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-	if ($visit_label != 'PREFU12') {
+	if ($visit_label != 'PREFU12' && $visit_label != 'PREFU24') {
         	$this->_requiredElements = array('Examiner', '1_hospitalization','3_medical_questionnaire_a');
-	} else if ($visit_label == 'PREFU12') {
+	} else if ($visit_label == 'PREFU12' || $visit_label == 'PREFU24') {
         	$this->_requiredElements = array('Examiner', '1_hospitalization','4_new_symptoms');
 	}
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments'); 
@@ -332,7 +332,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 	$db =& Database::singleton();
 //differentiating PRE vs NAP form
 	$visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-	if ($visit_label != 'PREFU12') {
+	if ($visit_label != 'PREFU12' && $visit_label != 'PREFU24') {
 
 		$this->form->addElement("select", "3_medical_questionnaire_a", $this->indent . "a. Had any signs or symptoms suggestive of an ulcer", $this->yesNo); 
 		$this->form->addElement("select", "3_medical_questionnaire_b", $this->indent . "b. Been diagnosed with an uncomplicated ulcer", $this->yesNo); 
@@ -470,7 +470,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 //differentiating PRE vs NAP form
 //5_continue_trial placed at the end for PREFU12 forms
 	$visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-	if ($visit_label == 'PREFU12') {
+	if ($visit_label == 'PREFU12' || $visit_label == 'PREFU24') {
 
 		$this->form->addElement("select", "6_blood_labs", "5. Was blood collected for routine labs at this visit?", $this->yesNo);
 		$this->addTextAreaElement("6_blood_labs_reason", $this->indent . "If no, reason:", array("6_blood_labs{@}=={@}no"), "Please specify a reason");
