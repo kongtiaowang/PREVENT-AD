@@ -33,8 +33,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             "list_learning_trial2_score",
             "list_learning_trial3_score",
             "list_learning_trial4_score",
-            "list_learning_repetitions",
-            "list_learning_intrusions",
+//no longer being calculated
+//            "list_learning_repetitions",
+//            "list_learning_intrusions",
             "list_learning_primacy_trial1", 
             "list_learning_mid_trial1",
             "list_learning_recency_trial1",
