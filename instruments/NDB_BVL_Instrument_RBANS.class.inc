@@ -848,6 +848,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	$this->form->addGroup($group, null, "# correct per trial", $this->_GUIDelimiter, false);
         unset($group);
 
+        $twenty = array_combine(range(0, 20), range(0, 20));
+        $totwenty = array(null=>"") + $twenty;
 
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
@@ -857,8 +859,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', "list_learning_primacy", $this->indent . "<b>Primacy Total</b>");
         $this->form->addElement('static', "list_learning_mid", $this->indent . "<b>Middle Total</b>");
         $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency Total</b>");
-        $this->form->addElement('static', "list_learning_intrusions", $this->indent . "<b>Intrusions</b>");
-        $this->form->addElement('static', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>");
+        $this->form->addElement('select', "list_learning_intrusions", $this->indent . "<b>Intrusions</b>",$totwenty);
+        $this->form->addElement('select', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>",$totwenty);
+
 
 
         $this->form->addElement('static', null, "</br>");
@@ -1486,8 +1489,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["list_learning_trial3_score"] = $list_learning_trial3;
         $scores["list_learning_trial4_score"] = $list_learning_trial4;
         $scores["list_learning_score"] = $list_learning_trial1 + $list_learning_trial2 + $list_learning_trial3 + $list_learning_trial4;
-        $scores["list_learning_repetitions"] = $repetitions_trial1 + $repetitions_trial2 + $repetitions_trial3 + $repetitions_trial4;
-        $scores["list_learning_intrusions"] = $list_learning_trial1_other + $list_learning_trial2_other + $list_learning_trial3_other + $list_learning_trial4_other;
+//        $scores["list_learning_repetitions"] = $repetitions_trial1 + $repetitions_trial2 + $repetitions_trial3 + $repetitions_trial4;
+//        $scores["list_learning_intrusions"] = $list_learning_trial1_other + $list_learning_trial2_other + $list_learning_trial3_other + $list_learning_trial4_other;
 
         $list_learning_primacy1 = 0;
         $list_learning_mid1 = 0;
@@ -2060,7 +2063,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
 
 	//Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions
-	$list_learning_intrusions_score = $scores["list_learning_intrusions"];
+//list_learning_intrusions score is now being entered instead of calculated
+//	$list_learning_intrusions_score = $scores["list_learning_intrusions"];
+	$list_learning_intrusions_score = $db->pselectOne("select list_learning_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 	$story_memory_intrusions_score = $db->pselectOne("select story_memory_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 	$list_recall_intrusions_score = $db->pselectOne("select list_recall_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 	$story_recall_intrusions_score = $db->pselectOne("select story_recall_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
