@@ -77,6 +77,7 @@ class NDB_Form_final_radiological_review extends NDB_Form
         $normal_option= array(NULL=>"", "normal"=>"Normal","abnormal"=>"Abnormal", "atypical"=>"Atypical", "not_answered"=>"Not Answered");
         $exclusionaryOrNot = array(NULL=>"", "exclusionary"=>"Exclusionary", "non_exclusionary"=>"Non-Exclusionary", "not_answered"=>"Not Answered");
         $BMBs = array("0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "11"=>"11", "12"=>"12", "13"=>"13", "14"=>"14", "15"=>"15", "16"=>"16", "17"=>"17", "18"=>"18", "19"=>"19", "20"=>"20", "not_answered"=>"Not Answered");
+        $BMBs50 = array("0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "11"=>"11", "12"=>"12", "13"=>"13", "14"=>"14", "15"=>"15", "16"=>"16", "17"=>"17", "18"=>"18", "19"=>"19", "20"=>"20", "21"=>"21", "22"=>"22", "23"=>"23", "24"=>"24", "25"=>"25", "26"=>"26", "27"=>"27", "28"=>"28", "29"=>"29", "30"=>"30", "31"=>"31", "32"=>"32", "33"=>"33", "34"=>"34", "35"=>"35", "36"=>"36", "37"=>"37", "38"=>"38", "39"=>"39", "40"=>"40", "41"=>"41", "42"=>"42", "43"=>"43", "44"=>"44", "45"=>"45", "46"=>"46", "47"=>"47", "48"=>"48", "49"=>"49", "50"=>"50", "not_answered"=>"Not Answered");
 
         //These date fields were first not added to $this->dateTimeFields so they weren't saving.
         $this->form->addElement('static', null, '</br>');
@@ -103,9 +104,9 @@ class NDB_Form_final_radiological_review extends NDB_Form
 
     
         $this->form->addElement("static", "frontal_subcortical", "<b>Frontal subcortical white matter regions</b>");
-        $frontal_subcortical = array("Number of WMLs <3mm"=>array("frontal_white_right_lt3"=>$BMBs, "frontal_white_left_lt3"=>$BMBs),
-                                     "Number of WMLs 3-10mm"=>array("frontal_white_right_3_10"=>$BMBs, "frontal_white_left_3_10"=>$BMBs),
-                                     "Number of WMLs >10mm"=>array("frontal_white_right_gt10"=>$BMBs, "frontal_white_left_gt10"=>$BMBs));
+        $frontal_subcortical = array("Number of WMLs <3mm"=>array("frontal_white_right_lt3"=>$BMBs50, "frontal_white_left_lt3"=>$BMBs50),
+                                     "Number of WMLs 3-10mm"=>array("frontal_white_right_3_10"=>$BMBs50, "frontal_white_left_3_10"=>$BMBs50),
+                                     "Number of WMLs >10mm"=>array("frontal_white_right_gt10"=>$BMBs50, "frontal_white_left_gt10"=>$BMBs50));
         $x=1;
         foreach ($frontal_subcortical as $label => $question) {
             $this->form->addElement("static", "frontal_subcortical_h$x", $label);
@@ -117,9 +118,9 @@ class NDB_Form_final_radiological_review extends NDB_Form
         }
        
         $this->form->addElement("static", "parietal_subcortical", "<b>Parietal subcortical white matter regions</b>");
-        $parietal_subcortical = array("Number of WMLs <3mm"=>array("parietal_white_right_lt3"=>$BMBs, "parietal_white_left_lt3"=>$BMBs),
-                                     "Number of WMLs 3-10mm"=>array("parietal_white_right_3_10"=>$BMBs, "parietal_white_left_3_10"=>$BMBs),
-                                     "Number of WMLs >10mm"=>array("parietal_white_right_gt10"=>$BMBs, "parietal_white_left_gt10"=>$BMBs));
+        $parietal_subcortical = array("Number of WMLs <3mm"=>array("parietal_white_right_lt3"=>$BMBs50, "parietal_white_left_lt3"=>$BMBs50),
+                                     "Number of WMLs 3-10mm"=>array("parietal_white_right_3_10"=>$BMBs50, "parietal_white_left_3_10"=>$BMBs50),
+                                     "Number of WMLs >10mm"=>array("parietal_white_right_gt10"=>$BMBs50, "parietal_white_left_gt10"=>$BMBs50));
         foreach ($parietal_subcortical as $label => $question) {
             $this->form->addElement("static", "parietal_subcortical_h$x", $label);
             $this->tpl_data["questions$x"]= $question;
@@ -130,9 +131,9 @@ class NDB_Form_final_radiological_review extends NDB_Form
         }
         
         $this->form->addElement("static", "occipital_subcortical", "<b>Occipital subcortical white matter regions</b>");
-        $occipital_subcortical = array("Number of WMLs <3mm"=>array("occipital_white_right_lt3"=>$BMBs, "occipital_white_left_lt3"=>$BMBs),
-                                     "Number of WMLs 3-10mm"=>array("occipital_white_right_3_10"=>$BMBs, "occipital_white_left_3_10"=>$BMBs),
-                                     "Number of WMLs >10mm"=>array("occipital_white_right_gt10"=>$BMBs, "occipital_white_left_gt10"=>$BMBs));
+        $occipital_subcortical = array("Number of WMLs <3mm"=>array("occipital_white_right_lt3"=>$BMBs50, "occipital_white_left_lt3"=>$BMBs50),
+                                     "Number of WMLs 3-10mm"=>array("occipital_white_right_3_10"=>$BMBs50, "occipital_white_left_3_10"=>$BMBs50),
+                                     "Number of WMLs >10mm"=>array("occipital_white_right_gt10"=>$BMBs50, "occipital_white_left_gt10"=>$BMBs50));
         foreach ($occipital_subcortical as $label => $question) {
             $this->form->addElement("static", "occipital_subcortical_h$x", $label);
             $this->tpl_data["questions$x"]= $question;
@@ -143,9 +144,9 @@ class NDB_Form_final_radiological_review extends NDB_Form
         }
         
         $this->form->addElement("static", "temporal_subcortical", "<b>Temporal subcortical white matter regions</b>");
-        $temporal_subcortical = array("Number of WMLs <3mm"=>array("temporal_white_right_lt3"=>$BMBs, "temporal_white_left_lt3"=>$BMBs),
-                                     "Number of WMLs 3-10mm"=>array("temporal_white_right_3_10"=>$BMBs, "temporal_white_left_3_10"=>$BMBs),
-                                     "Number of WMLs >10mm"=>array("temporal_white_right_gt10"=>$BMBs, "temporal_white_left_gt10"=>$BMBs));
+        $temporal_subcortical = array("Number of WMLs <3mm"=>array("temporal_white_right_lt3"=>$BMBs50, "temporal_white_left_lt3"=>$BMBs50),
+                                     "Number of WMLs 3-10mm"=>array("temporal_white_right_3_10"=>$BMBs50, "temporal_white_left_3_10"=>$BMBs50),
+                                     "Number of WMLs >10mm"=>array("temporal_white_right_gt10"=>$BMBs50, "temporal_white_left_gt10"=>$BMBs50));
         foreach ($temporal_subcortical as $label => $question) {
             $this->form->addElement("static", "temporal_subcortical_h$x", $label);
             $this->tpl_data["questions$x"]= $question;
@@ -156,9 +157,9 @@ class NDB_Form_final_radiological_review extends NDB_Form
         }
         
         $this->form->addElement("static", "whole_brain_subcortical", "<b>Whole brain subcortical white matter regions</b>");
-        $whole_brain_subcortical = array("Number of WMLs <3mm"=>array("whole_brain_white_right_lt3"=>$BMBs, "whole_brain_white_left_lt3"=>$BMBs),
-                                     "Number of WMLs 3-10mm"=>array("whole_brain_white_right_3_10"=>$BMBs, "whole_brain_white_left_3_10"=>$BMBs),
-                                     "Number of WMLs >10mm"=>array("whole_brain_white_right_gt10"=>$BMBs, "whole_brain_white_left_gt10"=>$BMBs));
+        $whole_brain_subcortical = array("Number of WMLs <3mm"=>array("whole_brain_white_right_lt3"=>$BMBs50, "whole_brain_white_left_lt3"=>$BMBs50),
+                                     "Number of WMLs 3-10mm"=>array("whole_brain_white_right_3_10"=>$BMBs50, "whole_brain_white_left_3_10"=>$BMBs50),
+                                     "Number of WMLs >10mm"=>array("whole_brain_white_right_gt10"=>$BMBs50, "whole_brain_white_left_gt10"=>$BMBs50));
         foreach ($whole_brain_subcortical as $label => $question) {
             $this->form->addElement("static", "whole_brain_subcortical_h$x", $label);
             $this->tpl_data["questions$x"]= $question;
@@ -170,10 +171,10 @@ class NDB_Form_final_radiological_review extends NDB_Form
         
         
         $this->form->addElement("static", "periventricular", "<b>Periventricular white matter regions</b>");
-        $periventricular = array("Adjacent to lateral horn (frontal capping)"=>array("periventricular_frontal_capping_right"=>$BMBs, "periventricular_frontal_capping_left"=>$BMBs),
-                                     "Adjacent to lateral wall of lateral ventricles (bands)"=>array("periventricular_bands_right"=>$BMBs, "periventricular_bands_left"=>$BMBs),
-                                     "Adjacent to occipital horn (occipital capping)"=>array("periventricular_occipital_capping_right"=>$BMBs, "periventricular_occipital_capping_left"=>$BMBs),
-                                     "<i>Overal degree of WM periventricular lesions</i>"=>array("WM_periventricular_lesions_right"=>$BMBs, "WM_periventricular_lesions_left"=>$BMBs));
+        $periventricular = array("Adjacent to lateral horn (frontal capping)"=>array("periventricular_frontal_capping_right"=>$BMBs50, "periventricular_frontal_capping_left"=>$BMBs50),
+                                     "Adjacent to lateral wall of lateral ventricles (bands)"=>array("periventricular_bands_right"=>$BMBs50, "periventricular_bands_left"=>$BMBs50),
+                                     "Adjacent to occipital horn (occipital capping)"=>array("periventricular_occipital_capping_right"=>$BMBs50, "periventricular_occipital_capping_left"=>$BMBs50),
+                                     "<i>Overal degree of WM periventricular lesions</i>"=>array("WM_periventricular_lesions_right"=>$BMBs50, "WM_periventricular_lesions_left"=>$BMBs50));
         foreach ($periventricular as $label => $question) {
             $this->form->addElement("static", "periventricular_h$x", $label);
             $this->tpl_data["questions$x"]= $question;
