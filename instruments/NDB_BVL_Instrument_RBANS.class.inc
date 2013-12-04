@@ -2068,7 +2068,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 //	$list_learning_intrusions_score = $scores["list_learning_intrusions"];
 	$list_learning_intrusions_score = $db->pselectOne("select list_learning_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 	$story_memory_intrusions_score = $db->pselectOne("select story_memory_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-	$list_recall_intrusions_score = $db->pselectOne("select list_recall_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+//$list_recall_intrusions is a calculated score
+//	$list_recall_intrusions_score = $db->pselectOne("select list_recall_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	$list_recall_intrusions_score = $scores["list_recall_intrusions"];
 	$story_recall_intrusions_score = $db->pselectOne("select story_recall_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 
 	$scores["verbal_memory_total_intrusions"] = $list_learning_intrusions_score + $story_memory_intrusions_score + $list_recall_intrusions_score + $story_recall_intrusions_score;
