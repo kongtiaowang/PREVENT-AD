@@ -13,105 +13,105 @@
 <!--
 var BrowserDetect = {
 init: function () {
-	      this.browser = this.searchString(this.dataBrowser) || "An unknown browser";
-	      this.version = this.searchVersion(navigator.userAgent)
-		      || this.searchVersion(navigator.appVersion)
-		      || "an unknown version";
-	      this.OS = this.searchString(this.dataOS) || "an unknown OS";
+              this.browser = this.searchString(this.dataBrowser) || "An unknown browser";
+              this.version = this.searchVersion(navigator.userAgent)
+                      || this.searchVersion(navigator.appVersion)
+                      || "an unknown version";
+              this.OS = this.searchString(this.dataOS) || "an unknown OS";
       },
 searchString: function (data) {
-		      for (var i=0;i<data.length;i++)	{
-			      var dataString = data[i].string;
-			      var dataProp = data[i].prop;
-			      this.versionSearchString = data[i].versionSearch || data[i].identity;
-			      if (dataString) {
-				      if (dataString.indexOf(data[i].subString) != -1)
-					      return data[i].identity;
-			      }
-			      else if (dataProp)
-				      return data[i].identity;
-		      }
-	      },
+                      for (var i=0;i<data.length;i++)        {
+                              var dataString = data[i].string;
+                              var dataProp = data[i].prop;
+                              this.versionSearchString = data[i].versionSearch || data[i].identity;
+                              if (dataString) {
+                                      if (dataString.indexOf(data[i].subString) != -1)
+                                              return data[i].identity;
+                              }
+                              else if (dataProp)
+                                      return data[i].identity;
+                      }
+              },
 searchVersion: function (dataString) {
-		       var index = dataString.indexOf(this.versionSearchString);
-		       if (index == -1) return;
-		       return parseFloat(dataString.substring(index+this.versionSearchString.length+1));
-	       },
+                       var index = dataString.indexOf(this.versionSearchString);
+                       if (index == -1) return;
+                       return parseFloat(dataString.substring(index+this.versionSearchString.length+1));
+               },
 dataBrowser: [
-	     { 	string: navigator.userAgent,
+             {         string: navigator.userAgent,
 subString: "OmniWeb",
-	   versionSearch: "OmniWeb/",
-	   identity: "OmniWeb"
-	     },
-	     {
+           versionSearch: "OmniWeb/",
+           identity: "OmniWeb"
+             },
+             {
 string: navigator.vendor,
-	subString: "Apple",
-	identity: "Safari"
-	     },
-	     {
+        subString: "Apple",
+        identity: "Safari"
+             },
+             {
 prop: window.opera,
       identity: "Opera"
-	     },
-	     {
+             },
+             {
 string: navigator.vendor,
-	subString: "iCab",
-	identity: "iCab"
-	     },
-	     {
+        subString: "iCab",
+        identity: "iCab"
+             },
+             {
 string: navigator.vendor,
-	subString: "KDE",
-	identity: "Konqueror"
-	     },
-	     {
+        subString: "KDE",
+        identity: "Konqueror"
+             },
+             {
 string: navigator.userAgent,
-	subString: "Firefox",
-	identity: "Firefox"
-	     },
-	     {
+        subString: "Firefox",
+        identity: "Firefox"
+             },
+             {
 string: navigator.vendor,
-	subString: "Camino",
-	identity: "Camino"
-	     },
-	     {		// for newer Netscapes (6+)
+        subString: "Camino",
+        identity: "Camino"
+             },
+             {                // for newer Netscapes (6+)
 string: navigator.userAgent,
-	subString: "Netscape",
-	identity: "Netscape"
-	     },
-	     {
+        subString: "Netscape",
+        identity: "Netscape"
+             },
+             {
 string: navigator.userAgent,
-	subString: "MSIE",
-	identity: "Explorer",
-	versionSearch: "MSIE"
-	     },
-	     {
+        subString: "MSIE",
+        identity: "Explorer",
+        versionSearch: "MSIE"
+             },
+             {
 string: navigator.userAgent,
-	subString: "Gecko",
-	identity: "Mozilla",
-	versionSearch: "rv"
-	     },
-	     { 		// for older Netscapes (4-)
+        subString: "Gecko",
+        identity: "Mozilla",
+        versionSearch: "rv"
+             },
+             {                 // for older Netscapes (4-)
 string: navigator.userAgent,
-	subString: "Mozilla",
-	identity: "Netscape",
-	versionSearch: "Mozilla"
-	     }
+        subString: "Mozilla",
+        identity: "Netscape",
+        versionSearch: "Mozilla"
+             }
       ],
-	      dataOS : [
-	      {
+              dataOS : [
+              {
 string: navigator.platform,
-	subString: "Win",
-	identity: "Windows"
-	      },
-	      {
+        subString: "Win",
+        identity: "Windows"
+              },
+              {
 string: navigator.platform,
-	subString: "Mac",
-	identity: "Mac"
-	      },
-	      {
+        subString: "Mac",
+        identity: "Mac"
+              },
+              {
 string: navigator.platform,
-	subString: "Linux",
-	identity: "Linux"
-	      }
+        subString: "Linux",
+        identity: "Linux"
+              }
       ]
 
 };
@@ -122,7 +122,7 @@ BrowserDetect.init();
 
 {/literal}
 </head>
-<body background="images/LORIS_v2.grey.clear.png" class="LoginBackground">
+<body background="images/preventadlogo.png" class="LoginBackground">
 <div class ="logo">
 
 </div>
@@ -131,40 +131,38 @@ BrowserDetect.init();
 
 <table align="center" bgcolor="#EEF" border="0" cellpadding="2" cellspacing="0" width="100%" style="height:100%" >
     <tr>&nbsp;</tr>
-	<tr>
-			<th align="center" class="loginheader" colspan="3" style="padding:5px;"  background="images/title_background.jpg">
-			<img src="{$study_logo}" border="0" width="64" height="57" />{$study_title}
-			</br>
-    	    Douglas Hospital Research Centre Prevent-AD Study
-	    </th>
+        <tr>
+                        <th align="center" class="loginheader" colspan="3" style="padding:5px;"  background="images/title_background.jpg">
+                        </br>
+                Douglas Hospital Research Centre Prevent-AD Study
+            </th>
     </tr>
     <tr>
-    	<td><img src="images/douglas_logo.png" alt="Montreal Neurological Institute" border="0" width="128" height="106" /></td>
-	    <td>
-	        <table border="0" cellpadding="2" cellspacing="2" style="background-color:transparent;">
-        		<tr>
-		            <td align="center" colspan="2">{$error_message}&nbsp;</td>
-    		    </tr>
-        		<tr>
-	        	    <th align="right">User:</th>
-		            <td align="left"><input name="username" size="40" tabindex="1" type="text" value="{$username}" /></td>
-		            <td align="center" rowspan="2" valign="center"><input class="button" name="login" type="submit" value="login" /></td>
-        		</tr>
-	        	<tr>
-		            <th align="right">Password:</th>
-		            <td align="left"><input name="password" size="40" tabindex="2" type="password" /></td>
-        		</tr>
+            <td width="33%"><img src="images/douglas2.png" alt="Montreal Neurological Institute" border="0" /></td>
+            <td width="33%" align="center">
+                <table border="0" cellpadding="2" cellspacing="2" style="background-color:transparent;">
+                        <tr>
+                            <td align="center" colspan="2">{$error_message}&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <th align="right">User:</th>
+                            <td align="left"><input name="username" size="40" tabindex="1" type="text" value="{$username}" /></td>
+                            <td align="center" rowspan="2" valign="center"><input class="button" name="login" type="submit" value="login" /></td>
+                        </tr>
+                        <tr>
+                            <th align="right">Password:</th>
+                            <td align="left"><input name="password" size="40" tabindex="2" type="password" /></td>
+                        </tr>
                 <tr>
-	                <td align="center" colspan="2"><a href="lost_password.php">Forgot your password?</a></td>
-	            </tr>
-   	        </table>
-    	</td>
-	<td><img src="images/mni_logo_transparent.gif" alt="Montreal Neurological Institute" border="0" width="128" height="106" /></td>
+                        <td align="center" colspan="2"><a href="lost_password.php">Forgot your password?</a></td>
+                    </tr>
+                   </table>
+            </td>
+        <td width="33%" align="right"><img src="images/mni_logo_transparent.gif" alt="Montreal Neurological Institute" border="0" width="128" height="106" /></td>
     </tr>
     <tr>
-    	<td align="left" class="tabox" colspan="2">
-    	    Created By: <a href="http://www.bic.mni.mcgill.ca" target="_blank">ACE lab/McConnell Brain Imaging Centre</a>
-	    </td>
+            <td align="left" class="tabox" colspan="2">
+            </td>
     </tr>
 </table>
 <table class="StudyWeblinks" align="center">
@@ -191,10 +189,10 @@ BrowserDetect.init();
 </tr>       
 <tr>
 <td align="center" colspan="1" style="color:#fff" >A WebGL-compatible browser is required for full functionality (Mozilla Firefox, Google Chrome)</td>
-</tr>	
+</tr>        
 <tr>
 <td align="center" colspan="1" style="color:#fff" >Powered by LORIS &copy; 2013. All rights reserved.</td>
-</tr>	
+</tr>        
 <tr>
 <td align="center" colspan="1"style="color: #fff">Created by <a href="http://cbrain.mcgill.ca" style="color: #348b8d;" target="_blank"> ACElab</a></td>
 </tr>
@@ -208,22 +206,21 @@ BrowserDetect.init();
 <script type='text/javascript'>
 <!--
 if(BrowserDetect.browser == "Explorer") {
-	document.write('<p align="center"><b>The browser you are using (Internet Explorer) is not compatible with this database!</b><br>For full functionality please download the latest version of <a href="http://www.mozilla.com/" target="blank">Firefox.</a></p>');
+        document.write('<p align="center"><b>The browser you are using (Internet Explorer) is not compatible with this database!</b><br>For full functionality please download the latest version of <a href="http://www.mozilla.com/" target="blank">Firefox.</a></p>');
 }
-// -->	
+// -->        
 </script>
 {/literal}
 
 {*
-	{literal}
-	<script type='text/javascript'>
-		<!--
-		document.write('<p><b>Browser check:</b> You\'re using ' + BrowserDetect.browser + ' ' + BrowserDetect.version + ' on ' + BrowserDetect.OS + '!</p>');
-	// -->	
-	</script>
-	{/literal}
-	*}
-	</form>
+        {literal}
+        <script type='text/javascript'>
+                <!--
+                document.write('<p><b>Browser check:</b> You\'re using ' + BrowserDetect.browser + ' ' + BrowserDetect.version + ' on ' + BrowserDetect.OS + '!</p>');
+        // -->        
+        </script>
+        {/literal}
+        *}
+        </form>
 </body>
-	</html>
-
+        </html>
