@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{$css}" type="text/css" />
 <link rel="shortcut icon" href="images/mni_icon.ico" type="image/ico" />
 <title>{$study_title}</title>
-<script type="text/javascript" src="js/jquery/jquery-1.4.2.min.js" /></script>
+<link rel="stylesheet" type="text/css" href="js/jquery/jquery-1.4.2.min.js" />
 
 <link type="text/css" href="css/jquery-ui-1.8.2.custom.css" rel="Stylesheet" />	
 <script src="js/jquery/jquery-1.4.2.min.js" type="text/javascript"></script>
@@ -315,7 +315,6 @@ If this error persists, please report a bug using <a target="mantis" href="{$man
 </body>
 </div>
 </html>
-
 
 
 

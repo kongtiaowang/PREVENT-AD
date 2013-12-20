@@ -109,7 +109,7 @@ class NDB_Form_file_upload extends NDB_Form
 
         $candidates = hash_it($candidates + $candidates2, "PSCID");
 	$sites = array(null=>"") + Utility::getSiteList(true, false);
-        $fileCategories = array(null=>'', 'abstract'=>'Abstract', 'audio'=>'Audio', 'image'=>'Image', 'instrument'=>'Instrument form', 'logo'=>'Logo', 'manual'=>'Manual', 'minutes'=>'Minutes', 'paper'=>"Paper", 'presentation'=>'Presentation', 'protocol'=>'Protocol', 'spreadsheet'=>'Spreadsheet', 'table'=>'Table', 'video'=>'Video', 'other'=>'Other'); 
+        $fileCategories = array(null=>'', 'abstract'=>'Abstract', 'audio'=>'Audio', 'image'=>'Image', 'instrument'=>'Instrument form', 'manual'=>'Manual', 'minutes'=>'Minutes', 'paper'=>"Paper", 'presentation'=>'Presentation', 'protocol'=>'Protocol', 'spreadsheet'=>'Spreadsheet', 'table'=>'Table', 'video'=>'Video', 'other'=>'Other'); 
  
         $this->form->addElement("select", "File_category", "Category", $fileCategories);
         $this->form->addElement("select", "For_site", "Site This File is Being Uploaded For", $sites);
