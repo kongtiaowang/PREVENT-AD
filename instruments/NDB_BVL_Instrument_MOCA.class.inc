@@ -149,8 +149,8 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 		$this->addTextAreaElement("7_memory", "7. FACE VELVET CHURCH DAISY RED (insert comments if necessary:)", array("7_memory{@}=={@}NEVER_REQUIRED"));
 
 		$this->form->addElement('header', null, "Attention");
-		$this->form->addElement("select", "8_numbers_forward", "7. 2 1 8 5 4", $this->scoreOptions);
-		$this->form->addElement("select", "9_numbers_backward", "8. 7 4 2", $this->scoreOptions);
+		$this->form->addElement("select", "8_numbers_forward", "8. 2 1 8 5 4", $this->scoreOptions);
+		$this->form->addElement("select", "9_numbers_backward", "9. 7 4 2", $this->scoreOptions);
 		$this->form->addElement("static", "attention_numbers_score", $this->indent . "<b>Total x/2</b>");
 		$this->form->addElement("select", "10_letters", "10. F B A C M N A A J K L B A F A K D E A A A J A M O F A A B", $this->scoreOptions);
 		$this->form->addElement("static", "attention_letters_score", $this->indent . "<b>Total x/1</b>");
