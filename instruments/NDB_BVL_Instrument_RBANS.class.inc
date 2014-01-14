@@ -2197,7 +2197,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 	$list_learning_repetitions_score = $db->pselectOne("select list_learning_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 	$story_memory_repetitions_score = $db->pselectOne("select story_memory_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-	$list_recall_repetitions_score = $db->pselectOne("select list_recall_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	//list_recall_repetitions is being calculated not entered 
+	//$list_recall_repetitions_score = $db->pselectOne("select list_recall_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	$list_recall_repetitions_score = $scores["list_recall_repetitions"];
 	$story_recall_repetitions_score = $db->pselectOne("select story_recall_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 
 	$scores["verbal_memory_total_repetitions"] = $list_learning_repetitions_score + $story_memory_repetitions_score + $list_recall_repetitions_score + $story_recall_repetitions_score;
