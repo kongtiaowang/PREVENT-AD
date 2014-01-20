@@ -9,6 +9,10 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
     var $scoreOptions = array(null=>"", "0"=>"0", "1"=>"1", "not_answered"=>"Not Answered");
 
     var $scoreLabels = array(
+        "part1_score", 
+        "part2_score", 
+        "part3_score", 
+        "part4_score", 
         "ccsit_bsit", 
         "bsit_a", 
         "bsit_b",
@@ -61,7 +65,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'test_done');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments', 'ccsit_bsit', 'bsit_a', 'bsit_b', 'total_score','diagnosis'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments', 'part1_score', 'part2_score', 'part3_score', 'part4_score', 'ccsit_bsit', 'bsit_a', 'bsit_b', 'total_score','diagnosis'); 
 		
 		// setup the form
 		$this->_setupForm();
@@ -107,12 +111,12 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
 	function _page1(){
 		
+
 		$this->form->addElement('header', 'instrument_title', "The Smell Identification Test");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("select", "test_done", "Was this test done at this visit?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered")); 
         $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
-
         $this->form->addElement("select", "test_language", "Was this test done in English or French?", array(null=>"", "english"=>"English", "french"=>"French", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule("test_language", array("test_done{@}!={@}no"), "Required if test was done");
         $this->form->addElement("select", "smoke_now", "Do you smoke?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
@@ -149,6 +153,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 		$this->form->addElement("select", "q8", "8. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q9", "9. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q10", "10. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", "part1_score", "<b>Part 1 Total Score: </b>");
 
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement('header', null, "Part 2");
@@ -164,6 +169,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->form->addElement("select", "q18", "18. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q19", "19. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q20", "20. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", "part2_score", "<b>Part 2 Total Score: </b>");
 
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement('header', null, "Part 3");
@@ -179,6 +185,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->form->addElement("select", "q28", "28. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q29", "29. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q30", "30. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", "part3_score", "<b>Part 3 Total Score: </b>");
 
         $this->form->addElement("static", null, "</br>");
 		$this->form->addElement('header', null, "Part 4");
@@ -194,6 +201,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->form->addElement("select", "q38", "38. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q39", "39. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "q40", "40. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+		$this->form->addElement("static", "part4_score", "<b>Part 4 Total Score: </b>");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
@@ -209,16 +217,14 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
         $this->addTextAreaElement("comments", "Comments:");
         $this->XINRegisterRule("comments", array('comments{@}=={@}NEVER_REQUIRED'));
-        $this->addTextAreaElement("question_order", "Question order:");
-        $this->XINRegisterRule("question_order", array("test_done{@}!={@}no"), "Required if test was done"); 
+        $this->addTextAreaElement("question_order", "Question order:", array("test_done{@}!={@}no"), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement("static", "ccsit_bsit", "<b>CCSIT/BSIT score:</b>");
 		$this->form->addElement("static", "bsit_a", "<b>BSIT version A score:</b>");
 		$this->form->addElement("static", "bsit_b", "<b>BSIT version B score:</b>");
 		$this->form->addElement("static", "total_score", "<b>Total score:</b>");
-		$this->form->addElement("static", "diagnosis", "<b>Olfactory diagnosis:</b>"); //, array(null=>"", "normosmia"=>"Normosmia", "mild_microsmia"=>"Mild Microsmia", "moderate_microsmia"=>"Moderate Microsmia", "severe_microsmia"=>"Severe Microsmia", "total_anosmia"=>"Total Anosmia", "probable_malingering"=>"Probable Malingering", "not_answered"=>"Not Answered"));
-//        $this->XINRegisterRule("diagnosis", array("test_done{@}!={@}no"), "Required if test was done"); 
+		$this->form->addElement("static", "diagnosis", "<b>Olfactory diagnosis:</b>"); 
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
@@ -256,6 +262,10 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
                         return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
 
+        $part1 = array('q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10');
+        $part2 = array('q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20');
+        $part3 = array('q21', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30');
+        $part4 = array('q31', 'q32', 'q33', 'q34', 'q35', 'q36', 'q37', 'q38', 'q39', 'q40');
 
         $ccsit_bsit = array('q7', 'q19', 'q15', 'q16', 'q36', 'q11', 'q31', 'q26', 'q39', 'q37', 'q33', 'q22'); 
         $bsit_a = array('q8', 'q9', 'q36', 'q21', 'q3', 'q38', 'q26', 'q33', 'q37', 'q17'); 
@@ -267,6 +277,10 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             array_push($questions, "q$i");
         }        
 
+        $scores['part1_score'] = 0;
+        $scores['part2_score'] = 0;
+        $scores['part3_score'] = 0;
+        $scores['part4_score'] = 0;
         $total_score = 0;
         //$scores['total_score'] = 0;
         $scores['ccsit_bsit'] = 0;
@@ -283,6 +297,18 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             $correct_answer = $db->selectOne("SELECT Answer from smell_identification_lookup where Question = '$question'");
             if ($question_answer == $correct_answer) {
                 $total_score +=1;
+                if (in_array($question, $part1)) {
+                    $scores['part1_score'] += 1;
+                }
+                if (in_array($question, $part2)) {
+                    $scores['part2_score'] += 1;
+                }
+                if (in_array($question, $part3)) {
+                    $scores['part3_score'] += 1;
+                }
+                if (in_array($question, $part4)) {
+                    $scores['part4_score'] += 1;
+                }
                 if (in_array($question, $ccsit_bsit)) {
                     $scores['ccsit_bsit'] += 1;
                 }
@@ -301,7 +327,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
         $diagnosis = "";
         if ($total_score  >= 0 && $total_score <= 5) {
-            $diagnosis = 'probable_malingering';
+            $diagnosis = 'Probable Malingering';
         }
         if ($total_score  >= 6 && $total_score <= 18) {
             $diagnosis = 'Total Anosmia';
