@@ -109,9 +109,9 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 	}
 
+
 	function _page1(){
 		
-
 		$this->form->addElement('header', 'instrument_title', "The Smell Identification Test");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
@@ -259,7 +259,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         //get the saved scores
         $db =& Database::singleton();
         if(PEAR::isError($db)) {
-                        return PEAR::raiseError ("Could not connect to database".$db->getMessage());
+            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
 
         $part1 = array('q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10');
@@ -281,11 +281,10 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $scores['part2_score'] = 0;
         $scores['part3_score'] = 0;
         $scores['part4_score'] = 0;
-        $total_score = 0;
-        //$scores['total_score'] = 0;
         $scores['ccsit_bsit'] = 0;
         $scores['bsit_a'] = 0;
         $scores['bsit_b'] = 0;
+        $total_score = 0;
 
         foreach ($questions as $question)
         {
@@ -322,40 +321,42 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         }
     
         $scores['total_score'] = $total_score;
-        
-        $gender = $db->pselectOne("SELECT gender from candidate where CandID=:cid", array("cid"=>$_REQUEST['candID']));
 
-        $diagnosis = "";
+	    //get candidate gender
+        $timepoint =& TimePoint::singleton($this->getSessionID());
+        $candidate =& Candidate::singleton($timepoint->getCandID());
+  	    $candID=$candidate->getCandID();
+        $gender = $db->pselectOne("SELECT gender from candidate where CandID=:cid", array("cid"=>$candID));
+        
+
         if ($total_score  >= 0 && $total_score <= 5) {
-            $diagnosis = 'Probable Malingering';
+            $scores['diagnosis'] = 'Probable Malingering';
         }
         if ($total_score  >= 6 && $total_score <= 18) {
-            $diagnosis = 'Total Anosmia';
+            $scores['diagnosis'] = 'Total Anosmia';
         }
         if ($total_score  >= 19 && $total_score <= 25) {
-            $diagnosis = 'Severe Microsmia';
+            $scores['diagnosis'] = 'Severe Microsmia';
         }
         if ($total_score  >= 26 && $total_score <= 29 && $gender == 'Male') {
-            $diagnosis = 'Moderate Microsmia';
+            $scores['diagnosis'] = 'Moderate Microsmia';
         }
-        if ($total_score  >= 26 && $total_score <= 29 && $gender == 'Female') {
-            $diagnosis = 'Moderate Microsmia';
+        if ($total_score  >= 26 && $total_score <= 30 && $gender == 'Female') {
+            $scores['diagnosis'] = 'Moderate Microsmia';
         }
         if ($total_score  >= 30 && $total_score <= 33 && $gender == 'Male') {
-            $diagnosis = 'Mild Microsmia';
+            $scores['diagnosis'] = 'Mild Microsmia';
         }
         if ($total_score  >= 31 && $total_score <= 34 && $gender == 'Female') {
-            $diagnosis = 'Mild Microsmia';
+            $scores['diagnosis'] = 'Mild Microsmia';
         }
         if ($total_score  >= 34 && $total_score <= 40 && $gender == 'Male') {
-            $diagnosis = 'Normosmia';
+            $scores['diagnosis'] = 'Normosmia';
         }
         if ($total_score  >= 35 && $total_score <= 40 && $gender == 'Female') {
-            $diagnosis = 'Normosmia';
+            $scores['diagnosis'] = 'Normosmia';
         }
         
-        $scores['diagnosis'] = $diagnosis;
-
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
         if($db->isError($resultScores)) {
