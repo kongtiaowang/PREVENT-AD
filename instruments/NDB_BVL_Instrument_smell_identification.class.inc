@@ -320,7 +320,19 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             }
         }
     
+        $test_done = $db->pselectOne("SELECT test_done from $this->table WHERE CommentID=:cid", array("cid"=>$this->getCommentID()));
         $scores['total_score'] = $total_score;
+        if ($test_done == 'no') {
+            $scores['part1_score'] = NULL;
+            $scores['part2_score'] = NULL;
+            $scores['part3_score'] = NULL;
+            $scores['part4_score'] = NULL;
+            $scores['ccsit_bsit']  = NULL;
+            $scores['bsit_a']  = NULL;
+            $scores['bsit_b']  = NULL;
+            $scores['total_score'] = NULL;
+            $scores['diagnosis'] = NULL;
+        }
 
 	    //get candidate gender
         $timepoint =& TimePoint::singleton($this->getSessionID());
@@ -328,8 +340,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
   	    $candID=$candidate->getCandID();
         $gender = $db->pselectOne("SELECT gender from candidate where CandID=:cid", array("cid"=>$candID));
         
-
-        if ($total_score  >= 0 && $total_score <= 5) {
+        if ($total_score  >= 0 && $total_score <= 5 && $test_done != 'no')  {
             $scores['diagnosis'] = 'Probable Malingering';
         }
         if ($total_score  >= 6 && $total_score <= 18) {
