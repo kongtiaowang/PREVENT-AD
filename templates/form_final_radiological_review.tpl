@@ -322,6 +322,81 @@
     <td>&nbsp;</td>
 </tr> 
 <tr>
+    <td>{$form.total_subcortical_h1.label}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    {foreach key=label item=value from=$total_subcortical1}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr> 
+<tr>
+    <td>{$form.total_subcortical_h2.label}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    {foreach key=label item=value from=$total_subcortical2}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr> 
+<tr>
+    <td>{$form.total_subcortical_h3.label}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    {foreach key=label item=value from=$total_subcortical3}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr> 
+<tr>
+    <td>{$form.total_subcortical_h7.label}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    {foreach key=label item=value from=$total_subcortical7}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr> 
+<tr>
+    <td>{$form.total_subcortical_h4.label}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    {foreach key=label item=value from=$total_subcortical4}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr> 
+<tr>
+    <td>{$form.total_subcortical_h5.label}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    {foreach key=label item=value from=$total_subcortical5}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr> 
+<tr>
+    <td>{$form.total_subcortical_h6.label}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    {foreach key=label item=value from=$total_subcortical6}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr>
+<tr>
+    <td>{$form.total_subcortical_h8.label}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    {foreach key=label item=value from=$total_subcortical8}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr>
+<tr>
+    <td colspan="5"><hr/></td>
+</tr>
+<tr>
     <td>{$form.periventricular.label}</td>
 </tr>
 <tr>
@@ -360,6 +435,25 @@
     {/foreach}
     <td>&nbsp;</td>
 </tr>
+<tr>
+    <td>{$form.total_periventricular_h1.label}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    {foreach key=label item=value from=$total_periventricular1}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr>
+<tr>
+    <td>{$form.total_periventricular_h2.label}</td>
+    <td>&nbsp;</td>
+    <td>&nbsp;</td>
+    {foreach key=label item=value from=$total_periventricular2}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr>
+
 
 <th colspan='5'>Brain Observer Micro Bleed Scale (BOMBS)</th>
 <tr>
@@ -505,6 +599,29 @@
     <td>{$form.cerebellum_h14.label}</td>
     {foreach key=label item=value from=$qs14}
     <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr>
+<tr>
+    <td>{$form.total_microbleeds_h1.label}</td>
+    {foreach key=label item=value from=$total_microbleeds1}
+    <td>{$form.$label.html}</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr>
+<tr>
+    <td>{$form.total_microbleeds_h2.label}</td>
+    {foreach key=label item=value from=$total_microbleeds2}
+    <td>{$form.$label.html}</td>
+    <td>&nbsp;</td>
+    {/foreach}
+    <td>&nbsp;</td>
+</tr>
+<tr>
+    <td>{$form.total_microbleeds_h3.label}</td>
+    {foreach key=label item=value from=$total_microbleeds3}
+    <td>{$form.$label.html}</td>
+    <td>&nbsp;</td>
     {/foreach}
     <td>&nbsp;</td>
 </tr>

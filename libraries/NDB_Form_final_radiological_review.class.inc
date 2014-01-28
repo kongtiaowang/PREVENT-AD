@@ -7,6 +7,21 @@ class NDB_Form_final_radiological_review extends NDB_Form
     var $__table = 'final_radiological_review';
     var $yesNo = array(NULL=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
     var $sessionID = '';
+    var $scoreLabels = array('total_subcortical_small_lesions_left', 'total_subcortical_small_lesions_right',
+                   'total_subcortical_medium_lesions_left', 'total_subcortical_medium_lesions_right',
+                   'total_subcortical_large_lesions_left', 'total_subcortical_large_leisons_right',
+                   'total_subcortical_small_lesions_whole_brain', 
+                   'total_subcortical_medium_lesions_whole_brain', 
+                   'total_subcortical_large_lesions_whole_brain', 
+                   'vascular_load_left', 'vascular_load_right','vascular_load_whole_brain',
+                   'total_periventricular_lesions_left', 'total_periventricular_lesions_right', 'total_periventricular_lesions_whole_brain',
+                   'total_microbleeds_right_certain', 'total_microbleeds_right_uncertain', 
+                   'total_microbleeds_left_certain', 'total_microbleeds_left_uncertain', 
+                   'total_microbleeds_whole_brain_certain', 'total_microbleeds_whole_brain_uncertain'
+    );
+
+
+
 
     function _hasAccess() 
     {
@@ -155,7 +170,8 @@ class NDB_Form_final_radiological_review extends NDB_Form
             }
             $x++;
         }
-        
+
+
         $this->form->addElement("static", "whole_brain_subcortical", "<b>Whole brain subcortical white matter regions</b>");
         $whole_brain_subcortical = array("Number of WMLs <3mm"=>array("whole_brain_white_right_lt3"=>$BMBs50, "whole_brain_white_left_lt3"=>$BMBs50),
                                      "Number of WMLs 3-10mm"=>array("whole_brain_white_right_3_10"=>$BMBs50, "whole_brain_white_left_3_10"=>$BMBs50),
@@ -168,8 +184,30 @@ class NDB_Form_final_radiological_review extends NDB_Form
             }
             $x++;
         }
-        
-        
+       
+        //Scored fields
+        //vascular laod = sum of all (s+m+l) white matter lesions per hemisphere
+        $total_subcortical = array("<b>Total # of small lesions</b>"=>array('total_subcortical_small_lesions_right'=>$BMBs50, 'total_subcortical_small_lesions_left'=>$BMBs50), 
+                                    "<b>Total # of medium lesions</b>"=>array('total_subcortical_medium_lesions_right'=>$BMBs50, 'total_subcortical_medium_lesions_left'=>$BMBs50), 
+                                    "<b>Total # of large lesions</b>"=>array('total_subcortical_large_lesions_right'=>$BMBs50, 'total_subcortical_large_lesions_left'=>$BMBs50), 
+                                    "<b>Total # of small lesions, whole brain</b>"=>array('total_subcortical_small_lesions_whole_brain'=>$BMBs50),
+                                    "<b>Total # of medium lesions, whole brain</b>"=>array('total_subcortical_medium_lesions_whole_brain'=>$BMBs50),
+                                    "<b>Total # of large lesions, whole brain</b>"=>array('total_subcortical_large_lesions_whole_brain'=>$BMBs50),
+                                    "<b>Vascular load</b>"=>array('vascular_load_right'=>$BMBs50, 'vascular_load_left'=>$BMBs50),
+                                    "<b>Vascular load, whole brain</b>"=>array('vascular_load_whole_brain'=>$BMBs50)
+       );
+
+        $z=1;
+
+        foreach ($total_subcortical as $label => $question) {
+            $this->form->addElement("static", "total_subcortical_h$z", $label);
+            $this->tpl_data["total_subcortical$z"] = $question; 
+            foreach ($question as $field=>$values) {
+                $this->form->addElement("static", $field);
+            }
+            $z++;
+        }
+
         $this->form->addElement("static", "periventricular", "<b>Periventricular white matter regions</b>");
         $periventricular = array("Adjacent to lateral horn (frontal capping)"=>array("periventricular_frontal_capping_right"=>$BMBs50, "periventricular_frontal_capping_left"=>$BMBs50),
                                      "Adjacent to lateral wall of lateral ventricles (bands)"=>array("periventricular_bands_right"=>$BMBs50, "periventricular_bands_left"=>$BMBs50),
@@ -182,6 +220,20 @@ class NDB_Form_final_radiological_review extends NDB_Form
                 $this->form->addElement("select", $field, "", $values);
             }
             $x++;
+        }
+
+        //Scored fields
+        $total_periventricular = array("<b>Total # of WM periventricular lesions</b>"=>array('total_periventricular_lesions_right'=>$BMBs50, 'total_periventricular_lesions_left'=>$BMBs50), 
+                                       "<b>Total # of WM periventricular lesions, whole brain</b>"=>array('total_periventricular_lesions_whole_brain'=>$BMBs50)); 
+        $z=1;
+
+        foreach ($total_periventricular as $label => $question) {
+            $this->form->addElement("static", "total_periventricular_h$z", $label);
+            $this->tpl_data["total_periventricular$z"] = $question;
+            foreach ($question as $field=>$values) {
+                $this->form->addElement("static", $field, "lal");
+            }
+        $z++;
         }
 
 
@@ -286,6 +338,22 @@ class NDB_Form_final_radiological_review extends NDB_Form
         }
 
         $this->form->addElement('static', null, '</br>');
+
+        //Scored fields
+        $total_microbleeds = array("<b>Total # of microbleeds</b>"=>array("total_microbleeds_right_certain"=>$BMBs, "total_microbleeds_right_uncertain"=>$BMBs, "total_microbleeds_left_certain"=>$BMBs, "total_microbleeds_left_uncertain"=>$BMBs),
+                            "<b>Global microbleeds (R+L Certain)</b>"=>array("total_microbleeds_whole_brain_certain"=>$BMBs),
+                            "<b>Global microbleeds (R+L Uncertain)</b>"=>array("total_microbleeds_whole_brain_uncertain"=>$BMBs));
+
+        $z=1;
+        foreach ($total_microbleeds as $label => $question) {
+            $this->form->addElement("static", "total_microbleeds_h$z", $label);
+            $this->tpl_data["total_microbleeds$z"]= $question;
+            foreach ($question as $field=>$values){
+                $this->form->addElement("static", $field, "");
+            }
+            $z++;
+        }
+
         $this->form->addElement('static', null, '</br>');
 
         $this->form->addElement('select', 'findings_exclusionary', "If there are incidental findings, are they exclusionary?", $exclusionaryOrNot);
@@ -343,6 +411,178 @@ class NDB_Form_final_radiological_review extends NDB_Form
         return array();
     }
 
+
+        function score()
+        {
+
+
+        //get the saved scores
+        $db =& Database::singleton();
+        if(PEAR::isError($db)) {
+            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
+        }
+
+
+        $scores = array();
+
+        //subcortical left
+        //small
+        $subcortical_small_left = $db->pselectRow("SELECT frontal_white_left_lt3, parietal_white_left_lt3, occipital_white_left_lt3, temporal_white_left_lt3 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
+        if (PEAR::isError($subcortical_small_left)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_small_left->getMessage());
+        }
+
+        $scores['total_subcortical_small_lesions_left'] = $subcortical_small_left['frontal_white_left_lt3'] + $subcortical_small_left['parietal_white_left_lt3'] + $subcortical_small_left['occipital_white_left_lt3'] + $subcortical_small_left['temporal_white_left_lt3'];
+
+        //medium
+        $subcortical_medium_left = $db->pselectRow("SELECT frontal_white_left_3_10, parietal_white_left_3_10, occipital_white_left_3_10, temporal_white_left_3_10 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
+        if (PEAR::isError($subcortical_medium_left)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_medium_left->getMessage());
+        }
+
+        $scores['total_subcortical_medium_lesions_left'] = $subcortical_medium_left['frontal_white_left_3_10'] + $subcortical_medium_left['parietal_white_left_3_10'] + $subcortical_medium_left['occipital_white_left_3_10'] + $subcortical_medium_left['temporal_white_left_3_10'];
+
+        //large
+        $subcortical_large_left = $db->pselectRow("SELECT frontal_white_left_gt10, parietal_white_left_gt10, occipital_white_left_gt10, temporal_white_left_gt10 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
+        if (PEAR::isError($subcortical_large_left)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_large_left->getMessage());
+        }
+
+        $scores['total_subcortical_large_lesions_left'] = $subcortical_large_left['frontal_white_left_gt10'] + $subcortical_large_left['parietal_white_left_gt10'] + $subcortical_large_left['occipital_white_left_gt10'] + $subcortical_large_left['temporal_white_left_gt10'];
+
+
+        //subcortical right
+        //small
+        $subcortical_small_right = $db->pselectRow("SELECT frontal_white_right_lt3, parietal_white_right_lt3, occipital_white_right_lt3, temporal_white_right_lt3 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
+        if (PEAR::isError($subcortical_small_right)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_small_right->getMessage());
+        }
+
+        $scores['total_subcortical_small_lesions_right'] = $subcortical_small_right['frontal_white_right_lt3'] + $subcortical_small_right['parietal_white_right_lt3'] + $subcortical_small_right['occipital_white_right_lt3'] + $subcortical_small_right['temporal_white_right_lt3'];
+
+
+        //medium
+        $subcortical_medium_right = $db->pselectRow("SELECT frontal_white_right_3_10, parietal_white_right_3_10, occipital_white_right_3_10, temporal_white_right_3_10 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
+        if (PEAR::isError($subcortical_medium_right)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_medium_right->getMessage());
+        }
+
+        $scores['total_subcortical_medium_lesions_right'] = $subcortical_medium_right['frontal_white_right_3_10'] + $subcortical_medium_right['parietal_white_right_3_10'] + $subcortical_medium_right['occipital_white_right_3_10'] + $subcortical_medium_right['temporal_white_right_3_10'];
+
+        //large
+        $subcortical_large_right = $db->pselectRow("SELECT frontal_white_right_gt10, parietal_white_right_gt10, occipital_white_right_gt10, temporal_white_right_gt10 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
+        if (PEAR::isError($subcortical_large_right)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_large_right->getMessage());
+        }
+
+        $scores['total_subcortical_large_lesions_right'] = $subcortical_large_right['frontal_white_right_gt10'] + $subcortical_large_right['parietal_white_right_gt10'] + $subcortical_large_right['occipital_white_right_gt10'] + $subcortical_large_right['temporal_white_right_gt10'];
+
+        //overall
+        $scores['total_subcortical_small_lesions_whole_brain'] = $scores['total_subcortical_small_lesions_left'] + $scores['total_subcortical_small_lesions_right']; 
+        $scores['total_subcortical_medium_lesions_whole_brain'] = $scores['total_subcortical_medium_lesions_left'] + $scores['total_subcortical_medium_lesions_right']; 
+        $scores['total_subcortical_large_lesions_whole_brain'] = $scores['total_subcortical_large_lesions_left'] + $scores['total_subcortical_large_lesions_right']; 
+        $scores['vascular_load_left'] = $scores['total_subcortical_small_lesions_left'] + $scores['total_subcortical_medium_lesions_left'] + $scores['total_subcortical_large_lesions_left'];
+        $scores['vascular_load_right'] = $scores['total_subcortical_small_lesions_right'] + $scores['total_subcortical_medium_lesions_right'] + $scores['total_subcortical_large_lesions_right'];
+        $scores['vascular_load_whole_brain'] = $scores['vascular_load_left'] + $scores['vascular_load_right'];
+
+
+        //periventricular lesions
+        $periventricular_left = $db->pselectRow("SELECT periventricular_frontal_capping_left, periventricular_bands_left, periventricular_occipital_capping_left from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
+        if (PEAR::isError($periventricular_left)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $periventricular_left->getMessage());
+        }
+
+        $scores['total_periventricular_lesions_left'] = $periventricular_left['periventricular_frontal_capping_left'] + $periventricular_left['periventricular_bands_left'] + $periventricular_left['periventricular_occipital_capping_left'];
+
+        $periventricular_right = $db->pselectRow("SELECT periventricular_frontal_capping_right, periventricular_bands_right, periventricular_occipital_capping_right from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
+        if (PEAR::isError($periventricular_right)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $periventricular_right->getMessage());
+        }
+
+        $scores['total_periventricular_lesions_right'] = $periventricular_right['periventricular_frontal_capping_right'] + $periventricular_right['periventricular_bands_right'] + $periventricular_right['periventricular_occipital_capping_right'];
+        $scores['total_periventricular_lesions_whole_brain'] = $scores['total_periventricular_lesions_left'] + $scores['total_periventricular_lesions_right'];
+
+
+        //BOMBs
+        //right certain
+        $right_certain = $db->pselectRow("SELECT cortex_right_lt5_certain, cortex_right_5_10_certain, 
+                                        subcortical_white_matter_right_lt5_certain, subcortical_white_matter_right_5_10_certain,
+                                        basal_ganglia_grey_matter_right_lt5_certain, basal_ganglia_grey_matter_right_5_10_certain,
+                                        internal_external_capsule_right_lt5_certain, internal_external_capsule_right_5_10_certain,
+                                        thalamus_right_lt5_certain, thalamus_right_5_10_certain, 
+                                        brainstem_right_lt5_certain, brainstem_right_5_10_certain, 
+                                        cerebellum_right_lt5_certain, cerebellum_right_5_10_certain from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
+        if (PEAR::isError($right_certain)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $right_certain->getMessage());
+        }
+
+        $scores['total_microbleeds_right_certain'] = 0;
+        foreach ($right_certain as $field=>$value) {
+            $scores['total_microbleeds_right_certain'] += $right_certain[$field];
+        }
+
+        //right uncertain
+        $right_uncertain = $db->pselectRow("SELECT cortex_right_lt5_uncertain, cortex_right_5_10_uncertain, 
+                                        subcortical_white_matter_right_lt5_uncertain, subcortical_white_matter_right_5_10_uncertain,
+                                        basal_ganglia_grey_matter_right_lt5_uncertain, basal_ganglia_grey_matter_right_5_10_uncertain,
+                                        internal_external_capsule_right_lt5_uncertain, internal_external_capsule_right_5_10_uncertain,
+                                        thalamus_right_lt5_uncertain, thalamus_right_5_10_uncertain, 
+                                        brainstem_right_lt5_uncertain, brainstem_right_5_10_uncertain, 
+                                        cerebellum_right_lt5_uncertain, cerebellum_right_5_10_uncertain from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
+        if (PEAR::isError($right_uncertain)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $right_uncertain->getMessage());
+        }
+
+        $scores['total_microbleeds_right_uncertain'] = 0;
+        foreach ($right_uncertain as $field=>$value) {
+            $scores['total_microbleeds_right_uncertain'] += $right_uncertain[$field];
+        }
+
+        //left certain
+        $left_certain = $db->pselectRow("SELECT cortex_left_lt5_certain, cortex_left_5_10_certain, 
+                                        subcortical_white_matter_left_lt5_certain, subcortical_white_matter_left_5_10_certain,
+                                        basal_ganglia_grey_matter_left_lt5_certain, basal_ganglia_grey_matter_left_5_10_certain,
+                                        internal_external_capsule_left_lt5_certain, internal_external_capsule_left_5_10_certain,
+                                        thalamus_left_lt5_certain, thalamus_left_5_10_certain, 
+                                        brainstem_left_lt5_certain, brainstem_left_5_10_certain, 
+                                        cerebellum_left_lt5_certain, cerebellum_left_5_10_certain from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
+        if (PEAR::isError($left_certain)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $left_certain->getMessage());
+        }
+
+        $scores['total_microbleeds_left_certain'] = 0;
+        foreach ($left_certain as $field=>$value) {
+            $scores['total_microbleeds_left_certain'] += $left_certain[$field];
+        }
+
+        //left uncertain
+        $left_uncertain = $db->pselectRow("SELECT cortex_left_lt5_uncertain, cortex_left_5_10_uncertain, 
+                                        subcortical_white_matter_left_lt5_uncertain, subcortical_white_matter_left_5_10_uncertain,
+                                        basal_ganglia_grey_matter_left_lt5_uncertain, basal_ganglia_grey_matter_left_5_10_uncertain,
+                                        internal_external_capsule_left_lt5_uncertain, internal_external_capsule_left_5_10_uncertain,
+                                        thalamus_left_lt5_uncertain, thalamus_left_5_10_uncertain, 
+                                        brainstem_left_lt5_uncertain, brainstem_left_5_10_uncertain, 
+                                        cerebellum_left_lt5_uncertain, cerebellum_left_5_10_uncertain from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
+        if (PEAR::isError($left_uncertain)) {
+            return PEAR::raiseError("Could not retrieve scores: " . $left_uncertain->getMessage());
+        }
+    
+        $scores['total_microbleeds_left_uncertain'] = 0;
+        foreach ($left_uncertain as $field=>$value) {
+            $scores['total_microbleeds_left_uncertain'] += $left_uncertain[$field];
+        }
+
+        $scores['total_microbleeds_whole_brain_certain'] = $scores['total_microbleeds_left_certain'] + $scores['total_microbleeds_right_certain'];
+        $scores['total_microbleeds_whole_brain_uncertain'] = $scores['total_microbleeds_left_uncertain'] + $scores['total_microbleeds_right_uncertain'];
+
+        // save scores
+        $resultScores = $db->update($this->__table, $scores, array("CommentID"=>$this->identifier));
+        if($db->isError($resultScores)) {
+            return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
+        }
+    }
+
+
     function _process($values)
     {
         if(!is_array($values) || count($values) == 0 || $this->_has_perm('edit_final_radiological_review') == False) 
@@ -367,9 +607,11 @@ class NDB_Form_final_radiological_review extends NDB_Form
             }
 
         }
+        $this->score();
         return true;
     }
 
 
 }
 ?>
+
