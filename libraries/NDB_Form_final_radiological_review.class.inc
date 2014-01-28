@@ -21,8 +21,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
     );
 
 
-
-
     function _hasAccess() 
     {
         return $this->_has_perm('view_final_radiological_review');
@@ -580,6 +578,7 @@ class NDB_Form_final_radiological_review extends NDB_Form
         if($db->isError($resultScores)) {
             return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
         }
+        return $scores;
     }
 
 
@@ -598,16 +597,19 @@ class NDB_Form_final_radiological_review extends NDB_Form
             {
                 $insert_values = array_merge(array('CommentID' => $this->identifier), $values);
                 $DB->insert($this->__table, $insert_values);
+                $scoreVals = $this->score();
+                $insert_values = array_merge($insert_values, $scoreVals);
                 $DB->update('radiology_review', $insert_values);
             }
             else
             {
                 $DB->update($this->__table, $values, array('CommentID' => $this->identifier));
+                $scoreVals = $this->score();
+                $values = array_merge($values, $scoreVals);
                 $DB->update('radiology_review', $values, array('CommentID' => $this->identifier));
             }
 
         }
-        $this->score();
         return true;
     }
 
