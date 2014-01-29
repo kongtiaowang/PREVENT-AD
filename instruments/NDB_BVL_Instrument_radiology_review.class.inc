@@ -180,8 +180,10 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
             $this->form->addElement("static", "total_subcortical_h$z", $label);
             $this->tpl_data["total_subcortical$z"] = $question;
             foreach ($question as $field=>$values) {
-                $this->form->addElement("static", $field);
+                $group[] =&$this->form->createElement("static", $field);
             }
+            $this->form->addGroup($group, "",$this->indent . $question, $this->_GUIDelimiter, false);
+            unset($group);
             $z++;
         }
 
