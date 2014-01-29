@@ -177,12 +177,12 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         $z=1;
 
         foreach ($total_subcortical as $label => $question) {
-            $this->form->addElement("static", "total_subcortical_h$z", $label);
-            $this->tpl_data["total_subcortical$z"] = $question;
+        //    $this->form->addElement("static", "total_subcortical_h$z", $label);
+        //    $this->tpl_data["total_subcortical$z"] = $question;
             foreach ($question as $field=>$values) {
                 $group[] =&$this->form->createElement("static", $field);
             }
-            $this->form->addGroup($group, "",$this->indent, $this->_GUIDelimiter, false);
+            $this->form->addGroup($group, "",$this->indent . $label, $this->_GUIDelimiter, false);
             unset($group);
             $z++;
         }
@@ -206,6 +206,22 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         $this->form->addGroup($group, "periventricular_WM", $this->indent . "", $this->_GUIDelimiter, false);
         unset($group);
         $this->form->addElement('static', null, '</br>');
+
+        //Scored fields
+        $total_periventricular = array("<b>Total # of WM periventricular lesions</b>"=>array('total_periventricular_lesions_right'=>$BMBs50, 'total_periventricular_lesions_left'=>$BMBs50),
+                                       "<b>Total # of WM periventricular lesions, whole brain</b>"=>array('total_periventricular_lesions_whole_brain'=>$BMBs50));
+        $z=1;
+
+        foreach ($total_periventricular as $label => $question) {
+        //    $this->form->addElement("static", "total_periventricular_h$z", $label);
+        //    $this->tpl_data["total_periventricular$z"] = $question;
+            foreach ($question as $field=>$values) {
+                $group =&$this->form->createElement("static", $field, "lal");
+            }
+            $this->form->addGroup($group, "",$this->indent . $label, $this->_GUIDelimiter, false);
+            unset($group);
+        $z++;
+        }
 
 
 /*
@@ -363,6 +379,24 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         unset($group);
 
         $this->form->addElement('static', null, '</br>');
+
+        //Scored fields
+        $total_microbleeds = array("<b>Total # of microbleeds</b>"=>array("total_microbleeds_right_certain"=>$BMBs, "total_microbleeds_right_uncertain"=>$BMBs, "total_microbleeds_left_certain"=>$BMBs, "to$
+                            "<b>Global microbleeds (R+L Certain)</b>"=>array("total_microbleeds_whole_brain_certain"=>$BMBs),
+                            "<b>Global microbleeds (R+L Uncertain)</b>"=>array("total_microbleeds_whole_brain_uncertain"=>$BMBs));
+
+        $z=1;
+        foreach ($total_microbleeds as $label => $question) {
+        //    $this->form->addElement("static", "total_microbleeds_h$z", $label);
+        //    $this->tpl_data["total_microbleeds$z"]= $question;
+            foreach ($question as $field=>$values){
+                $group =&$this->form->createElement("static", $field, "");
+            }
+            $this->form->addGroup($group, "", $this->indent . $label, $this->_GUIDelimiter, false);
+            unset($group);
+            $z++;
+        }
+
         $this->form->addElement('static', null, '</br>');
 
         $this->form->addElement('static', 'findings_exclusionary', "If there are incidental findings, are they exclusionary?", $exclusionaryOrNot);
