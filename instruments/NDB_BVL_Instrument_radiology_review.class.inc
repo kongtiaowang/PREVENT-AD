@@ -182,7 +182,7 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
             foreach ($question as $field=>$values) {
                 $group[] =&$this->form->createElement("static", $field);
             }
-            $this->form->addGroup($group, "",$this->indent . $question, $this->_GUIDelimiter, false);
+            $this->form->addGroup($group, "",$this->indent, $this->_GUIDelimiter, false);
             unset($group);
             $z++;
         }
