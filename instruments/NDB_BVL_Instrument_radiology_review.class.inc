@@ -167,10 +167,10 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         $total_subcortical = array("<b>Total # of small lesions</b>"=>array('total_subcortical_small_lesions_right'=>$BMBs50, 'total_subcortical_small_lesions_left'=>$BMBs50),
                                     "<b>Total # of medium lesions</b>"=>array('total_subcortical_medium_lesions_right'=>$BMBs50, 'total_subcortical_medium_lesions_left'=>$BMBs50),
                                     "<b>Total # of large lesions</b>"=>array('total_subcortical_large_lesions_right'=>$BMBs50, 'total_subcortical_large_lesions_left'=>$BMBs50),
+                                    "<b>Vascular load</b>"=>array('vascular_load_right'=>$BMBs50, 'vascular_load_left'=>$BMBs50),
                                     "<b>Total # of small lesions, whole brain</b>"=>array('total_subcortical_small_lesions_whole_brain'=>$BMBs50),
                                     "<b>Total # of medium lesions, whole brain</b>"=>array('total_subcortical_medium_lesions_whole_brain'=>$BMBs50),
                                     "<b>Total # of large lesions, whole brain</b>"=>array('total_subcortical_large_lesions_whole_brain'=>$BMBs50),
-                                    "<b>Vascular load</b>"=>array('vascular_load_right'=>$BMBs50, 'vascular_load_left'=>$BMBs50),
                                     "<b>Vascular load, whole brain</b>"=>array('vascular_load_whole_brain'=>$BMBs50)
        );
 
@@ -216,7 +216,7 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         //    $this->form->addElement("static", "total_periventricular_h$z", $label);
         //    $this->tpl_data["total_periventricular$z"] = $question;
             foreach ($question as $field=>$values) {
-                $group =&$this->form->createElement("static", $field, "lal");
+                $group[] =&$this->form->createElement("static", $field, $lal);
             }
             $this->form->addGroup($group, "",$this->indent . $label, $this->_GUIDelimiter, false);
             unset($group);
@@ -390,7 +390,7 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         //    $this->form->addElement("static", "total_microbleeds_h$z", $label);
         //    $this->tpl_data["total_microbleeds$z"]= $question;
             foreach ($question as $field=>$values){
-                $group =&$this->form->createElement("static", $field, "");
+                $group[] =&$this->form->createElement("static", $field, "");
             }
             $this->form->addGroup($group, "", $this->indent . $label, $this->_GUIDelimiter, false);
             unset($group);
