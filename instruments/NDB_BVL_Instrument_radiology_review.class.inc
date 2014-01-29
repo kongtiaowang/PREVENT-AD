@@ -381,7 +381,7 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         $this->form->addElement('static', null, '</br>');
 
         //Scored fields
-        $total_microbleeds = array("<b>Total # of microbleeds</b>"=>array("total_microbleeds_right_certain"=>$BMBs, "total_microbleeds_right_uncertain"=>$BMBs, "total_microbleeds_left_certain"=>$BMBs, "to$
+        $total_microbleeds = array("<b>Total # of microbleeds</b>"=>array("total_microbleeds_right_certain"=>$BMBs, "total_microbleeds_right_uncertain"=>$BMBs, "total_microbleeds_left_certain"=>$BMBs, "total_microbleeds_left_uncertain"=>$BMBs),
                             "<b>Global microbleeds (R+L Certain)</b>"=>array("total_microbleeds_whole_brain_certain"=>$BMBs),
                             "<b>Global microbleeds (R+L Uncertain)</b>"=>array("total_microbleeds_whole_brain_uncertain"=>$BMBs));
 
