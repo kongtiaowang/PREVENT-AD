@@ -162,6 +162,30 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         $this->form->addGroup($group, "whole_brain_white_gt10", $this->indent . "Number of WMLs >10mm", $this->_GUIDelimiter, false);
         unset($group);
 
+        //Scored fields
+        //vascular laod = sum of all (s+m+l) white matter lesions per hemisphere
+        $total_subcortical = array("<b>Total # of small lesions</b>"=>array('total_subcortical_small_lesions_right'=>$BMBs50, 'total_subcortical_small_lesions_left'=>$BMBs50),
+                                    "<b>Total # of medium lesions</b>"=>array('total_subcortical_medium_lesions_right'=>$BMBs50, 'total_subcortical_medium_lesions_left'=>$BMBs50),
+                                    "<b>Total # of large lesions</b>"=>array('total_subcortical_large_lesions_right'=>$BMBs50, 'total_subcortical_large_lesions_left'=>$BMBs50),
+                                    "<b>Total # of small lesions, whole brain</b>"=>array('total_subcortical_small_lesions_whole_brain'=>$BMBs50),
+                                    "<b>Total # of medium lesions, whole brain</b>"=>array('total_subcortical_medium_lesions_whole_brain'=>$BMBs50),
+                                    "<b>Total # of large lesions, whole brain</b>"=>array('total_subcortical_large_lesions_whole_brain'=>$BMBs50),
+                                    "<b>Vascular load</b>"=>array('vascular_load_right'=>$BMBs50, 'vascular_load_left'=>$BMBs50),
+                                    "<b>Vascular load, whole brain</b>"=>array('vascular_load_whole_brain'=>$BMBs50)
+       );
+
+        $z=1;
+
+        foreach ($total_subcortical as $label => $question) {
+            $this->form->addElement("static", "total_subcortical_h$z", $label);
+            $this->tpl_data["total_subcortical$z"] = $question;
+            foreach ($question as $field=>$values) {
+                $this->form->addElement("static", $field);
+            }
+            $z++;
+        }
+
+
         $this->form->addElement("static", null, "<b>Periventricular white matter regions</b>");
         $group[] =&$this->form->createElement("static", "periventricular_frontal_capping_right", "", $BMBs);
         $group[] =&$this->form->createElement("static", "periventricular_frontal_capping_left", "", $BMBs);
