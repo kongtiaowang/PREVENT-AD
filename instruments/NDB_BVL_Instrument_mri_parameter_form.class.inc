@@ -110,6 +110,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $range = array_combine(range(0, 10), range(0, 10));
         $this->oneToTen = array(null=>"") + ($range) + array("not_answered" => "Not Answered");
 
+        $this->form->addElement('select', 'session_attempts', 'Number of session attempts', array(""=>NULL, "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","not_answered"=>"Not Answered"));
+        $this->addTextAreaElement('session_attempts_comments', 'Comments', array('session_attempts_comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement("static", null, "</br>");
+
         $this->form->addElement("static", null, "<i>Enter data only for the scans acquired at this visit as indicated below (leave the remainder blank):</i>");
         if (preg_match('/EN/', $this->visitLabel)) {
             $this->form->addElement("static", null, "1. T1W ADNI</br>2. FLAIR</br>3. Fieldmap for DTI</br>4. DTI</br>5. Encoding (enrolment)</br>6. Retrieval (enrolment)</br></br>");
@@ -164,7 +168,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('Fieldmap_DTI_Scan_done_date_status', array('Fieldmap_DTI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_DTI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_DTI_Scan_done_date_group');
         $this->form->addElement('select', "Fieldmap_DTI_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
         $this->form->addElement('select', "Fieldmap_DTI_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
-        $this->form->addElement('select', "Fieldmap_DTI_number_complete_scans", "Number of complete scans:", array(""=>NULL, "1"=>"1", "2"=>"2", "not_answered"=>"Not Answered"));
+        $this->form->addElement('select', "Fieldmap_DTI_number_complete_scans", "Number of complete scans:", array(""=>NULL, "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","6"=>"6", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule('Fieldmap_DTI_number_complete_scans', array('Fieldmap_DTI_Scan_done{@}=={@}yes'), 'Required if this sequence was acquired');
         $this->form->addElement('select', "Fieldmap_DTI_1_order", "Was scan 1 acquired before or after DTI?", array(""=>NULL, "before"=>"Before", "after"=>"After", "not_answered"=>"Not Answered"));
         $this->form->addElement('select', "Fieldmap_DTI_2_order", "Was scan 2 acquired before or after DTI?", array(""=>NULL, "before"=>"Before", "after"=>"After", "not_answered"=>"Not Answered"));
@@ -202,7 +206,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', "Fieldmap_BOLD_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
         $this->form->addElement('select', "Fieldmap_BOLD_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
         $this->form->addElement('select', "Fieldmap_BOLD_3_number_attempts", "Number of attempts for scan 3:", $this->oneToTen);
-        $this->form->addElement('select', 'Fieldmap_BOLD_number_complete_scans', 'Number of complete scans:', array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3", "not_answered"=>"Not Answered")); 
+        $this->form->addElement('select', 'Fieldmap_BOLD_number_complete_scans', 'Number of complete scans:', array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","6"=>"6", "not_answered"=>"Not Answered")); 
         $this->XINRegisterRule('Fieldmap_BOLD_number_complete_scans', array('Fieldmap_BOLD_Scan_done{@}=={@}yes'), "Required if this sequence was acquired");
         $this->form->addElement('select', 'Fieldmap_BOLD1_order', 'When was the first sequence acquired?', array(null=>"", "before_resting_BOLD"=>"Before the first resting BOLD", "before_encoding_BOLD"=>"Before the encoding BOLD", "before_retrieval_BOLD"=>"Before the retrieval BOLD", "not_answered"=>"Not Answered"));
         $this->form->addElement('select', 'Fieldmap_BOLD2_order', 'When was the second sequence acquired?', array(null=>"", "before_resting_BOLD"=>"Before the first resting BOLD", "before_encoding_BOLD"=>"Before the encoding BOLD", "before_retrieval_BOLD"=>"Before the retrieval BOLD", "not_answered"=>"Not Answered"));
@@ -270,7 +274,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('BOLD_Resting_Scan_done_date_status', array('BOLD_Resting_Scan_done{@}=={@}Complete|Partial', 'BOLD_Resting_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Resting_Scan_done_date_group');
         $this->form->addElement('select', "BOLD_Resting_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
         $this->form->addElement('select', "BOLD_Resting_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
-        $this->form->addElement('select', 'BOLD_Resting_number_complete_scans', 'Number of complete scans:', array(""=>NULL, "1"=>"1", "2"=>"2", "not_answered"=>"Not Answered")); 
+        $this->form->addElement('select', 'BOLD_Resting_number_complete_scans', 'Number of complete scans:', array(""=>NULL, "1"=>"1", "2"=>"2","3"=>"3","4"=>"4", "not_answered"=>"Not Answered")); 
         $this->XINRegisterRule('BOLD_Resting_number_complete_scans', array('BOLD_Resting_Scan_done{@}=={@}yes'), "Required if this sequence was acquired");
         $this->addTextAreaElement('BOLD_Resting_Comments', 'Comments', array('BOLD_Resting_Comments{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement('file', 'BOLD_Resting_physiological_data1', 'Upload the physiological data file 1 (.acq file for first resting scan) (optional)');
