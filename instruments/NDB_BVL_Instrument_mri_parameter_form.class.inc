@@ -103,7 +103,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->_addMetadataFields();
         $this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement("textarea", "general_comments", "Comments :", array('cols'=>25, 'rows'=>4));
+        $this->form->addElement("textarea", "general_comments", "Comments:", array('cols'=>25, 'rows'=>4));
         $this->XINRegisterRule("general_comments", array("{general_comments}{@}=={@}NEVER_REQUIRED"));
     }
 
