@@ -934,7 +934,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
             //extra 3 fields
             if($i==10) {
-		for($iextra=11;$iextra<=13;$iextra++) {
+		for($iextra=11;$iextra<=14;$iextra++) {
 		    for ($trialextra=1; $trialextra<=4; $trialextra++) {
 			    $group[] =&$this->form->createElement("select", "list_learning{$iextra}_trial$trialextra", "", $this->new_list);
 		    }
