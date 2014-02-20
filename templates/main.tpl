@@ -307,7 +307,7 @@ If this error persists, please report a bug using <a target="mantis" href="{$man
 <td align="center" colspan="1" style="color:#fff" >Powered by LORIS &copy; 2013. All rights reserved.</td>
 </tr>
 <tr>
-<td align="center" colspan="1"><a href="http://cbrain.mcgill.ca" style="color: #348b8d;" target="_blank">Created by ACElab</a></td>
+<td align="center" colspan="1"><a href="http://cbrain.mcgill.ca" style="color: #000;" target="_blank">Created by ACElab</a></td>
 </tr>
 </table>
 {/if}
