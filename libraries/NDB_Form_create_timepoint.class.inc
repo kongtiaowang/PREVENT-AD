@@ -45,7 +45,7 @@ class NDB_Form_create_timepoint extends NDB_Form
             $success = TimePoint::createNew($this->identifier, $values['subprojectID'], $values['visitLabel']);
         }
         else {
-            $concatTimePoint = $values['visitLabel1']. $values['visitLabel2'] . $values['visitLabel3'];
+	    $concatTimePoint = $values['visitLabel1']. $values['visitLabel2'] . $values['visitLabel3'];
             $success = TimePoint::createNew($this->identifier, $values['subprojectID'], $concatTimePoint);
         }
         if(PEAR::isError($success)) {
@@ -163,6 +163,12 @@ class NDB_Form_create_timepoint extends NDB_Form
             if(strcasecmp($values['visitLabel1'] . $values['visitLabel2'] . $values['visitLabel3'], $used_label) == 0) {
                 $errors['visitLabel1'] = 'This visit label is not unique.';
             }
+        }
+
+	$validTimepoints = array("PREEL00","PREEN00","PREBL00","PRETL06","PREFU12","PRETL18","PREFU24","PRETL30","PREFU36","PRETL42","PREFU48","NAPEL00","NAPEN00","NAPBL00","NAPLP00","NAPLA01","NAPTL01","NAPLP03","NAPFU03","NAPFU06","NAPTL09","NAPLP12","NAPFU12","NAPTL15","NAPFU18","NAPTL21","NAPLP24","NAPFU24","NAPTL30","NAPFU36","NAPTL42","NAPFU48",);
+	$concatTimePoint = $values['visitLabel1'] . $values['visitLabel2'] . $values['visitLabel3'];
+        if (!in_array($concatTimePoint,$validTimepoints)) {
+            $errors['visitLabel1'] = 'Invalid timepoint!';
         }
 
         return $errors;
