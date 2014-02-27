@@ -10,8 +10,6 @@
     </li>
 </ul>
 {/if}
-<h3 class="controlPanelSection">Navigation</h3>
-<a href={$lastURL}>Back</a>
 
 <h3 class="controlPanelSection">Administration</h3>
 <ul class="controlPanel">

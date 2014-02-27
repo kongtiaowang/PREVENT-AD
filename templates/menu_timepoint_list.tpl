@@ -1,5 +1,5 @@
 <br>
-<h1 style="float:left"><button onclick="window.history.back()">Back</button>&nbsp;&nbsp;Actions:&nbsp&nbsp</h1> {$controlPanel}
+<h1 style="float:left"><a href={$lastURL}><button>Back</button></a>&nbsp;&nbsp;Actions:&nbsp&nbsp</h1> {$controlPanel}
 <br>
 <br>
 
