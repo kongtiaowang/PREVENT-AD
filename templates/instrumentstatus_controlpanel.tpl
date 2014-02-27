@@ -11,7 +11,7 @@
 </ul>
 {/if}
 <h3 class="controlPanelSection">Navigation</h3>
-<button onclick="window.history.back()">Back</button>
+<a href={$lastURL}><button>Back</button></a>
 
 <h3 class="controlPanelSection">Administration</h3>
 <ul class="controlPanel">
