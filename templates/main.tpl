@@ -133,7 +133,7 @@ onload="feedback_bvl_popup();"
 {if $lastURL != "" && $sessionID != ""}
 <ul class="controlPanel">
 <h3 class="controlPanelSection">Navigation</h3>
-<button onclick="location.href='{$lastURL}'">Baack</button>
+<button onclick="location.href='{$lastURL}'">Back</button>
 {$control_panel}
 </ul>
 {/if}
