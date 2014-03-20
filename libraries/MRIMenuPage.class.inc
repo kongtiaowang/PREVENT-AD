@@ -122,7 +122,7 @@ class MRIMenuPage {
             $this->visit_tpl_data['MRI_Alias'][$site['CenterID']] = $site['MRI_Alias'];
         }
 
-        $this->visit_tpl_data['visit_options'] = array_merge(array(null=>"") + Utility::getVisitList()); 
+        $this->visit_tpl_data['visit_options'] = array_merge(array(null=>"") + Utility::getVisitList() + array('FU03'=>'FU03','FU12'=>'FU12','FU24'=>'FU24'));
         $this->visit_tpl_data['qcStatus_options'] = array (''=>'&nbsp;', 'Pass'=>'Pass', 'Fail'=>'Fail');
         $this->visit_tpl_data['SubprojectID_options'] = array (''=>'&nbsp;', '1'=>'1', '2'=>'2');
 
