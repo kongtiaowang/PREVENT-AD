@@ -15,17 +15,9 @@
  *  @link     https://github.com/aces/Loris-Trunk
  */
 require_once "NDB_Form.class.inc";
+require_once "Utility.class.inc";
 
 
-/**
- * The form for the participant status module.
- *
- * @category Behavioural 
- * @package  Main
- * @author   Zia Mohadesz <zia.mohades@gmail.com>
- * @license  Loris License
- * @link     https://github.com/aces/Loris-Trunk
- */
 class NDB_Form_participant_status extends NDB_Form
 {
     var $indent = "&nbsp;&nbsp;&nbsp;&nbsp;";
@@ -78,6 +70,19 @@ class NDB_Form_participant_status extends NDB_Form
                 }
             }
         }
+
+        $result = $DB->pselect("SELECT participant_status, entry_staff, data_entry_date, data_change_date FROM participant_status_history
+                                WHERE CandID=:cid", array('cid'=>$this->identifier));
+        for($i=0; $i < sizeof($result); $i++) {
+            $row = $result[$i];
+            $desc = $DB->pselectOne("SELECT Description FROM participant_status_options WHERE ID=:pid",
+                                     array('pid'=>$row['participant_status']));
+            $this->participant_history["status".$i] = $desc;
+            $this->participant_history["staff".$i]  = $row['entry_staff'];
+            $this->participant_history["timestamp".$i] = $row['data_entry_date'];
+            $this->participant_history[“datechanged”.$i] = $row['data_changed_date'];
+        }
+
         return $defaults;
     }
     /**
@@ -135,6 +140,15 @@ class NDB_Form_participant_status extends NDB_Form
             );
         }
 
+	// update participant_status_history
+        $success = $DB->insert("participant_status_history", $values);
+
+        if (Utility::isErrorX($success)) {
+            return PEAR::raiseError(
+                "NDB_Form_participant_status::_process: ".$success->getMessage()
+            );
+        }
+
         $this->tpl_data['success'] = true;
         $this->form->freeze();
     }
@@ -172,7 +186,7 @@ class NDB_Form_participant_status extends NDB_Form
             "not_answered"   => "Not Answered"
         );
 
-
+        $this->participant_status_history();
         $options = $this->getParticipantStatusOptions();
 
         $this->addSelect(
@@ -222,6 +236,32 @@ class NDB_Form_participant_status extends NDB_Form
         $this->form->addFormRule(array(&$this,'_validate'));
     }
 
+
+    function participant_status_history(){
+        
+        $this->tpl_data['candID'] = $_REQUEST['candID'];
+        $this->addHeader('Paricipant Status History for Candidate');
+        $DB =& Database::singleton();
+        $pscid = $DB->pselectone(
+                'SELECT PSCID FROM candidate where CandID = :candid',
+                array('candid'=>$this->identifier)
+                );
+
+        $this->tpl_data['pscid'] = $pscid;
+
+        $result = $DB->pselect("SELECT po.Description as Details, entry_staff, 
+                  data_entry_date, data_changed_date, reason_specify 
+                  FROM participant_status_history p join participant_status_options po on (po.ID = p.participant_status)
+                  WHERE CandID=:cid", array('cid'=>$this->identifier));
+        for($i = 0; $i< sizeof($result); $i++) {
+            if($result[$i]['Description']=='Active' && empty($result[$i]['entry_staff']))
+            {
+                $result[$i]['entry_staff'] = 'Enrollment';
+            }    
+            
+        }  
+        $this->tpl_data['history_list'] = $result;
+    }
 
     /** 
      * This function is for validation of user input, depending on
@@ -285,7 +325,7 @@ class NDB_Form_participant_status extends NDB_Form
     {
         $DB =& Database::singleton();
         $options = $DB->pselect(
-            "SELECT ID,Description FROM participant_status_options",
+            "SELECT ID,Description FROM participant_status_options WHERE parentID IS NULL",
             array()
         );
         $option_array = array();
