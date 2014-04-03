@@ -158,8 +158,8 @@ class NDB_Form_participant_status extends NDB_Form
         $this->addScoreColumn('data_entry_date', 'Date of last Data entry');
 
         $pscid = $DB->pselectone(
-            'SELECT PSCID FROM candidate where CandID = :candid',
-            array('candid'=>$this->identifier)
+            'SELECT PSCID FROM candidate where CandID = :Candid',
+            array('Candid'=>$this->identifier)
         );
         $this->addScoreColumn('pscid', 'PSCID');
         $this->tpl_data['pscid'] = $pscid;
