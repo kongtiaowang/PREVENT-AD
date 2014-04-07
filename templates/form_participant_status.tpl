@@ -37,7 +37,7 @@
         </td>
     </tr>
     <tr>
-        <td nowrap="nowrap">{$form.withdrawal_reasons.label}</td>
+        <td nowrap="nowrap">If status is Withdrawn, please specify:</td>
         <td nowrap="nowrap">{$form.withdrawal_reasons.html}
         {if $form.withdrawal_reasons.error}
             <span class='error'>{$form.withdrawal_reasons.error}</span>
@@ -52,7 +52,122 @@
         {/if}
         </td>
     </tr>
-    
+
+
+
+
+    <tr><th colspan="6">Global Participant Status</th></tr>
+    {foreach from=$global_participant_status item=row}
+        <tr>
+        {foreach from=$row item=value key=name}
+                <td>{$name} => {$value}</td>
+        {/foreach}
+        <tr></tr>
+    {/foreach}
+
+    <tr>
+        <td nowrap="nowrap">{$form.pscid.label}</td>
+        <td nowrap="nowrap">{$pscid}
+        </td>
+    </tr>
+    <tr>
+        <td nowrap="nowrap">{$form.entry_staff.label}</td>
+        <td nowrap="nowrap">{$form.entry_staff.html}
+        </td>
+    </tr>
+    <tr>
+        <td nowrap="nowrap">{$form.data_entry_date.label}</td>
+        <td nowrap="nowrap">{$form.data_entry_date.html}
+        {if $form.errors.data_entry_date}
+            <span class='error'>{$form.errors.data_entry_date}</span>
+        {/if}
+        </td>
+    </tr>
+    <tr>
+        <td nowrap="nowrap">{$form.participant_status.label}</td>
+        <td nowrap="nowrap">{$form.participant_status.html}
+        {if $form.errors.participant_status}
+            <span class='error'>{$form.errors.participant_status}</span>
+        {/if}
+        </td>
+    </tr>
+    <tr>
+        <td nowrap="nowrap">{$form.withdrawal_reasons.label}</td>
+        <td nowrap="nowrap">{$form.withdrawal_reasons.html}
+        {if $form.withdrawal_reasons.error}
+            <span class='error'>{$form.withdrawal_reasons.error}</span>
+        {/if}
+        </td>
+    </tr>
+
+    <tr><th colspan="6">Naproxen Participant Status</th></tr>
+    <tr>
+        <td nowrap="nowrap">{$form.naproxen_eligibility.label}</td>
+        <td nowrap="nowrap">{$form.naproxen_eligibility.html}
+        {if $form.errors.naproxen_eligibility}
+            <span class='error'>{$form.errors.naproxen_eligibility}</span>
+        {/if}
+        </td>
+    </tr>
+    <tr>
+        <td nowrap="nowrap">{$form.naproxen_eligibility_status.label}</td>
+        <td nowrap="nowrap">{$form.naproxen_eligibility_status.html}
+        {if $form.errors.naproxen_eligibility_status}
+            <span class='error'>{$form.errors.naproxen_eligibility_status}</span>
+        {/if}
+        </td>
+    </tr>
+
+    <tr><th colspan="6">Probucol Participant Status</th></tr>
+    <tr>
+        <td nowrap="nowrap">{$form.probucol_eligibility.label}</td>
+        <td nowrap="nowrap">{$form.probucol_eligibility.html}
+        {if $form.errors.probucol_eligibility}
+            <span class='error'>{$form.errors.probucol_eligibility}</span>
+        {/if}
+        </td>
+    </tr>
+    <tr>
+        <td nowrap="nowrap">{$form.probucol_eligibility_status.label}</td>
+        <td nowrap="nowrap">{$form.probucol_eligibility_status.html}
+        {if $form.errors.probucol_eligibility_status}
+            <span class='error'>{$form.errors.probucol_eligibility_status}</span>
+        {/if}
+        </td>
+    </tr>
+
+    <tr><th colspan="6">Participant Status Data Changed</th></tr>
+    <tr>
+        <td nowrap="nowrap">{$form.data_changed_date.label}</td>
+        <td nowrap="nowrap">{$form.data_changed_date.html}
+        {if $form.errors.data_changed_date}
+            <span class='error'>{$form.errors.data_changed_date}</span>
+        {/if}
+        </td>
+    </tr>
+
+
+
+
+
+    <tr><th colspan="6">Participant Status History</th></tr>
+    <tr>
+        <td nowrap="nowrap"><b>Status</b></td>
+        <td nowrap="nowrap"><b>Details</b></td>
+        <td nowrap="nowrap"><b>Data Entry Staff</b></td>
+        <td nowrap="nowrap"><b>Data Changed Date</b></td>
+        <td nowrap="nowrap"><b>Date Updated</b></td>
+        <td nowrap="nowrap"><b>Comments</b></td>
+    </tr>
+
+    {foreach from=$history_list item=row}
+	<tr>
+	{foreach from=$row item=value key=name}
+		<td>{$value}</td>
+	{/foreach}
+	<tr></tr>
+    {/foreach}
+
 	<tr>
         <td nowrap="nowrap">&nbsp;</td>
 		<td nowrap="nowrap" colspan="2">

@@ -70,7 +70,7 @@ class NDB_Form_participant_status extends NDB_Form
                 }
             }
         }
-
+/*
         $result = $DB->pselect("SELECT participant_status, entry_staff, data_entry_date, data_change_date FROM participant_status_history
                                 WHERE CandID=:cid", array('cid'=>$this->identifier));
         for($i=0; $i < sizeof($result); $i++) {
@@ -80,9 +80,9 @@ class NDB_Form_participant_status extends NDB_Form
             $this->participant_history["status".$i] = $desc;
             $this->participant_history["staff".$i]  = $row['entry_staff'];
             $this->participant_history["timestamp".$i] = $row['data_entry_date'];
-            $this->participant_history[“datechanged”.$i] = $row['data_changed_date'];
+            $this->participant_history[“datachanged”.$i] = $row['data_changed_date'];
         }
-
+*/
         return $defaults;
     }
     /**
@@ -115,6 +115,12 @@ class NDB_Form_participant_status extends NDB_Form
                     $values[$elname]=implode("{@}",$values[$elname]);
                 }
             }
+        }
+	
+        if ($values['data_changed_date']['Y'] == "" && $values['data_changed_date']['M'] == "" && $values['data_changed_date']['d'] == "") {
+                $values['data_changed_date'] = NULL;
+        } else {
+                $values['data_changed_date'] = sprintf("%04d-%02d-%02d", $values['data_changed_date']['Y'], $values['data_changed_date']['M'], $values['data_changed_date']['d']);
         }
 
         // save the values
@@ -214,6 +220,43 @@ class NDB_Form_participant_status extends NDB_Form
             $subprojects, 
             "multiple size = '3'"
         );
+
+
+	$eligibilityYesNo = array("null"=>"","yes"=>"Yes","no"=>"No");
+	$eligibilityStatus = array('null'=>'','active'=>'Active','stop_medication_active'=>'Stop Medication Active','withdrawn'=>'Withdrawn','excluded'=>'Excluded','death'=>'Death','completed'=>'Completed','stop_medication_completed'=>'Stop Medication Completed');
+        $this->addSelect(
+            'naproxen_eligibility',
+            "Eligible for Naproxen trial?",
+            $eligibilityYesNo
+        );
+        $this->addSelect(
+            'naproxen_eligibility_status',
+            $this->indent . "If eligible for Naproxen, what is the Naproxen status?",
+            $eligibilityStatus
+        );
+        $this->addSelect(
+            'probucol_eligibility',
+            "Eligible for Probucol trial?",
+            $eligibilityYesNo
+        );
+        $this->addSelect(
+            'probucol_eligibility_status',
+            $this->indent . "If eligible for Probucol, what is the Probucol status?",
+            $eligibilityStatus
+        );
+
+        $config =& NDB_Config::singleton();
+        $dateOptions = array(
+        'language' => 'en',
+        'format'   => 'YMd',
+        'minYear'  => $config->getSetting('startYear'),
+        'maxYear'  => $config->getSetting('endYear'),
+        'addEmptyOption' => true,
+        'emptyOptionValue' => null
+		);
+	$this->addBasicDate("data_changed_date", "Date of Status Change:", $dateOptions);
+
+
    
         //drop out
         $options = array(
@@ -223,11 +266,19 @@ class NDB_Form_participant_status extends NDB_Form
             "3_lost_follow_up"       => "3. Lost to follow up", 
             "4_other"               => "4. Other"
         );
+//old
         $this->addSelect(
             'withdrawal_reasons',
             "If status is Withdrawn, please specify:",
             $options
         );
+//new
+        $this->addSelect(
+            'withdrawal_reasons',
+            "If status is Ineligible or Excluded or Withdrawn, please specify:",
+            $options
+        );
+
         $this->addTextAreaGroup(
             'withdrawal_reasons_other_specify', 
             $this->indent . 'If other reason for withdrawal, please specify:',
