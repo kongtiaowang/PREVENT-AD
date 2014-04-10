@@ -116,12 +116,13 @@ class NDB_Form_participant_status extends NDB_Form
                 }
             }
         }
-	
-        if ($values['data_changed_date']['Y'] == "" && $values['data_changed_date']['M'] == "" && $values['data_changed_date']['d'] == "") {
-                $values['data_changed_date'] = NULL;
-        } else {
+
+//don't want to allow for non-null dates....	
+//        if ($values['data_changed_date']['Y'] == "" && $values['data_changed_date']['M'] == "" && $values['data_changed_date']['d'] == "") {
+//                $values['data_changed_date'] = NULL;
+//        } else {
                 $values['data_changed_date'] = sprintf("%04d-%02d-%02d", $values['data_changed_date']['Y'], $values['data_changed_date']['M'], $values['data_changed_date']['d']);
-        }
+//        }
 
         // save the values
         //if it exists update it
@@ -363,6 +364,22 @@ class NDB_Form_participant_status extends NDB_Form
         ) {
             $errors['withdrawal_reasons'] = 'Only specify if withdrawn';
         }
+
+	// if eligible for naproxen, must specify status
+        if ($fields['naproxen_eligibility'] == "yes" && $fields['naproxen_eligibility_status'] == 'null') {
+            $errors['naproxen_eligibility_status'] = "Required if eligible for Naproxen";
+	}
+
+	// if eligible for probucol, must specify status
+        if ($fields['probucol_eligibility'] == "yes" && $fields['probucol_eligibility_status'] == 'null') {
+            $errors['probucol_eligibility_status'] = "Required if eligible for Probucol";
+	}
+
+	// date of status change required
+	if ($fields['data_changed_date']['Y'] == "" || $fields['data_changed_date']['M'] == "" || $fields['data_changed_date']['d'] == "") {
+            $errors['data_changed_date'] = 'Required';
+	}
+
         return $errors;
     }
 
