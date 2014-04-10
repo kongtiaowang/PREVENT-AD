@@ -1,5 +1,5 @@
 <br>
-<h1 style="float:left"><button onclick="location.href='{$lastURL}'">Back</button>&nbsp;&nbsp;Actions:&nbsp&nbsp</h1> {$controlPanel}
+<h1 style="float:left"><button onclick="location.href='{$lastURL}'">Back</button>&nbsp;&nbsp;Actions:&nbsp&nbsp</h1> {$actions}
 <br>
 <br>
 

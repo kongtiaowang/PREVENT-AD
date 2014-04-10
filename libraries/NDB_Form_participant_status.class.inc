@@ -276,7 +276,7 @@ class NDB_Form_participant_status extends NDB_Form
 //new
         $this->addSelect(
             'withdrawal_reasons',
-            "If status is Ineligible or Excluded or Withdrawn, please specify:",
+            $this->indent . "If status is Ineligible or Excluded or Withdrawn, please specify:",
             $options
         );
 
