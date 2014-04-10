@@ -255,7 +255,7 @@ class NDB_Form_participant_status extends NDB_Form
         'emptyOptionValue' => null
 		);
 	$this->addBasicDate("data_changed_date", "Date of Status Change:", $dateOptions);
-
+	
 
    
         //drop out
@@ -288,7 +288,7 @@ class NDB_Form_participant_status extends NDB_Form
     }
 
 
-    function participant_status_history(){
+    function participant_status_history() {
         
         $this->tpl_data['candID'] = $_REQUEST['candID'];
         $this->addHeader('Paricipant Status History for Candidate');
@@ -300,8 +300,9 @@ class NDB_Form_participant_status extends NDB_Form
 
         $this->tpl_data['pscid'] = $pscid;
 
-        $result = $DB->pselect("SELECT po.Description as Details, entry_staff, 
-                  data_entry_date, data_changed_date, reason_specify 
+        $result = $DB->pselect("SELECT po.Description,withdrawal_reasons_other_specify,
+                  naproxen_eligibility,naproxen_eligibility_status,probucol_eligibility,probucol_eligibility_status,
+                  entry_staff, data_changed_date, data_entry_date  
                   FROM participant_status_history p join participant_status_options po on (po.ID = p.participant_status)
                   WHERE CandID=:cid", array('cid'=>$this->identifier));
         for($i = 0; $i< sizeof($result); $i++) {

@@ -56,7 +56,7 @@
 
 
 
-    <tr><th colspan="6">Global Participant Status</th></tr>
+    <tr><th colspan="9">Global Participant Status</th></tr>
     {foreach from=$global_participant_status item=row}
         <tr>
         {foreach from=$row item=value key=name}
@@ -100,7 +100,7 @@
         </td>
     </tr>
 
-    <tr><th colspan="6">Naproxen Participant Status</th></tr>
+    <tr><th colspan="9">Naproxen Participant Status</th></tr>
     <tr>
         <td nowrap="nowrap">{$form.naproxen_eligibility.label}</td>
         <td nowrap="nowrap">{$form.naproxen_eligibility.html}
@@ -118,7 +118,7 @@
         </td>
     </tr>
 
-    <tr><th colspan="6">Probucol Participant Status</th></tr>
+    <tr><th colspan="9">Probucol Participant Status</th></tr>
     <tr>
         <td nowrap="nowrap">{$form.probucol_eligibility.label}</td>
         <td nowrap="nowrap">{$form.probucol_eligibility.html}
@@ -136,7 +136,7 @@
         </td>
     </tr>
 
-    <tr><th colspan="6">Participant Status Data Changed</th></tr>
+    <tr><th colspan="9">Participant Status Data Changed</th></tr>
     <tr>
         <td nowrap="nowrap">{$form.data_changed_date.label}</td>
         <td nowrap="nowrap">{$form.data_changed_date.html}
@@ -150,34 +150,58 @@
 
 
 
-    <tr><th colspan="6">Participant Status History</th></tr>
-    <tr>
-        <td nowrap="nowrap"><b>Status</b></td>
-        <td nowrap="nowrap"><b>Details</b></td>
-        <td nowrap="nowrap"><b>Data Entry Staff</b></td>
-        <td nowrap="nowrap"><b>Data Changed Date</b></td>
-        <td nowrap="nowrap"><b>Date Updated</b></td>
-        <td nowrap="nowrap"><b>Comments</b></td>
-    </tr>
-
-    {foreach from=$history_list item=row}
-	<tr>
-	{foreach from=$row item=value key=name}
-		<td>{$value}</td>
-	{/foreach}
-	<tr></tr>
-    {/foreach}
-
-	<tr>
+        <tr>
         <td nowrap="nowrap">&nbsp;</td>
-		<td nowrap="nowrap" colspan="2">
+                <td nowrap="nowrap" colspan="2">
     {if not $success}
         <input class="button" name="fire_away" value="Save" type="submit" />
         <input class="button" value="Reset" type="reset" />
     {/if}
         <input class="button" onclick="location.href='main.php?test_name=timepoint_list&candID={$candID}'" value="Return to profile" type="button" />
         </td>
-	</tr>
+        </tr>
+
+<td colspan="2">
+<table class="fancytable" width="100%">
+    <tr><th colspan="9">Participant Status History</th></tr>
+    <tr>
+        <td nowrap="nowrap"><b>Global Status</b></td>
+        <td nowrap="nowrap"><b>Global Status Reason</b></td>
+        <td nowrap="nowrap"><b>Naproxen Eligibility</b></td>
+        <td nowrap="nowrap"><b>Naproxen Status</b></td>
+        <td nowrap="nowrap"><b>Probucol Eligibility</b></td>
+        <td nowrap="nowrap"><b>Probucol Status</b></td>
+        <td nowrap="nowrap"><b>Data Entry Staff</b></td>
+        <td nowrap="nowrap"><b>Status Changed Date</b></td>
+        <td nowrap="nowrap"><b>Last Data Entry Date</b></td>
+    </tr>
+
+    {foreach from=$history_list item=row}
+	<tr>
+	{foreach from=$row item=value key=name}
+		{if $value == 'active'}
+			<td>Active</td>
+		{elseif $value == 'stop_medication_active'}
+                        <td>Stop Medication Active</td>
+                {elseif $value == 'withdrawn'}
+                        <td>Withdrawn</td>
+                {elseif $value == 'excluded'}
+                        <td>Excluded</td>
+                {elseif $value == 'death'}
+                        <td>Death</td>
+                {elseif $value == 'completed'}
+                        <td>Completed</td>
+                {elseif $value == 'stop_medication_completed'}
+			<td>Stop Medication Completed</td>
+		{else}
+			<td>{$value}</td>
+		{/if}
+	{/foreach}
+	<tr></tr>
+    {/foreach}
+</table>
+</td>
+
 </table>
 {$form.hidden}
 </form>
