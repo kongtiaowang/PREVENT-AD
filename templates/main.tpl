@@ -5,11 +5,10 @@
 <link rel="stylesheet" href="{$css}" type="text/css" />
 <link rel="shortcut icon" href="images/mni_icon.ico" type="image/ico" />
 <title>{$study_title}</title>
-<script type="text/javascript" src="js/jquery/jquery-1.4.2.min.js" /></script>
+<script type="text/javascript" src="js/jquery/jquery-1.11.0.min.js" /></script>
 
-<link type="text/css" href="css/jquery-ui-1.8.2.custom.css" rel="Stylesheet" />	
-<script src="js/jquery/jquery-1.4.2.min.js" type="text/javascript"></script>
-<script type="text/javascript" src="js/jquery/jquery-ui-1.8.2.custom.min.js"></script>
+<link type="text/css" href="css/loris-jquery/jquery-ui-1.10.4.custom.min.css" rel="Stylesheet" />	
+<script type="text/javascript" src="js/jquery/jquery-ui-1.10.4.custom.min.js"></script>
 
 {if $test_name_js}
 <script type="text/javascript" src="{$test_name_js}"></script>
@@ -61,7 +60,7 @@ function getCookie(c_name) {
 </script>
 {/literal}
 <link type="text/css" href="css/jqueryslidemenu.css" rel="Stylesheet" />
-<script type="text/javascript" src="js/jquery/jquery-ui-1.8.2.custom.min.js"></script>
+<script type="text/javascript" src="js/jquery/jquery-ui-1.10.4.custom.min.js"></script>
 <script type="text/javascript" src="js/jquery/jqueryslidemenu.js"></script>
 
 </head>
@@ -193,6 +192,7 @@ If this error persists, please report a bug using <a target="mantis" href="{$man
 <h1>Welcome to the LORIS Database!</h1>
 <p width=50%>This database provides an on-line mechanism to store both MRI and behavioral data collected from various locations. Within this framework, there are several tools that will make this process as efficient and simple as possible. For more detailed information regarding any aspect of the database, please click on the Help icon at the top right. Otherwise, feel free to contact us at the DCC. We strive to make data collection almost fun. Have a nice day! :)</p>
 {literal}
+<p align="center"><iframe width="610" height="883" src="//douglas/intranet/intracafe.nsf/CafeCalendar?OpenView"></iframe></p>
 {/literal}
 {else}
 
