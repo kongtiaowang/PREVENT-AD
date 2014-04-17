@@ -201,13 +201,18 @@ class NDB_Form_participant_status extends NDB_Form
             "Participant Status", 
             array('') + $options //+ $notAns4
         );
-
+//old
         $this->addTextAreaGroup(
             'reason_specify', 
             $this->indent . 'If status is not Active 1 or Withdrawn, please specify reason:',
             array(null => null) + $notAns4
         );
-
+//new
+        $this->addTextAreaGroup(
+            'reason_specify',
+            'If status is Ineligible or Excluded, please specify reason:',
+            array(null => null) + $notAns4
+        );
 
         $subprojectOptions = $config->getSetting('subprojects');
         foreach(Utility::toArray($subprojectOptions['subproject']) AS $subproject){
@@ -230,20 +235,41 @@ class NDB_Form_participant_status extends NDB_Form
             "Eligible for Naproxen trial?",
             $eligibilityYesNo
         );
+        $this->addTextAreaGroup(
+            'naproxen_eligibility_reason_specify',
+            'If not eligible for Naproxen and Active(Global Status), please specify reason:',
+            array(null => null) + $notAns4
+        );
         $this->addSelect(
             'naproxen_eligibility_status',
             $this->indent . "If eligible for Naproxen, what is the Naproxen status?",
             $eligibilityStatus
         );
+        $this->addTextAreaGroup(
+            'naproxen_excluded_reason_specify',
+            'If Naproxen Status is Excluded, please specify reason:',
+            array(null => null) + $notAns4
+        );
+
         $this->addSelect(
             'probucol_eligibility',
             "Eligible for Probucol trial?",
             $eligibilityYesNo
         );
+        $this->addTextAreaGroup(
+            'probucol_eligibility_reason_specify',
+            'If not eligible for Probucol and Active(Global Status), please specify reason:',
+            array(null => null) + $notAns4
+        );
         $this->addSelect(
             'probucol_eligibility_status',
             $this->indent . "If eligible for Probucol, what is the Probucol status?",
             $eligibilityStatus
+        );
+        $this->addTextAreaGroup(
+            'probucol_excluded_reason_specify',
+            'If Probucol Status is Excluded, please specify reason:',
+            array(null => null) + $notAns4
         );
 
         $config =& NDB_Config::singleton();
@@ -276,7 +302,7 @@ class NDB_Form_participant_status extends NDB_Form
 //new
         $this->addSelect(
             'withdrawal_reasons',
-            $this->indent . "If status is Ineligible or Excluded or Withdrawn, please specify:",
+            "If status is Withdrawn, please specify:",
             $options
         );
 
@@ -285,6 +311,29 @@ class NDB_Form_participant_status extends NDB_Form
             $this->indent . 'If other reason for withdrawal, please specify:',
             array(null => null) + $notAns4
         );
+
+        $this->addSelect(
+            'naproxen_withdrawal_reasons',
+            "If Naproxen Status is Withdrawn, please specify:",
+            $options
+        );
+        $this->addTextAreaGroup(
+            'naproxen_withdrawal_reasons_other_specify',
+            $this->indent . 'If other reason for withdrawal, please specify:',
+            array(null => null) + $notAns4
+        );
+        $this->addSelect(
+            'probucol_withdrawal_reasons',
+            "If Probucol Status is Withdrawn, please specify:",
+            $options
+        );
+        $this->addTextAreaGroup(
+            'probucol_withdrawal_reasons_other_specify',
+            $this->indent . 'If other reason for withdrawal, please specify:',
+            array(null => null) + $notAns4
+        );
+
+
         $this->form->addFormRule(array(&$this,'_validate'));
     }
 
