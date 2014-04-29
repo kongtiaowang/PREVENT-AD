@@ -264,6 +264,8 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 
         $age = array_combine(range(20, 85), range(20, 85));
         $age = array(null=>'') + $age + array("not_answered"=>"Not Answered");
+        $brain_scan_age = array_combine(range(0, 85), range(0, 85));
+        $brain_scan_age = array(null=>'') + $brain_scan_age + array("not_answered"=>"Not Answered");
 
         $this->form->addElement("select", "23_memory_test_age", $this->indent . "a. At what age?", $age);
         $this->XINRegisterRule("23_memory_test_age", array("23_memory_tests{@}=={@}yes"), "Required if you specified 'yes'");
@@ -274,7 +276,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("select", "24_brain_scan", "24. Has the participant ever had an MRI or CT brain scan done?", $this->yesNo);
         $this->form->addElement("static", null, $this->indent . "If yes:");
-        $this->form->addElement("select", "24_brain_scan_age", $this->indent . "a. At what age?", $age); 
+        $this->form->addElement("select", "24_brain_scan_age", $this->indent . "a. At what age?", $brain_scan_age); 
         $this->XINRegisterRule("24_brain_scan_age", array("24_brain_scan{@}=={@}yes"), "Required if you specified 'yes'");
         $this->addTextAreaElement("24_brain_scan_reason", $this->indent . "b. Reason for memory evaluation/tests:", array("24_brain_scan{@}=={@}yes"), "Required if you specified 'yes'");
         $this->addTextAreaElement("24_brain_scan_results", $this->indent . "c. Results (if known):", array("24_brain_scan{@}=={@}yes"), "Required if you specified 'yes'");
