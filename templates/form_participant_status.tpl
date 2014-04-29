@@ -246,13 +246,14 @@
 
 <td colspan="2">
 <table class="fancytable" width="100%">
-    <tr><th colspan="9">Participant Status History</th></tr>
+    <tr><th colspan="10">Participant Status History</th></tr>
     <tr>
         <td nowrap="nowrap"><b>Global Status</b></td>
-        <td nowrap="nowrap"><b>Global Status Reason</b></td>
         <td nowrap="nowrap"><b>Naproxen Eligibility</b></td>
+        <td nowrap="nowrap"><b>Naproxen Eligibility Reason</b></td>
         <td nowrap="nowrap"><b>Naproxen Status</b></td>
         <td nowrap="nowrap"><b>Probucol Eligibility</b></td>
+        <td nowrap="nowrap"><b>Probucol Eligibility Reason</b></td>
         <td nowrap="nowrap"><b>Probucol Status</b></td>
         <td nowrap="nowrap"><b>Data Entry Staff</b></td>
         <td nowrap="nowrap"><b>Status Changed Date</b></td>

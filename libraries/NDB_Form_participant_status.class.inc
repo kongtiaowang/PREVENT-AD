@@ -123,6 +123,10 @@ class NDB_Form_participant_status extends NDB_Form
 //        } else {
                 $values['data_changed_date'] = sprintf("%04d-%02d-%02d", $values['data_changed_date']['Y'], $values['data_changed_date']['M'], $values['data_changed_date']['d']);
 //        }
+	if ($values['naproxen_eligibility_status'] == 'death' || $values['probucol_eligibility_status'] == 'death') {
+		$values['participant_status'] = 6;
+	}
+
 
         // save the values
         //if it exists update it
@@ -350,9 +354,10 @@ class NDB_Form_participant_status extends NDB_Form
 
         $this->tpl_data['pscid'] = $pscid;
 
-        $result = $DB->pselect("SELECT po.Description,withdrawal_reasons_other_specify,
-                  naproxen_eligibility,naproxen_eligibility_status,probucol_eligibility,probucol_eligibility_status,
-                  entry_staff, data_changed_date, data_entry_date  
+        $result = $DB->pselect("SELECT po.Description,
+                  naproxen_eligibility,naproxen_eligibility_reason_specify,naproxen_eligibility_status,
+                  probucol_eligibility,probucol_eligibility_reason_specify,probucol_eligibility_status,
+                  entry_staff, data_changed_date, data_entry_date 
                   FROM participant_status_history p join participant_status_options po on (po.ID = p.participant_status)
                   WHERE CandID=:cid", array('cid'=>$this->identifier));
         for($i = 0; $i< sizeof($result); $i++) {
