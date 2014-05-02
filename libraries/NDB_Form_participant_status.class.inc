@@ -421,31 +421,55 @@ class NDB_Form_participant_status extends NDB_Form
             $errors['withdrawal_reasons'] = 'Only specify if withdrawn';
         }
 
+        // if global ineligible or excluded, reason must be specified
+        if (($fields['participant_status'] == 3 || $fields['participant_status'] == 4) && (empty($fields['reason_specify']) && empty($fields['reason_specify_status']))) {
+            $errors['reason_specify'] = 'Required if Global Status is Ineligible or Excluded';
+        }
+
 	// if eligible for naproxen, must specify status
-        if ($fields['naproxen_eligibility'] == "yes" && $fields['naproxen_eligibility_status'] == 'null') {
+        if ($fields['naproxen_eligibility'] == "yes" && $fields['naproxen_eligibility_status'] == 'null' &&  empty($fields['naproxen_eligibility_status'])) {
             $errors['naproxen_eligibility_status'] = "Required if eligible for Naproxen";
 	}
 
         // if not eligible for naproxen and global status is active
-        if ($fields['naproxen_eligibility'] == "no" && $fields['participant_status'] == 1) {
-            $errors['naproxen_eligibility_status'] = "Required if not eligible but Global Status is Active";
+        if ($fields['naproxen_eligibility'] == "no" && $fields['participant_status'] == 1 && empty($fields['naproxen_eligibility_reason_specify'])) {
+            $errors['naproxen_eligibility_reason_specify'] = "Required if not eligible but Global Status is Active";
+        }
+
+        // if Naproxen excluded or stop medication active, reason required
+        if (($fields['naproxen_eligibility_status'] == 'excluded' || $fields['naproxen_eligibility_status'] == 'stop_medication_active') && (empty($fields['naproxen_excluded_reason_specify']) && empty($fields['naproxen_excluded_reason_specify_status']))) {
+            $errors['naproxen_excluded_reason_specify'] = "Required if Naproxen Excluded or Stop Medication Active";
+        }
+
+        // if Naproxen withdrawn, reason required
+        if ($fields['naproxen_eligibility_status'] == 'withdrawn' && empty($fields['naproxen_withdrawal_reasons_other_specify'])) {
+            $errors['naproxen_withdrawal_reasons_other_specify'] = "Required if Naproxen Withdrawn";
         }
 
 	// if eligible for probucol, must specify status
-        if ($fields['probucol_eligibility'] == "yes" && $fields['probucol_eligibility_status'] == 'null') {
+        if ($fields['probucol_eligibility'] == "yes" && $fields['probucol_eligibility_status'] == 'null' &&  empty($fields['probucol_eligibility_status'])) {
             $errors['probucol_eligibility_status'] = "Required if eligible for Probucol";
 	}
 
         // if not eligible for probucol and global status is active
-        if ($fields['probucol_eligibility'] == "no" && $fields['participant_status'] == 1) {
-            $errors['probucol_eligibility_status'] = "Required if not eligible but Global Status is Active";
+        if ($fields['probucol_eligibility'] == "no" && $fields['participant_status'] == 1 && empty($fields['probucol_eligibility_reason_specify'])) {
+            $errors['probucol_eligibility_reason_specify'] = "Required if not eligible but Global Status is Active";
+        }
+
+        // if probucol excluded or stop medication active, reason required
+        if (($fields['probucol_eligibility_status'] == 'excluded' || $fields['probucol_eligibility_status'] == 'stop_medication_active') && (empty($fields['probucol_excluded_reason_specify']) && empty($fields['probucol_excluded_reason_specify_status']))) {
+            $errors['probucol_excluded_reason_specify'] = "Required if Probucol Excluded or Stop Medication Active";
+        }
+
+        // if probucol withdrawn, reason required
+        if ($fields['probucol_eligibility_status'] == 'withdrawn' && empty($fields['probucol_withdrawal_reasons_other_specify'])) {
+            $errors['probucol_withdrawal_reasons_other_specify'] = "Required if Probucol Withdrawn";
         }
 
 	// date of status change required
 	if ($fields['data_changed_date']['Y'] == "" || $fields['data_changed_date']['M'] == "" || $fields['data_changed_date']['d'] == "") {
             $errors['data_changed_date'] = 'Required';
 	}
-
         return $errors;
     }
 
