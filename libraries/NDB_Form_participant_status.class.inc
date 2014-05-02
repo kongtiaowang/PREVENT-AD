@@ -426,10 +426,20 @@ class NDB_Form_participant_status extends NDB_Form
             $errors['naproxen_eligibility_status'] = "Required if eligible for Naproxen";
 	}
 
+        // if not eligible for naproxen and global status is active
+        if ($fields['naproxen_eligibility'] == "no" && $fields['participant_status'] == 1) {
+            $errors['naproxen_eligibility_status'] = "Required if not eligible but Global Status is Active";
+        }
+
 	// if eligible for probucol, must specify status
         if ($fields['probucol_eligibility'] == "yes" && $fields['probucol_eligibility_status'] == 'null') {
             $errors['probucol_eligibility_status'] = "Required if eligible for Probucol";
 	}
+
+        // if not eligible for probucol and global status is active
+        if ($fields['probucol_eligibility'] == "no" && $fields['participant_status'] == 1) {
+            $errors['probucol_eligibility_status'] = "Required if not eligible but Global Status is Active";
+        }
 
 	// date of status change required
 	if ($fields['data_changed_date']['Y'] == "" || $fields['data_changed_date']['M'] == "" || $fields['data_changed_date']['d'] == "") {
