@@ -83,6 +83,9 @@ class NDB_Form_participant_status extends NDB_Form
             $this->participant_history[“datachanged”.$i] = $row['data_changed_date'];
         }
 */
+
+            //clearing this date because don't want to accidentally reuse last saved date
+            $defaults['data_changed_date'] = null;
         return $defaults;
     }
     /**
@@ -286,7 +289,6 @@ class NDB_Form_participant_status extends NDB_Form
         'emptyOptionValue' => null
 		);
 	$this->addBasicDate("data_changed_date", "Date of Status Change:", $dateOptions);
-	
 
    
         //drop out
