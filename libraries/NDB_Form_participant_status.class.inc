@@ -254,7 +254,7 @@ class NDB_Form_participant_status extends NDB_Form
         );
         $this->addTextAreaGroup(
             'naproxen_excluded_reason_specify',
-            'If Naproxen Status is Excluded, please specify reason:',
+            'If Naproxen Status is Excluded or Stop Medication Active, please specify reason:',
             array(null => null) + $notAns4
         );
 
@@ -275,7 +275,7 @@ class NDB_Form_participant_status extends NDB_Form
         );
         $this->addTextAreaGroup(
             'probucol_excluded_reason_specify',
-            'If Probucol Status is Excluded, please specify reason:',
+            'If Probucol Status is Excluded or Stop Medication Active, please specify reason:',
             array(null => null) + $notAns4
         );
 
