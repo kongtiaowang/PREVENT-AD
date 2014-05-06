@@ -469,7 +469,7 @@ class NDB_Form_participant_status extends NDB_Form
 	// date of status change required
 	if ($fields['data_changed_date']['Y'] == "" || $fields['data_changed_date']['M'] == "" || $fields['data_changed_date']['d'] == "") {
             $errors['data_changed_date'] = 'Required';
-	}print_r($errors);
+	}
         return $errors;
     }
 
