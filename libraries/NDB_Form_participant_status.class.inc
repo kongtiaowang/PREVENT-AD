@@ -249,7 +249,7 @@ class NDB_Form_participant_status extends NDB_Form
         );
         $this->addSelect(
             'naproxen_eligibility_status',
-            $this->indent . "If eligible for Naproxen, what is the Naproxen status?",
+            "If eligible for Naproxen, what is the Naproxen status?",
             $eligibilityStatus
         );
         $this->addTextAreaGroup(
@@ -270,7 +270,7 @@ class NDB_Form_participant_status extends NDB_Form
         );
         $this->addSelect(
             'probucol_eligibility_status',
-            $this->indent . "If eligible for Probucol, what is the Probucol status?",
+            "If eligible for Probucol, what is the Probucol status?",
             $eligibilityStatus
         );
         $this->addTextAreaGroup(
