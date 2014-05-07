@@ -427,7 +427,7 @@ class NDB_Form_participant_status extends NDB_Form
         }
 
 	// if eligible for naproxen, must specify status
-        if ($fields['naproxen_eligibility'] == "yes" && $fields['naproxen_eligibility_status'] == 'null' &&  empty($fields['naproxen_eligibility_status'])) {
+        if ($fields['naproxen_eligibility'] == "yes" && $fields['naproxen_eligibility_status'] == 'null') {
             $errors['naproxen_eligibility_status'] = "Required if eligible for Naproxen";
 	}
 
@@ -447,7 +447,7 @@ class NDB_Form_participant_status extends NDB_Form
         }
 
 	// if eligible for probucol, must specify status
-        if ($fields['probucol_eligibility'] == "yes" && $fields['probucol_eligibility_status'] == 'null' &&  empty($fields['probucol_eligibility_status'])) {
+        if ($fields['probucol_eligibility'] == "yes" && $fields['probucol_eligibility_status'] == 'null') {
             $errors['probucol_eligibility_status'] = "Required if eligible for Probucol";
 	}
 
