@@ -442,8 +442,13 @@ class NDB_Form_participant_status extends NDB_Form
         }
 
         // if Naproxen withdrawn, reason required
-        if ($fields['naproxen_eligibility_status'] == 'withdrawn' && empty($fields['naproxen_withdrawal_reasons_other_specify'])) {
-            $errors['naproxen_withdrawal_reasons_other_specify_group'] = "Required if Naproxen Withdrawn";
+        if ($fields['naproxen_eligibility_status'] == 'withdrawn' && empty($fields['naproxen_withdrawal_reasons'])) {
+            $errors['naproxen_withdrawal_reasons'] = "Required if Naproxen Withdrawn";
+        }
+
+        // if Naproxen withdrawn, and Naproxen option 4. Other is chosen for Withdrawal reason, then the 'other' reason is required 
+        if (($fields['naproxen_eligibility_status'] == 'withdrawn' && $fields['naproxen_withdrawal_reasons'] == '4_other') && (empty($fields['naproxen_withdrawal_reasons_other_specify']) && empty($fields['naproxen_withdrawal_reasons_other_specify_status']))) {
+            $errors['naproxen_withdrawal_reasons_other_specify_group'] = "Required";
         }
 
 	// if eligible for probucol, must specify status
@@ -461,9 +466,14 @@ class NDB_Form_participant_status extends NDB_Form
             $errors['probucol_excluded_reason_specify_group'] = "Required if Probucol Excluded or Stop Medication Active";
         }
 
-        // if probucol withdrawn, reason required
-        if ($fields['probucol_eligibility_status'] == 'withdrawn' && empty($fields['probucol_withdrawal_reasons_other_specify'])) {
-            $errors['probucol_withdrawal_reasons_other_specify_group'] = "Required if Probucol Withdrawn";
+        // if Probucol withdrawn, reason required
+        if ($fields['probucol_eligibility_status'] == 'withdrawn' && empty($fields['probucol_withdrawal_reasons'])) {
+            $errors['probucol_withdrawal_reasons'] = "Required if Probucol Withdrawn";
+        }
+
+        // if Probucol withdrawn, and Probucol option 4. Other is chosen for Withdrawal reason, then the 'other' reason is required
+        if (($fields['probucol_eligibility_status'] == 'withdrawn' && $fields['probucol_withdrawal_reasons'] == '4_other') && (empty($fields['probucol_withdrawal_reasons_other_specify']) && empty($fields['probucol_withdrawal_reasons_other_specify_status']))) {
+            $errors['probucol_withdrawal_reasons_other_specify_group'] = "Required";
         }
 
 	// date of status change required
