@@ -152,7 +152,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
         $this->form->addElement("static", "result", "<b>Result</b>");
         $this->form->addElement("static", "interpretation", "<b>Interpretation based on Result (x):</b>");
         $this->form->addElement("static", null, $this->indent . "x < -40: Left-handed");
-        $this->form->addElement("static", null, $this->indent . "-40 < x < 40: Ambidextrous");
+        $this->form->addElement("static", null, $this->indent . "-40 <= x <= 40: Ambidextrous");
         $this->form->addElement("static", null, $this->indent . "40 < x: Right-handed");
         $this->form->addElement("static", null, "</br>");
 
@@ -213,7 +213,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
          $scores['result'] = round(($scores['difference'] / $scores['cumulative_total'] ) * 100, 2);
          if ($scores['result'] < - 40)
             $scores['interpretation'] = 'Left-handed';
-         elseif ($scores['result'] > -40 && $scores['result'] < 40)
+         elseif ($scores['result'] >= -40 && $scores['result'] <= 40)
             $scores['interpretation'] = 'Ambidextrous';
          else
             $scores['interpretation'] = 'Right-handed';
