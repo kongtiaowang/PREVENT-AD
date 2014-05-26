@@ -246,7 +246,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
         $this->addTextAreaElement("21_hobbies", "21. Description of hobbies:"); 
 
 	$this->addTextAreaElement("22_description", "22. Description of physical activities:");
-	$activityLevels = array(NULL=>"", "sedentary"=>"Sedentary", "light_intensity"=>"Light intensity", "reg_mod_intensity"=>"Regular moderate intensity", "reg_high_intensity"=>"Regular high intensity", "not_answered"=>"Not Answered");
+	$activityLevels = array(NULL=>"", "light_intensity"=>"Light intensity", "reg_light_intensity"=>"Regular Light intensity", "reg_mod_intensity"=>"Regular Moderate intensity", "reg_high_intensity"=>"Regular High intensity", "not_answered"=>"Not Answered");
         $this->form->addElement("select", "22_activity_level", $this->indent . "Physical activity level:", $activityLevels);
 //        $this->form->addElement("static","22_activity_1", $this->indent . "Physical activity 1 and hours/week:");
         //	$this->addNumericElement("22_activity_1_hours", $this->indent . "Hours per week:"); 
