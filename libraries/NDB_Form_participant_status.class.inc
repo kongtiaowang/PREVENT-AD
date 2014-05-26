@@ -476,6 +476,11 @@ class NDB_Form_participant_status extends NDB_Form
             $errors['probucol_withdrawal_reasons_other_specify_group'] = "Required";
         }
 
+        // if Global Active, must specify if Naproxen or Probucol eligibility
+        if ($fields['participant_status'] == 1 && ($fields['naproxen_eligibility'] == 'null' && $fields['probucol_eligibility'] == 'null')) {
+            $errors['participant_status'] = "Please specify at least 1 trial eligibility below";
+        }
+
 	// date of status change required
 	if ($fields['data_changed_date']['Y'] == "" || $fields['data_changed_date']['M'] == "" || $fields['data_changed_date']['d'] == "") {
             $errors['data_changed_date'] = 'Required';
