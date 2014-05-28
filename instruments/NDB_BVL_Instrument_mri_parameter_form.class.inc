@@ -385,7 +385,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('ASL_Scan_done_date_status', array('ASL_Scan_done{@}=={@}Complete|Partial', 'ASL_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'ASL_Scan_done_date_group');
         $this->form->addElement('select', "ASL_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('ASL_Comments', 'Comments', array('ASL_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('file', 'ASL_physiological_data1', 'Upload the physiological data file 1 (.txt file) (optional)');
+        $this->form->addElement('file', 'ASL_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
         $this->form->addElement('static', 'ASL_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
 
 
