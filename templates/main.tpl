@@ -5,11 +5,10 @@
 <link rel="stylesheet" href="{$css}" type="text/css" />
 <link rel="shortcut icon" href="images/mni_icon.ico" type="image/ico" />
 <title>{$study_title}</title>
-<script type="text/javascript" src="js/jquery/jquery-1.4.2.min.js" /></script>
+<script type="text/javascript" src="js/jquery/jquery-1.11.0.min.js" /></script>
 
-<link type="text/css" href="css/jquery-ui-1.8.2.custom.css" rel="Stylesheet" />	
-<script src="js/jquery/jquery-1.4.2.min.js" type="text/javascript"></script>
-<script type="text/javascript" src="js/jquery/jquery-ui-1.8.2.custom.min.js"></script>
+<link type="text/css" href="css/loris-jquery/jquery-ui-1.10.4.custom.min.css" rel="Stylesheet" />	
+<script type="text/javascript" src="js/jquery/jquery-ui-1.10.4.custom.min.js"></script>
 
 {if $test_name_js}
 <script type="text/javascript" src="{$test_name_js}"></script>
@@ -61,7 +60,7 @@ function getCookie(c_name) {
 </script>
 {/literal}
 <link type="text/css" href="css/jqueryslidemenu.css" rel="Stylesheet" />
-<script type="text/javascript" src="js/jquery/jquery-ui-1.8.2.custom.min.js"></script>
+<script type="text/javascript" src="js/jquery/jquery-ui-1.10.4.custom.min.js"></script>
 <script type="text/javascript" src="js/jquery/jqueryslidemenu.js"></script>
 
 </head>
@@ -132,6 +131,8 @@ onload="feedback_bvl_popup();"
 <td class="tabox sidenav" valign="top">
 {if $lastURL != "" && $sessionID != ""}
 <ul class="controlPanel">
+<h3 class="controlPanelSection">Navigation</h3>
+<button onclick="location.href='{$lastURL}'">Back</button>
 {$control_panel}
 </ul>
 {/if}
@@ -189,12 +190,14 @@ If this error persists, please report a bug using <a target="mantis" href="{$man
 <p><a href="javascript:history.back(-1)">Please click here to go back</a>.</p>
 {elseif $test_name == ""}
 <h1>Welcome to the LORIS Database!</h1>
-<p width=50%>This database provides an on-line mechanism to store both MRI and behavioral data collected from various locations. Within this framework, there are several tools that will make this process as efficient and simple as possible. For more detailed information regarding any aspect of the database, please click on the Help icon at the top right. Otherwise, feel free to contact us at the DCC. We strive to make data collection almost fun.</p>
+<p width=50%>This database provides an on-line mechanism to store both MRI and behavioral data collected from various locations. Within this framework, there are several tools that will make this process as efficient and simple as possible. For more detailed information regarding any aspect of the database, please click on the Help icon at the top right. Otherwise, feel free to contact us at the DCC. We strive to make data collection almost fun. Have a nice day! :)</p>
+{literal}
+{/literal}
 {else}
 
 {if $candID != ""}
 <!-- table with candidate profile info -->
-<table cellpadding="2" class="list" style='width:600px; float:left'>
+<table cellpadding="2" class="list" style='width:600px'>
 <!-- column headings -->
 <tr>
 <th nowrap="nowrap">DOB</th>
@@ -255,7 +258,6 @@ If this error persists, please report a bug using <a target="mantis" href="{$man
 </tr>
 </table>
 
-</p>
 {if $sessionID != ""}
 <table cellpadding="2" class="list" style='width:700px'>
 <!-- visit statuses -->
@@ -308,7 +310,7 @@ If this error persists, please report a bug using <a target="mantis" href="{$man
 <td align="center" colspan="1" style="color:#fff" >Powered by LORIS &copy; 2013. All rights reserved.</td>
 </tr>
 <tr>
-<td align="center" colspan="1"><a href="http://cbrain.mcgill.ca" style="color: #348b8d;" target="_blank">Created by ACElab</a></td>
+<td align="center" colspan="1"><a href="http://cbrain.mcgill.ca" style="color: #000;" target="_blank">Created by ACElab</a></td>
 </tr>
 </table>
 {/if}

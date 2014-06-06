@@ -120,7 +120,7 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
 		$this->form->addElement("select", "2_peptic_ulcer_uncomplicated", "2. Uncomplicated peptic ulcer with symptoms within 28 days prior to eligibility visit?", $this->yesNo);
         	$this->form->addElement("static", null, $this->indent . "<b>If yes, not eligible.</b>");
 
-		$treatments = array(null=>"", "a_never"=>"a Never treated", "b_treated"=>"b Treated", "not_answered"=>"Not Answered"); 
+		$treatments = array(null=>"", "a_never"=>"a Never treated", "b_treated"=>"b Treated in the past", "c_currently_treated"=>"c Currently treated", "not_answered"=>"Not Answered"); 
         	$this->form->addElement("select", "3_treatment_hypertension", "3. Treatment for hypertension:", $treatments);
         	$this->form->addElement("select", "4_treatment_hyperlipidemia", "4. Treatment for hyperlipidemia:", $treatments);
         	$this->form->addElement("select", "5_treatment_diabetes", "5. Treatment for diabetes:", $treatments);

@@ -346,7 +346,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         // required fields for data entry completion status
         $this->_requiredElements = array('Examiner','list_learning1_trial1','line_orientation1','digit_span1_string1','list_recognition1');//, 'test_done');
-        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
+        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner','general_comments'); 
 
         $this->localDefaults = array_merge($this->localDefaults, array("current_scores_header"=>"<b>Current Scores</b>", "old_scores_header"=>"<b>Old Scores</b>", "trial_1_header"=>"<b>Trial 1</b>", "trial_2_header"=>"<b>Trial 2</b>", "trial_3_header"=>"<b>Trial 3</b>", "trial_4_header"=>"<b>Trial 4</b>", "item_score_header"=>"<b>Item Score</b>", "total_score_header"=>"<b>Total Score</b>", "drawing_header"=>"<b>Drawing</b>", "placement_header"=>"<b>Placement</b>", "first_string_header"=>"<b>1st String Score</b>", "second_string_header"=>"<b>2nd String Score</b>", "score_header"=>"<b>Score</b>", "difference_header"=>"<b>Difference</b>", "stat_sig_header"=>"<b>Stat. Sig. 0.05 Level</b>", "freq_diff_stand_header"=>"<b>Freq. Diff. in Standardization Sample</b>"));
 
@@ -395,6 +395,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->_addMetadataFields();
 
         $this->form->addElement("static", null, "</br>");
+
+	$this->form->addElement("textarea", "general_comments", "Comments:", array('cols'=>25, 'rows'=>4));
+	$this->XINRegisterRule("general_comments", array("{general_comments}{@}=={@}NEVER_REQUIRED"));
+
         $this->form->addElement("static", null, "</br>");
 
         //$this->form->addElement('header', 'null', "Scores");
@@ -930,7 +934,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
             //extra 3 fields
             if($i==10) {
-		for($iextra=11;$iextra<=13;$iextra++) {
+		for($iextra=11;$iextra<=14;$iextra++) {
 		    for ($trialextra=1; $trialextra<=4; $trialextra++) {
 			    $group[] =&$this->form->createElement("select", "list_learning{$iextra}_trial$trialextra", "", $this->new_list);
 		    }
@@ -1487,7 +1491,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	$list_learning_trial3_not_answered = 0;
 	$list_learning_trial4_not_answered = 0;
 
-        $query_list_learning_trial1 = "SELECT list_learning1_trial1, list_learning2_trial1, list_learning3_trial1, list_learning4_trial1, list_learning5_trial1, list_learning6_trial1, list_learning7_trial1, list_learning8_trial1, list_learning9_trial1, list_learning10_trial1, list_learning11_trial1, list_learning12_trial1, list_learning13_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $query_list_learning_trial1 = "SELECT list_learning1_trial1, list_learning2_trial1, list_learning3_trial1, list_learning4_trial1, list_learning5_trial1, list_learning6_trial1, list_learning7_trial1, list_learning8_trial1, list_learning9_trial1, list_learning10_trial1, list_learning11_trial1, list_learning12_trial1, list_learning13_trial1, list_learning14_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
         $list_learning_trial1_scores = array();
         $db->selectRow($query_list_learning_trial1, $list_learning_trial1_scores);
         if (PEAR::isError($list_learning_trial1_scores)) {
@@ -1510,10 +1514,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             if ($answer == 'not_answered')
                 $list_learning_trial1_not_answered++;
         }
-        $repetitions_trial1 = 13 - $list_learning_trial1 - $list_learning_trial1_other - $list_learning_trial1_not_answered; 
+        $repetitions_trial1 = 14 - $list_learning_trial1 - $list_learning_trial1_other - $list_learning_trial1_not_answered; 
         unset($submitted_answers);
 
-        $query_list_learning_trial2 = "SELECT list_learning1_trial2, list_learning2_trial2, list_learning3_trial2, list_learning4_trial2, list_learning5_trial2, list_learning6_trial2, list_learning7_trial2, list_learning8_trial2, list_learning9_trial2, list_learning10_trial2, list_learning11_trial2, list_learning12_trial2, list_learning13_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $query_list_learning_trial2 = "SELECT list_learning1_trial2, list_learning2_trial2, list_learning3_trial2, list_learning4_trial2, list_learning5_trial2, list_learning6_trial2, list_learning7_trial2, list_learning8_trial2, list_learning9_trial2, list_learning10_trial2, list_learning11_trial2, list_learning12_trial2, list_learning13_trial2, list_learning14_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
 
         $list_learning_trial2_scores = array();
         $db->selectRow($query_list_learning_trial2, $list_learning_trial2_scores);
@@ -1537,10 +1541,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             if ($answer == 'not_answered')
                 $list_learning_trial2_not_answered++;
         }
-        $repetitions_trial2 = 13 - $list_learning_trial2 - $list_learning_trial2_other - $list_learning_trial2_not_answered; 
+        $repetitions_trial2 = 14 - $list_learning_trial2 - $list_learning_trial2_other - $list_learning_trial2_not_answered; 
         unset($submitted_answers);
 
-        $query_list_learning_trial3 = "SELECT list_learning1_trial3, list_learning2_trial3, list_learning3_trial3, list_learning4_trial3, list_learning5_trial3, list_learning6_trial3, list_learning7_trial3, list_learning8_trial3, list_learning9_trial3, list_learning10_trial3, list_learning11_trial3, list_learning12_trial3, list_learning13_trial3 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $query_list_learning_trial3 = "SELECT list_learning1_trial3, list_learning2_trial3, list_learning3_trial3, list_learning4_trial3, list_learning5_trial3, list_learning6_trial3, list_learning7_trial3, list_learning8_trial3, list_learning9_trial3, list_learning10_trial3, list_learning11_trial3, list_learning12_trial3, list_learning13_trial3, list_learning14_trial3 FROM $this->table WHERE CommentID = '$this->commentID'";
 
         $list_learning_trial3_scores = array();
         $db->selectRow($query_list_learning_trial3, $list_learning_trial3_scores);
@@ -1564,10 +1568,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             if ($answer == 'not_answered')
                 $list_learning_trial3_not_answered++;
         }
-        $repetitions_trial3 = 13 - $list_learning_trial3 - $list_learning_trial3_other - $list_learning_trial3_not_answered; 
+        $repetitions_trial3 = 14 - $list_learning_trial3 - $list_learning_trial3_other - $list_learning_trial3_not_answered; 
         unset($submitted_answers);
 
-        $query_list_learning_trial4 = "SELECT list_learning1_trial4, list_learning2_trial4, list_learning3_trial4, list_learning4_trial4, list_learning5_trial4, list_learning6_trial4, list_learning7_trial4, list_learning8_trial4, list_learning9_trial4, list_learning10_trial4, list_learning11_trial4, list_learning12_trial4, list_learning13_trial4 FROM $this->table WHERE CommentID = '$this->commentID'";
+        $query_list_learning_trial4 = "SELECT list_learning1_trial4, list_learning2_trial4, list_learning3_trial4, list_learning4_trial4, list_learning5_trial4, list_learning6_trial4, list_learning7_trial4, list_learning8_trial4, list_learning9_trial4, list_learning10_trial4, list_learning11_trial4, list_learning12_trial4, list_learning13_trial4, list_learning14_trial4 FROM $this->table WHERE CommentID = '$this->commentID'";
 
         $list_learning_trial4_scores = array();
         $db->selectRow($query_list_learning_trial4, $list_learning_trial4_scores);
@@ -1591,7 +1595,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             if ($answer == 'not_answered')
                 $list_learning_trial4_not_answered++;
         }
-        $repetitions_trial4 = 13 - $list_learning_trial4 - $list_learning_trial4_other - $list_learning_trial4_not_answered; 
+        $repetitions_trial4 = 14 - $list_learning_trial4 - $list_learning_trial4_other - $list_learning_trial4_not_answered; 
         unset($submitted_answers);
 
 

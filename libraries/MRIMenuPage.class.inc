@@ -35,7 +35,7 @@ class MRIMenuPage {
                 'visit' => 's.Visit_label',
                 'qcStatus' => 's.MRIQCStatus',
                 'SubprojectID' => 's.SubprojectID',
-                'pending' => "(s.MRIQCPending='Y' OR s.MRIQCStatus='' OR ifnull(fqc.QCFirstChangeTime,0)=0)"
+                'pending' => "(s.MRIQCPending='Y' OR s.MRIQCStatus='' OR ifnull(fqc.QCFirstChangeTime,0)=0)",
                 );
         $this->headers = array(
                 'No.' => '',
@@ -46,11 +46,11 @@ class MRIMenuPage {
                 'QC Status' => 's.MRIQCStatus',
                 'First Acq Date' => 'firstAcqDate',
                 'Last QC' => 'lastQCDate',
-                'New Data' => '',
+                'New Data' => '(select min(QCLastChangeTime) from files left join files_qcstatus USING(FileID) where SessionID=s.ID AND OutputType="native" AND AcquisitionProtocolID not in (1, 2, 3, 52) group by QCLastChangeTime order by QCLastChangeTime limit 1)',
 //                'T1 Passed' => '',
 //                'T2 Passed' => '',
                 'Links' => '',
-                'No. Acquisitions' => ''
+                'No. Acquisitions' => '(SELECT count(*) FROM files WHERE CoordinateSpace = "native" and SessionID=s.ID)'
                 );
 
         if(isset($_REQUEST['filter'])) {
@@ -112,7 +112,7 @@ class MRIMenuPage {
         
         $this->PopulateQCData();
         $this->PopulateOutputTypes();
-$this->PopulateNumAcquisitions();
+	$this->PopulateNumAcquisitions();
 
         $query = "SELECT CenterID, Name, MRI_Alias FROM psc WHERE Name NOT LIKE '%DCC%' AND MRI_Alias<>'' ".(!$user->hasPermission('access_all_profiles') ? "AND CenterID=".$user->getCenterID() : '')." ORDER BY Name";
         $DB->select($query, $sites);
@@ -122,7 +122,7 @@ $this->PopulateNumAcquisitions();
             $this->visit_tpl_data['MRI_Alias'][$site['CenterID']] = $site['MRI_Alias'];
         }
 
-        $this->visit_tpl_data['visit_options'] = array_merge(array(null=>"") + Utility::getVisitList()); 
+        $this->visit_tpl_data['visit_options'] = array_merge(array(null=>"") + Utility::getVisitList() + array('FU03'=>'FU03','FU12'=>'FU12','FU24'=>'FU24'));
         $this->visit_tpl_data['qcStatus_options'] = array (''=>'&nbsp;', 'Pass'=>'Pass', 'Fail'=>'Fail');
         $this->visit_tpl_data['SubprojectID_options'] = array (''=>'&nbsp;', '1'=>'1', '2'=>'2');
 
@@ -130,17 +130,13 @@ $this->PopulateNumAcquisitions();
         $this->visit_tpl_data['native_count'] = $DB->pselectOne("SELECT count(*) FROM files WHERE CoordinateSpace = 'native'");
     }
 
-function PopulateNumAcquisitions() {
-
-        $visit_tpl_data =& $this->visit_tpl_data;
-
-        $visit_tpl_data['numTimepoints'] = count($visit_tpl_data['timepoints']);
-
+    function PopulateNumAcquisitions() {
+       	$visit_tpl_data =& $this->visit_tpl_data;
+	$visit_tpl_data['numTimepoints'] = count($visit_tpl_data['timepoints']);
         for($i=0; $i<$visit_tpl_data['numTimepoints']; $i++) {
-            $visit_tpl_data['timepoints'][$i]['numacquisitions'] = $this->DB->pselectOne("SELECT count(*) FROM files WHERE CoordinateSpace = 'native' AND SessionID=".$visit_tpl_data['timepoints'][$i]['sessionID']);
-        }
-
-}
+		$visit_tpl_data['timepoints'][$i]['numacquisitions'] = $this->DB->pselectOne("SELECT count(*) FROM files WHERE CoordinateSpace = 'native' AND SessionID=".$visit_tpl_data['timepoints'][$i]['sessionID']);
+       	}
+    }
 
     function _PopulateQCBreakdown($ProtocolID, $SessionID) {
         $Passes = $this->DB->selectOne("SELECT count(File) FROM files join files_qcstatus qc USING (FileID) where SessionID=".$SessionID." AND AcquisitionProtocolID=$ProtocolID AND qc.QCStatus='Pass'");

@@ -319,7 +319,40 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
                 }
             }
         }
-    
+
+        foreach ($questions as $question)
+        {
+            $question_answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
+            if (PEAR::isError($question_answer)) {
+                return PEAR::raiseError("Could not retrieve scores: " . $question_answer->getMessage());
+            }
+
+            if ($question_answer == 'not_answered') {
+                $total_score = null;
+                if (in_array($question, $part1)) {
+                    $scores['part1_score'] = null;
+                }
+                if (in_array($question, $part2)) {
+                    $scores['part2_score'] = null;
+                }
+                if (in_array($question, $part3)) {
+                    $scores['part3_score'] = null;
+                }
+                if (in_array($question, $part4)) {
+                    $scores['part4_score'] = null;
+                }
+                if (in_array($question, $ccsit_bsit)) {
+                    $scores['ccsit_bsit'] = null;
+                }
+                if (in_array($question, $bsit_a)) {
+                    $scores['bsit_a'] = null;
+                }
+                if (in_array($question, $bsit_b)) {
+                    $scores['bsit_b'] = null;
+                }
+            }
+        }
+
         $test_done = $db->pselectOne("SELECT test_done from $this->table WHERE CommentID=:cid", array("cid"=>$this->getCommentID()));
         $scores['total_score'] = $total_score;
         if ($test_done == 'no') {
@@ -339,35 +372,37 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $candidate =& Candidate::singleton($timepoint->getCandID());
   	    $candID=$candidate->getCandID();
         $gender = $db->pselectOne("SELECT gender from candidate where CandID=:cid", array("cid"=>$candID));
-        
-        if ($total_score  >= 0 && $total_score <= 5 && $test_done != 'no')  {
-            $scores['diagnosis'] = 'Probable Malingering';
+
+        if ($total_score != null) {
+            if ($total_score  >= 0 && $total_score <= 5 && $test_done != 'no')  {
+                $scores['diagnosis'] = 'Probable Malingering';
+            }
+            if ($total_score  >= 6 && $total_score <= 18) {
+                $scores['diagnosis'] = 'Total Anosmia';
+            }
+            if ($total_score  >= 19 && $total_score <= 25) {
+                $scores['diagnosis'] = 'Severe Microsmia';
+            }
+            if ($total_score  >= 26 && $total_score <= 29 && $gender == 'Male') {
+                $scores['diagnosis'] = 'Moderate Microsmia';
+            }
+            if ($total_score  >= 26 && $total_score <= 30 && $gender == 'Female') {
+                $scores['diagnosis'] = 'Moderate Microsmia';
+            }
+            if ($total_score  >= 30 && $total_score <= 33 && $gender == 'Male') {
+                $scores['diagnosis'] = 'Mild Microsmia';
+            }
+            if ($total_score  >= 31 && $total_score <= 34 && $gender == 'Female') {
+                $scores['diagnosis'] = 'Mild Microsmia';
+            }
+            if ($total_score  >= 34 && $total_score <= 40 && $gender == 'Male') {
+                $scores['diagnosis'] = 'Normosmia';
+            }
+            if ($total_score  >= 35 && $total_score <= 40 && $gender == 'Female') {
+                $scores['diagnosis'] = 'Normosmia';
+            }
         }
-        if ($total_score  >= 6 && $total_score <= 18) {
-            $scores['diagnosis'] = 'Total Anosmia';
-        }
-        if ($total_score  >= 19 && $total_score <= 25) {
-            $scores['diagnosis'] = 'Severe Microsmia';
-        }
-        if ($total_score  >= 26 && $total_score <= 29 && $gender == 'Male') {
-            $scores['diagnosis'] = 'Moderate Microsmia';
-        }
-        if ($total_score  >= 26 && $total_score <= 30 && $gender == 'Female') {
-            $scores['diagnosis'] = 'Moderate Microsmia';
-        }
-        if ($total_score  >= 30 && $total_score <= 33 && $gender == 'Male') {
-            $scores['diagnosis'] = 'Mild Microsmia';
-        }
-        if ($total_score  >= 31 && $total_score <= 34 && $gender == 'Female') {
-            $scores['diagnosis'] = 'Mild Microsmia';
-        }
-        if ($total_score  >= 34 && $total_score <= 40 && $gender == 'Male') {
-            $scores['diagnosis'] = 'Normosmia';
-        }
-        if ($total_score  >= 35 && $total_score <= 40 && $gender == 'Female') {
-            $scores['diagnosis'] = 'Normosmia';
-        }
-        
+
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
         if($db->isError($resultScores)) {

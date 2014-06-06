@@ -244,14 +244,17 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
         $this->form->addElement("select", "dentures_types", $this->indent . "If yes, please specify:", array(NULL=>"", "upper"=>"Upper", "lower"=>"Lower", "both"=>"Upper and Lower", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule("dentures_types", array("20_dentures{@}=={@}yes"), "Required if you specified 'yes'"); 
         $this->addTextAreaElement("21_hobbies", "21. Description of hobbies:"); 
-        $this->form->addElement("static", null, "22. Description of physical activities:"); 
-        $this->addTextAreaElement("22_activity_1", $this->indent . "Physical activity 1 and hours/week:"); 
+
+	$this->addTextAreaElement("22_description", "22. Description of physical activities:");
+	$activityLevels = array(NULL=>"", "light_intensity"=>"Light intensity", "reg_light_intensity"=>"Regular Light intensity", "reg_mod_intensity"=>"Regular Moderate intensity", "reg_high_intensity"=>"Regular High intensity", "not_answered"=>"Not Answered");
+        $this->form->addElement("select", "22_activity_level", $this->indent . "Physical activity level:", $activityLevels);
+//        $this->form->addElement("static","22_activity_1", $this->indent . "Physical activity 1 and hours/week:");
         //	$this->addNumericElement("22_activity_1_hours", $this->indent . "Hours per week:"); 
-        $this->addTextAreaElement("22_activity_2", $this->indent . "Physical activity 2 and hours/week:", array("22_activity_2{@}=={@}NEVER_REQUIRED")); 
-        $this->addTextAreaElement("22_activity_3", $this->indent . "Physical activity 3 and hours/week:", array("22_activity_3{@}=={@}NEVER_REQUIRED")); 
-        $this->addTextAreaElement("22_activity_4", $this->indent . "Physical activity 4 and hours/week:", array("22_activity_4{@}=={@}NEVER_REQUIRED")); 
-        $this->addTextAreaElement("22_activity_5", $this->indent . "Physical activity 5 and hours/week:", array("22_activity_5{@}=={@}NEVER_REQUIRED")); 
-        $this->addTextAreaElement("22_activity_6", $this->indent . "Physical activity 6 and hours/week:", array("22_activity_6{@}=={@}NEVER_REQUIRED")); 
+//        $this->form->addElement("static","22_activity_2", $this->indent . "Physical activity 2 and hours/week:");
+//	$this->form->addElement("static","22_activity_3", $this->indent . "Physical activity 3 and hours/week:");
+//        $this->form->addElement("static","22_activity_4", $this->indent . "Physical activity 4 and hours/week:");
+//        $this->form->addElement("static","22_activity_5", $this->indent . "Physical activity 5 and hours/week:");
+//        $this->form->addElement("static","22_activity_6", $this->indent . "Physical activity 6 and hours/week:");
 
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("header", null, "History of memory tests and brain scans");
@@ -261,6 +264,8 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 
         $age = array_combine(range(20, 85), range(20, 85));
         $age = array(null=>'') + $age + array("not_answered"=>"Not Answered");
+        $brain_scan_age = array_combine(range(0, 85), range(0, 85));
+        $brain_scan_age = array(null=>'') + $brain_scan_age + array("not_answered"=>"Not Answered");
 
         $this->form->addElement("select", "23_memory_test_age", $this->indent . "a. At what age?", $age);
         $this->XINRegisterRule("23_memory_test_age", array("23_memory_tests{@}=={@}yes"), "Required if you specified 'yes'");
@@ -271,7 +276,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("select", "24_brain_scan", "24. Has the participant ever had an MRI or CT brain scan done?", $this->yesNo);
         $this->form->addElement("static", null, $this->indent . "If yes:");
-        $this->form->addElement("select", "24_brain_scan_age", $this->indent . "a. At what age?", $age); 
+        $this->form->addElement("select", "24_brain_scan_age", $this->indent . "a. At what age?", $brain_scan_age); 
         $this->XINRegisterRule("24_brain_scan_age", array("24_brain_scan{@}=={@}yes"), "Required if you specified 'yes'");
         $this->addTextAreaElement("24_brain_scan_reason", $this->indent . "b. Reason for memory evaluation/tests:", array("24_brain_scan{@}=={@}yes"), "Required if you specified 'yes'");
         $this->addTextAreaElement("24_brain_scan_results", $this->indent . "c. Results (if known):", array("24_brain_scan{@}=={@}yes"), "Required if you specified 'yes'");

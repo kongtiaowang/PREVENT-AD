@@ -68,7 +68,7 @@
     </tr>
     {sectionelse}
     <tr>
-        <td colspan="13">No data selected</td>
+        <td colspan="14">No data selected</td>
     </tr>
     {/section}
 </table>
