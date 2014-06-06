@@ -221,9 +221,9 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, '<b>CSF Biomarkers (please skip data entry for this section)</b>');
-        $this->addTextElement('tau', "Tau:", array("tau{@}=={@}NEVER_REQUIRED"));
-        $this->addTextElement('b_amyloid', "b-amyloid:", array("b_amyloid{@}=={@}NEVER_REQUIRED"));
-        $this->addTextElement('ptau', "pTau:", array("ptau{@}=={@}NEVER_REQUIRED"));
+        $this->addTextElement('tau', "Tau (pg/ml):", array("tau{@}=={@}NEVER_REQUIRED"));
+        $this->addTextElement('b_amyloid', "b-amyloid (pg/ml):", array("b_amyloid{@}=={@}NEVER_REQUIRED"));
+        $this->addTextElement('ptau', "pTau (pg/ml):", array("ptau{@}=={@}NEVER_REQUIRED"));
 
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
