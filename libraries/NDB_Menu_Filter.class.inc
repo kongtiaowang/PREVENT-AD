@@ -3,6 +3,8 @@ require_once 'Pager/Pager.php';
 require_once 'NDB_Menu.class.inc';
 require_once "HTML/QuickForm.php";
 require_once 'HTML/QuickForm/Renderer/ArraySmarty.php';
+require_once 'HTML/QuickForm/text.php';
+require_once 'HTML/QuickForm/select.php';
 
 /**
  * Menu class, with filtering
@@ -202,7 +204,12 @@ class NDB_Menu_Filter extends NDB_Menu
             // save filter data in the session
             $oldFormFilters = $_SESSION['State']->getProperty('filter');
             if(is_array($oldFormFilters)) {
-                $formFilters = array_merge($oldFormFilters, $formFilters);
+                foreach ($oldFormFilters as $key => $val) {
+                    if (in_array($key, $this->CheckboxFilters)) {
+                        unset($oldFormFilters[$key]);
+                    }
+                }
+            $formFilters = array_merge($oldFormFilters, $formFilters);
             }
             $_SESSION['State']->setProperty('filter', $formFilters);
         }
@@ -311,6 +318,57 @@ class NDB_Menu_Filter extends NDB_Menu
         return true;
     }
 
+    /**
+    * Gets the base query
+    *
+    * @return $query
+    */
+    function _getBaseQuery()
+    {
+        $query = "SELECT ";
+        if (is_array($this->columns) && count($this->columns) > 0) {
+            $query .= implode(', ', $this->columns);
+        } else {
+            $query .= "*";
+        }
+        $query .= $this->query;
+        return $query; 
+
+    }
+    /**
+    * Adds filters
+    *
+    * @param string $prepared_key filter key
+    * @param string $field        filter field
+    * @param string $val          filter value
+    *
+    * @return $query
+    */ 
+    function _addValidFilters($prepared_key, $field, $val)
+    {
+        $query = '';
+        if ((!empty($val) || $val === '0') && $field != 'order') {
+
+            if (in_array($field, $this->CheckboxFilters) && $val) {
+                $query .= " AND $field";
+            } elseif (strtolower(substr($field, -8)) == 'centerid'
+                // special rule for dropdowns where value is numeric
+                        || strtolower(substr($field, -10)) == 'categoryid'
+                        || strtolower(substr($field, -6)) == 'gender'
+                        || (isset($this->EqualityFilters) 
+                        && in_array($field, $this->EqualityFilters))
+            ) {
+                $query .= " AND $field = :v_$prepared_key";
+                // $qparams["v_$prepared_key"] = $val;
+            } else {
+                 $query 
+                     .= " AND $field LIKE CONCAT('%', :v_$prepared_key, '%') ";
+                     //$qparams["v_$prepared_key"] = $val;
+            }
+        }
+        return $query; 
+    }
+
 
     /**
      * Returns a list of candidates, users, etc.
@@ -323,44 +381,45 @@ class NDB_Menu_Filter extends NDB_Menu
     {
         // create DB object
         $DB =& Database::singleton();
-        if(Utility::isErrorX($DB)) {
-            return PEAR::raiseError("Could not connect to database: ".$DB->getMessage());
+        if (Utility::isErrorX($DB)) {
+            return PEAR::raiseError(
+                "Could not connect to database: ".$DB->getMessage()
+            );
         }
 
-        // make the SELECT statement
-        $query = "SELECT ";
         $qparams = array();
-        if (is_array($this->columns) && count($this->columns) > 0) {
-            $query .= implode(', ', $this->columns);
-        } else {
-            $query .= "*";
-        }
-
         // add the base query
-        $query .= $this->query;
+        $query = '';
+        $query .= $this->_getBaseQuery();
 
         // add filters to query
         if (is_array($this->filter) && count($this->filter) > 0) {
-            foreach ($this->filter as $key => $val) {
-                $prepared_key = Utility::getCleanString($key);
-                if ((!empty($val) || $val === '0') && $key != 'order') {
+            foreach ($this->filter as $field => $val) {
+                $prepared_key = Utility::getCleanString($field);
+                $query_piece = $this->_addValidFilters($prepared_key, $field, $val); 
+                if (!empty($query_piece)) {
+                    $query .= $query_piece;
 
-                    // special rule for dropdowns where value is numeric
-                    if (strtolower(substr($key, -8)) == 'centerid'
-                        || strtolower(substr($key, -10)) == 'categoryid'
-                        || strtolower(substr($key, -6)) == 'gender'
-                        || (isset($this->EqualityFilters) 
-                        && in_array($key, $this->EqualityFilters))
-                    ) {
-                            $query .= " AND $key = :v_$prepared_key";
-                            $qparams["v_$prepared_key"] = $val;
-                    } else {
-                        $query 
-                            .= " AND $key LIKE CONCAT('%', :v_$prepared_key, '%') ";
+                    if (in_array($field, $this->CheckboxFilters)) {
+                        continue;
+                    }
+                    if ($prepared_key != 'pending') {
                         $qparams["v_$prepared_key"] = $val;
                     }
                 }
             }
+        }
+
+        if (isset($this->searchKeyword) && isset($_REQUEST['keyword'])) {
+            $query .= " AND (";
+            $fields = array();
+            foreach ($this->searchKeyword as $field) {
+                //  $fields[] =" $field LIKE :v_SearchValue";
+                $fields[] =" $field LIKE CONCAT('%', :v_searchkey, '%')"; 
+            }
+            $query .= join(" OR ", $fields);
+                $qparams['v_searchkey'] = $_REQUEST['keyword'];
+            $query .= ")";
         }
 
         // add GROUP BY if applicable
@@ -368,22 +427,20 @@ class NDB_Menu_Filter extends NDB_Menu
             $query .= " GROUP BY $this->group_by ";
         }
         // add HAVING clause (for restricting aggregates)
-        if(!empty($this->having)) {
-
+        if (!empty($this->having)) {
             // Can't use Database::_implodeWithKeys, because the function
             // puts `` around the fieldname, causing it to treat the
             // aggregate function as a fieldname instead of a function
-            $first = True;
+            $first = true;
             foreach ($this->having as $key => $val) {
-                if($val !== '' and $val != null) {
+                if ($val !== '' and $val != null) {
                     $prepared_key = Utility::getCleanString($key);
-                    if($first == False) {
+                    if ($first == false) {
                         $query .= ' AND ';
-                    }
-                    else { 
+                    } else { 
                         $query .= ' HAVING ';
                     }
-                    $first = False;
+                    $first = false;
 
                     $query .= "$key LIKE CONCAT(:v_$prepared_key, '%')";
                         $qparams["v_$prepared_key"] = $val;
@@ -394,20 +451,18 @@ class NDB_Menu_Filter extends NDB_Menu
         // apply ORDER BY filters
         $query .= " ORDER BY ";
         if (!empty($this->filter['order'])) {
-            $query .= $this->filter['order']['field']." ".$this->filter['order']['fieldOrder'].", ";
+            $query .= $this->filter['order']['field']
+                ." ".$this->filter['order']['fieldOrder'].", ";
         }
         $query .= $this->order_by;
-
         // get the list
         $result = $DB->pselect($query, $qparams);
-
-        if(Utility::isErrorX($result)) {
+        
+        if (Utility::isErrorX($result)) {
             return PEAR::raiseError("DB Error: ".$result->getMessage());
         }
-
         return $result;
     }
-
 
     /**
      * Sets the template data for the list of candidates, users, etc.
