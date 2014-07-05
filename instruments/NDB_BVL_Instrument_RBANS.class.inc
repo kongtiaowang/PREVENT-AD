@@ -301,6 +301,46 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
     }
 
+    function setupListRecognition(){
+        //10. List Recognition
+        if ($this->test_version == 'A') {
+            if ($this->test_language == 'English') {
+                //depending on test version, select the appropriate words that make up that list
+                $list_recognition = array("apple"=>"Apple", "honey"=>"Honey", "market"=>"Market", "story"=>"story", "fabric"=>"Fabric", "sailor"=>"Sailor", "velvet"=>"Velvet", "carpet"=>"Carpet", "valley"=>"Valley", "elbow"=>"Elbow", "bubble"=>"Bubble", "prairie"=>"Prairie", "highway"=>"Highway", "oyster"=>"Oyster", "student"=>"Student", "saddle"=>"Saddle", "powder"=>"Powder", "angel"=>"Angel", "package"=>"Package", "meadow"=>"Meadow");
+            }
+            elseif ($this->test_language == 'French') {
+                $list_recognition = array("melon"=>"Melon", "yogourt"=>"Yogourt", "mouton"=>"Mouton", "recit"=>"Recit", "tissu"=>"Tissu", "canard"=>"Canard", "velours"=>"Velours", "tapis"=>"Tapis", "vallee"=>"Vallee", "orteil"=>"Orteil", "velo"=>"Velo", "prairie"=>"Prairie", "cadeau"=>"Cadeau", "poisson"=>"Poisson", "enfant"=>"Enfant", "cahier"=>"Cahier", "cousin"=>"Cousin", "genou"=>"Genou", "paquet"=>"Paquet", "verger"=>"Verger");
+            }
+        }
+        if ($this->test_version == 'B') {
+            if ($this->test_language == 'English') {
+                $list_recognition = array("candle"=>"Candle", "metal"=>"Metal", "farmer"=>"Farmer", "paper"=>"Paper", "purple"=>"Purple", "season"=>"Season", "building"=>"Building", "wagon"=>"Wagon", "mirror"=>"Mirror", "sugar"=>"Sugar", "hotel"=>"Hotel", "pupil"=>"Pupil", "artist"=>"Artist", "party"=>"Party", "castle"=>"Castle", "sandwich"=>"Sandwich", "feather"=>"Feather", "summer"=>"Summer", "village"=>"Village", "insect"=>"Insect");
+            }
+            elseif ($this->test_language == 'French') {
+                $list_recognition = array("bougie"=>"Bougie", "metal"=>"Metal", "tracteur"=>"Tracteur", "raisin"=>"Raisin", "menton"=>"Menton", "saison"=>"Saison", "plafond"=>"Plafond", "wagon"=>"Wagon", "miroir"=>"Miroir", "gateau"=>"Gateau", "maison"=>"Maison", "ami"=>"Ami", "acteur"=>"Acteur", "jambon"=>"Jambon", "chateau"=>"Chateau", "sandwich"=>"Sandwich", "oiseau"=>"Oiseau", "printemps"=>"Printemps", "soleil"=>"Soleil", "fourmi"=>"Fourmi");
+            }
+        }
+        if ($this->test_version == 'C') {
+            if ($this->test_language == 'English') {
+                $list_recognition = array("football"=>"Football", "water"=>"Water", "chimney"=>"Chimney", "monkey"=>"Monkey", "island"=>"Island", "shower"=>"Shower", "button"=>"Button", "iron"=>"Iron", "closet"=>"Closet", "perfume"=>"Perfume", "shelter"=>"Shelter", "quarter"=>"Quarter", "sunset"=>"Sunset", "weapon"=>"Weapon", "supper"=>"Supper", "baby"=>"Baby", "puzzle"=>"Puzzle", "fountain"=>"Fountain", "penny"=>"Penny", "motor"=>"Motor");
+            }
+            elseif ($this->test_language == 'French') {
+                $list_recognition = array("hockey"=>"Hockey", "radeau"=>"Radeau", "requin"=>"Requin", "renard"=>"Renard", "auto"=>"Auto", "maman"=>"Maman", "bouton"=>"Bouton", "couteau"=>"Couteau", "chandail"=>"Chandail", "parfum"=>"Parfum", "abri"=>"Abri", "terrain"=>"Terrain", "soiree"=>"Soiree", "fusil"=>"Fusil", "repas"=>"Repas", "bebe"=>"Bebe", "poupee"=>"Poupee", "gazon"=>"Gazon", "cheveux"=>"cheveux", "moteur"=>"Moteur");
+            }
+        }
+        if ($this->test_version == 'D') {
+            if ($this->test_language == 'English') {
+                $list_recognition = array("coffee"=>"Coffee", "rattle"=>"Rattle", "jacket"=>"Jacket", "garden"=>"Garden", "teacher"=>"Teacher", "soldier"=>"Soldier", "pillow"=>"Pillow", "hammer"=>"Hammer", "kitchen"=>"Kitchen", "pigeon"=>"Pigeon", "slipper"=>"Slipper", "navy"=>"Navy", "table"=>"Table", "candy"=>"Candy", "winter"=>"Winter", "barrel"=>"Barrel", "rabbit"=>"Rabbit", "nephew"=>"Nephew", "wedding"=>"Wedding", "crystal"=>"Crystal");
+            }
+            elseif ($this->test_language == 'French') {
+                $list_recognition = array("bleuet"=>"Bleuet", "stylo"=>"Stylo", "manteau"=>"Manteau", "jardin"=>"Jardin", "papa"=>"Papa", "soldat"=>"Soldat", "cheval"=>"Cheval", "marteau"=>"Marteau", "divan"=>"Divan", "pigeon"=>"Pigeon", "trottoir"=>"Trottoir", "armee"=>"armee", "poteau"=>"Poteau", "bonbon"=>"Bonbon", "hiver"=>"Hiver", "taxi"=>"Taxi", "lapin"=>"Lapin", "neveu"=>"Neveu", "noel"=>"Noel", "cristal"=>"Cristal");
+            }
+        }
+
+        $this->list_recognition_words = $list_recognition;
+
+    }
+
 
     /*
        insert into test_names values('', 'RBANS', 'Neuropsychometric Testing', '0', '1', NULL);
@@ -1154,47 +1194,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>10. List Recognition</b>");
         $this->form->addElement('static', null, "</br>");
 
+        $this->setupListRecognition();
 
-        if ($this->test_version == 'A') {
-            if ($this->test_language == 'English') {
-                //depending on test version, select the appropriate words that make up that list
-                $list_recognition = array("apple"=>"Apple", "honey"=>"Honey", "market"=>"Market", "story"=>"story", "fabric"=>"Fabric", "sailor"=>"Sailor", "velvet"=>"Velvet", "carpet"=>"Carpet", "valley"=>"Valley", "elbow"=>"Elbow", "bubble"=>"Bubble", "prairie"=>"Prairie", "highway"=>"Highway", "oyster"=>"Oyster", "student"=>"Student", "saddle"=>"Saddle", "powder"=>"Powder", "angel"=>"Angel", "package"=>"Package", "meadow"=>"Meadow"); 
-            }
-            elseif ($this->test_language == 'French') {
-                $list_recognition = array("melon"=>"Melon", "yogourt"=>"Yogourt", "mouton"=>"Mouton", "recit"=>"Recit", "tissu"=>"Tissu", "canard"=>"Canard", "velours"=>"Velours", "tapis"=>"Tapis", "vallee"=>"Vallee", "orteil"=>"Orteil", "velo"=>"Velo", "prairie"=>"Prairie", "cadeau"=>"Cadeau", "poisson"=>"Poisson", "enfant"=>"Enfant", "cahier"=>"Cahier", "cousin"=>"Cousin", "genou"=>"Genou", "paquet"=>"Paquet", "verger"=>"Verger"); 
-            }
-        }
-        if ($this->test_version == 'B') {
-            if ($this->test_language == 'English') {
-                $list_recognition = array("candle"=>"Candle", "metal"=>"Metal", "farmer"=>"Farmer", "paper"=>"Paper", "purple"=>"Purple", "season"=>"Season", "building"=>"Building", "wagon"=>"Wagon", "mirror"=>"Mirror", "sugar"=>"Sugar", "hotel"=>"Hotel", "pupil"=>"Pupil", "artist"=>"Artist", "party"=>"Party", "castle"=>"Castle", "sandwich"=>"Sandwich", "feather"=>"Feather", "summer"=>"Summer", "village"=>"Village", "insect"=>"Insect"); 
-            }
-            elseif ($this->test_language == 'French') {
-                $list_recognition = array("bougie"=>"Bougie", "metal"=>"Metal", "tracteur"=>"Tracteur", "raisin"=>"Raisin", "menton"=>"Menton", "saison"=>"Saison", "plafond"=>"Plafond", "wagon"=>"Wagon", "miroir"=>"Miroir", "gateau"=>"Gateau", "maison"=>"Maison", "ami"=>"Ami", "acteur"=>"Acteur", "jambon"=>"Jambon", "chateau"=>"Chateau", "sandwich"=>"Sandwich", "oiseau"=>"Oiseau", "printemps"=>"Printemps", "soleil"=>"Soleil", "fourmi"=>"Fourmi"); 
-            }
-        }
-        if ($this->test_version == 'C') {
-            if ($this->test_language == 'English') {
-                $list_recognition = array("football"=>"Football", "water"=>"Water", "chimney"=>"Chimney", "monkey"=>"Monkey", "island"=>"Island", "shower"=>"Shower", "button"=>"Button", "iron"=>"Iron", "closet"=>"Closet", "perfume"=>"Perfume", "shelter"=>"Shelter", "quarter"=>"Quarter", "sunset"=>"Sunset", "weapon"=>"Weapon", "supper"=>"Supper", "baby"=>"Baby", "puzzle"=>"Puzzle", "fountain"=>"Fountain", "penny"=>"Penny", "motor"=>"Motor"); 
-            }
-            elseif ($this->test_language == 'French') {
-                $list_recognition = array("hockey"=>"Hockey", "radeau"=>"Radeau", "requin"=>"Requin", "renard"=>"Renard", "auto"=>"Auto", "maman"=>"Maman", "bouton"=>"Bouton", "couteau"=>"Couteau", "chandail"=>"Chandail", "parfum"=>"Parfum", "abri"=>"Abri", "terrain"=>"Terrain", "soiree"=>"Soiree", "fusil"=>"Fusil", "repas"=>"Repas", "bebe"=>"Bebe", "poupee"=>"Poupee", "gazon"=>"Gazon", "cheveux"=>"cheveux", "moteur"=>"Moteur"); 
-            }
-        }
-        if ($this->test_version == 'D') {
-            if ($this->test_language == 'English') {
-                $list_recognition = array("coffee"=>"Coffee", "rattle"=>"Rattle", "jacket"=>"Jacket", "garden"=>"Garden", "teacher"=>"Teacher", "soldier"=>"Soldier", "pillow"=>"Pillow", "hammer"=>"Hammer", "kitchen"=>"Kitchen", "pigeon"=>"Pigeon", "slipper"=>"Slipper", "navy"=>"Navy", "table"=>"Table", "candy"=>"Candy", "winter"=>"Winter", "barrel"=>"Barrel", "rabbit"=>"Rabbit", "nephew"=>"Nephew", "wedding"=>"Wedding", "crystal"=>"Crystal"); 
-            }
-            elseif ($this->test_language == 'French') {
-                $list_recognition = array("bleuet"=>"Bleuet", "stylo"=>"Stylo", "manteau"=>"Manteau", "jardin"=>"Jardin", "papa"=>"Papa", "soldat"=>"Soldat", "cheval"=>"Cheval", "marteau"=>"Marteau", "divan"=>"Divan", "pigeon"=>"Pigeon", "trottoir"=>"Trottoir", "armee"=>"armee", "poteau"=>"Poteau", "bonbon"=>"Bonbon", "hiver"=>"Hiver", "taxi"=>"Taxi", "lapin"=>"Lapin", "neveu"=>"Neveu", "noel"=>"Noel", "cristal"=>"Cristal"); 
-            }
-        }
-
-        $this->list_recognition_words = $list_recognition;
-
-
-        $this->keys = array_keys($list_recognition);
+        $this->keys = array_keys($this->list_recognition_words);
         for ($i=1; $i<21; $i++) {
-            $label = $list_recognition[$this->keys[$i-1]];
+            $label = $this->list_recognition_words[$this->keys[$i-1]];
             $this->form->addElement("select", "list_recognition$i", $this->indent . $label, $this->yesNo);
             $this->form->addElement('static', null, "<hr>");
         }
@@ -1473,6 +1477,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         if(PEAR::isError($db)) {
             return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
+
+        $this->setupListRecognition();
 
         $list_learning_trial1 = 0;
         $list_learning_trial2 = 0;
