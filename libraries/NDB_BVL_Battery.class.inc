@@ -250,10 +250,17 @@ class NDB_BVL_Battery extends PEAR
         $query .= " flag AS f, test_names as t WHERE f.Test_name=t.Test_name AND f.SessionID='$this->sessionID' AND LEFT(f.CommentID,3) != 'DDE'";
 
 	$timepoint = '';
-	if (strlen($visit_label) > 2) {
+	if (strlen($visit_label) > 2 && !substr($visit_label, 0, 12) == 'lego_phantom') {
 		$timepoint = substr($visit_label, 5, 2);
 		$visit_label = substr($visit_label, 3, 2);
 	}
+
+        //'scanner' lego phantom
+        if (substr($visit_label, 0, 12) == 'lego_phantom') {
+                $timepoint = '';
+                $visit_label = 'lego_phantom';
+        }
+
         if(!is_null($stage)) {
             if(!is_null($visit_label)) {
                 $query .= " AND b.Visit_label = '$visit_label'";
@@ -375,10 +382,17 @@ class NDB_BVL_Battery extends PEAR
 //		$query .= " AND (SubprojectID='$SubprojectID' OR SubprojectID IS NULL)";
 //	}
         $timepoint = '';
-        if (strlen($visit_label) > 2) {
+        if (strlen($visit_label) > 2 && !substr($visit_label, 0, 12) == 'lego_phantom') {
                 $timepoint = substr($visit_label, 5, 2);
         	$visit_label = substr($visit_label, 3, 2);
 	}
+
+        //'scanner' lego phantom
+        if (substr($visit_label, 0, 12) == 'lego_phantom') {
+                $timepoint = '';
+                $visit_label = 'lego_phantom';
+        }
+
         if(!is_null($visit_label)) {
             $VisitBatteryExists = $GLOBALS['DB']->selectOne("SELECT count(*) FROM test_battery WHERE Visit_label = '$visit_label'");
             if($VisitBatteryExists > 0) {
