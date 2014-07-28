@@ -295,7 +295,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'FLAIR');
         $this->form->addElement('static', null, 'SIEMENS: tse');
         $this->form->addElement('select', 'FLAIR_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (!preg_match('/EN/', $this->visitLabel)) {
+        if (!preg_match('/EN/', $this->visitLabel) && !preg_match('/phantom/', $this->visitLabel)) {
             $this->XINRegisterRule("FLAIR_Scan_done", array("FLAIR_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("FLAIR_number_attempts", array("FLAIR_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -308,7 +308,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Fieldmap for DTI');
         $this->form->addElement('static', null, 'SIEMENS: ep2d_diff');
         $this->form->addElement('select', 'Fieldmap_DTI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (!preg_match('/EN/', $this->visitLabel)) {
+        if (!preg_match('/EN/', $this->visitLabel) && !preg_match('/phantom/', $this->visitLabel)) {
             $this->XINRegisterRule("Fieldmap_DTI_Scan_done", array("Fieldmap_DTI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_DTI_1_number_attempts", array("Fieldmap_DTI_1_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_DTI_2_number_attempts", array("Fieldmap_DTI_2_number_attempts{@}=={@}NEVER_REQUIRED"));
@@ -329,7 +329,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, '64 Direction DTI');
         $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
         $this->form->addElement('select', 'DTI64_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (!preg_match('/EN/', $this->visitLabel)) {
+        if (!preg_match('/EN/', $this->visitLabel) && !preg_match('/phantom/', $this->visitLabel)) {
             $this->XINRegisterRule("DTI64_Scan_done", array("DTI64_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("DTI64_number_attempts", array("DTI64_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -342,7 +342,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, '20 Direction DTI b0');
         $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
         $this->form->addElement('select', 'DTI20_b0_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (!preg_match('/EN/', $this->visitLabel)) {
+        if (!preg_match('/EN/', $this->visitLabel) && !preg_match('/phantom/', $this->visitLabel)) {
             $this->XINRegisterRule("DTI20_b0_Scan_done", array("DTI20_b0_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("DTI20_b0_number_attempts", array("DTI20_b0_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -355,7 +355,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, '20 Direction DTI b2000');
         $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
         $this->form->addElement('select', 'DTI20_b2000_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (!preg_match('/EN/', $this->visitLabel)) {
+        if (!preg_match('/EN/', $this->visitLabel) && !preg_match('/phantom/', $this->visitLabel)) {
             $this->XINRegisterRule("DTI20_b2000_Scan_done", array("DTI20_b2000_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("DTI20_b2000_number_attempts", array("DTI20_b2000_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -368,7 +368,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, '20 Direction DTI b3000');
         $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
         $this->form->addElement('select', 'DTI20_b3000_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (!preg_match('/EN/', $this->visitLabel)) {
+        if (!preg_match('/EN/', $this->visitLabel) && !preg_match('/phantom/', $this->visitLabel)) {
             $this->XINRegisterRule("DTI20_b3000_Scan_done", array("DTI20_b3000_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("DTI20_b3000_number_attempts", array("DTI20_b3000_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
