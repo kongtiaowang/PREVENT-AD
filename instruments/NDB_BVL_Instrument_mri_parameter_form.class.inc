@@ -131,7 +131,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         } elseif ($this->lego_phantom) {
             $this->form->addElement("static", null, "1. T1W ADNI</br>2. FLAIR</br>3. GRE T2*</br>4. GRE T2*(-104mm)");
         } elseif ($this->living_phantom) {
-            $this->form->addElement("static", null, "1. ASL</br>2. T1W ADNI</br>3. Resting BOLD</br>4. FLAIR</br>5. Fieldmap for DTI</br>6. DTI");
+            $this->form->addElement("static", null, "1. ASL</br>2. T1W ADNI</br>3. Resting BOLD</br>4. FLAIR</br>5. Fieldmap for DTI</br>6. 64 dir DTI</br>7. 20 dir DTI b0</br>8. 20 dir DTI b2000</br>9. 20 dir DTI b3000");
         } else {
             $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900) (if done)</br>9. High res. T1W (no TI) (if done)</br></br>");
         }
