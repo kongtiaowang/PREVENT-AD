@@ -317,13 +317,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('Fieldmap_DTI_Scan_done_date', array('Fieldmap_DTI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_DTI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_DTI_Scan_done_date_group');
         $this->XINRegisterRule('Fieldmap_DTI_Scan_done_date_status', array('Fieldmap_DTI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_DTI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_DTI_Scan_done_date_group');
         $this->form->addElement('select', "Fieldmap_DTI_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
-        $this->form->addElement('select', "Fieldmap_DTI_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
         $this->form->addElement('select', "Fieldmap_DTI_number_complete_scans", "Number of complete scans:", array(""=>NULL, "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","6"=>"6", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule('Fieldmap_DTI_number_complete_scans', array('Fieldmap_DTI_Scan_done{@}=={@}yes'), 'Required if this sequence was acquired');
         $this->form->addElement('select', "Fieldmap_DTI_1_order", "Was scan 1 acquired before or after DTI?", array(""=>NULL, "before"=>"Before", "after"=>"After", "not_answered"=>"Not Answered"));
-        $this->form->addElement('select', "Fieldmap_DTI_2_order", "Was scan 2 acquired before or after DTI?", array(""=>NULL, "before"=>"Before", "after"=>"After", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule('Fieldmap_DTI_1_order', array('Fieldmap_DTI_number_complete_scans{@}=={@}1|2'), 'Required if at least 1 complete scan'); 
-        $this->XINRegisterRule('Fieldmap_DTI_2_order', array('Fieldmap_DTI_number_complete_scans{@}=={@}2'), 'Required if more than 1 complete scan');
         $this->addTextAreaElement('Fieldmap_DTI_Comments', 'Comments', array('T1_Comments{@}=={@}NEVER_REQUIRED'));
 
         $this->form->addElement('header', null, '64 Direction DTI');
