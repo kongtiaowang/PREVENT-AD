@@ -37,7 +37,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
         //The array of dates/timestamps to convert to database dates/timestamps
         //Any HTML_Quickform date elements must be listed here
-        $this->dateTimeFields=array("Date_taken", "wait_time", "total_duration", "T1_Scan_done", "FLAIR_Scan_done", "Fieldmap_DTI_Scan_done", "DTI64_Scan_done", "Fieldmap_BOLD_Scan_done", "BOLD_Encoding_Enrollment_Scan_done", "BOLD_Retrieval_Enrollment_Scan_done", "BOLD_Resting_Scan_done", "BOLD_Encoding_Scan_done", "GRE_T2_star_Scan_done", "BOLD_Retrieval_Scan_done", "High_res_T1W_TI_Scan_done", "High_res_T1W_Scan_done", "ASL_Scan_done", "T1_Scan_done_50mm", "FLAIR_Scan_done_50mm", "GRE_T2_star_Scan_done_50mm", "GRE_T2_star_Scan_done_104mm", "GRE_T2_star_Scan_done_104mm_50mm", "DTI20_b0_Scan_done", "DTI20_b2000_Scan_done", "DTI20_b3000_Scan_done");
+        $this->dateTimeFields=array("Date_taken", "wait_time", "total_duration", "T1_Scan_done", "FLAIR_Scan_done", "Fieldmap_DTI_Scan_done", "DTI64_Scan_done", "Fieldmap_BOLD_Scan_done", "BOLD_Encoding_Enrollment_Scan_done", "BOLD_Retrieval_Enrollment_Scan_done", "BOLD_Resting_Scan_done", "BOLD_Encoding_Scan_done", "GRE_T2_star_Scan_done", "BOLD_Retrieval_Scan_done", "High_res_T1W_TI_Scan_done", "High_res_T1W_Scan_done", "ASL_Scan_done", "T1_Scan_done_50mm", "FLAIR_Scan_done_50mm", "GRE_T2_star_Scan_done_50mm", "GRE_T2_star_Scan_done_104mm", "GRE_T2_star_Scan_done_104mm_50mm", "DTI20_b0_Scan_done", "DTI20_b2000_Scan_done", "DTI20_b3000_Scan_done", "T1_2_Scan_done");
 
         $this->_requiredElements = array('Date_taken', 'Examiner', 'T1_Scan_done');
 
@@ -80,7 +80,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         }
 
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'general_comments', 'T1_Comments', 'FLAIR_Comments', 'Fieldmap_DTI_Comments', 'DTI64_Comments', 'Fieldmap_BOLD_Comments', 'BOLD_Encoding_Enrollment_Comments', 'BOLD_Retrieval_Enrollment_Comments', 'BOLD_Resting_Comments', 'BOLD_Encoding_Comments', 'GRE_T2_star_Comments', 'High_res_T1W_TI_Comments', 'High_res_T1W_Comments', 'BOLD_Retrieval_Comments', 'ASL_Comments', 'BOLD_Encoding_Enrollment_physiological_data1_file_name', 'BOLD_Encoding_Enrollment_physiological_data1_file_type', 'BOLD_Encoding_Enrollment_physiological_data1_data_dir', 'BOLD_Encoding_Enrollment_physiological_data2_file_name', 'BOLD_Encoding_Enrollment_physiological_data2_file_type', 'BOLD_Encoding_Enrollment_physiological_data2_data_dir', 'BOLD_Encoding_Enrollment_task1_file_name', 'BOLD_Encoding_Enrollment_task1_file_type', 'BOLD_Encoding_Enrollment_task1_data_dir', 'BOLD_Encoding_Enrollment_task2_file_name', 'BOLD_Encoding_Enrollment_task2_file_type', 'BOLD_Encoding_Enrollment_task2_data_dir', 'BOLD_Retrieval_Enrollment_physiological_data1_file_name', 'BOLD_Retrieval_Enrollment_physiological_data1_file_type', 'BOLD_Retrieval_Enrollment_physiological_data1_data_dir', 'BOLD_Retrieval_Enrollment_physiological_data2_file_name','BOLD_Retrieval_Enrollment_physiological_data2_file_type', 'BOLD_Retrieval_Enrollment_physiological_data2_data_dir', 'BOLD_Retrieval_Enrollment_task1_file_name', 'BOLD_Retrieval_Enrollment_task1_file_type', 'BOLD_Retrieval_Enrollment_task1_data_dir', 'BOLD_Retrieval_Enrollment_task2_file_name', 'BOLD_Retrieval_Enrollment_task2_file_type', 'BOLD_Retrieval_Enrollment_task2_data_dir', 'BOLD_Resting_physiological_data1_file_name', 'BOLD_Resting_physiological_data1_file_type', 'BOLD_Resting_physiological_data1_data_dir', 'BOLD_Resting_physiological_data2_file_name', 'BOLD_Resting_physiological_data2_file_type', 'BOLD_Resting_physiological_data2_data_dir', 'BOLD_Resting_physiological_data3_file_name', 'BOLD_Resting_physiological_data3_file_type', 'BOLD_Resting_physiological_data3_data_dir', 'BOLD_Resting_physiological_data4_file_name', 'BOLD_Resting_physiological_data4_file_type', 'BOLD_Resting_physiological_data4_data_dir', 'BOLD_Encoding_physiological_data1_file_name', 'BOLD_Encoding_physiological_data1_file_type', 'BOLD_Encoding_physiological_data1_data_dir', 'BOLD_Encoding_physiological_data2_file_name', 'BOLD_Encoding_physiological_data2_file_type', 'BOLD_Encoding_physiological_data2_data_dir', 'BOLD_Encoding_task1_file_name', 'BOLD_Encoding_task1_file_type', 'BOLD_Encoding_task1_data_dir', 'BOLD_Encoding_task2_file_name', 'BOLD_Encoding_task2_file_type', 'BOLD_Encoding_task2_data_dir', 'BOLD_Retrieval_physiological_data1_file_name', 'BOLD_Retrieval_physiological_data1_file_type', 'BOLD_Retrieval_physiological_data1_data_dir', 'BOLD_Retrieval_physiological_data2_file_name', 'BOLD_Retrieval_physiological_data2_file_type', 'BOLD_Retrieval_physiological_data2_data_dir', 
-        'BOLD_Retrieval_task1_file_name', 'BOLD_Retrieval_task1_file_name',  'BOLD_Retrieval_task1_file_type',  'BOLD_Retrieval_task1_data_dir', 'BOLD_Retrieval_task2_file_name', 'BOLD_Retrieval_task2_file_type', 'BOLD_Retrieval_task2_data_dir', 'ASL_physiological_data1_file_name','ASL_physiological_data1_file_type', 'ASL_physiological_data1_data_dir', 'directions_file_file_name', 'directions_file_file_type', 'directions_file_data_dir', 'T1_Comments_50mm', 'FLAIR_Comments_50mm', 'GRE_T2_star_Comments_50mm', 'GRE_T2_star_Comments_104mm', 'GRE_T2_star_Comments_104mm_50mm', 'DTI20_b0_Comments', 'DTI20_b2000_Comments', 'DTI20_b3000_Comments'); 
+        'BOLD_Retrieval_task1_file_name', 'BOLD_Retrieval_task1_file_name',  'BOLD_Retrieval_task1_file_type',  'BOLD_Retrieval_task1_data_dir', 'BOLD_Retrieval_task2_file_name', 'BOLD_Retrieval_task2_file_type', 'BOLD_Retrieval_task2_data_dir', 'ASL_physiological_data1_file_name','ASL_physiological_data1_file_type', 'ASL_physiological_data1_data_dir', 'directions_file_file_name', 'directions_file_file_type', 'directions_file_data_dir', 'T1_Comments_50mm', 'FLAIR_Comments_50mm', 'GRE_T2_star_Comments_50mm', 'GRE_T2_star_Comments_104mm', 'GRE_T2_star_Comments_104mm_50mm', 'DTI20_b0_Comments', 'DTI20_b2000_Comments', 'DTI20_b3000_Comments', 'T1_2_Comments'); 
         // setup the form
         $this->_setupForm();
     }
@@ -129,9 +129,11 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         if (preg_match('/EN/', $this->visitLabel)) {
             $this->form->addElement("static", null, "1. T1W ADNI</br>2. FLAIR</br>3. Fieldmap for DTI</br>4. DTI</br>5. Encoding (enrolment)</br>6. Retrieval (enrolment)</br></br>");
         } elseif ($this->lego_phantom) {
-            $this->form->addElement("static", null, "1. T1W ADNI</br>2. FLAIR</br>3. GRE T2*</br>4. GRE T2*(-104mm)");
+            $this->form->addElement("static", null, "1. T1W ADNI</br>2. FLAIR</br>3. GRE T2*</br>4. GRE T2*(-104mm)</br></br>");
         } elseif ($this->living_phantom) {
-            $this->form->addElement("static", null, "1. ASL</br>2. T1W ADNI</br>3. Resting BOLD</br>4. FLAIR</br>5. Fieldmap for DTI</br>6. 64 dir DTI</br>7. 20 dir DTI b0</br>8. 20 dir DTI b2000</br>9. 20 dir DTI b3000");
+            $this->form->addElement("static", null, "1. ASL</br>2. T1W ADNI</br>3. Resting BOLD</br>4. FLAIR</br>5. Fieldmap for DTI</br>6. 64 dir DTI</br>7. 20 dir DTI b0</br>8. 20 dir DTI b2000</br>9. 20 dir DTI b3000</br></br>");
+        } elseif (preg_match('/FU24/', $this->visitLabel)) {
+            $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI (Scan 1 + Scan 2)</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900) (if done)</br>9. High res. T1W (no TI) (if done)</br>10. FLAIR</br>11. Fieldmap for DTI</br>12. 64 dir DTI</br></br>");
         } else {
             $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900) (if done)</br>9. High res. T1W (no TI) (if done)</br></br>");
         }
@@ -378,6 +380,9 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         } else {
         $this->form->addElement('header', null, 'T1W ADNI');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
+        if (preg_match('/FU24/', $this->visitLabel)) {
+        $this->form->addElement('static', null, '<b>Scan 1</b>');
+        }
         $this->form->addElement('select', 'T1_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         $this->addDateElement('T1_Scan_done', 'If so, when?', $this->dateOptions);
         $this->XINRegisterRule('T1_Scan_done_date', array('T1_Scan_done{@}=={@}Complete|Partial', 'T1_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_date_group');
@@ -385,10 +390,20 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement("select", "T1_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('T1_Comments', 'Comments', array('T1_Comments{@}=={@}NEVER_REQUIRED'));
 
+        if (preg_match('/FU24/', $this->visitLabel)) {
+        $this->form->addElement('static', null, '<b>Scan 2</b>');
+        $this->form->addElement('select', 'T1_2_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('T1_2_Scan_done', 'If so, when?', $this->dateOptions); 
+        $this->XINRegisterRule('T1_2_Scan_done_date', array('T1_2_Scan_done{@}=={@}Complete|Partial', 'T1_2_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'T1_2_Scan_done_date_group');
+        $this->XINRegisterRule('T1_2_Scan_done_date_status', array('T1_2_Scan_done{@}=={@}Complete|Partial', 'T1_2_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'T1_2_Scan_done_date_group');
+        $this->form->addElement("select", "T1_2_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('T1_2_Comments', 'Comments', array('T1_2_Comments{@}=={@}NEVER_REQUIRED'));
+        }
+
         $this->form->addElement('header', null, 'FLAIR');
         $this->form->addElement('static', null, 'SIEMENS: tse');
         $this->form->addElement('select', 'FLAIR_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (!preg_match('/EN/', $this->visitLabel)) {
+        if (!preg_match('/EN/', $this->visitLabel) && !preg_match('/FU24/', $this->visitLabel)) {
             $this->XINRegisterRule("FLAIR_Scan_done", array("FLAIR_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("FLAIR_number_attempts", array("FLAIR_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -401,7 +416,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Fieldmap for DTI');
         $this->form->addElement('static', null, 'SIEMENS: ep2d_diff');
         $this->form->addElement('select', 'Fieldmap_DTI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (!preg_match('/EN/', $this->visitLabel)) {
+        if (!preg_match('/EN/', $this->visitLabel) && !preg_match('/FU24/', $this->visitLabel)) {
             $this->XINRegisterRule("Fieldmap_DTI_Scan_done", array("Fieldmap_DTI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_DTI_1_number_attempts", array("Fieldmap_DTI_1_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_DTI_2_number_attempts", array("Fieldmap_DTI_2_number_attempts{@}=={@}NEVER_REQUIRED"));
@@ -423,7 +438,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, '64 Direction DTI');
         $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
         $this->form->addElement('select', 'DTI64_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        if (!preg_match('/EN/', $this->visitLabel)) {
+        if (!preg_match('/EN/', $this->visitLabel) && !preg_match('/FU24/', $this->visitLabel)) {
             $this->XINRegisterRule("DTI64_Scan_done", array("DTI64_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("DTI64_number_attempts", array("DTI64_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
@@ -774,6 +789,11 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         if(isset($values['DTI20_b3000_Scan_done_date'])) {
             $date = $values['DTI20_b3000_Scan_done_date'];
             $values['DTI20_b3000_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['T1_2_Scan_done_date'])) {
+            $date = $values['T1_2_Scan_done_date'];
+            $values['T1_2_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
         }
 
         if(isset($values['wait_time'])) {
