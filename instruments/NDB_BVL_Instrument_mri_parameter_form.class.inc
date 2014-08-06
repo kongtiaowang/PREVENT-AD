@@ -133,7 +133,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         } elseif ($this->living_phantom) {
             $this->form->addElement("static", null, "1. ASL</br>2. T1W ADNI</br>3. Resting BOLD</br>4. FLAIR</br>5. Fieldmap for DTI</br>6. 64 dir DTI</br>7. 20 dir DTI b0</br>8. 20 dir DTI b2000</br>9. 20 dir DTI b3000</br></br>");
         } elseif (preg_match('/FU24/', $this->visitLabel)) {
-            $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI (Scan 1 + Scan 2)</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900) (if done)</br>9. High res. T1W (no TI) (if done)</br>10. FLAIR</br>11. Fieldmap for DTI</br>12. 64 dir DTI</br></br>");
+            $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI (Scan 1 + Scan 2)</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>10. FLAIR</br>11. Fieldmap for DTI</br>12. 64 dir DTI</br></br>");
         } else {
             $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900) (if done)</br>9. High res. T1W (no TI) (if done)</br></br>");
         }
@@ -580,7 +580,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', "GRE_T2_star_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('GRE_T2_star_Comments', 'Comments', array('GRE_T2_star_Comments{@}=={@}NEVER_REQUIRED'));
 
-
+        if (!preg_match('/FU24/', $this->visitLabel)) {
         $this->form->addElement('header', null, 'High res. T1W (TI 900)');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
         $this->form->addElement('select', 'High_res_T1W_TI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
@@ -603,6 +603,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('High_res_T1W_Scan_done_date_status', array('High_res_T1W_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_Scan_done_date_group');
         $this->form->addElement('select', "High_res_T1W_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('High_res_T1W_Comments', 'Comments', array('High_res_T1W_Comments{@}=={@}NEVER_REQUIRED'));
+        }
 
 
         $this->form->addElement('header', null, 'Retrieval BOLD (Not Enrolment)');
