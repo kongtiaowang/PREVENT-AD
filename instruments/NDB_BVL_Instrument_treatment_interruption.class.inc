@@ -3,12 +3,6 @@ require_once('RequiredIf.inc');
 
 class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 {
-    var $scoreOptions = array(null=>"", "0"=>"0", "1"=>"1", "not_answered"=>"Not Answered");
-
-    var $scoreLabels = array(
-    "visuospatial_score",
-    "total_score"
-    );
     
 	/**
 	 * Array of column names to be ignored by the double data entry conflict detector.
@@ -38,7 +32,7 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 
 		//The array of dates/timestamps to convert to database dates/timestamps
 		//Any HTML_Quickform date elements must be listed here
-		$this->dateTimeFields=array("Date_taken");
+		$this->dateTimeFields=array("Date_taken", "1_form_completed_date","1_interruption_from_date","1_interruption_to_date","1_nurse_1_date","1_nurse_2_date","1_physician_date","2_form_completed_date","2_interruption_from_date","2_interruption_to_date","2_nurse_1_date","2_nurse_2_date","2_physician_date","3_form_completed_date","3_interruption_from_date","3_interruption_to_date","3_nurse_1_date","3_nurse_2_date","3_physician_date","4_form_completed_date","4_interruption_from_date","4_interruption_to_date","4_nurse_1_date","4_nurse_2_date","4_physician_date","5_form_completed_date","5_interruption_from_date","5_interruption_to_date","5_nurse_1_date","5_nurse_2_date","5_physician_date","6_form_completed_date","6_interruption_from_date","6_interruption_to_date","6_nurse_1_date","6_nurse_2_date","6_physician_date","7_form_completed_date","7_interruption_from_date","7_interruption_to_date","7_nurse_1_date","7_nurse_2_date","7_physician_date","8_form_completed_date","8_interruption_from_date","8_interruption_to_date","8_nurse_1_date","8_nurse_2_date","8_physician_date","9_form_completed_date","9_interruption_from_date","9_interruption_to_date","9_nurse_1_date","9_nurse_2_date","9_physician_date","10_form_completed_date","10_interruption_from_date","10_interruption_to_date","10_nurse_1_date","10_nurse_2_date","10_physician_date");
 
                 $config =& NDB_Config::singleton();
                 $this->dateOptions = array(
@@ -55,8 +49,8 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 		$this->_selectMultipleElements = array();
 
 		// required fields for data entry completion status
-		$this->_requiredElements = array('Examiner', '');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', '');
+		$this->_requiredElements = array('Examiner', '1_form_completed_date');
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner');
 		
 		// setup the form
 		$this->_setupForm();
@@ -106,72 +100,92 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
         	$this->form->addElement("static", null, "</br>");
         	$this->form->addElement("static", null, "</br>");
 
-$db =& Database::singleton();
-$result = $db->pselect("select PSCID,CandID from candidate", array());
+                $db =& Database::singleton();
+                $result = $db->pselect("select PSCID,CandID from candidate", array());
 
-for ($i = 1; $i <= 10; $i++) {
-$this->form->addElement('header', 'instrument_title', "Treatment Interruption $i");
+                for ($i = 1; $i <= 10; $i++) {
+                                $this->form->addElement('header', 'instrument_title', "Treatment Interruption $i");
 
-$this->addDateElement("{$i}_form_completed", '<b>A.</b> Date form completed: ', $this->dateOptions);
-$this->form->addElement("static", null, "</br>");
-$this->form->addElement("static", null, "<b>B.</b> Interruption");
-$this->addDateElement("{$i}_interruption_from", $this->indent . $this->indent . 'From: ', $this->dateOptions);
-$this->addDateElement("{$i}_interruption_to", $this->indent . $this->indent . 'To: ', $this->dateOptions);
-$this->form->addElement("static", null, "</br>");
-$this->form->addElement("static", null, $this->indent . "2. Reason for interruption of study treatment (check all that apply)");
-$this->form->addElement("static", null, $this->indent . $this->indent . "a) Adverse event(s) (specify event)");
-$adverseRange = array_combine(range(0, 25), range(0, 25));
-$adverseSelect = array(null=>"") + ($adverseRange) + array("not_answered" => "Not Answered");
-$this->form->addElement("select", "{$i}_adverse_interrupt_1", $this->indent . $this->indent . $this->indent . "1. ", $adverseSelect);
-$this->form->addElement("select", "{$i}_adverse_interrupt_2", $this->indent . $this->indent . $this->indent . "2. ", $adverseSelect);
-$this->form->addElement("select", "{$i}_adverse_interrupt_3", $this->indent . $this->indent . $this->indent . "3. ", $adverseSelect);
-$this->form->addElement("select", "{$i}_adverse_interrupt_4", $this->indent . $this->indent . $this->indent . "4. ", $adverseSelect);
-$this->form->addElement("static", null, $this->indent . $this->indent . "b) Participant taking proscribed medication (s) (specify medication)");
-$proscribedMedicationGroup = array(null=>"", "nsai_pr_ac"=>"Non-steroidal Anti-inflammatory, Pain relieving, or Aspirin containing", "anticoagulant_antiplatelet"=>"Anticoagulant / Antiplatelet", "systemic_corticosteroids"=>"Systemic Corticosteroids", "corticosteroids_inhalator"=>"Corticosteroids Inhalator", "antibiotics"=>"Antibiotics", "other"=>"Other", "not_answered" => "Not Answered");
-$this->form->addElement("select", "{$i}_proscribed_medication_group_1", $this->indent . $this->indent . $this->indent . "1. Group (taken from Current Medication Use form)", $proscribedMedicationGroup);
-$this->addTextAreaElement("{$i}_proscribed_medication_1", $this->indent . $this->indent . $this->indent . $this->indent . 'Specify', array("{$i}_proscribed_medication_1{@}=={@}NEVER_REQUIRED"));
-$this->form->addElement("select", "{$i}_proscribed_medication_group_2", $this->indent . $this->indent . $this->indent . "2. Group (taken from Current Medication Use form)", $proscribedMedicationGroup);
-$this->addTextAreaElement("{$i}_proscribed_medication_2", $this->indent . $this->indent . $this->indent . $this->indent . 'Specify', array("{$i}_proscribed_medication_2{@}=={@}NEVER_REQUIRED"));
-$this->form->addElement("select", "{$i}_proscribed_medication_group_3", $this->indent . $this->indent . $this->indent . "3. Group (taken from Current Medication Use form)", $proscribedMedicationGroup);
-$this->addTextAreaElement("{$i}_proscribed_medication_3", $this->indent . $this->indent . $this->indent . $this->indent . 'Specify', array("{$i}_proscribed_medication_3{@}=={@}NEVER_REQUIRED"));
-$this->form->addElement("select", "{$i}_proscribed_medication_group_4", $this->indent . $this->indent . $this->indent . "4. Group (taken from Current Medication Use form)", $proscribedMedicationGroup);
-$this->addTextAreaElement("{$i}_proscribed_medication_4", $this->indent . $this->indent . $this->indent . $this->indent . 'Specify', array("{$i}_proscribed_medication_4{@}=={@}NEVER_REQUIRED"));
-$this->form->addElement("static", null, $this->indent . $this->indent . "c) Other reason (s) (specify)");
-$this->addTextAreaElement("{$i}_interruption_reason_other_1", $this->indent . $this->indent . $this->indent . $this->indent . '1.', array("{$i}_interruption_reason_other_1{@}=={@}NEVER_REQUIRED"));
-$this->addTextAreaElement("{$i}_interruption_reason_other_2", $this->indent . $this->indent . $this->indent . $this->indent . '2.', array("{$i}_interruption_reason_other_2{@}=={@}NEVER_REQUIRED"));
+                                $this->addDateElement("{$i}_form_completed", '<b>A.</b> Date form completed: ', $this->dateOptions);
+                                $this->form->addElement("static", null, "</br>");
+                                $this->form->addElement("static", null, "<b>B.</b> Interruption");
+                                $this->addDateElement("{$i}_interruption_from", $this->indent . $this->indent . 'From: ', $this->dateOptions);
+                                $this->addDateElement("{$i}_interruption_to", $this->indent . $this->indent . 'To: ', $this->dateOptions);
+                                $this->form->addElement("static", null, "</br>");
+                                $this->form->addElement("static", null, $this->indent . "2. Reason for interruption of study treatment (check all that apply)");
+                                $this->form->addElement("static", null, $this->indent . $this->indent . "a) Adverse event(s) (specify event)");
+                                $adverseRange = array_combine(range(0, 25), range(0, 25));
+                                $adverseSelect = array(null=>"") + ($adverseRange) + array("not_answered" => "Not Answered");
+                                $this->form->addElement("select", "{$i}_adverse_interrupt_1", $this->indent . $this->indent . $this->indent . "1. ", $adverseSelect);
+                                $this->form->addElement("select", "{$i}_adverse_interrupt_2", $this->indent . $this->indent . $this->indent . "2. ", $adverseSelect);
+                                $this->form->addElement("select", "{$i}_adverse_interrupt_3", $this->indent . $this->indent . $this->indent . "3. ", $adverseSelect);
+                                $this->form->addElement("select", "{$i}_adverse_interrupt_4", $this->indent . $this->indent . $this->indent . "4. ", $adverseSelect);
+                                $this->form->addElement("static", null, $this->indent . $this->indent . "b) Participant taking proscribed medication (s) (specify medication)");
+                                $proscribedMedicationGroup = array(null=>"", "nsai_pr_ac"=>"Non-steroidal Anti-inflammatory, Pain relieving, or Aspirin containing", "anticoagulant_antiplatelet"=>"Anticoagulant / Antiplatelet", "systemic_corticosteroids"=>"Systemic Corticosteroids", "corticosteroids_inhalator"=>"Corticosteroids Inhalator", "antibiotics"=>"Antibiotics", "other"=>"Other", "not_answered" => "Not Answered");
+                                $this->form->addElement("select", "{$i}_proscribed_medication_group_1", $this->indent . $this->indent . $this->indent . "1. Group (taken from Current Medication Use form)", $proscribedMedicationGroup);
+                                $this->addTextAreaElement("{$i}_proscribed_medication_1", $this->indent . $this->indent . $this->indent . $this->indent . 'Specify', array("{$i}_proscribed_medication_1{@}=={@}NEVER_REQUIRED"));
+                                $this->form->addElement("select", "{$i}_proscribed_medication_group_2", $this->indent . $this->indent . $this->indent . "2. Group (taken from Current Medication Use form)", $proscribedMedicationGroup);
+                                $this->addTextAreaElement("{$i}_proscribed_medication_2", $this->indent . $this->indent . $this->indent . $this->indent . 'Specify', array("{$i}_proscribed_medication_2{@}=={@}NEVER_REQUIRED"));
+                                $this->form->addElement("select", "{$i}_proscribed_medication_group_3", $this->indent . $this->indent . $this->indent . "3. Group (taken from Current Medication Use form)", $proscribedMedicationGroup);
+                                $this->addTextAreaElement("{$i}_proscribed_medication_3", $this->indent . $this->indent . $this->indent . $this->indent . 'Specify', array("{$i}_proscribed_medication_3{@}=={@}NEVER_REQUIRED"));
+                                $this->form->addElement("select", "{$i}_proscribed_medication_group_4", $this->indent . $this->indent . $this->indent . "4. Group (taken from Current Medication Use form)", $proscribedMedicationGroup);
+                                $this->addTextAreaElement("{$i}_proscribed_medication_4", $this->indent . $this->indent . $this->indent . $this->indent . 'Specify', array("{$i}_proscribed_medication_4{@}=={@}NEVER_REQUIRED"));
+                                $this->form->addElement("static", null, $this->indent . $this->indent . "c) Other reason (s) (specify)");
+                                $this->addTextAreaElement("{$i}_interruption_reason_other_1", $this->indent . $this->indent . $this->indent . $this->indent . '1.', array("{$i}_interruption_reason_other_1{@}=={@}NEVER_REQUIRED"));
+                                $this->addTextAreaElement("{$i}_interruption_reason_other_2", $this->indent . $this->indent . $this->indent . $this->indent . '2.', array("{$i}_interruption_reason_other_2{@}=={@}NEVER_REQUIRED"));
 
-$this->form->addElement("static", null, "</br>");
-$treatmentTermination = array(null=>"", "yes"=>"Yes", "no"=>"No", "dont_know"=>"Don't know", "not_answered"=>"Not Answered");
-$this->form->addElement("select", "{$i}_treatment_termination", $this->indent . "3. Will study treatment be terminated for remainder of study (check only one)", $treatmentTermination);
+                                $this->form->addElement("static", null, "</br>");
+                                $treatmentTermination = array(null=>"", "yes"=>"Yes", "no"=>"No", "dont_know"=>"Don't know", "not_answered"=>"Not Answered");
+                                $this->form->addElement("select", "{$i}_treatment_termination", $this->indent . "3. Will study treatment be terminated for remainder of study (check only one)", $treatmentTermination);
 
-$this->form->addElement("static", null, "</br>");
-$drugCollection = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
-$this->form->addElement("select", "{$i}_drug_collection", $this->indent . "4. Was all study drug collected from the participant at this time:", $drugCollection);
-$this->XINRegisterRule("{$i}_drug_collection", array("{$i}_treatment_termination{@}=={@}yes"), 'Required if treatment terminated', "{$i}_drug_collection_group");
+                                $this->form->addElement("static", null, "</br>");
+                                $drugCollection = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+                                $this->form->addElement("select", "{$i}_drug_collection", $this->indent . "4. Was all study drug collected from the participant at this time:", $drugCollection);
+                                $this->XINRegisterRule("{$i}_drug_collection", array("{$i}_treatment_termination{@}=={@}yes"), 'Required if treatment terminated', "{$i}_drug_collection_group");
 
-$this->form->addElement("static", null, "</br>");
-$centerID = $db->selectOne("SELECT session.CenterID FROM session, flag WHERE session.ID=flag.SessionID and flag.CommentID='".$this->getCommentID()."'");
-$db->select("SELECT examinerID, full_name FROM examiners WHERE centerID='$centerID' ORDER BY full_name", $results);
-$examiners = array(''=>'');
-if(is_array($results) && !empty($results)) {
-foreach($results AS $row) {
-$examiners[$row['examinerID']] = $row['full_name'];
-}
-}
-$this->form->addElement("select", "{$i}_nurse_1", $this->indent . "5. Nurse name", $examiners);
-$this->addDateElement("{$i}_nurse_1", $this->indent . $this->indent . 'Date', $this->dateOptions);
-$this->form->addElement("static", null, "</br>");
-$this->form->addElement("select", "{$i}_nurse_2", $this->indent . "6. Assurance of review", $examiners);
-$this->addDateElement("{$i}_nurse_2", $this->indent . $this->indent . 'Date', $this->dateOptions);
+                                $this->form->addElement("static", null, "</br>");
+                                $centerID = $db->selectOne("SELECT session.CenterID FROM session, flag WHERE session.ID=flag.SessionID and flag.CommentID='".$this->getCommentID()."'");
+                                $db->select("SELECT examinerID, full_name FROM examiners WHERE centerID='$centerID' ORDER BY full_name", $results);
+                                $examiners = array(''=>'');
+                                if(is_array($results) && !empty($results)) {
+                                                foreach($results AS $row) {
+                                                                $examiners[$row['examinerID']] = $row['full_name'];
+                                                }
+                                }
+                                $this->form->addElement("select", "{$i}_nurse_1", $this->indent . "5. Nurse name", $examiners);
+                                $this->addDateElement("{$i}_nurse_1", $this->indent . $this->indent . 'Date', $this->dateOptions);
+                                $this->form->addElement("static", null, "</br>");
+                                $this->form->addElement("select", "{$i}_nurse_2", $this->indent . "6. Assurance of review", $examiners);
+                                $this->addDateElement("{$i}_nurse_2", $this->indent . $this->indent . 'Date', $this->dateOptions);
 
-$this->form->addElement("static", null, "</br>");
-$physicians = array(null=>"", "dr_breitner"=>"Dr Breitner", "dr_etienne"=>"Dr Etienne", "dr_rosa_net"=>"Dr Rosa-Neto", "not_answered" => "Not Answered");
-$this->form->addElement("select", "{$i}_physician", $this->indent . "Physician name: ", $physicians);
-$this->addDateElement("{$i}_physician", $this->indent . $this->indent . 'Date', $this->dateOptions);
+                                $this->form->addElement("static", null, "</br>");
+                                $physicians = array(null=>"", "dr_breitner"=>"Dr Breitner", "dr_etienne"=>"Dr Etienne", "dr_rosa_net"=>"Dr Rosa-Neto", "not_answered" => "Not Answered");
+                                $this->form->addElement("select", "{$i}_physician", $this->indent . "Physician name: ", $physicians);
+                                $this->addDateElement("{$i}_physician", $this->indent . $this->indent . 'Date', $this->dateOptions);
 
-$this->form->addElement("static", null, "</br>");
-}
+                                $this->form->addElement("static", null, "</br>");
 
+                                if ($i > 1) {
+                                                $this->XINRegisterRule("{$i}_form_completed_date", array("{$i}_form_completed_date{@}=={@}NEVER_REQUIRED"));
+                                                $this->XINRegisterRule("{$i}_interruption_from_date", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_interruption_from_date_group");
+                                                $this->XINRegisterRule("{$i}_interruption_to_date", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_interruption_to_date_group");
+                                                $this->XINRegisterRule("{$i}_adverse_interrupt_1", array("{$i}_adverse_interrupt_1{@}=={@}NEVER_REQUIRED"));
+                                                $this->XINRegisterRule("{$i}_adverse_interrupt_2", array("{$i}_adverse_interrupt_2{@}=={@}NEVER_REQUIRED"));
+                                                $this->XINRegisterRule("{$i}_adverse_interrupt_3", array("{$i}_adverse_interrupt_3{@}=={@}NEVER_REQUIRED"));
+                                                $this->XINRegisterRule("{$i}_adverse_interrupt_4", array("{$i}_adverse_interrupt_4{@}=={@}NEVER_REQUIRED"));
+                                                $this->XINRegisterRule("{$i}_proscribed_medication_group_1", array("{$i}_proscribed_medication_group_1{@}=={@}NEVER_REQUIRED"));
+                                                $this->XINRegisterRule("{$i}_proscribed_medication_group_2", array("{$i}_proscribed_medication_group_2{@}=={@}NEVER_REQUIRED"));
+                                                $this->XINRegisterRule("{$i}_proscribed_medication_group_3", array("{$i}_proscribed_medication_group_3{@}=={@}NEVER_REQUIRED"));
+                                                $this->XINRegisterRule("{$i}_proscribed_medication_group_4", array("{$i}_proscribed_medication_group_4{@}=={@}NEVER_REQUIRED"));
+                                                $this->XINRegisterRule("{$i}_treatment_termination", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_treatment_termination_group");
+                                                $this->XINRegisterRule("{$i}_drug_collection", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_drug_collection_group");
+                                                $this->XINRegisterRule("{$i}_nurse_1", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_nurse_1_group");
+                                                $this->XINRegisterRule("{$i}_nurse_1_date", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_nurse_1_date_group");
+                                                $this->XINRegisterRule("{$i}_nurse_2", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_nurse_2_group");
+                                                $this->XINRegisterRule("{$i}_nurse_2_date", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_nurse_2_date_group");
+                                                $this->XINRegisterRule("{$i}_physician", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_physician_group");
+                                }
+                }
 
 	}
 
@@ -196,31 +210,8 @@ $this->form->addElement("static", null, "</br>");
         if($this->_determineDataEntryCompletionStatus() == "Incomplete") 
                 return;
 
-        //null scores
-        $this->_nullScores($this->scoreLabels);
-
-        //get the saved scores
-        $db =& Database::singleton();
-        if(PEAR::isError($db)) {
-                        return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
-
-        $query_visuospatial = "SELECT 1_trace, 2_cube, 3_clock_contour, 3_clock_numbers, 3_clock_hands FROM $this->table WHERE CommentID = '$this->commentID'";
-        $record_visuospatial = array();
-        $db->selectRow($query_visuospatial, $record_visuospatial);
-        if (PEAR::isError($record_visuospatial)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
-
-        $scores["visuospatial_score"] = $this->countScores($record_visuospatial); 
-
-
-        // save scores
-        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if($db->isError($resultScores)) {
-                return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-                }
         }
 
 }
 ?>
+v
