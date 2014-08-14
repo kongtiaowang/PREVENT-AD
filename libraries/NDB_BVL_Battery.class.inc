@@ -382,7 +382,7 @@ class NDB_BVL_Battery extends PEAR
 //		$query .= " AND (SubprojectID='$SubprojectID' OR SubprojectID IS NULL)";
 //	}
         $timepoint = '';
-        if (strlen($visit_label) > 2 && !substr($visit_label, 0, 12) == 'lego_phantom' && !substr($visit_label, 0, 14) == 'living_phantom') {
+        if (strlen($visit_label) > 2 && !substr_compare($visit_label, 'lego_phantom', 0, 12) && !substr_compare($visit_label, 'living_phantom', 0, 14)) {
                 $timepoint = substr($visit_label, 5, 2);
         	$visit_label = substr($visit_label, 3, 2);
 	}
