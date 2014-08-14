@@ -3,6 +3,8 @@ require_once('RequiredIf.inc');
 
 class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 {
+    var $ValidityEnabled = false;
+    var $ValidityRequired = false;
     
 	/**
 	 * Array of column names to be ignored by the double data entry conflict detector.
