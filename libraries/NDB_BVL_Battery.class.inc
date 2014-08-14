@@ -250,13 +250,13 @@ class NDB_BVL_Battery extends PEAR
         $query .= " flag AS f, test_names as t WHERE f.Test_name=t.Test_name AND f.SessionID='$this->sessionID' AND LEFT(f.CommentID,3) != 'DDE'";
 
 	$timepoint = '';
-	if (strlen($visit_label) > 2 && !substr($visit_label, 0, 12) == 'lego_phantom' && !substr($visit_label, 0, 14) == 'living_phantom') {
+	if (strlen($visit_label) > 2 && substr_compare($visit_label, 'lego_phantom', 0, 12) != 0 && substr_compare($visit_label, 'living_phantom', 0, 14) != 0) {
 		$timepoint = substr($visit_label, 5, 2);
 		$visit_label = substr($visit_label, 3, 2);
 	}
 
         //'scanner' phantom
-        if (substr($visit_label, 0, 12) == 'lego_phantom' || substr($visit_label, 0, 14) == 'living_phantom') {
+        if (substr_compare($visit_label, 'lego_phantom', 0, 12) == 0 || substr_compare($visit_label, 'living_phantom', 0, 14) == 0) {
                 $timepoint = '';
                 $visit_label = 'phantom';
         }
@@ -388,7 +388,7 @@ class NDB_BVL_Battery extends PEAR
 	}
 
         //'scanner' phantom
-        if (substr($visit_label, 0, 12) == 'lego_phantom' || substr($visit_label, 0, 14) == 'living_phantom') {
+        if (substr_compare($visit_label, 'lego_phantom', 0, 12) == 0 || substr_compare($visit_label, 'living_phantom', 0, 14) == 0) {
                 $timepoint = '';
                 $visit_label = 'phantom';
         }
