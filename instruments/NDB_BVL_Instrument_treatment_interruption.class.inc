@@ -141,11 +141,9 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                                 $this->form->addElement("static", null, "</br>");
                                 $drugCollection = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
                                 $this->form->addElement("select", "{$i}_drug_collection", $this->indent . "4. Was all study drug collected from the participant at this time:", $drugCollection);
-                                $this->XINRegisterRule("{$i}_drug_collection", array("{$i}_treatment_termination{@}=={@}yes"), 'Required if treatment terminated', "{$i}_drug_collection_group");
 
                                 $this->form->addElement("static", null, "</br>");
-                                $centerID = $db->selectOne("SELECT session.CenterID FROM session, flag WHERE session.ID=flag.SessionID and flag.CommentID='".$this->getCommentID()."'");
-                                $db->select("SELECT examinerID, full_name FROM examiners WHERE centerID='$centerID' ORDER BY full_name", $results);
+                                $db->select("SELECT examinerID, full_name FROM examiners ORDER BY full_name", $results);
                                 $examiners = array(''=>'');
                                 if(is_array($results) && !empty($results)) {
                                                 foreach($results AS $row) {
@@ -184,6 +182,7 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                                                 $this->XINRegisterRule("{$i}_nurse_2", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_nurse_2_group");
                                                 $this->XINRegisterRule("{$i}_nurse_2_date", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_nurse_2_date_group");
                                                 $this->XINRegisterRule("{$i}_physician", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_physician_group");
+                                                $this->XINRegisterRule("{$i}_physician_date", array("{$i}_form_completed_date{@}!={@}"), "Required form was completed", "{$i}_physician_date_group");
                                 }
                 }
 
