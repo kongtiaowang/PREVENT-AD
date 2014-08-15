@@ -98,6 +98,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 		$db =& Database::singleton();
 	 	$general_information_commentID = $db->pselectOne("SELECT CommentID from flag where test_name = 'general_information' and sessionID=:sid",array('sid'=>$this->getSessionID()));
 		$this->education = $db->pselectOne("SELECT 4_education from general_information where CommentID =:cid",array("cid"=>$general_information_commentID));
+                return is_numeric($this->education);
 	}
 
 	/**
@@ -127,7 +128,8 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
         	$this->form->addElement("static", null, "</br>");
 		//$this->addNumericElement("education", "Participant education (years):");
 		//pre-populate education years from General Information
-		$this->pre_populate_education_years();
+		if (!$this->pre_populate_education_years())
+                                $this->form->addElement("static", null, "<b>*** Warning! *** <br>Years of education in General Information has not been entered! Scoring on the MOCA will not be accurate.<br>You should do the General Information data entry first before proceeding with the MOCA.</b><br><br>");
 		$this->form->addElement("static", null, "Participant education (years pre-populated from General Information): " . $this->indent . $this->education);
 
 		$this->form->addElement('header', null, "Visuospatial/Executive");
