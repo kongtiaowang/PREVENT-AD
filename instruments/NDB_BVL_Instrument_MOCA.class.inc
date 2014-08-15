@@ -129,7 +129,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 		//$this->addNumericElement("education", "Participant education (years):");
 		//pre-populate education years from General Information
 		if (!$this->pre_populate_education_years())
-                                $this->form->addElement("static", null, "<b>*** Warning! *** <br>Years of education in General Information has not been entered! Scoring on the MOCA will not be accurate.<br>You should do the General Information data entry first before proceeding with the MOCA.</b><br><br>");
+                                $this->form->addElement("static", null, "<b>*** Warning! *** <br>Years of education in General Information has not been entered! Scoring on the MOCA may not be accurate.<br>You should do the General Information data entry first before proceeding with the MOCA.</b><br><br>");
 		$this->form->addElement("static", null, "Participant education (years pre-populated from General Information): " . $this->indent . $this->education);
 
 		$this->form->addElement('header', null, "Visuospatial/Executive");
