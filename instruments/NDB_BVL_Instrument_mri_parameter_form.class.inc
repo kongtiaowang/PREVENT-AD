@@ -72,10 +72,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         }
 
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
-        if (substr($this->visitLabel, 0, 12) == 'lego_phantom') {
+        if (substr_compare($visit_label, 'lego_phantom', 0, 12) == 0) {
             $this->lego_phantom = true;
         }
-        if (substr($this->visitLabel, 0, 14) == 'living_phantom') {
+        if (substr_compare($visit_label, 'living_phantom', 0, 14) == 0) {
             $this->living_phantom = true;
         }
 
