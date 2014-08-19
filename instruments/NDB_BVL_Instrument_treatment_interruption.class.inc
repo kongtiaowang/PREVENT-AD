@@ -34,7 +34,7 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 
 		//The array of dates/timestamps to convert to database dates/timestamps
 		//Any HTML_Quickform date elements must be listed here
-		$this->dateTimeFields=array("Date_taken", "1_form_completed_date","1_interruption_from_date","1_interruption_to_date","1_nurse_1_date","1_nurse_2_date","1_physician_date","2_form_completed_date","2_interruption_from_date","2_interruption_to_date","2_nurse_1_date","2_nurse_2_date","2_physician_date","3_form_completed_date","3_interruption_from_date","3_interruption_to_date","3_nurse_1_date","3_nurse_2_date","3_physician_date","4_form_completed_date","4_interruption_from_date","4_interruption_to_date","4_nurse_1_date","4_nurse_2_date","4_physician_date","5_form_completed_date","5_interruption_from_date","5_interruption_to_date","5_nurse_1_date","5_nurse_2_date","5_physician_date","6_form_completed_date","6_interruption_from_date","6_interruption_to_date","6_nurse_1_date","6_nurse_2_date","6_physician_date","7_form_completed_date","7_interruption_from_date","7_interruption_to_date","7_nurse_1_date","7_nurse_2_date","7_physician_date","8_form_completed_date","8_interruption_from_date","8_interruption_to_date","8_nurse_1_date","8_nurse_2_date","8_physician_date","9_form_completed_date","9_interruption_from_date","9_interruption_to_date","9_nurse_1_date","9_nurse_2_date","9_physician_date","10_form_completed_date","10_interruption_from_date","10_interruption_to_date","10_nurse_1_date","10_nurse_2_date","10_physician_date");
+		$this->dateTimeFields=array("Date_taken");
 
                 $config =& NDB_Config::singleton();
                 $this->dateOptions = array(
@@ -103,7 +103,6 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
         	$this->form->addElement("static", null, "</br>");
 
                 $db =& Database::singleton();
-                $result = $db->pselect("select PSCID,CandID from candidate", array());
 
                 for ($i = 1; $i <= 10; $i++) {
                                 $this->form->addElement('header', 'instrument_title', "Treatment Interruption $i");
