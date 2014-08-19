@@ -101,7 +101,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 		$db =& Database::singleton();
 	 	$general_information_commentID = $db->pselectOne("SELECT CommentID from flag where test_name = 'general_information' and sessionID=:sid",array('sid'=>$this->getSessionID()));
 		$this->education = $db->pselectOne("SELECT 4_education from general_information where CommentID =:cid",array("cid"=>$general_information_commentID));
-print("xxx" . $this->education . "xxx");                return is_numeric($this->education);
+                return is_numeric($this->education);
 	}
 
 	/**
