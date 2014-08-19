@@ -1822,10 +1822,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $query_digit_span2 = "SELECT digit_span{$i}_string2 FROM $this->table WHERE CommentID = '$this->commentID'";
             $digit_span2 = $db->pselectOne($query_digit_span2,null);
             if ($digit_span1 == '0' && $digit_span2 == '0' && $i>1) {
-                $scores["digit_span"] = $i;
+                $scores["digit_span"] = $i-1;
 		break;
             } else if ($digit_span1 == '0' && $digit_span2 == '0' && $i==1) {
 		$scores["digit_span"] = 0;
+                break;
             }
 	}
 
