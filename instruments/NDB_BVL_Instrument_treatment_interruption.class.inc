@@ -164,6 +164,15 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 
                                 $this->form->addElement("static", null, "</br>");
 
+                                $this->XINRegisterRule("{$i}_adverse_interrupt_1", array("{$i}_adverse_interrupt_1{@}=={@}NEVER_REQUIRED"));
+                                $this->XINRegisterRule("{$i}_adverse_interrupt_2", array("{$i}_adverse_interrupt_2{@}=={@}NEVER_REQUIRED"));
+                                $this->XINRegisterRule("{$i}_adverse_interrupt_3", array("{$i}_adverse_interrupt_3{@}=={@}NEVER_REQUIRED"));
+                                $this->XINRegisterRule("{$i}_adverse_interrupt_4", array("{$i}_adverse_interrupt_4{@}=={@}NEVER_REQUIRED"));
+                                $this->XINRegisterRule("{$i}_proscribed_medication_group_1", array("{$i}_proscribed_medication_group_1{@}=={@}NEVER_REQUIRED"));
+                                $this->XINRegisterRule("{$i}_proscribed_medication_group_2", array("{$i}_proscribed_medication_group_2{@}=={@}NEVER_REQUIRED"));
+                                $this->XINRegisterRule("{$i}_proscribed_medication_group_3", array("{$i}_proscribed_medication_group_3{@}=={@}NEVER_REQUIRED"));
+                                $this->XINRegisterRule("{$i}_proscribed_medication_group_4", array("{$i}_proscribed_medication_group_4{@}=={@}NEVER_REQUIRED"));
+
                                 if ($i > 1) {
                                                 $this->XINRegisterRule("{$i}_form_completed_date", array("{$i}_form_completed_date{@}=={@}NEVER_REQUIRED"));
                                                 $this->XINRegisterRule("{$i}_interruption_from_date", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_interruption_from_date_group");
