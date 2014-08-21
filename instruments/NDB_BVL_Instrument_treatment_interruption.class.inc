@@ -172,6 +172,9 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                                 $this->XINRegisterRule("{$i}_proscribed_medication_group_2", array("{$i}_proscribed_medication_group_2{@}=={@}NEVER_REQUIRED"));
                                 $this->XINRegisterRule("{$i}_proscribed_medication_group_3", array("{$i}_proscribed_medication_group_3{@}=={@}NEVER_REQUIRED"));
                                 $this->XINRegisterRule("{$i}_proscribed_medication_group_4", array("{$i}_proscribed_medication_group_4{@}=={@}NEVER_REQUIRED"));
+                                $this->XINRegisterRule("{$i}_nurse_1_date", array("{$i}_nurse_1_date{@}=={@}NEVER_REQUIRED"));
+                                $this->XINRegisterRule("{$i}_nurse_2_date", array("{$i}_nurse_2_date{@}=={@}NEVER_REQUIRED"));
+                                $this->XINRegisterRule("{$i}_physician_date", array("{$i}_physician_date{@}=={@}NEVER_REQUIRED"));
 
                                 if ($i > 1) {
                                                 $this->XINRegisterRule("{$i}_form_completed_date", array("{$i}_form_completed_date{@}=={@}NEVER_REQUIRED"));
@@ -188,11 +191,11 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                                                 $this->XINRegisterRule("{$i}_treatment_termination", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_treatment_termination");
                                                 $this->XINRegisterRule("{$i}_drug_collection", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_drug_collection");
                                                 $this->XINRegisterRule("{$i}_nurse_1", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_nurse_1");
-                                                $this->XINRegisterRule("{$i}_nurse_1_date", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_nurse_1_date_group");
+                                                $this->XINRegisterRule("{$i}_nurse_1_date", array("{$i}_nurse_1_date{@}=={@}NEVER_REQUIRED"));
                                                 $this->XINRegisterRule("{$i}_nurse_2", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_nurse_2");
-                                                $this->XINRegisterRule("{$i}_nurse_2_date", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_nurse_2_date_group");
+                                                $this->XINRegisterRule("{$i}_nurse_2_date", array("{$i}_nurse_2_date{@}=={@}NEVER_REQUIRED"));
                                                 $this->XINRegisterRule("{$i}_physician", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_physician");
-                                                $this->XINRegisterRule("{$i}_physician_date", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_physician_date_group");
+                                                $this->XINRegisterRule("{$i}_physician_date", array("{$i}_physician_date{@}=={@}NEVER_REQUIRED"));
                                 }
                 }
 
