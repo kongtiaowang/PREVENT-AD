@@ -714,7 +714,7 @@ $this->form->addElement("static", null, "</br>");
         $pills_issued = $db->pselectOne("select pills_issued from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $pills_returned = $db->pselectOne("select pills_returned from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $taken = $pills_issued - $pills_returned;
-        $scores['compliance_evaluation'] = $taken / $expected;
+        $scores['compliance_evaluation'] = ($taken / $expected) * 100;
 
         $treatment_interruption_commentID = $db->pselectOne("SELECT CommentID from flag where test_name = 'treatment_interruption' and sessionID=:sid",array('sid'=>$this->getSessionID()));
         for ($i = 1; $i <= 10; $i++) {
@@ -722,7 +722,7 @@ $this->form->addElement("static", null, "</br>");
                 $interruption_to_date = $db->pselectOne("SELECT {$i}_interruption_to_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
                 $visit_date = $db->pselectOne("SELECT Date_taken from $this->table where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
         }
-        $scores['behavioral_compliance_evaluation'] = $taken / $interrupted_expected;
+        $scores['behavioral_compliance_evaluation'] = ($taken / $interrupted_expected) * 100;
 
 
         // save scores
