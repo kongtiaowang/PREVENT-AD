@@ -54,6 +54,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         //Any HTML_Quickform multiple selects must be listed here
         $this->_selectMultipleElements = array("2_a_pain_relievers_su", "2_a_pain_relievers_prn", "2_a_pain_relievers_discontinued", "2_b_histamine_su", "2_b_histamine_prn", "2_b_histamine_discontinued", "2_c_anticoagulant_su", "2_c_anticoagulant_prn", "2_c_anticoagulant_discontinued", "2_d_corticosteroids_su", "2_d_corticosteroids_prn", "2_d_corticosteroids_discontinued", "2_e_reductase_inhibitors_su", "2_e_reductase_inhibitors_prn", "2_e_reductase_inhibitors_discontinued", "2_f_cardiovascular_su", "2_f_cardiovascular_prn", "2_f_cardiovascular_discontinued", "2_g_hormone_replacement_su", "2_g_hormone_replacement_prn", "2_g_hormone_replacement_discontinued", "2_h_vitamins_su", "2_h_vitamins_prn", "2_h_vitamins_discontinued", "2_i_supplements_su", "2_i_supplements_prn", "2_i_supplements_discontinued", "2_j_osteoporosis_su", "2_j_osteoporosis_prn", "2_j_osteoporosis_discontinued", "2_k_thyroid_su", "2_k_thyroid_prn", "2_k_thyroid_discontinued", "2_l_allergy_su", "2_l_allergy_prn", "2_l_allergy_discontinued", "2_m_diabetes_su", "2_m_diabetes_prn", "2_m_diabetes_discontinued", "2_n_corticosteroids_inhalator_su", "2_n_corticosteroids_inhalator_prn", "2_n_corticosteroids_inhalator_discontinued", "2_o_anxiolytics_benzodiazepines_su", "2_o_anxiolytics_benzodiazepines_prn", "2_o_anxiolytics_benzodiazepines_discontinued", "2_p_antidepressants_su", "2_p_antidepressants_prn", "2_p_antidepressants_discontinued", "2_q_alpha_a1_su", "2_q_alpha_a1_prn", "2_q_alpha_a1_discontinued");
 
+        $this->localDefaults = array_merge($this->localDefaults, array("age_death_header"=>"Age at death:", "age_onset_header"=>"Age of onset:"));
 
         $db =& Database::singleton();
         $this->sessionID = $_REQUEST['sessionID'];
@@ -358,8 +359,90 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $this->form->addElement("static", null, $this->indent . "<i>If yes, fill out AE and/or SAE form</i>");
         $this->form->addElement("static", null, "</br>");
 
+        $age = array_combine(range(20, 125), range(20, 125));
+        $age = array(null=>'') + $age + array("not_answered"=>"Not Answered");
+
+        if ($this->timepoint == '24') {
+                $this->form->addElement("static", null, "5. Updates on family history:");
+                $this->form->addElement("select", "family_update", "Updates on Family History of first degree relative(s) with Alzheimer-like dementia since Eligibility visit?", $this->yesNo);
+                $this->form->addElement("static", null, "<b>(only complete related questions below if there has been a change since eligibility visit)</b>");
+
+                $group[] =&$this->form->createElement("static", "age_onset_header", null);
+                $group[] =&$this->form->createElement("static", "age_death_header", null);
+                $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+                unset($group);
+
+                $group[] = &$this->form->createElement("select", "family_mother_onset_update", "", $age);
+                $group[] = &$this->form->createElement("select", "family_mother_death_update", "", $age);
+                $this->form->addGroup($group, null, $this->indent . "Mother", $this->_GUIDelimiter, false);
+                unset($group);
+                $group[] = &$this->form->createElement("select", "family_father_onset_update", "", $age);
+                $group[] = &$this->form->createElement("select", "family_father_death_update", "", $age);
+                $this->form->addGroup($group, null, $this->indent . "Father", $this->_GUIDelimiter, false);
+                unset($group);
+                for ($i = 0; $i < 6; $i++) { 
+                    $group[] = &$this->form->createElement("select", "family_sibling_{$i}_onset_update", "", $age);
+                    $group[] = &$this->form->createElement("select", "family_sibling_{$i}_death_update", "", $age);
+                    $this->form->addGroup($group, null, $this->indent . "Sibling", $this->_GUIDelimiter, false);
+                    unset($group);
+                }
+
+                $this->form->addElement("static", null, "</br>");
+
+                $this->form->addElement("select", "family_memory", "Have any other family members developed memory problems since Eligibility visit?", $this->yesNo);
+                $this->addTextAreaElement("family_memory_specify", $this->indent . "If yes, specify:", array("5_family_memory{@}=={@}yes"), "Required if developed memory problems");
+
+                $this->form->addElement("static", null, "</br>");
+
+$this->form->addElement("select", "family_enroll", "Do you have a family member who was enrolled in the PREVENT-AD STUDY since your eligibility visit?", $this->yesNo);
+$this->addTextAreaElement("family_enroll_specify", $this->indent . "If yes, specify PSCID:", array("5_family_enroll_update{@}=={@}yes"), "Required if new family member");
+//
+///Pending family_enroll_relation
+//
+
+$this->form->addElement("static", null, "</br>");
+
+                $this->form->addElement("static", null, "<b>Life Style Update</b>");
+$this->form->addElement("select", "habits_update", "You have told us about your appetite/sleeping habits and about your tobacco/drug consumption at your EL visit. Is here any change in those habits since your EL visit?", $this->yesNo);
+$this->form->addElement("static", null, "<b>IF NO: Go to question 14. IF YES: specify the changes below:</b>");
+$normalAbnormal = array(NULL=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
+$substanceConsumption = array(NULL=>"", "never"=>"Never", "stopped"=>"Stopped", "yes"=>"Yes", "not_answered"=>"Not Answered");
+$this->form->addElement("select", "appetite_habits_update", "6. Appetite habits:", $normalAbnormal);
+$this->addTextAreaElement("abnormal_appetite_update", $this->indent . "If abnormal, please specify:", array("appetite_habits_update{@}=={@}abnormal"), "Required if you specified 'abnormal'");
+$this->form->addElement("select", "sleeping_habits_update", "7. Sleeping habits:", $normalAbnormal);
+$this->addTextAreaElement("abnormal_sleeping_update", $this->indent . "If abnormal, please specify:", array("sleeping_habits_update{@}=={@}abnormal"), "Required if you specified 'abnormal'");
+
+$this->form->addElement("select", "cigarette_smoking_update", "8. Cigarette smoking:", $substanceConsumption);
+$this->addTextAreaElement("cigarette_stopped_update", $this->indent . "If stopped, when?", array("cigarette_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
+$this->addTextAreaElement("cigarette_yes_update", $this->indent . "If yes, please specify quantity:", array("cigarette_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
+$this->form->addElement("select", "cigar_smoking_update", "9. Cigar smoking:", $substanceConsumption);
+$this->addTextAreaElement("cigar_stopped_update", $this->indent . "If stopped, when?", array("cigar_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
+$this->addTextAreaElement("cigar_yes_update", $this->indent . "If yes, please specify quantity:", array("cigar_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
+$this->form->addElement("select", "pipe_smoking_update", "10. Pipe smoking:", $substanceConsumption);
+$this->addTextAreaElement("pipe_stopped_update", $this->indent . "If stopped, when?", array("pipe_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
+$this->addTextAreaElement("pipe_yes_update", $this->indent . "If yes, please specify quantity:", array("pipe_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
+$this->form->addElement("select", "drug_consumption_update", "11. Drug consumption", $substanceConsumption);
+$this->addTextAreaElement("drug_stopped_update", $this->indent . "If stopped, when?", array("drug_consumption_update{@}=={@}stopped"), "Required if selected 'stopped'");
+$this->addTextAreaElement("drug_yes_update", $this->indent . "If yes, please specify quantity:", array("drug_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
+$this->form->addElement("select", "alcohol_consumption_update", "12. Alcohol consumption", $substanceConsumption);
+$this->addTextAreaElement("alcohol_stopped_update", $this->indent . "If stopped, when?", array("alcohol_consumption_update{@}=={@}stopped"), "Required if selected 'stopped'");
+$this->addTextAreaElement("alcohol_yes_update", $this->indent . "If yes, please specify quantity:", array("alcohol_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
+$this->form->addElement("select", "dependency_update", "13. In the opinion of study physician is there any abuse or dependence?", $this->yesNo);
+$this->form->addElement("static", null, "If yes, No longer eligible");
+
+$this->form->addElement("static", null, "</br>");
+
+$this->form->addElement("static", null, "<b>Physical Activity Level</b>");
+$this->addTextAreaElement("physical_activity_description_update", "14. Description of physical activities: (type and hours per week)");
+$activityLevels = array(NULL=>"", "light_intensity"=>"Light intensity", "reg_light_intensity"=>"Regular Light intensity", "reg_mod_intensity"=>"Regular Moderate intensity", "reg_high_intensity"=>"Regular High intensity", "not_answered"=>"Not Answered");
+$this->form->addElement("select", "activity_level_update", $this->indent . "Physical activity level:", $activityLevels);
+
+$this->form->addElement("static", null, "</br>");
+
+        }
+
         if ($this->timepoint != '03') {
-            $this->form->addElement("select", "physical", "4a. Was a physical examination completed at this visit?", $this->yesNo); 
+            $this->form->addElement("select", "physical", "15. Was a physical examination completed at this visit?", $this->yesNo); 
             $this->form->addElement("static", null, $this->indent . "If yes, summary of physical exam:");
             $this->form->addElement("static", null, "</br>");
             $this->form->addElement("static", null, "<b>Physical Examination</b>");
@@ -373,9 +456,9 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                 $this->addTextAreaElement("{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
             }
 
-            $this->form->addElement("select", "rectal_exam", "4b. Was a rectal examination done at this visit?", $this->yesNo);
-            $this->form->addElement("select", "genital_exam", "4c. Was a genital examination done at this visit?", $this->yesNo);
-            $this->form->addElement("select", "neurological_exam", "4d. Was a neurological examination done at this visit?", $this->yesNo);
+            $this->form->addElement("select", "rectal_exam", "16. Was a rectal examination done at this visit?", $this->yesNo);
+            $this->form->addElement("select", "genital_exam", "17. Was a genital examination done at this visit?", $this->yesNo);
+            $this->form->addElement("select", "neurological_exam", "18. Was a neurological examination done at this visit?", $this->yesNo);
             $this->form->addElement("static", null, $this->indent . "If yes, enter results below:");
             $this->form->addElement("static", null, "</br>");
             $this->form->addElement("static", null, "<b>Neurological Examination</b>");
@@ -570,12 +653,22 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg/Lbs?", array(null=>"", "kg"=>"kg", "lbs"=>"lbs", "not_answered"=>"Not Answered"));
 		$this->form->addElement("static", null, "</br>");
 
+                $this->form->addElement("static", null, "</br>");
+                $this->addDateElement("drug_issued",  "Date drug issued:", $this->dateOptions);
+                $this->addTextElement("pills_issued", "Number of pills issued:");
+                $this->addDateElement("drug_returned", "Date drug returned:", $this->dateOptions);
+                $this->addTextElement("pills_returned", "Number of pills returned:");
+                $this->form->addElement("static", null, "</br>");
+
 		$this->addTextAreaElement("comments", "Comments:");
 		$this->XINRegisterRule("comments", array("comments{@}=={@}NEVER_REQUIRED"));
 		$this->form->addElement("static", null, "</br>");
 
-		$this->addTextElement("compliance_evaluation", "Compliance evaluation (%):");
+                $this->form->addElement('static', "compliance_evaluation", "Compliance evaluation (%):");
 		$this->form->addElement("static", null, "</br>");
+                $this->form->addElement('static', "behavioral_compliance_evaluation", "Behavioral Compliance evaluation (%):");
+                $this->form->addElement("static", null, "</br>");
+
 	}
 
         $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
@@ -595,6 +688,49 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
             $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$this->commentID."&subtest=".$this->testName."_page".$nextPage;
             $this->form->addElement("link", null, "", $url, $this->indent . $this->indent . $this->indent . $this->indent .$this->indent .$this->indent .$this->indent . "Next Page (is this page saved?)");
         }
+    }
+
+    function score()
+    {
+
+        if($this->_determineDataEntryCompletionStatus() == "Incomplete")
+                return;
+
+        //null scores
+        $this->_nullScores($this->scoreLabels);
+
+        //get the saved scores
+        $db =& Database::singleton();
+        if(PEAR::isError($db)) {
+                        return PEAR::raiseError ("Could not connect to database".$db->getMessage());
+        }
+
+        $drug_issued_date = $db->pselectOne("select drug_issued_date from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
+        $drug_returned_date = $db->pselectOne("select drug_returned_date from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
+        $datetime1 = new DateTime($drug_issued_date);
+        $datetime2 = new DateTime($drug_returned_date);
+        $interval = $datetime1->diff($datetime2,true);
+        $expected = $interval->days * 2;
+        $pills_issued = $db->pselectOne("select pills_issued from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
+        $pills_returned = $db->pselectOne("select pills_returned from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
+        $taken = $pills_issued - $pills_returned;
+        $scores['compliance_evaluation'] = $taken / $expected;
+
+        $treatment_interruption_commentID = $db->pselectOne("SELECT CommentID from flag where test_name = 'treatment_interruption' and sessionID=:sid",array('sid'=>$this->getSessionID()));
+        for ($i = 1; $i <= 10; $i++) {
+                $interruption_from_date = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
+                $interruption_to_date = $db->pselectOne("SELECT {$i}_interruption_to_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
+                $visit_date = $db->pselectOne("SELECT Date_taken from $this->table where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
+        }
+        $scores['behavioral_compliance_evaluation'] = $taken / $interrupted_expected;
+
+
+        // save scores
+        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
+        if($db->isError($resultScores)) {
+                return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
+        }
+
     }
 
 }
