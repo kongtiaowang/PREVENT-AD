@@ -144,22 +144,6 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                                 $this->form->addElement("select", "{$i}_drug_collection", $this->indent . "4. Was all study drug collected from the participant at this time:", $drugCollection);
 
                                 $this->form->addElement("static", null, "</br>");
-                                $db->select("SELECT examinerID, full_name FROM examiners ORDER BY full_name", $results);
-                                $examiners = array(''=>'');
-                                if(is_array($results) && !empty($results)) {
-                                                foreach($results AS $row) {
-                                                                $examiners[$row['examinerID']] = $row['full_name'];
-                                                }
-                                }
-                                $this->form->addElement("select", "{$i}_nurse_1", $this->indent . "5. Nurse name", $examiners);
-                                $this->form->addElement("static", null, "</br>");
-                                $this->form->addElement("select", "{$i}_nurse_2", $this->indent . "6. Assurance of review", $examiners);
-
-                                $this->form->addElement("static", null, "</br>");
-                                $physicians = array(null=>"", "dr_breitner"=>"Dr Breitner", "dr_etienne"=>"Dr Etienne", "dr_rosa_net"=>"Dr Rosa-Neto", "not_answered" => "Not Answered");
-                                $this->form->addElement("select", "{$i}_physician", $this->indent . "Physician name: ", $physicians);
-
-                                $this->form->addElement("static", null, "</br>");
 
                                 $this->XINRegisterRule("{$i}_adverse_interrupt_1", array("{$i}_adverse_interrupt_1{@}=={@}NEVER_REQUIRED"));
                                 $this->XINRegisterRule("{$i}_adverse_interrupt_2", array("{$i}_adverse_interrupt_2{@}=={@}NEVER_REQUIRED"));
@@ -184,9 +168,6 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                                                 $this->XINRegisterRule("{$i}_proscribed_medication_group_4", array("{$i}_proscribed_medication_group_4{@}=={@}NEVER_REQUIRED"));
                                                 $this->XINRegisterRule("{$i}_treatment_termination", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_treatment_termination");
                                                 $this->XINRegisterRule("{$i}_drug_collection", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_drug_collection");
-                                                $this->XINRegisterRule("{$i}_nurse_1", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_nurse_1");
-                                                $this->XINRegisterRule("{$i}_nurse_2", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_nurse_2");
-                                                $this->XINRegisterRule("{$i}_physician", array("{$i}_form_completed_date{@}!={@}"), "Required if form was completed", "{$i}_physician");
                                 }
                 }
 
