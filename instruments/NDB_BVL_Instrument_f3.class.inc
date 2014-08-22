@@ -394,12 +394,6 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
                 $this->form->addElement("static", null, "</br>");
 
-$this->form->addElement("select", "family_enroll", "Do you have a family member who was enrolled in the PREVENT-AD STUDY since your eligibility visit?", $this->yesNo);
-$this->addTextAreaElement("family_enroll_specify", $this->indent . "If yes, specify PSCID:", array("5_family_enroll_update{@}=={@}yes"), "Required if new family member");
-//
-///Pending family_enroll_relation
-//
-
 $this->form->addElement("static", null, "</br>");
 
                 $this->form->addElement("static", null, "<b>Life Style Update</b>");
@@ -429,6 +423,15 @@ $this->addTextAreaElement("alcohol_stopped_update", $this->indent . "If stopped,
 $this->addTextAreaElement("alcohol_yes_update", $this->indent . "If yes, please specify quantity:", array("alcohol_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
 $this->form->addElement("select", "dependency_update", "13. In the opinion of study physician is there any abuse or dependence?", $this->yesNo);
 $this->form->addElement("static", null, "If yes, No longer eligible");
+
+$this->XINRegisterRule("appetite_habits_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "appetite_habits_update");
+$this->XINRegisterRule("sleeping_habits_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "sleeping_habits_update");
+$this->XINRegisterRule("cigarette_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "cigarette_smoking_update");
+$this->XINRegisterRule("cigar_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "cigar_smoking_update");
+$this->XINRegisterRule("pipe_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "pipe_smoking_update");
+$this->XINRegisterRule("drug_consumption_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "drug_consumption_update");
+$this->XINRegisterRule("alcohol_consumption_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "alcohol_consumption_update");
+$this->XINRegisterRule("dependency_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "dependency_update");
 
 $this->form->addElement("static", null, "</br>");
 
