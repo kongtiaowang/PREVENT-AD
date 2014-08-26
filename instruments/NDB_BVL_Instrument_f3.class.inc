@@ -359,7 +359,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $this->form->addElement("static", null, $this->indent . "<i>If yes, fill out AE and/or SAE form</i>");
         $this->form->addElement("static", null, "</br>");
 
-        $age = array_combine(range(20, 125), range(20, 125));
+        $age = array_combine(range(30, 110), range(30, 110));
         $age = array(null=>'') + $age + array("not_answered"=>"Not Answered");
 
         if ($this->timepoint == '24') {
@@ -380,7 +380,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                 $group[] = &$this->form->createElement("select", "family_father_death_update", "", $age);
                 $this->form->addGroup($group, null, $this->indent . "Father", $this->_GUIDelimiter, false);
                 unset($group);
-                for ($i = 0; $i < 6; $i++) { 
+                for ($i = 1; $i <= 6; $i++) { 
                     $group[] = &$this->form->createElement("select", "family_sibling_{$i}_onset_update", "", $age);
                     $group[] = &$this->form->createElement("select", "family_sibling_{$i}_death_update", "", $age);
                     $this->form->addGroup($group, null, $this->indent . "Sibling", $this->_GUIDelimiter, false);
@@ -719,14 +719,32 @@ $this->form->addElement("static", null, "</br>");
         $taken = $pills_issued - $pills_returned;
         $scores['compliance_evaluation'] = ($taken / $expected) * 100;
 
-        $treatment_interruption_commentID = $db->pselectOne("SELECT CommentID from flag where test_name = 'treatment_interruption' and sessionID=:sid",array('sid'=>$this->getSessionID()));
-        for ($i = 1; $i <= 10; $i++) {
-                $interruption_from_date = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
-                $interruption_to_date = $db->pselectOne("SELECT {$i}_interruption_to_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
-                $visit_date = $db->pselectOne("SELECT Date_taken from $this->table where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
+        $interruption_from_date = array();
+        $interruption_to_date = array();
+        $candid = $db->pselectOne("SELECT CandID from session where id=:sid",array('sid'=>$this->getSessionID()));
+        $sessions = $db->pselect("SELECT id from session where candid=:candidate",array('candidate'=>$candid));
+        foreach ($sessions as $key => $value) {
+                if ($treatment_interruption_commentID = $db->pselectOne("SELECT CommentID from flag where test_name='treatment_interruption' and sessionID={$value['id']}",array()))
+                        break;
         }
-        $scores['behavioral_compliance_evaluation'] = ($taken / $interrupted_expected) * 100;
-
+        for ($i = 1; $i <= 10; $i++) {
+                $interruption_from_date[] = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
+                $interruption_to_date[] = $db->pselectOne("SELECT {$i}_interruption_to_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
+        }
+        //$visit_date = $db->pselectOne("SELECT Date_taken from $this->table where CommentID =:cid",array("cid"=>$this->commentID));
+        $interruptions = array();
+        foreach ($interruption_from_date as $key => $value) {
+                if (strtotime($value) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_returned_date)) {
+                        $last_date = $interruption_to_date[$key] < $drug_returned_date ? $interruption_to_date[$key] : $drug_returned_date;
+                        $start_date = new DateTime($value);
+                        $last_date = new DateTime($last_date);
+                        $interruptions[] = ($start_date->diff($last_date,true)->days+1) * 2;
+                }
+        }
+        foreach ($interruptions as $key => $value) {
+                $expected = $expected - $value;
+        }
+        $scores['behavioral_compliance_evaluation'] = ($taken / $expected) * 100;
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
