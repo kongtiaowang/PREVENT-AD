@@ -735,10 +735,14 @@ $this->form->addElement("static", null, "</br>");
         $interruptions = array();
         foreach ($interruption_from_date as $key => $value) {
                 if (strtotime($value) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_returned_date)) {
-                        $last_date = $interruption_to_date[$key] < $drug_returned_date ? $interruption_to_date[$key] : $drug_returned_date;
+                        $last_date = strtotime($interruption_to_date[$key]) < strtotime($drug_returned_date) ? $interruption_to_date[$key] : $drug_returned_date;
                         $start_date = new DateTime($value);
                         $last_date = new DateTime($last_date);
-                        $interruptions[] = ($start_date->diff($last_date,true)->days+1) * 2;
+                        if (strtotime($interruption_to_date[$key]) >= strtotime($drug_returned_date)) {
+                                $interruptions[] = (($start_date->diff($last_date,true)->days+1) * 2) - 1;
+                        } else {
+                                $interruptions[] = ($start_date->diff($last_date,true)->days+1) * 2;
+                        }
                 }
         }
         foreach ($interruptions as $key => $value) {
