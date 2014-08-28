@@ -227,7 +227,7 @@ class NDB_BVL_Instrument_cdr extends NDB_BVL_Instrument
 		$this->addTextAreaElement("3_nursing_home_abilities", "3. If in a nursing home, what can he/she no longer do well (H&H)?", array("3_nursing_home_abilities{@}=={@}NEVER_REQUIRED"));
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("header", null, "Home and Hobbies (H&H) Questions for Informant:");
-        $this->form->addElement("select", "4_household_task_performance", "4. Ability to perform household tasks:", array(null=>"", "0_no_loss"=>"0 No loss", "0.5"=>"0.5", "1_severe_loss"=>"1 Severe loss"));
+        $this->form->addElement("select", "4_household_task_performance", "4. Ability to perform household tasks:", array(null=>"", "0_no_loss"=>"0 No loss", "0.5"=>"0.5", "1_severe_loss"=>"1 Severe loss", "not_answered"=>"Not Answered"));
 		$this->addTextAreaElement("4_household_task_performance_specify", $this->indent . "Please describe:", array("4_household_task_performance_specify{@}=={@}NEVER_REQUIRED"));
 		$this->form->addElement("select", "5_chores_level", "5. Is he/she able to perform household chores at the level of:", array(null=>"", "normal_function"=>"Normal function in usual activities", "usual_activities_lower_function"=>"Functions in usual activities but not at usual level", "some_independent_function"=>"Functions independently in some activities", "limited_function"=>"Functions in limited activities only", "no_function"=>"No meaningful function", "not_answered"=>"Not Answered"));
         $this->form->addElement("static", null, "</br>");
