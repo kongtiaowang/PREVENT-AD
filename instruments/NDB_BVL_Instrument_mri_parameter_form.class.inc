@@ -10,8 +10,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
     var $oneToTen = array();
     var $uploadFiles = array('BOLD_Encoding_Enrollment_physiological_data1', 'BOLD_Encoding_Enrollment_physiological_data2', 'BOLD_Encoding_Enrollment_task1', 'BOLD_Encoding_Enrollment_task2', 'BOLD_Retrieval_Enrollment_physiological_data1', 'BOLD_Retrieval_Enrollment_physiological_data2', 'BOLD_Retrieval_Enrollment_task1', 'BOLD_Retrieval_Enrollment_task2', 'BOLD_Resting_physiological_data1', 'BOLD_Resting_physiological_data2', 'BOLD_Resting_physiological_data3', 'BOLD_Resting_physiological_data4', 'BOLD_Encoding_physiological_data1', 'BOLD_Encoding_physiological_data2', 'BOLD_Encoding_task1', 'BOLD_Encoding_task2', 'BOLD_Retrieval_physiological_data1', 'BOLD_Retrieval_physiological_data2', 'BOLD_Retrieval_task1', 'BOLD_Retrieval_task2', 'ASL_physiological_data1', 'directions_file');
     var $visitLabel;
-    var $lego_phantom;
-    var $living_phantom;
+    var $lego_phantom = false;
+    var $living_phantom = false;
     /**
      * sets up basic data, such as the HTML_Quickform object, and so on.
      *
@@ -72,10 +72,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         }
 
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
-        if (substr_compare($visit_label, 'lego_phantom', 0, 12) == 0) {
+        if (substr_compare($this->visitLabel, 'lego_phantom', 0, 12) == 0) {
             $this->lego_phantom = true;
         }
-        if (substr_compare($visit_label, 'living_phantom', 0, 14) == 0) {
+        if (substr_compare($this->visitLabel, 'living_phantom', 0, 14) == 0) {
             $this->living_phantom = true;
         }
 
