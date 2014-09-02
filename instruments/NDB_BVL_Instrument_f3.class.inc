@@ -374,73 +374,82 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
                 $group[] = &$this->form->createElement("select", "family_mother_onset_update", "", $age);
                 $group[] = &$this->form->createElement("select", "family_mother_death_update", "", $age);
-                $this->form->addGroup($group, null, $this->indent . "Mother", $this->_GUIDelimiter, false);
+                $this->form->addGroup($group, "family_mother_onset_update", $this->indent . "Mother", $this->_GUIDelimiter, false);
                 unset($group);
+                $this->XINRegisterRule("family_mother_onset_update", array("family_mother_onset_update{@}=={@}NEVER_REQUIRED"), "family_mother_onset_update");
+                $this->XINRegisterRule("family_mother_death_update", array("family_mother_death_update{@}=={@}NEVER_REQUIRED"), "family_mother_death_update");
+
+
                 $group[] = &$this->form->createElement("select", "family_father_onset_update", "", $age);
                 $group[] = &$this->form->createElement("select", "family_father_death_update", "", $age);
-                $this->form->addGroup($group, null, $this->indent . "Father", $this->_GUIDelimiter, false);
+                $this->form->addGroup($group, "family_father_onset_update", $this->indent . "Father", $this->_GUIDelimiter, false);
                 unset($group);
+                $this->XINRegisterRule("family_father_onset_update", array("family_father_onset_update{@}=={@}NEVER_REQUIRED"), "family_father_onset_update");
+                $this->XINRegisterRule("family_father_death_update", array("family_father_death_update{@}=={@}NEVER_REQUIRED"), "family_father_death_update");
+
                 for ($i = 1; $i <= 6; $i++) { 
                     $group[] = &$this->form->createElement("select", "family_sibling_{$i}_onset_update", "", $age);
                     $group[] = &$this->form->createElement("select", "family_sibling_{$i}_death_update", "", $age);
-                    $this->form->addGroup($group, null, $this->indent . "Sibling", $this->_GUIDelimiter, false);
+                    $this->form->addGroup($group, "family_sibling_{$i}_onset_update", $this->indent . "Sibling", $this->_GUIDelimiter, false);
                     unset($group);
+                    $this->XINRegisterRule("family_sibling_{$i}_onset_update", array("family_sibling_{$i}_onset_update{@}=={@}NEVER_REQUIRED"), "family_sibling_{$i}_onset_update");
+                    $this->XINRegisterRule("family_sibling_{$i}_death_update", array("family_sibling_{$i}_death_update{@}=={@}NEVER_REQUIRED"), "family_sibling_{$i}_death_update");
                 }
 
                 $this->form->addElement("static", null, "</br>");
 
                 $this->form->addElement("select", "family_memory", "Have any other family members developed memory problems since Eligibility visit?", $this->yesNo);
-                $this->addTextAreaElement("family_memory_specify", $this->indent . "If yes, specify:", array("5_family_memory{@}=={@}yes"), "Required if developed memory problems");
+                $this->addTextAreaElement("family_memory_specify", $this->indent . "If yes, specify:", array("family_memory{@}=={@}yes"), "Required if developed memory problems");
 
                 $this->form->addElement("static", null, "</br>");
 
-$this->form->addElement("static", null, "</br>");
+                $this->form->addElement("static", null, "</br>");
 
                 $this->form->addElement("static", null, "<b>Life Style Update</b>");
-$this->form->addElement("select", "habits_update", "You have told us about your appetite/sleeping habits and about your tobacco/drug consumption at your EL visit. Is here any change in those habits since your EL visit?", $this->yesNo);
-$this->form->addElement("static", null, "<b>IF NO: Go to question 14. IF YES: specify the changes below:</b>");
-$normalAbnormal = array(NULL=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
-$substanceConsumption = array(NULL=>"", "never"=>"Never", "stopped"=>"Stopped", "yes"=>"Yes", "not_answered"=>"Not Answered");
-$this->form->addElement("select", "appetite_habits_update", "6. Appetite habits:", $normalAbnormal);
-$this->addTextAreaElement("abnormal_appetite_update", $this->indent . "If abnormal, please specify:", array("appetite_habits_update{@}=={@}abnormal"), "Required if you specified 'abnormal'");
-$this->form->addElement("select", "sleeping_habits_update", "7. Sleeping habits:", $normalAbnormal);
-$this->addTextAreaElement("abnormal_sleeping_update", $this->indent . "If abnormal, please specify:", array("sleeping_habits_update{@}=={@}abnormal"), "Required if you specified 'abnormal'");
+                $this->form->addElement("select", "habits_update", "You have told us about your appetite/sleeping habits and about your tobacco/drug consumption at your EL visit. Is here any change in those habits since your EL visit?", $this->yesNo);
+                $this->form->addElement("static", null, "<b>IF NO: Go to question 14. IF YES: specify the changes below:</b>");
+                $normalAbnormal = array(NULL=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
+                $substanceConsumption = array(NULL=>"", "never"=>"Never", "stopped"=>"Stopped", "yes"=>"Yes", "not_answered"=>"Not Answered");
+                $this->form->addElement("select", "appetite_habits_update", "6. Appetite habits:", $normalAbnormal);
+                $this->addTextAreaElement("abnormal_appetite_update", $this->indent . "If abnormal, please specify:", array("appetite_habits_update{@}=={@}abnormal"), "Required if you specified 'abnormal'");
+                $this->form->addElement("select", "sleeping_habits_update", "7. Sleeping habits:", $normalAbnormal);
+                $this->addTextAreaElement("abnormal_sleeping_update", $this->indent . "If abnormal, please specify:", array("sleeping_habits_update{@}=={@}abnormal"), "Required if you specified 'abnormal'");
 
-$this->form->addElement("select", "cigarette_smoking_update", "8. Cigarette smoking:", $substanceConsumption);
-$this->addTextAreaElement("cigarette_stopped_update", $this->indent . "If stopped, when?", array("cigarette_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
-$this->addTextAreaElement("cigarette_yes_update", $this->indent . "If yes, please specify quantity:", array("cigarette_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
-$this->form->addElement("select", "cigar_smoking_update", "9. Cigar smoking:", $substanceConsumption);
-$this->addTextAreaElement("cigar_stopped_update", $this->indent . "If stopped, when?", array("cigar_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
-$this->addTextAreaElement("cigar_yes_update", $this->indent . "If yes, please specify quantity:", array("cigar_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
-$this->form->addElement("select", "pipe_smoking_update", "10. Pipe smoking:", $substanceConsumption);
-$this->addTextAreaElement("pipe_stopped_update", $this->indent . "If stopped, when?", array("pipe_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
-$this->addTextAreaElement("pipe_yes_update", $this->indent . "If yes, please specify quantity:", array("pipe_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
-$this->form->addElement("select", "drug_consumption_update", "11. Drug consumption", $substanceConsumption);
-$this->addTextAreaElement("drug_stopped_update", $this->indent . "If stopped, when?", array("drug_consumption_update{@}=={@}stopped"), "Required if selected 'stopped'");
-$this->addTextAreaElement("drug_yes_update", $this->indent . "If yes, please specify quantity:", array("drug_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
-$this->form->addElement("select", "alcohol_consumption_update", "12. Alcohol consumption", $substanceConsumption);
-$this->addTextAreaElement("alcohol_stopped_update", $this->indent . "If stopped, when?", array("alcohol_consumption_update{@}=={@}stopped"), "Required if selected 'stopped'");
-$this->addTextAreaElement("alcohol_yes_update", $this->indent . "If yes, please specify quantity:", array("alcohol_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
-$this->form->addElement("select", "dependency_update", "13. In the opinion of study physician is there any abuse or dependence?", $this->yesNo);
-$this->form->addElement("static", null, "If yes, No longer eligible");
+                $this->form->addElement("select", "cigarette_smoking_update", "8. Cigarette smoking:", $substanceConsumption);
+                $this->addTextAreaElement("cigarette_stopped_update", $this->indent . "If stopped, when?", array("cigarette_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
+                $this->addTextAreaElement("cigarette_yes_update", $this->indent . "If yes, please specify quantity:", array("cigarette_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
+                $this->form->addElement("select", "cigar_smoking_update", "9. Cigar smoking:", $substanceConsumption);
+                $this->addTextAreaElement("cigar_stopped_update", $this->indent . "If stopped, when?", array("cigar_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
+                $this->addTextAreaElement("cigar_yes_update", $this->indent . "If yes, please specify quantity:", array("cigar_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
+                $this->form->addElement("select", "pipe_smoking_update", "10. Pipe smoking:", $substanceConsumption);
+                $this->addTextAreaElement("pipe_stopped_update", $this->indent . "If stopped, when?", array("pipe_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
+                $this->addTextAreaElement("pipe_yes_update", $this->indent . "If yes, please specify quantity:", array("pipe_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
+                $this->form->addElement("select", "drug_consumption_update", "11. Drug consumption", $substanceConsumption);
+                $this->addTextAreaElement("drug_stopped_update", $this->indent . "If stopped, when?", array("drug_consumption_update{@}=={@}stopped"), "Required if selected 'stopped'");
+                $this->addTextAreaElement("drug_yes_update", $this->indent . "If yes, please specify quantity:", array("drug_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
+                $this->form->addElement("select", "alcohol_consumption_update", "12. Alcohol consumption", $substanceConsumption);
+                $this->addTextAreaElement("alcohol_stopped_update", $this->indent . "If stopped, when?", array("alcohol_consumption_update{@}=={@}stopped"), "Required if selected 'stopped'");
+                $this->addTextAreaElement("alcohol_yes_update", $this->indent . "If yes, please specify quantity:", array("alcohol_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
+                $this->form->addElement("select", "dependency_update", "13. In the opinion of study physician is there any abuse or dependence?", $this->yesNo);
+                $this->form->addElement("static", null, "If yes, No longer eligible");
 
-$this->XINRegisterRule("appetite_habits_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "appetite_habits_update");
-$this->XINRegisterRule("sleeping_habits_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "sleeping_habits_update");
-$this->XINRegisterRule("cigarette_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "cigarette_smoking_update");
-$this->XINRegisterRule("cigar_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "cigar_smoking_update");
-$this->XINRegisterRule("pipe_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "pipe_smoking_update");
-$this->XINRegisterRule("drug_consumption_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "drug_consumption_update");
-$this->XINRegisterRule("alcohol_consumption_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "alcohol_consumption_update");
-$this->XINRegisterRule("dependency_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "dependency_update");
+                $this->XINRegisterRule("appetite_habits_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "appetite_habits_update");
+                $this->XINRegisterRule("sleeping_habits_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "sleeping_habits_update");
+                $this->XINRegisterRule("cigarette_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "cigarette_smoking_update");
+                $this->XINRegisterRule("cigar_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "cigar_smoking_update");
+                $this->XINRegisterRule("pipe_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "pipe_smoking_update");
+                $this->XINRegisterRule("drug_consumption_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "drug_consumption_update");
+                $this->XINRegisterRule("alcohol_consumption_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "alcohol_consumption_update");
+                $this->XINRegisterRule("dependency_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "dependency_update");
 
-$this->form->addElement("static", null, "</br>");
+                $this->form->addElement("static", null, "</br>");
 
-$this->form->addElement("static", null, "<b>Physical Activity Level</b>");
-$this->addTextAreaElement("physical_activity_description_update", "14. Description of physical activities: (type and hours per week)");
-$activityLevels = array(NULL=>"", "light_intensity"=>"Light intensity", "reg_light_intensity"=>"Regular Light intensity", "reg_mod_intensity"=>"Regular Moderate intensity", "reg_high_intensity"=>"Regular High intensity", "not_answered"=>"Not Answered");
-$this->form->addElement("select", "activity_level_update", $this->indent . "Physical activity level:", $activityLevels);
+                $this->form->addElement("static", null, "<b>Physical Activity Level</b>");
+                $this->addTextAreaElement("physical_activity_description_update", "14. Description of physical activities: (type and hours per week)");
+                $activityLevels = array(NULL=>"", "light_intensity"=>"Light intensity", "reg_light_intensity"=>"Regular Light intensity", "reg_mod_intensity"=>"Regular Moderate intensity", "reg_high_intensity"=>"Regular High intensity", "not_answered"=>"Not Answered");
+                $this->form->addElement("select", "activity_level_update", $this->indent . "Physical activity level:", $activityLevels);
 
-$this->form->addElement("static", null, "</br>");
+                $this->form->addElement("static", null, "</br>");
 
         }
 
