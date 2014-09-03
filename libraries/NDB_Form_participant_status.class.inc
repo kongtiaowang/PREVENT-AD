@@ -325,7 +325,7 @@ class NDB_Form_participant_status extends NDB_Form
         );
         $this->addTextAreaGroup(
             'naproxen_withdrawal_reasons_other_specify',
-            $this->indent . 'If other reason for withdrawal, please specify:',
+            $this->indent . 'If reason specified for withdrawal, please explain:',
             array(null => null) + $notAns4
         );
         $this->addSelect(
@@ -335,7 +335,7 @@ class NDB_Form_participant_status extends NDB_Form
         );
         $this->addTextAreaGroup(
             'probucol_withdrawal_reasons_other_specify',
-            $this->indent . 'If other reason for withdrawal, please specify:',
+            $this->indent . 'If reason specified for withdrawal, please explain:',
             array(null => null) + $notAns4
         );
 
