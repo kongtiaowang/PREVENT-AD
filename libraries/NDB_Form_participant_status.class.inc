@@ -446,8 +446,8 @@ class NDB_Form_participant_status extends NDB_Form
             $errors['naproxen_withdrawal_reasons'] = "Required if Naproxen Withdrawn";
         }
 
-        // if Naproxen withdrawn, and Naproxen option 4. Other is chosen for Withdrawal reason, then the 'other' reason is required 
-        if (($fields['naproxen_eligibility_status'] == 'withdrawn' && $fields['naproxen_withdrawal_reasons'] == '4_other') && (empty($fields['naproxen_withdrawal_reasons_other_specify']) && empty($fields['naproxen_withdrawal_reasons_other_specify_status']))) {
+        // if Naproxen withdrawn, and reason is required, then the 'other' reason is required as a further explanation 
+        if (($fields['naproxen_eligibility_status'] == 'withdrawn' && !empty($fields['naproxen_withdrawal_reasons'])) && (empty($fields['naproxen_withdrawal_reasons_other_specify']) && empty($fields['naproxen_withdrawal_reasons_other_specify_status']))) {
             $errors['naproxen_withdrawal_reasons_other_specify_group'] = "Required";
         }
 
