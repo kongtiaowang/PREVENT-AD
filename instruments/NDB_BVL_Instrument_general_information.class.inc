@@ -262,7 +262,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
         $this->form->addElement("select", "23_memory_tests", "23. Has the participant ever been given memory tests by his/her doctor or another healthcare professional?", $this->yesNo);
         $this->form->addElement("static", null, $this->indent . "If yes:");
 
-        $age = array_combine(range(20, 85), range(20, 85));
+        $age = array_combine(range(0, 85), range(0, 85));
         $age = array(null=>'') + $age + array("not_answered"=>"Not Answered");
         $brain_scan_age = array_combine(range(0, 85), range(0, 85));
         $brain_scan_age = array(null=>'') + $brain_scan_age + array("not_answered"=>"Not Answered");
