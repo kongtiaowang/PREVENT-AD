@@ -10,8 +10,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
     var $oneToTen = array();
     var $uploadFiles = array('BOLD_Encoding_Enrollment_physiological_data1', 'BOLD_Encoding_Enrollment_physiological_data2', 'BOLD_Encoding_Enrollment_task1', 'BOLD_Encoding_Enrollment_task2', 'BOLD_Retrieval_Enrollment_physiological_data1', 'BOLD_Retrieval_Enrollment_physiological_data2', 'BOLD_Retrieval_Enrollment_task1', 'BOLD_Retrieval_Enrollment_task2', 'BOLD_Resting_physiological_data1', 'BOLD_Resting_physiological_data2', 'BOLD_Resting_physiological_data3', 'BOLD_Resting_physiological_data4', 'BOLD_Encoding_physiological_data1', 'BOLD_Encoding_physiological_data2', 'BOLD_Encoding_task1', 'BOLD_Encoding_task2', 'BOLD_Retrieval_physiological_data1', 'BOLD_Retrieval_physiological_data2', 'BOLD_Retrieval_task1', 'BOLD_Retrieval_task2', 'ASL_physiological_data1', 'directions_file');
     var $visitLabel;
-    var $lego_phantom = false;
-    var $living_phantom = false;
+    var $lego_phantom;
+    var $living_phantom;
     /**
      * sets up basic data, such as the HTML_Quickform object, and so on.
      *
@@ -72,11 +72,17 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         }
 
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
+        if (isset($this->visitLabel)) {
+            $this->lego_phantom = NULL;
+            $this->living_phantom = NULL;
+        }
         if (substr_compare($this->visitLabel, 'lego_phantom', 0, 12) == 0) {
             $this->lego_phantom = true;
+            $this->living_phantom = false;
         }
         if (substr_compare($this->visitLabel, 'living_phantom', 0, 14) == 0) {
             $this->living_phantom = true;
+            $this->lego_phantom = false;
         }
 
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'general_comments', 'T1_Comments', 'FLAIR_Comments', 'Fieldmap_DTI_Comments', 'DTI64_Comments', 'Fieldmap_BOLD_Comments', 'BOLD_Encoding_Enrollment_Comments', 'BOLD_Retrieval_Enrollment_Comments', 'BOLD_Resting_Comments', 'BOLD_Encoding_Comments', 'GRE_T2_star_Comments', 'High_res_T1W_TI_Comments', 'High_res_T1W_Comments', 'BOLD_Retrieval_Comments', 'ASL_Comments', 'BOLD_Encoding_Enrollment_physiological_data1_file_name', 'BOLD_Encoding_Enrollment_physiological_data1_file_type', 'BOLD_Encoding_Enrollment_physiological_data1_data_dir', 'BOLD_Encoding_Enrollment_physiological_data2_file_name', 'BOLD_Encoding_Enrollment_physiological_data2_file_type', 'BOLD_Encoding_Enrollment_physiological_data2_data_dir', 'BOLD_Encoding_Enrollment_task1_file_name', 'BOLD_Encoding_Enrollment_task1_file_type', 'BOLD_Encoding_Enrollment_task1_data_dir', 'BOLD_Encoding_Enrollment_task2_file_name', 'BOLD_Encoding_Enrollment_task2_file_type', 'BOLD_Encoding_Enrollment_task2_data_dir', 'BOLD_Retrieval_Enrollment_physiological_data1_file_name', 'BOLD_Retrieval_Enrollment_physiological_data1_file_type', 'BOLD_Retrieval_Enrollment_physiological_data1_data_dir', 'BOLD_Retrieval_Enrollment_physiological_data2_file_name','BOLD_Retrieval_Enrollment_physiological_data2_file_type', 'BOLD_Retrieval_Enrollment_physiological_data2_data_dir', 'BOLD_Retrieval_Enrollment_task1_file_name', 'BOLD_Retrieval_Enrollment_task1_file_type', 'BOLD_Retrieval_Enrollment_task1_data_dir', 'BOLD_Retrieval_Enrollment_task2_file_name', 'BOLD_Retrieval_Enrollment_task2_file_type', 'BOLD_Retrieval_Enrollment_task2_data_dir', 'BOLD_Resting_physiological_data1_file_name', 'BOLD_Resting_physiological_data1_file_type', 'BOLD_Resting_physiological_data1_data_dir', 'BOLD_Resting_physiological_data2_file_name', 'BOLD_Resting_physiological_data2_file_type', 'BOLD_Resting_physiological_data2_data_dir', 'BOLD_Resting_physiological_data3_file_name', 'BOLD_Resting_physiological_data3_file_type', 'BOLD_Resting_physiological_data3_data_dir', 'BOLD_Resting_physiological_data4_file_name', 'BOLD_Resting_physiological_data4_file_type', 'BOLD_Resting_physiological_data4_data_dir', 'BOLD_Encoding_physiological_data1_file_name', 'BOLD_Encoding_physiological_data1_file_type', 'BOLD_Encoding_physiological_data1_data_dir', 'BOLD_Encoding_physiological_data2_file_name', 'BOLD_Encoding_physiological_data2_file_type', 'BOLD_Encoding_physiological_data2_data_dir', 'BOLD_Encoding_task1_file_name', 'BOLD_Encoding_task1_file_type', 'BOLD_Encoding_task1_data_dir', 'BOLD_Encoding_task2_file_name', 'BOLD_Encoding_task2_file_type', 'BOLD_Encoding_task2_data_dir', 'BOLD_Retrieval_physiological_data1_file_name', 'BOLD_Retrieval_physiological_data1_file_type', 'BOLD_Retrieval_physiological_data1_data_dir', 'BOLD_Retrieval_physiological_data2_file_name', 'BOLD_Retrieval_physiological_data2_file_type', 'BOLD_Retrieval_physiological_data2_data_dir', 
@@ -149,7 +155,9 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Localizer + T2 Sag');
         $this->form->addElement('static', null, 'Scan time: 1-2 min (exact details are not critical)');
 
-        if ($this->lego_phantom) {
+        switch (true) {
+        case true:
+        if ($this->lego_phantom || (!isset($this->lego_phantom) && $this->lego_phantom !== NULL)) {
         $this->form->addElement('header', null, 'T1W ADNI');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
         $this->form->addElement('static', null, '<b>Centered</b>');
@@ -243,7 +251,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', "GRE_T2_star_number_attempts_104mm_50mm", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('GRE_T2_star_Comments_104mm_50mm', 'Comments', array('GRE_T2_star_Comments_104mm_50mm{@}=={@}NEVER_REQUIRED'));
 
-        } elseif ($this->living_phantom) {
+        }
+
+        case true:
+        if ($this->living_phantom || (!isset($this->living_phantom) && $this->living_phantom !== NULL)) {
         $this->form->addElement('header', null, 'ASL');
         $this->form->addElement('static', null, 'USER: ep2d_pcasl_UI_PHC');
         $this->form->addElement('select', 'ASL_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
@@ -377,7 +388,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', "DTI20_b3000_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('DTI20_b3000_Comments', 'Comments', array('DTI20_b3000_Comments{@}=={@}NEVER_REQUIRED'));
 
-        } else {
+        }
+
+        default:
+        if (($this->lego_phantom === NULL && $this->living_phantom === NULL) || (!isset($this->lego_phantom) && (!isset($this->living_phantom)))) {
         $this->form->addElement('header', null, 'T1W ADNI');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
         if (preg_match('/FU24/', $this->visitLabel)) {
@@ -653,6 +667,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         }
 
         $this->form->addElement('file', 'directions_file', 'Upload the directions file (optional)');
+        }
         }
         $this->form->addElement("static", null, "</br>");
 
