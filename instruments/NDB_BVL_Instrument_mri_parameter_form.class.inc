@@ -72,6 +72,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         }
 
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
+        // necessary for DQT purposes...to catch all fields on form
         if (isset($this->visitLabel)) {
             $this->lego_phantom = NULL;
             $this->living_phantom = NULL;
@@ -155,6 +156,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Localizer + T2 Sag');
         $this->form->addElement('static', null, 'Scan time: 1-2 min (exact details are not critical)');
 
+        // this switch is necessary for the DQT to catch all possible fields
         switch (true) {
         case true:
         if ($this->lego_phantom || (!isset($this->lego_phantom) && $this->lego_phantom !== NULL)) {
