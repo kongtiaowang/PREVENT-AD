@@ -147,11 +147,11 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
 
                 $group[] =&$this->form->createElement("text","4_weight");
-                $group[] =&$this->form->createElement("select", "4_weight_units","Kg/Lb", array(null=>"", "kg"=>"Kg", "lb"=>"Lb", "not_answered"=>"Not Answered")); 
+                $group[] =&$this->form->createElement("select", "4_weight_units","Kg", array(null=>"", "kg"=>"Kg", "not_answered"=>"Not Answered")); 
                 $this->form->addGroup($group, "4_weight_gr", "4. Weight:", $this->_GUIDelimiter, false);
                 unset($group);
                 $group[] =&$this->form->createElement("text","5_height");
-                $group[] =&$this->form->createElement("select", "5_height_units","Cm/In", array(null=>"", "cm"=>"Cm", "in"=>"In", "not_answered"=>"Not Answered")); 
+                $group[] =&$this->form->createElement("select", "5_height_units","Cm", array(null=>"", "cm"=>"Cm", "not_answered"=>"Not Answered")); 
                 $this->form->addGroup($group, "5_height_gr", "5. Height:", $this->_GUIDelimiter, false);
                 unset($group);
                 $this->XINRegisterRule("4_weight", array("4_weight{@}=={@}"), "Weight and units are both required", "4_weight_gr");
