@@ -606,7 +606,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 		$this->form->addElement("static", null, "</br>");
 
 		$this->addTextElement("12_weight", "11. Weight:");
-		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg/Lbs?", array(null=>"", "kg"=>"kg", "lbs"=>"lbs", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg", array(null=>"", "kg"=>"kg", "not_answered"=>"Not Answered"));
 		$this->form->addElement("static", null, "</br>");
 
 
@@ -662,7 +662,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 		$this->form->addElement("static", null, "</br>");
 
 		$this->addTextElement("12_weight", "12. Weight:");
-		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg/Lbs?", array(null=>"", "kg"=>"kg", "lbs"=>"lbs", "not_answered"=>"Not Answered"));
+		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg", array(null=>"", "kg"=>"kg", "not_answered"=>"Not Answered"));
 		$this->form->addElement("static", null, "</br>");
 
                 $this->form->addElement("static", null, "</br>");
