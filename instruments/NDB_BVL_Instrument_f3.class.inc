@@ -433,14 +433,14 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                 $this->form->addElement("select", "dependency_update", "13. In the opinion of study physician is there any abuse or dependence?", $this->yesNo);
                 $this->form->addElement("static", null, "If yes, No longer eligible");
 
-                $this->XINRegisterRule("appetite_habits_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "appetite_habits_update");
-                $this->XINRegisterRule("sleeping_habits_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "sleeping_habits_update");
-                $this->XINRegisterRule("cigarette_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "cigarette_smoking_update");
-                $this->XINRegisterRule("cigar_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "cigar_smoking_update");
-                $this->XINRegisterRule("pipe_smoking_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "pipe_smoking_update");
-                $this->XINRegisterRule("drug_consumption_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "drug_consumption_update");
-                $this->XINRegisterRule("alcohol_consumption_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "alcohol_consumption_update");
-                $this->XINRegisterRule("dependency_update", array("habits_update{@}=={@}yes"), "Required if habits changed", "dependency_update");
+                $this->XINRegisterRule("appetite_habits_update", array("appetite_habits_update{@}=={@}NEVER_REQUIRED"), "appetite_habits_update");
+                $this->XINRegisterRule("sleeping_habits_update", array("sleeping_habits_update{@}=={@}NEVER_REQUIRED"), "sleeping_habits_update");
+                $this->XINRegisterRule("cigarette_smoking_update", array("cigarette_smoking_update{@}=={@}NEVER_REQUIRED"), "cigarette_smoking_update");
+                $this->XINRegisterRule("cigar_smoking_update", array("cigar_smoking_update{@}=={@}NEVER_REQUIRED"), "cigar_smoking_update");
+                $this->XINRegisterRule("pipe_smoking_update", array("pipe_smoking_update{@}=={@}NEVER_REQUIRED"), "pipe_smoking_update");
+                $this->XINRegisterRule("drug_consumption_update", array("drug_consumption_update{@}=={@}NEVER_REQUIRED"), "drug_consumption_update");
+                $this->XINRegisterRule("alcohol_consumption_update", array("alcohol_consumption_update{@}=={@}NEVER_REQUIRED"), "alcohol_consumption_update");
+                $this->XINRegisterRule("dependency_update", array("dependency_update{@}=={@}NEVER_REQUIRED"), "dependency_update");
 
                 $this->form->addElement("static", null, "</br>");
 
