@@ -148,6 +148,11 @@
     <td>{$form.flair_desc.label}</td>
 </tr>
 <tr>
+    <td>{$form.fazekas_score.label}</td>
+    <td>&nbsp;</td>
+    <td>{$form.fazekas_score.html}</td>
+</tr>
+<tr>
     <td>{$form.any_WML.label}</td>
     <td>&nbsp;</td>
     <td>{$form.any_WML.html}</td>

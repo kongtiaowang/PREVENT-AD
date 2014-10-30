@@ -91,6 +91,7 @@ class NDB_Form_final_radiological_review extends NDB_Form
         $exclusionaryOrNot = array(NULL=>"", "exclusionary"=>"Exclusionary", "non_exclusionary"=>"Non-Exclusionary", "not_answered"=>"Not Answered");
         $BMBs = array("0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "11"=>"11", "12"=>"12", "13"=>"13", "14"=>"14", "15"=>"15", "16"=>"16", "17"=>"17", "18"=>"18", "19"=>"19", "20"=>"20", "not_answered"=>"Not Answered");
         $BMBs50 = array("0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "11"=>"11", "12"=>"12", "13"=>"13", "14"=>"14", "15"=>"15", "16"=>"16", "17"=>"17", "18"=>"18", "19"=>"19", "20"=>"20", "21"=>"21", "22"=>"22", "23"=>"23", "24"=>"24", "25"=>"25", "26"=>"26", "27"=>"27", "28"=>"28", "29"=>"29", "30"=>"30", "31"=>"31", "32"=>"32", "33"=>"33", "34"=>"34", "35"=>"35", "36"=>"36", "37"=>"37", "38"=>"38", "39"=>"39", "40"=>"40", "41"=>"41", "42"=>"42", "43"=>"43", "44"=>"44", "45"=>"45", "46"=>"46", "47"=>"47", "48"=>"48", "49"=>"49", "50"=>"50", "not_answered"=>"Not Answered");
+        $fazekas_score = array(NULL=>"", "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3");
 
         //These date fields were first not added to $this->dateTimeFields so they weren't saving.
         $this->form->addElement('static', null, '</br>');
@@ -110,12 +111,11 @@ class NDB_Form_final_radiological_review extends NDB_Form
         $this->form->addElement('header', null, 'Rotterdam Scan Study (RSS) Scale for White Matter Lesions (WML) Rating');
         $this->form->addElement('static', null, '</br>');
         $this->form->addElement('static', 'flair_desc', '<i>The following section pertains to the FLAIR</i>');
+        $this->form->addElement("select", "fazekas_score", "FLAIR White Matter Fazekas score: ", $fazekas_score);
         $this->form->addElement('static', null, '</br>');
         $this->form->addElement("select", "any_WML", "Are there any WMLs?", $yes_no_option);
         $this->form->addElement('static', null, '</br>');
 
-
-    
         $this->form->addElement("static", "frontal_subcortical", "<b>Frontal subcortical white matter regions</b>");
         $frontal_subcortical = array("Number of WMLs <3mm"=>array("frontal_white_right_lt3"=>$BMBs50, "frontal_white_left_lt3"=>$BMBs50),
                                      "Number of WMLs 3-10mm"=>array("frontal_white_right_3_10"=>$BMBs50, "frontal_white_left_3_10"=>$BMBs50),
