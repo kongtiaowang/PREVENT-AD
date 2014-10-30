@@ -83,6 +83,8 @@ class NDB_BVL_Instrument_radiology_review extends NDB_BVL_Instrument
         $this->form->addElement('static', null, '</br>');
         $this->form->addElement('static', null, '<i>The following section pertains to the FLAIR</i>');
         $this->form->addElement('static', null, '</br>');
+        $this->form->addElement("static", "fazekas_score", "FLAIR White Matter Fazekas score: ", $fazekas_score);
+        $this->form->addElement('static', null, '</br>');
         $this->form->addElement("static", "any_WML", "Are there any WMLs?", $yes_no_option);
         $this->form->addElement('static', null, '</br>');
 
