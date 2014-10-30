@@ -119,7 +119,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         $this->addTextAreaElement('event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
         $this->form->addElement("static", null, "</br>");
 
-		for ($i = 1; $i<26; $i++)
+		for ($i = 1; $i<51; $i++)
 		{
 			$this->form->addElement("header",null, "Adverse Event $i");
 			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
