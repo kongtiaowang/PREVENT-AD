@@ -12,6 +12,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
     var $visitLabel;
     var $lego_phantom;
     var $living_phantom;
+    var $dqt;
     /**
      * sets up basic data, such as the HTML_Quickform object, and so on.
      *
@@ -73,6 +74,9 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
         // necessary for DQT purposes...to catch all fields on form
+        if (!isset($this->visitLabel)) {
+            $this->dqt = true;
+        }
         if (isset($this->visitLabel)) {
             $this->lego_phantom = NULL;
             $this->living_phantom = NULL;
@@ -393,7 +397,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         }
 
         default:
-        if (($this->lego_phantom === NULL && $this->living_phantom === NULL) || (!isset($this->lego_phantom) && (!isset($this->living_phantom)))) {
+        if (($this->lego_phantom === NULL && $this->living_phantom === NULL) || (!isset($this->lego_phantom) && (!isset($this->living_phantom))) || $this->dqt) {
         $this->form->addElement('header', null, 'T1W ADNI');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
         if (preg_match('/FU24/', $this->visitLabel)) {
