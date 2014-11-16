@@ -74,7 +74,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
         // necessary for DQT purposes...to catch all fields on form
-        if (!isset($this->visitLabel)) {
+        if (!isset($_REQUEST['sessionID'])) {
             $this->dqt = true;
         }
         if (isset($this->visitLabel)) {
