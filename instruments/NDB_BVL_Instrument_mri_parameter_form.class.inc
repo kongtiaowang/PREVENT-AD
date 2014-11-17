@@ -74,7 +74,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
         // necessary for DQT purposes...to catch all fields on form
-        if (!isset($_REQUEST['sessionID'])) {
+        if (empty($_REQUEST['sessionID'])) {
             $this->dqt = true;
         }
         if (isset($this->visitLabel)) {
@@ -410,7 +410,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement("select", "T1_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('T1_Comments', 'Comments', array('T1_Comments{@}=={@}NEVER_REQUIRED'));
 
-        if (preg_match('/FU24/', $this->visitLabel) || $this->dqt) {
+        if (preg_match('/FU24/', $this->visitLabel)) {
         $this->form->addElement('static', null, '<b>Scan 2</b>');
         $this->form->addElement('select', 'T1_2_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
         $this->addDateElement('T1_2_Scan_done', 'If so, when?', $this->dateOptions); 
