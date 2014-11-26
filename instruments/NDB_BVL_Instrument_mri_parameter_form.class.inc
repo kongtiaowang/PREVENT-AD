@@ -132,7 +132,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $range = array_combine(range(0, 10), range(0, 10));
         $this->oneToTen = array(null=>"") + ($range) + array("not_answered" => "Not Answered");
 
-        $this->form->addElement('select', 'session_attempts', 'Number of session attempts', array(""=>NULL, "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","not_answered"=>"Not Answered"));
+        $this->form->addElement('select', 'session_attempts', 'Number of session attempts', array(""=>NULL, "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","not_answered"=>"Not Answered"));
         $this->addTextAreaElement('session_attempts_comments', 'Comments', array('session_attempts_comments{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
