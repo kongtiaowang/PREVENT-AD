@@ -167,5 +167,43 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
                 }
         }	
 
+        function score()
+        {
+
+//       if($this->_determineDataEntryCompletionStatus() == "Incomplete")
+  //              return;
+
+
+        //null scores
+        //$this->_nullScores($this->scoreLabels);
+
+        //get the saved scores
+        $db =& Database::singleton();
+        if(PEAR::isError($db)) {
+                        return PEAR::raiseError ("Could not connect to database".$db->getMessage());
+        }
+
+        //concat to event_comments field
+        for ($i = 1; $i<51; $i++)
+        {
+                $query = "SELECT {$i}_event FROM $this->table WHERE CommentID = '$this->commentID'";
+                $result = array();
+                $result = $db->selectOne($query);
+                if (PEAR::isError($result)) {
+                        return PEAR::raiseError("Could not retrieve scores: " . $result->getMessage());
+                }
+                if (!empty($result)) {
+                        $scores["event_comments"] .= $result . ";";
+                }
+        }
+
+        // save scores
+        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
+        if($db->isError($resultScores)) {
+                return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
+                }
+        }
+
+
 }
 ?>
