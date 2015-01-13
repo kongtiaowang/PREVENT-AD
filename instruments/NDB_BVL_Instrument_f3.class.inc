@@ -717,6 +717,13 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                         return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
 
+        //don't calculate compliance if cohort
+        $this->sessionID = $_REQUEST['sessionID'];
+        $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
+        if (strpos($visit_label,'PRE') !== false) {
+            return;
+        }
+
         $drug_issued_date = $db->pselectOne("select drug_issued_date from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $drug_returned_date = $db->pselectOne("select drug_returned_date from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $datetime1 = new DateTime($drug_issued_date);
