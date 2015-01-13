@@ -709,7 +709,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                 return;
 
         //null scores
-        $this->_nullScores($this->scoreLabels);
+        //$this->_nullScores($this->scoreLabels);
 
         //get the saved scores
         $db =& Database::singleton();
@@ -743,6 +743,12 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                 if ($treatment_interruption_commentID = $db->pselectOne("SELECT CommentID from flag where test_name='treatment_interruption' and sessionID={$value['id']}",array()))
                         break;
         }
+
+        //if no interruptions, compliance = behavioral compliance
+        if (empty($treatment_interruption_commentID)) {
+                $scores['behavioral_compliance_evaluation'] = $scores['compliance_evaluation'];
+        } else {
+
         for ($i = 1; $i <= 10; $i++) {
                 $interruption_from_date[] = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
                 $interruption_to_date[] = $db->pselectOne("SELECT {$i}_interruption_to_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
@@ -769,6 +775,8 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                 $expected = $expected - $value;
         }
         $scores['behavioral_compliance_evaluation'] = ($taken / $expected) * 100;
+
+        }
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
