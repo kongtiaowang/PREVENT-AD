@@ -14,7 +14,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         "part3_score", 
         "part4_score", 
         "ccsit_bsit", 
-        "bsit_a", 
+        "bsit_a",
+        "bsit_a_new", 
         "bsit_b",
         "total_score",
         "diagnosis"
@@ -65,7 +66,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'test_done');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments', 'part1_score', 'part2_score', 'part3_score', 'part4_score', 'ccsit_bsit', 'bsit_a', 'bsit_b', 'total_score','diagnosis'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments', 'part1_score', 'part2_score', 'part3_score', 'part4_score', 'ccsit_bsit', 'bsit_a', 'bsit_a_new', 'bsit_b', 'total_score','diagnosis'); 
 		
 		// setup the form
 		$this->_setupForm();
@@ -230,6 +231,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
 		$this->form->addElement("static", "ccsit_bsit", "<b>CCSIT/BSIT score:</b>");
 		$this->form->addElement("static", "bsit_a", "<b>BSIT version A score:</b>");
+                $this->form->addElement("static", "bsit_a_new", "<b>BSIT version A new score:</b>");
 		$this->form->addElement("static", "bsit_b", "<b>BSIT version B score:</b>");
 		$this->form->addElement("static", "total_score", "<b>Total score:</b>");
 		$this->form->addElement("static", "diagnosis", "<b>Olfactory diagnosis:</b>"); 
@@ -277,7 +279,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
         $ccsit_bsit = array('q7', 'q19', 'q15', 'q16', 'q36', 'q11', 'q31', 'q26', 'q39', 'q37', 'q33', 'q22'); 
         $bsit_a = array('q8', 'q9', 'q36', 'q21', 'q3', 'q38', 'q26', 'q33', 'q37', 'q17'); 
-        $bsit_b = array('q17', 'q13', 'q36', 'q33', 'q10', 'q39', 'q31', 'q7', 'q1', 'q8', 'q29', 'q27'); 
+        $bsit_a_new = array('q4', 'q39', 'q8', 'q9', 'q36', 'q21', 'q3', 'q38', 'q26', 'q33', 'q37', 'q17');
+        $bsit_b = array('q17', 'q13', 'q36', 'q32', 'q10', 'q39', 'q31', 'q7', 'q1', 'q8', 'q29', 'q27'); 
 
         $questions = array();
         for ($i=1; $i<41; $i++)
@@ -291,6 +294,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $scores['part4_score'] = 0;
         $scores['ccsit_bsit'] = 0;
         $scores['bsit_a'] = 0;
+        $scores['bsit_a_new'] = 0;
         $scores['bsit_b'] = 0;
         $total_score = 0;
 
@@ -321,6 +325,9 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
                 }
                 if (in_array($question, $bsit_a)) {
                     $scores['bsit_a'] += 1;
+                }
+                if (in_array($question, $bsit_a_new)) {
+                    $scores['bsit_a_new'] += 1;
                 }
                 if (in_array($question, $bsit_b)) {
                     $scores['bsit_b'] += 1;
@@ -355,6 +362,9 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
                 if (in_array($question, $bsit_a)) {
                     $scores['bsit_a'] = null;
                 }
+                if (in_array($question, $bsit_a_new)) {
+                    $scores['bsit_a_new'] = null;
+                }
                 if (in_array($question, $bsit_b)) {
                     $scores['bsit_b'] = null;
                 }
@@ -370,6 +380,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             $scores['part4_score'] = NULL;
             $scores['ccsit_bsit']  = NULL;
             $scores['bsit_a']  = NULL;
+            $scores['bsit_a_new']  = NULL;
             $scores['bsit_b']  = NULL;
             $scores['total_score'] = NULL;
             $scores['diagnosis'] = NULL;
