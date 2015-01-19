@@ -207,8 +207,10 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		}
 
 		$this->addTextAreaElement("9_other_1_specify", $this->indent . "Other symptom (specify):", array("9_other_1{@}=={@}mild|moderate|severe"), "Required if had another symptom");
-        	$this->form->addElement("static", null, "</br>");
 
+                $this->form->addElement("static", "bmi", "<b>BMI</b>");
+
+                $this->form->addElement("static", null, "</br>");
 	}
 
 
@@ -331,7 +333,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		}
         	$this->form->addElement("static", null, "</br>");
 	}
-/*	
+	
 	function score()
 	{
 
@@ -340,7 +342,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                         return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
 
-        $this->_nullScores($this->scoreLabels);
+//        $this->_nullScores($this->scoreLabels);
 
         $query = "SELECT * FROM $this->table WHERE CommentID = '$this->commentID'";
         $record = array();
@@ -348,15 +350,13 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
         if (PEAR::isError($record)) {
                 return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
         }
-//	$q9 = $db->selectOne("SELECT 9_no_symptoms from $this->table where CommentID = '$this->commentID'");
 
-	if ($record["9_no_symptoms"] == "none")
-	{
-		$symptoms = array("drug_reaction"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "loss_smell"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_output_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "weight_gain"=>"Unexplained weight gain", "weight_loss"=>"Unexplained weight loss", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "acid_reflux"=>"Acid reflux", "abdominal_pain"=>"Other abdominal pain", "stomatitis_pharyngitis"=>"Stomatitis/pharyngitis", "vomiting"=>"Vomiting", "diarrhea"=>"Diarrhea", "costovertebral_tenderness"=>"Costovertebral angle tenderness in back", "lower_back_pain"=>"Lower back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness"=>"Numbness/tingling", "tremor"=>"Tremor/shakiness", "falls"=>"Falls", "fainting"=>"Fainting", "other_1"=>"Other symptom");
-
-		foreach ($symptoms as $field=>$value)
-			$scores["9_$field"] = 'none';
-	}
+        if (!($record["4_weight_units"] === "not_answered" && $record["5_height_units"] === "not_answered")) {
+                $height_meters = $record["5_height"] / 100.0;
+                $scores["bmi"] = $record["4_weight"] / ($height_meters * $height_meters);
+        } else {
+                $scores["bmi"] = null;
+        }
 
 //	print_r($scores);
 
@@ -367,7 +367,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
         }
 
 	}
-*/
+
         function nextPage()
         {
                 $db =& Database::singleton();
