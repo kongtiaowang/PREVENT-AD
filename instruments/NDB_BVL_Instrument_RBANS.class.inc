@@ -970,7 +970,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
             unset($group);
 
-            $this->form->addElement('static', null, "<hr>");
 
             //extra 3 fields
             if($i==10) {
@@ -983,7 +982,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 			    $this->XINRegisterRule("list_learning{$iextra}_trial$trialextra", array("list_learning{$iextra}_trial$trialextra{@}=={@}"),"All fields in this row are required","list_learning{$iextra}");
 		    }
 		    unset($group);
-		    $this->form->addElement('static', null, "<hr>");
 		}
             }
 
