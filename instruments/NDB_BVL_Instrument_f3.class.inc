@@ -8,7 +8,10 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
     var $ValidityRequired = false;
     var $sessionID;
     var $timepoint;
-
+    var $scoreLabels = array(
+           "compliance_evaluation",
+           "behavioral_compliance_evaluation"
+           );
 
     var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
 
@@ -709,7 +712,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                 return;
 
         //null scores
-        //$this->_nullScores($this->scoreLabels);
+        $this->_nullScores($this->scoreLabels);
 
         //get the saved scores
         $db =& Database::singleton();
@@ -721,6 +724,13 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $this->sessionID = $_REQUEST['sessionID'];
         $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
         if (strpos($visit_label,'PRE') !== false) {
+            return;
+        }
+
+        //don't calculate compliance if don't know pills returned or pills issued
+        $pills_issued_status = $db->pselectOne("select pills_issued_status from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
+        $pills_returned_status = $db->pselectOne("select pills_returned_status from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
+        if ($pills_returned_status === "not_answered" || $pills_issued_status === "not_answered") {
             return;
         }
 
