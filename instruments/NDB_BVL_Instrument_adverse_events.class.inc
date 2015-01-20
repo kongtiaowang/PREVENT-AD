@@ -170,8 +170,8 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         function score()
         {
 
-//       if($this->_determineDataEntryCompletionStatus() == "Incomplete")
-  //              return;
+        if($this->_determineDataEntryCompletionStatus() == "Incomplete")
+                return;
 
 
         //null scores
