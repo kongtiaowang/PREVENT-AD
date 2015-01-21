@@ -37,7 +37,7 @@
 </tr>
 <tr>
     <td>Go to:</td>
-    <td><a href="mri_browser.php?sessionID={$form.SessionID.html}" target="_blank">MRI Browser</a><br />
+    <td><a href="main.php?test_name=imaging_browser&subtest=viewSession&sessionID={$form.SessionID.html}" target="_blank">Imaging Browser</a><br />
         <a href="main.php?test_name=mri_parameter_form&candID={$form.CandID.html}&sessionID={$form.SessionID.html}&commentID={$mri_comment_id}" target="_blank">MRI Parameter Form</a></br>
         <a href="main.php?test_name=general_medical_history&candID={$form.CandID.html}&sessionID={$form.SessionID.html}&commentID={$gen_med_comment_id}" target="_blank">General Medical History</a></td>
 </tr>
