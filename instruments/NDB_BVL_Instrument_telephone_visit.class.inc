@@ -352,12 +352,18 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
             $this->form->addElement("static", null, "</br>");
 
         } elseif ($this->subprojectID == 2) {
+            $this->form->addElement("select", "5_ongoing_ae", "After today’s visit, ARE THERE SOME ONGOING ADVERSE EVENTS?", $this->yesNo);
 
             $this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
             $this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
             $this->form->addElement("static", null, "</br>");
 
             $this->form->addElement("select", "6_drug_compliance", "6. How does participant consider his or her compliance with the study drug?", array(null=>"", "perfect"=>"Perfect", "good"=>"Good", "poor"=>"Poor", "not_answered"=>"Not Answered"));
+            $db =& Database::singleton();
+            $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->getSessionID()));
+            if ($visit_label == "NAPTL25") {
+                $this->XINRegisterRule("6_drug_compliance", array("6_drug_compliance{@}=={@}NEVER_REQUIRED"));
+            }
         }
 
         $this->addTextAreaElement("comments", "Comments:");
