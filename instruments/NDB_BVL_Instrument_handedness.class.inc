@@ -8,7 +8,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
     var $scoreLabels = array(
-           "total",
+/*           "total",*/
            "difference",
            "cumulative_total",
            "result", 
