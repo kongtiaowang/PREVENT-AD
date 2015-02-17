@@ -749,7 +749,7 @@ echo '8';
 echo '9';
         $interruption_from_date = array();
         $interruption_to_date = array();
-        $candid = $db->pselectOne("SELECT CandID from session where id=:sid",array('sid'=>$this->getSessionID()));
+        $candid = $db->pselectOne("SELECT CandID from session where id=:sid",array('sid'=>$this->sessionID));
         $sessions = $db->pselect("SELECT id from session where candid=:candidate",array('candidate'=>$candid));
         foreach ($sessions as $key => $value) {
                 if ($treatment_interruption_commentID = $db->pselectOne("SELECT CommentID from flag where test_name='treatment_interruption' and sessionID={$value['id']}",array()))
