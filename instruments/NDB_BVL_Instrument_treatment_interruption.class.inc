@@ -139,7 +139,7 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                                 $this->form->addElement("static", null, "</br>");
                                 $treatmentTermination = array(null=>"", "yes"=>"Yes", "no"=>"No", "dont_know"=>"Don't know", "not_answered"=>"Not Answered");
                                 $this->form->addElement("select", "{$i}_treatment_termination", $this->indent . "3. Will study treatment be terminated for remainder of study (check only one)", $treatmentTermination);
-                                $this->form->addElement("static", null, "Note: If no, the Interruption To: date above should not be 'Not Answered'.");
+                                $this->form->addElement("static", null, "Note: If 'No', and the Interruption To: date above is 'Not Answered', then it is not possible to calculate behavioral compliance.");
 
 
                                 $this->form->addElement("static", null, "</br>");
