@@ -363,7 +363,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 
         $age = array_combine(range(30, 110), range(30, 110));
-        $age = array(null=>'') + $age + array("not_answered"=>"Not Answered");
+        $age = array(null=>'', 'not_applicable'=>'N/A') + $age + array("not_answered"=>"Not Answered");
 
         if ($this->timepoint == '24') {
                 $this->form->addElement("static", null, "5. Updates on family history:");
@@ -707,33 +707,35 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
     function score()
     {
-
+echo '1';
         if($this->_determineDataEntryCompletionStatus() == "Incomplete")
                 return;
-
+echo '2';
         //null scores
         $this->_nullScores($this->scoreLabels);
-
+echo '3';
         //get the saved scores
         $db =& Database::singleton();
         if(PEAR::isError($db)) {
                         return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
-
+echo '4';
         //don't calculate compliance if cohort
-        $this->sessionID = $_REQUEST['sessionID'];
+        $this->sessionID = $db->pselectOne("SELECT sessionid FROM flag where commentid=:cid", array("cid"=>$this->commentID));
         $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
         if (strpos($visit_label,'PRE') !== false) {
+echo '5';
             return;
         }
-
+echo '6';
         //don't calculate compliance if don't know pills returned or pills issued
         $pills_issued_status = $db->pselectOne("select pills_issued_status from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $pills_returned_status = $db->pselectOne("select pills_returned_status from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         if ($pills_returned_status === "not_answered" || $pills_issued_status === "not_answered") {
+echo '7';
             return;
         }
-
+echo '8';
         $drug_issued_date = $db->pselectOne("select drug_issued_date from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $drug_returned_date = $db->pselectOne("select drug_returned_date from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $datetime1 = new DateTime($drug_issued_date);
@@ -744,7 +746,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $pills_returned = $db->pselectOne("select pills_returned from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $taken = $pills_issued - $pills_returned;
         $scores['compliance_evaluation'] = ($taken / $expected) * 100;
-
+echo '9';
         $interruption_from_date = array();
         $interruption_to_date = array();
         $candid = $db->pselectOne("SELECT CandID from session where id=:sid",array('sid'=>$this->getSessionID()));
