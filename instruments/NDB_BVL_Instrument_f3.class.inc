@@ -773,8 +773,10 @@ echo '9';
                 $enoughInfoBehavioral = true;
                 foreach ($interruption_from_date as $key => $value) {
                         if ($treatment_termination[$key] == 'no' && $interruption_to_date_status[$key] == 'not_answered') {
-                                $enoughInfoBehavioral = false;
-                                break;
+                                if (strtotime($value) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_returned_date)) {
+                                        $enoughInfoBehavioral = false;
+                                        break;
+                                }
                         }
                 }
 
