@@ -761,39 +761,38 @@ echo '9';
                 $scores['behavioral_compliance_evaluation'] = $scores['compliance_evaluation'];
         } else {
 
-        for ($i = 1; $i <= 10; $i++) {
-                $interruption_from_date[] = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
-                $interruption_to_date[] = $db->pselectOne("SELECT {$i}_interruption_to_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
-                $interruption_from_date_status[] = $db->pselectOne("SELECT {$i}_interruption_to_date_status from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
-                $interruption_to_date_status[] = $db->pselectOne("SELECT {$i}_interruption_to_date_status from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
-                $treatment_termination[] = $db->pselectOne("SELECT {$i}_treatment_termination from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
-        }
-        //$visit_date = $db->pselectOne("SELECT Date_taken from $this->table where CommentID =:cid",array("cid"=>$this->commentID));
-        $interruptions = array();
-        foreach ($interruption_from_date as $key => $value) {
-                if ($treatment_termination[$key] == 'yes' && $interruption_to_date_status[$key] == 'not_answered') {
-                        $interruption_to_date[$key] = $drug_returned_date;
+                for ($i = 1; $i <= 10; $i++) {
+                        $interruption_from_date[] = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
+                        $interruption_to_date[] = $db->pselectOne("SELECT {$i}_interruption_to_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
+                        $interruption_from_date_status[] = $db->pselectOne("SELECT {$i}_interruption_to_date_status from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
+                        $interruption_to_date_status[] = $db->pselectOne("SELECT {$i}_interruption_to_date_status from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
+                        $treatment_termination[] = $db->pselectOne("SELECT {$i}_treatment_termination from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
                 }
-                if (strtotime($value) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_returned_date)) {
-                        $last_date = strtotime($interruption_to_date[$key]) < strtotime($drug_returned_date) ? $interruption_to_date[$key] : $drug_returned_date;
-                        $start_date = new DateTime($value);
-                        $last_date = new DateTime($last_date);
-                        if ((strtotime($interruption_to_date[$key]) >= strtotime($drug_returned_date)) && (strtotime($value) == strtotime($drug_issued_date))) {
-                                $interruptions[] = (($start_date->diff($last_date,true)->days+1) * 2) - 2;
-                        } elseif (strtotime($interruption_to_date[$key]) >= strtotime($drug_returned_date)) {
-                                $interruptions[] = (($start_date->diff($last_date,true)->days+1) * 2) - 1;
-                        } elseif (strtotime($value) == strtotime($drug_issued_date)) {
-                                $interruptions[] = (($start_date->diff($last_date,true)->days+1) * 2) - 1;
-                        } else {
-                                $interruptions[] = ($start_date->diff($last_date,true)->days+1) * 2;
+                //$visit_date = $db->pselectOne("SELECT Date_taken from $this->table where CommentID =:cid",array("cid"=>$this->commentID));
+                $interruptions = array();
+                foreach ($interruption_from_date as $key => $value) {
+                        if ($treatment_termination[$key] == 'yes' && $interruption_to_date_status[$key] == 'not_answered') {
+                                $interruption_to_date[$key] = $drug_returned_date;
+                        }
+                        if (strtotime($value) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_returned_date)) {
+                                $last_date = strtotime($interruption_to_date[$key]) < strtotime($drug_returned_date) ? $interruption_to_date[$key] : $drug_returned_date;
+                                $start_date = new DateTime($value);
+                                $last_date = new DateTime($last_date);
+                                if ((strtotime($interruption_to_date[$key]) >= strtotime($drug_returned_date)) && (strtotime($value) == strtotime($drug_issued_date))) {
+                                        $interruptions[] = (($start_date->diff($last_date,true)->days+1) * 2) - 2;
+                                } elseif (strtotime($interruption_to_date[$key]) >= strtotime($drug_returned_date)) {
+                                        $interruptions[] = (($start_date->diff($last_date,true)->days+1) * 2) - 1;
+                                } elseif (strtotime($value) == strtotime($drug_issued_date)) {
+                                        $interruptions[] = (($start_date->diff($last_date,true)->days+1) * 2) - 1;
+                                } else {
+                                        $interruptions[] = ($start_date->diff($last_date,true)->days+1) * 2;
+                                }
                         }
                 }
-        }
-        foreach ($interruptions as $key => $value) {
-                $expected = $expected - $value;
-        }
-        $scores['behavioral_compliance_evaluation'] = ($taken / $expected) * 100;
-
+                foreach ($interruptions as $key => $value) {
+                        $expected = $expected - $value;
+                }
+                $scores['behavioral_compliance_evaluation'] = ($taken / $expected) * 100;
         }
 
         // save scores
