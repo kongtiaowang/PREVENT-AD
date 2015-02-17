@@ -115,6 +115,7 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                                 $this->form->addElement("static", null, "</br>");
                                 $this->form->addElement("static", null, $this->indent . "2. Reason for interruption of study treatment (check all that apply)");
                                 $this->form->addElement("static", null, $this->indent . $this->indent . "a) Adverse event(s) (specify event)");
+                                $this->form->addElement("static", null, "Note: The event # should correspond to the respective adverse events form. For example, the reference to adverse events here within the Treatment Interruption form for NAPTI00 refers to the adverse events within NAPAE00.");
                                 $adverseRange = array_combine(range(0, 25), range(0, 25));
                                 $adverseSelect = array(null=>"") + ($adverseRange) + array("not_answered" => "Not Answered");
                                 $this->form->addElement("select", "{$i}_adverse_interrupt_1", $this->indent . $this->indent . $this->indent . "1. ", $adverseSelect);
@@ -138,6 +139,8 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                                 $this->form->addElement("static", null, "</br>");
                                 $treatmentTermination = array(null=>"", "yes"=>"Yes", "no"=>"No", "dont_know"=>"Don't know", "not_answered"=>"Not Answered");
                                 $this->form->addElement("select", "{$i}_treatment_termination", $this->indent . "3. Will study treatment be terminated for remainder of study (check only one)", $treatmentTermination);
+                                $this->form->addElement("static", null, "Note: If no, the Interruption To: date above should not be 'Not Answered'.");
+
 
                                 $this->form->addElement("static", null, "</br>");
                                 $drugCollection = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
