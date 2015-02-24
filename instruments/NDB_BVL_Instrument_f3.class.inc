@@ -627,7 +627,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
 	} else {
                 if ($visit_label == 'NAPFU24') {
-        		$this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the PREVENT-AD program?", $this->yesNo);
+        		$this->form->addElement("select", "5_continue_cohort", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the PREVENT-AD program?", $this->yesNo);
                 } else {
         		$this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
         		$this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
