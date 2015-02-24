@@ -351,7 +351,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                 return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
         }
 
-        if (!($record["4_weight_units"] === "not_answered" && $record["5_height_units"] === "not_answered")) {
+        if (!($record["4_weight_units"] === "not_answered" || $record["5_height_units"] === "not_answered")) {
                 $height_meters = $record["5_height"] / 100.0;
                 $scores["bmi"] = $record["4_weight"] / ($height_meters * $height_meters);
         } else {
