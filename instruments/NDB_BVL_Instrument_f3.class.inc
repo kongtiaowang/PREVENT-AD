@@ -617,7 +617,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 		$this->form->addElement("static", null, "</br>");
 
 
-		$this->form->addElement("select", "5_continue_trial", "12. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", $this->yesNo);
+		$this->form->addElement("select", "5_continue_cohort", "12. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", $this->yesNo);
 		$this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
 		$this->form->addElement("static", null, "</br>");
 
