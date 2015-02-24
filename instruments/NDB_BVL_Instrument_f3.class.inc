@@ -406,6 +406,10 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
                 $this->form->addElement("static", null, "</br>");
 
+                $this->form->addElement("select", "family_enrollment", "Do you have a family member who was enrolled in the PREVENT-AD STUDY since your eligibility visit?", $this->yesNo);
+
+                $this->form->addElement("static", null, "</br>");
+
                 $this->form->addElement("static", null, "</br>");
 
                 $this->form->addElement("static", null, "<b>Life Style Update</b>");
@@ -622,9 +626,13 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 		$this->form->addElement("static", null, "</br>");
 
 	} else {
-		$this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
-		$this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
-		$this->form->addElement("static", null, "</br>");
+                if ($visit_label == 'NAPFU24') {
+        		$this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the PREVENT-AD program?", $this->yesNo);
+                } else {
+        		$this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
+        		$this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
+                }
+        		$this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement("select", "6_blood_labs", "6. Was blood collected for routine labs at this visit?", $this->yesNo);
 		$this->addTextAreaElement("6_blood_labs_reason", $this->indent . "If no, reason:", array("6_blood_labs{@}=={@}no"), "Please specify a reason");
