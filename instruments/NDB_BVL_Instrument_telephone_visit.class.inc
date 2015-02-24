@@ -359,8 +359,12 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
                 $this->XINRegisterRule("5_ongoing_ae", array("5_ongoing_ae{@}=={@}NEVER_REQUIRED"));
             }
 
-            $this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
-            $this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
+            if ($visit_label == "NAPTL25") {
+                $this->form->addElement("select", "5_continue_cohort", "5. At this point, does the participant have any condition(s) that make it medically inappropriate to continue in the cohort?", $this->yesNo);
+            } else {
+                $this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
+                $this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
+            }
             $this->form->addElement("static", null, "</br>");
 
             $this->form->addElement("select", "6_drug_compliance", "6. How does participant consider his or her compliance with the study drug?", array(null=>"", "perfect"=>"Perfect", "good"=>"Good", "poor"=>"Poor", "not_answered"=>"Not Answered"));
