@@ -64,14 +64,6 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $record = array();
         }
 
-        for($i=0; $i < 65; $i++){
-            $vector_x = number_format($record["vector{$i}_x"], 5);
-            $vector_y = number_format($record["vector{$i}_y"], 5);
-            $vector_z = number_format($record["vector{$i}_z"], 5);
-
-            $this->localDefaults["vector{$i}"] = "({$vector_x}, {$vector_y}, {$vector_z})";
-        }
-
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
         // necessary for DQT purposes...to catch all fields on form
         if (empty($_REQUEST['sessionID'])) {
@@ -668,10 +660,6 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('static', 'coordinate_system', 'Coordinate system:');
         $this->form->addElement('static', 'normalization', 'Normalization:');
 
-        for($i=0; $i < 65; $i++){
-            $this->form->addElement('static', "vector{$i}", "Vector {$i}:");
-        }
-
         $this->form->addElement('file', 'directions_file', 'Upload the directions file (optional)');
         }
         }
@@ -927,12 +915,6 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
                 return false;
             }
 
-            for($j = 0; $j < 65; $j++){
-                if(!preg_match("/Vector\[{$j}\]\s*=\s*\(\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*\)/", $lines[$i++])){
-                    echo("<font color='red'>Improper format: Can't find entry for vector {$j}.</font><BR>");
-                    return false;
-                }
-            } 
         }
         return true;
 
@@ -980,22 +962,6 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $result = preg_split("/\s*\=\s*/", $lines[$i++]);
             $values["normalization"] = trim($result[1]);
 
-            for($j = 0; $j < 65; $j++){
-                $matches = array();
-                if(preg_match("/Vector\[{$j}\]\s*=\s*\(\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*,\s*(\-?[\d\.]+)\s*\)/", $lines[$i++], $matches)){
-                    $values["vector{$j}_x"] = $matches[1];
-                    $values["vector{$j}_y"] = $matches[2];
-                    $values["vector{$j}_z"] = $matches[3];
-
-                    $vector_x = number_format($values["vector{$j}_x"], 5);
-                    $vector_y = number_format($values["vector{$j}_y"], 5);
-                    $vector_z = number_format($values["vector{$j}_z"], 5);
-
-                    $this->localDefaults["vector{$j}"] = "({$vector_x}, {$vector_y}, {$vector_z})";
-                }else{
-                    return false;
-                }
-            }
         }
 
         $db=& Database::singleton();
