@@ -169,7 +169,14 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
             return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
 
+        $test_done = $db->selectOne("SELECT test_done FROM $this->table WHERE CommentID = '$this->commentID'");
+        if ($test_done == 'no') {
+            return;
+        }
+
         $scores['cumulative_total'] = 0;
+        $left = 0;
+        $right = 0;
 
         $questions = array("1_writing", "2_drawing", "3_throwing", "4_scissors", "5_toothbrush", "6_knife", "7_spoon", "8_broom", "9_match", "10_box");
 
@@ -207,8 +214,17 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
             return PEAR::raiseError("Could not retrieve scores: " . $total->getMessage());   
          }*/
 
-         $scores['left_total'] = $left;
-         $scores['right_total'] = $right;
+         if ($left === 0) {
+            $scores['left_total'] = null;
+         } else {
+            $scores['left_total'] = $left;
+         }
+         if ($right === 0) {
+            $scores['right_total'] = null;
+         } else {
+            $scores['rightt_total'] = $right;
+         }
+
          $scores['difference'] = $right - $left;
          $scores['result'] = round(($scores['difference'] / $scores['cumulative_total'] ) * 100, 2);
          if ($scores['result'] < - 40)
