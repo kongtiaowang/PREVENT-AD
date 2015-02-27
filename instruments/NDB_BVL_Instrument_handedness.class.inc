@@ -12,7 +12,9 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
            "difference",
            "cumulative_total",
            "result", 
-           "interpretation"
+           "interpretation",
+           "left_total",
+           "right_total",
            );
 
 	/*
