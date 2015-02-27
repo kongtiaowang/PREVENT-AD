@@ -222,7 +222,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
          if ($right === 0) {
             $scores['right_total'] = null;
          } else {
-            $scores['rightt_total'] = $right;
+            $scores['right_total'] = $right;
          }
 
          $scores['difference'] = $right - $left;
