@@ -385,7 +385,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->_selectMultipleElements = array();
 
         // required fields for data entry completion status
-        $this->_requiredElements = array('Examiner','list_learning1_trial1','line_orientation1','digit_span1_string1','list_recognition1');//, 'test_done');
+        $this->_requiredElements = array('Examiner','list_learning1_trial1','line_orientation1','digit_span1_string1','list_recognition1');
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner','general_comments'); 
 
         $this->localDefaults = array_merge($this->localDefaults, array("current_scores_header"=>"<b>Current Scores</b>", "old_scores_header"=>"<b>Old Scores</b>", "trial_1_header"=>"<b>Trial 1</b>", "trial_2_header"=>"<b>Trial 2</b>", "trial_3_header"=>"<b>Trial 3</b>", "trial_4_header"=>"<b>Trial 4</b>", "item_score_header"=>"<b>Item Score</b>", "total_score_header"=>"<b>Total Score</b>", "drawing_header"=>"<b>Drawing</b>", "placement_header"=>"<b>Placement</b>", "first_string_header"=>"<b>1st String Score</b>", "second_string_header"=>"<b>2nd String Score</b>", "score_header"=>"<b>Score</b>", "difference_header"=>"<b>Difference</b>", "stat_sig_header"=>"<b>Stat. Sig. 0.05 Level</b>", "freq_diff_stand_header"=>"<b>Freq. Diff. in Standardization Sample</b>"));
@@ -873,8 +873,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('header', 'instrument_title', "RBANS");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
-//        $this->form->addElement("select", "test_done", "Was this test done at this visit?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
-//        $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
         $this->form->addElement("static", null, "<i>Answer the following 2 questions and click save to populate subsequent questions with the appropriate options</i>");
         $this->form->addElement("select", "test_version", "Which version of this test was administered?", array(null=>"", "A"=>"A", "B"=>"B", "C"=>"C", "D"=>"D")); 
         $this->form->addElement("select", "test_language", "Which language was this test administered in?", array(null=>"", "English"=>"English", "French"=>"French")); 
@@ -1427,9 +1425,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", "11_story_recall_prim_effect_total", $this->indent . "Story recall primacy effect:");
         $this->form->addElement("static", "11_story_recall_middle_total", $this->indent . "Story recall middle:");
         $this->form->addElement("static", "11_story_recall_recency_total", $this->indent . "Story recall recency:");
-        $this->XINRegisterRule('11_story_recall_prim_effect_total', array('test_done{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('11_story_recall_middle_total', array('test_done{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('11_story_recall_recency_total', array('test_done{@}=={@}NEVER_REQUIRED')); 
+//the below 3 lines can be deleted during clean up, just commenting out for now because removing test_done fields
+//        $this->XINRegisterRule('11_story_recall_prim_effect_total', array('test_done{@}=={@}NEVER_REQUIRED'));
+//        $this->XINRegisterRule('11_story_recall_middle_total', array('test_done{@}=={@}NEVER_REQUIRED'));
+//        $this->XINRegisterRule('11_story_recall_recency_total', array('test_done{@}=={@}NEVER_REQUIRED')); 
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>From working memory to long term memory</b>");
