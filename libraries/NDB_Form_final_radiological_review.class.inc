@@ -599,7 +599,7 @@ class NDB_Form_final_radiological_review extends NDB_Form
                 $DB->insert($this->__table, $insert_values);
                 $scoreVals = $this->score();
                 $insert_values = array_merge($insert_values, $scoreVals);
-                $DB->update('radiology_review', $insert_values);
+                $DB->update('radiology_review', $insert_values, array('CommentID' => $this->identifier));
             }
             else
             {
