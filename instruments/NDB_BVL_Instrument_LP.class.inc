@@ -221,9 +221,19 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, '<b>CSF Biomarkers (please skip data entry for this section)</b>');
-        $this->addNumericElement('tau_pg_ml', "Tau (pg/ml):", array("tau_pg_ml{@}=={@}NEVER_REQUIRED"));
-        $this->addNumericElement('b_amyloid_pg_ml', "b-amyloid (pg/ml):", array("b_amyloid_pg_ml{@}=={@}NEVER_REQUIRED"));
-        $this->addNumericElement('ptau_pg_ml', "pTau (pg/ml):", array("ptau_pg_ml{@}=={@}NEVER_REQUIRED"));
+        $this->form->addElement("static", "ELISA_tau", "ELISA tau");
+        $this->form->addElement("static", "ELISA_b_amyloid", "ELISA b amyloid");
+        $this->form->addElement("static", "ELISA_ptau", "ELISA ptau");
+        $this->form->addElement("static", "ELISA_date", "ELISA date");
+        $this->form->addElement("static", "ELISA_NFL", "ELISA NFL");
+        $this->form->addElement("static", "6plex_ApoAI", "6plex ApoAI");
+        $this->form->addElement("static", "6plex_ApoAII", "6plex ApoAII");
+        $this->form->addElement("static", "6plex_ApoB", "6plex ApoB");
+        $this->form->addElement("static", "6plex_ApoCII", "6plex ApoCII");
+        $this->form->addElement("static", "6plex_ApoCIII", "6plex ApoCIII");
+        $this->form->addElement("static", "6plex_ApoE", "6plex ApoE");
+        $this->form->addElement("static", "6plex_date", "6plex date");
+
 
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
