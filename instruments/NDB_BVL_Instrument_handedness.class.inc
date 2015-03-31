@@ -222,14 +222,22 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
             $scores['right_total'] = $right;
          }
 
-         $scores['difference'] = $right - $left;
-         $scores['result'] = round(($scores['difference'] / $scores['cumulative_total'] ) * 100, 2);
-         if ($scores['result'] < - 40)
-            $scores['interpretation'] = 'Left-handed';
-         elseif ($scores['result'] >= -40 && $scores['result'] <= 40)
-            $scores['interpretation'] = 'Ambidextrous';
-         else
-            $scores['interpretation'] = 'Right-handed';
+         //if no score values, don't calculate and set fields to null
+         if ($scores['cumulative_total'] === 0) {
+            $scores['cumulative_total'] = null;
+            $scores['difference'] = null;
+            $scores['result'] = null;
+            $scores['interpretation'] = null;
+         } else {
+            $scores['difference'] = $right - $left;
+            $scores['result'] = round(($scores['difference'] / $scores['cumulative_total'] ) * 100, 2);
+            if ($scores['result'] < - 40)
+               $scores['interpretation'] = 'Left-handed';
+            elseif ($scores['result'] >= -40 && $scores['result'] <= 40)
+               $scores['interpretation'] = 'Ambidextrous';
+            else
+               $scores['interpretation'] = 'Right-handed';
+         }
 
          // save scores
          $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
