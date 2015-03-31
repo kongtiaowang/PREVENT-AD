@@ -171,11 +171,6 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
             return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
 
-        $test_done = $db->selectOne("SELECT test_done FROM $this->table WHERE CommentID = '$this->commentID'");
-        if ($test_done == 'no') {
-            return;
-        }
-
         $scores['cumulative_total'] = 0;
         $left = 0;
         $right = 0;
