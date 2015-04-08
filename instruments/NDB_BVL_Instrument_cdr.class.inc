@@ -138,7 +138,7 @@ class NDB_BVL_Instrument_cdr extends NDB_BVL_Instrument
 		$this->form->addElement("select", "2_recent_events", "2. Can he/she recall recent events?", $this->usSoRa); 
 		$this->form->addElement("select", "3_items_list", "3. Can he/she remember a short list of items (shopping)?", $this->usSoRa); 
 		$this->form->addElement("select", "4_memory_decline", "4. Has there been some decline in memory during the past year?", $this->yesNo); 
-		$this->form->addElement("select", "5_memory_interference", "5. Is his/her memory impaired to such a degree that it would have interfered with his/her activities of daily life a few years ago (or pre-retirement activities)? (informant)", $this->yesNo); 
+		$this->form->addElement("select", "5_memory_interference", "5. Is his/her memory impaired to such a degree that it would have interfered with his/her activities of daily life a few years ago (or pre-retirement activities)? (informant) <br> Answer 'No' if Question 4. was answered as 'No'", $this->yesNo); 
 		$this->form->addElement("select", "6_major_event", "6. Does he/she completely forget a major event (e.g. trip, party, family wedding) within a few weeks of the event?", $this->usSoRaNa);
 		$this->form->addElement("select", "7_details_major_event", "7. Does he/she forget pertinent details of the major event", $this->usSoRaNa);
 		$this->form->addElement("select", "8_past_events", "8. Does he/she completely forget important information of the distant past (e.g. birthdate, wedding date, place of employment)?", $this->usSoRaNa);
