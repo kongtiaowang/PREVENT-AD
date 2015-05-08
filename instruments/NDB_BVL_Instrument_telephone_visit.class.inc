@@ -371,6 +371,15 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
             if ($visit_label == "NAPTL25") {
                 $this->XINRegisterRule("6_drug_compliance", array("6_drug_compliance{@}=={@}NEVER_REQUIRED"));
             }
+
+            //rules for NAPTL30 / NAPTL42 because they are no longer taking study medication
+            if ($visit_label == "NAPTL30" || $visit_label == "NAPTL42") {
+                $this->XINRegisterRule("3_medical_questionnaire_a", array("3_medical_questionnaire_a{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("3_medical_questionnaire_b", array("3_medical_questionnaire_a{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("3_medical_questionnaire_c", array("3_medical_questionnaire_a{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("6_drug_compliance", array("6_drug_compliance{@}=={@}NEVER_REQUIRED"));
+            }
+
         }
 
         $this->addTextAreaElement("comments", "Comments:");
