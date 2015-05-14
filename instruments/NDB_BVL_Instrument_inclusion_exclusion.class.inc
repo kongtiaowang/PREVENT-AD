@@ -52,7 +52,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 
 		//The array of dates/timestamps to convert to database dates/timestamps
 		//Any HTML_Quickform date elements must be listed here
-		$this->dateTimeFields=array("Date_taken", "eligibility_date", "dna_destroyed");
+		$this->dateTimeFields=array("Date_taken", "eligibility_date");
 
 		//The array of selects with multiple answers allowed
 		//Any HTML_Quickform multiple selects must be listed here
@@ -197,11 +197,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->XINRegisterRule("eligibility_date_date_status", array("29_eligibility{@}=={@}yes", "eligibility_date_date{@}=={@}"), "Date or Not Answered required if specified 'yes'", "eligibility_date_date_group");
 		$this->form->addElement("select", "enroll_agreement", $this->indent . $this->indent . "Does participant agree to enroll?", $this->yesNo);
 		$this->XINRegisterRule("enroll_agreement",  array("29_eligibility{@}=={@}yes"), "Required if specified 'yes'"); 
-		$this->form->addElement("select", "dna_collected", $this->indent . "<b>If no</b>, was DNA collected at Eligibility visit?", $this->yesNo); 
-		$this->XINRegisterRule("dna_collected", array("29_eligibility{@}=={@}no"), "Required if specified no");
-		$this->addDateElement("dna_destroyed", $this->indent . $this->indent . "<b>If yes</b>, date DNA samples destroyed:", $this->dateOptions); //, array("dna_collected{@}=={@}yes"), "Required if specified 'yes'");
-		$this->XINRegisterRule('dna_destroyed_date', array("dna_collected{@}=={@}yes", "dna_destroyed_date_status{@}=={@}"), "Date or Not Answered required if DNA collected", 'dna_destroyed_date_group');
-		$this->XINRegisterRule('dna_destroyed_date_status', array("dna_collected{@}=={@}yes", "dna_destroyed_date{@}=={@}"), "Date or Not Answered required if DNA collected", 'dna_destroyed_date_group');
+		$this->form->addElement("static", null, "Please record DNA destruction data within the Participant Status module."); 
 	    $this->addTextAreaElement("comments", "30. Comments:", array('comments{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
