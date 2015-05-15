@@ -2,7 +2,6 @@
 
 require_once('RequiredIf.inc');
 
-
 class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
 {
     var $ValidityEnabled = false;
@@ -78,7 +77,7 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
     * @access private
     */
 	function _setupForm(){
-		if(ereg("handedness(_page[0-9]+)",$this->page,$matches)){
+		if(ereg("auditory_processing(_page[0-9]+)",$this->page,$matches)){
 			call_user_method($matches[1], &$this);
 		} else {
 			$this->_main();
@@ -97,7 +96,7 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
     */
 	function _main(){
 		// display test name
-		$this->form->addElement('header', 'instrument_title', "Auditory Processing");
+	$this->form->addElement('header', 'instrument_title', "Auditory Processing");
         $this->form->addElement("static", null, "</br>");
 
 		// automatically adds examiner & date of administration
@@ -138,13 +137,13 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
         $this->form->addElement("select", "4000_hz_r", "4000 Hz R", $passFail);
 
         $multiple5 = array(null=>"", "30"=>"30", "35"=>"35", "40"=>"40", "45"=>"45", "50"=>"50", "55"=>"55", "60"=>"60", "65"=>"65", "70"=>"70", "75"=>"75", "80"=>"80", "85"=>"85", "not_answered"=>"Not Answered"); 
-        $multiple10 = array(null=>"", "10"=>"10", "20"=>"20", "30"=>"30", "40"=>"40", "50"=>"50", "60"=>"60", "70"=>"70", "80"=>"80", "90"=>"90", "100"=>"100", "not_answered"=>"Not Answered");
+        $multiple10 = array(null=>"", "0"=>"0", "10"=>"10", "20"=>"20", "30"=>"30", "40"=>"40", "50"=>"50", "60"=>"60", "70"=>"70", "80"=>"80", "90"=>"90", "100"=>"100", "not_answered"=>"Not Answered");
         $this->form->addElement("select", "comfortable_db_level_l", "Comfortable dB Level L", $multiple5);
         $this->form->addElement("select", "left_sentences_percentage", "Left Sentences Percentage", $multiple10);
         $this->form->addElement("select", "comfortable_db_level_r", "Comfortable dB Level R", $multiple5);
         $this->form->addElement("select", "right_sentences_percentage", "Right Sentences Percentage", $multiple10);
 
-        $multiple1 = array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "not_answered"=>"Not Answered");
+        $multiple1 = array(null=>"", "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "not_answered"=>"Not Answered");
         $this->form->addElement("select", "ssiicm_plus10db_r", "SSIICM +10dB R", $multiple1);
         $this->form->addElement("select", "ssiicm_0db_r", "SSIICM 0dB R", $multiple1);
         $this->form->addElement("select", "ssiicm_minus10db_r", "SSIICM -10dB R", $multiple1);
@@ -152,7 +151,7 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
         $this->form->addElement("select", "ssiicm_0db_l", "SSIICM 0dB L", $multiple1);
         $this->form->addElement("select", "ssiicm_minus10db_l", "SSIICM -10dB L", $multiple1);
 
-        $multiple1to20 = array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "11"=>"11", "12"=>"12", "13"=>"13", "14"=>"14", "15"=>"15", "16"=>"16", "17"=>"17", "18"=>"18", "19"=>"19", "20"=>"20", "not_answered"=>"Not Answered");
+        $multiple1to20 = array(null=>"", "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9"=>"9", "10"=>"10", "11"=>"11", "12"=>"12", "13"=>"13", "14"=>"14", "15"=>"15", "16"=>"16", "17"=>"17", "18"=>"18", "19"=>"19", "20"=>"20", "not_answered"=>"Not Answered");
         $this->form->addElement("select", "dsi_total_20", "DSI total on 20", $multiple1to20);
         $this->form->addElement("select", "dsi_l", "DSI L", $multiple1);
         $this->form->addElement("select", "dsi_r", "DSI R", $multiple1);
@@ -203,7 +202,6 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
          }
 
     }
-
 
         function nextPage()
         {
