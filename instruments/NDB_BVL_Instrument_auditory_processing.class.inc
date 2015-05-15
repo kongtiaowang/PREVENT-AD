@@ -60,7 +60,7 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
 		$this->_selectMultipleElements = array();
 
 		// required fields for data entry completion status
-		$this->_requiredElements = array('Examiner', 'test_done');
+		$this->_requiredElements = array('Examiner', 'diagnosed_impairment');
 		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 		
 	    $this->localDefaults = array_merge($this->localDefaults, array());
@@ -124,9 +124,9 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
         $this->form->addElement("select", "diagnosed_impairment", "Diagnosed hearing impairment?", $diagnosed_impairment);
 
         $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
-        $this->form->addElement("select", "hearing_aid", "hearing aid?", $yesNo);
-        $this->form->addElement("select", "subjective_hearing_impairment", "subjective hearing impairment?", $yesNo);
-        $this->form->addElement("select", "subjective_processing_impairment", "subjective processing in noise impairment?", $yesNo);
+        $this->form->addElement("select", "hearing_aid", "Hearing aid?", $yesNo);
+        $this->form->addElement("select", "subjective_hearing_impairment", "Subjective hearing impairment?", $yesNo);
+        $this->form->addElement("select", "subjective_processing_impairment", "Subjective processing in noise impairment?", $yesNo);
 
         $passFail = array(null=>"", "1"=>"Pass", "0"=>"Fail", "not_answered"=>"Not Answered");
         $this->form->addElement("select", "500_hz_l", "500 Hz L", $passFail);
