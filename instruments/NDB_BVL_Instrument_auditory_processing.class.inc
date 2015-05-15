@@ -180,7 +180,7 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
             return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
 
-        $result = $db->pselect("SELECT ssiicm_0db_r, ssiicm_0db_l, ssiicm_minus10db_r, ssiicm_minus10db_l, dsi_r, dsi_l FROM $this->table where CommentID=:cid", array('cid'=>'$this->commentID'));
+        $result = $db->pselectRow("SELECT ssiicm_0db_r, ssiicm_0db_l, ssiicm_minus10db_r, ssiicm_minus10db_l, dsi_r, dsi_l FROM $this->table where CommentID=:cid", array('cid'=>$this->getCommentID()));
 
         if ($result['ssiicm_0db_r'] != "not_answered" && $result['ssiicm_0db_l'] != "not_answered") {
             $scores['worse_ear_0db'] = $result['ssiicm_0db_r'] < $result['ssiicm_0db_l'] ? $result['ssiicm_0db_r'] : $result['ssiicm_0db_l'];
