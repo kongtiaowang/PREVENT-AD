@@ -197,7 +197,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
             }
             
             else {
-                $results = array_combine(range(0, 30), range(0, 30));
+                $results = array_combine(range(0, 50), range(0, 50));
                 $results = array(null=>'') + $results + array("not_answered"=>"Not Answered");
 
                 $this->form->addElement("static", null, $value);
