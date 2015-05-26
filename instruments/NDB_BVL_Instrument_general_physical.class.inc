@@ -180,9 +180,6 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 			$this->form->addElement("select", "9_$field", $this->indent . "$value:", array(null=>"", "none"=>"None", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "not_answered"=>"Not Answered"));
 			$this->XINRegisterRule("9_$field", array("9_no_symptoms{@}=={@}|not_answered"), "Required");
 
-			if (preg_match("/other\w\d/", $field)) {
-				$this->XINRegisterRule("9_$field", array("9_$field{@}=={@}NEVER_REQUIRED"));
-                        }
 		//	elseif ($q9 == 'none')
 		//		$db->update($this->table, array("9_$field"=>'none'), array("CommentID"=>$this->commentID));	
 		
@@ -211,7 +208,13 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                 $this->XINRegisterRule("9_other_4", array("9_other_4{@}=={@}NEVER_REQUIRED"));
                 $this->addTextAreaElement("9_other_4_specify", $this->indent . "Other symptom #4 (specify):", array("9_other_4{@}=={@}mild|moderate|severe"), "Required if had another symptom");
 
+                $this->form->addElement("select", "9_other_5", $this->indent . "Other symptom #5", array(null=>"", "none"=>"None", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "not_answered"=>"Not Answered"));
+                $this->XINRegisterRule("9_other_5", array("9_no_symptoms{@}=={@}|not_answered"), "Required");
+                $this->XINRegisterRule("9_other_5", array("9_other_5{@}=={@}NEVER_REQUIRED"));
+                $this->addTextAreaElement("9_other_5_specify", $this->indent . "Other symptom #5 (specify):", array("9_other_5{@}=={@}mild|moderate|severe"), "Required if had another symptom");
 
+
+                $symptoms = $symptoms + array("other_1"=>"other_1","other_2"=>"other_2","other_3"=>"other_3","other_4"=>"other_4","other_5"=>"other_5");
                 $db = Database::singleton();
 		$q9 = $db->selectOne("SELECT 9_no_symptoms from $this->table where CommentID = '$this->commentID'");
 		if ($q9 == 'none')
