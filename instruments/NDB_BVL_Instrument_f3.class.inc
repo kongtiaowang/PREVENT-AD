@@ -769,7 +769,7 @@ echo '9';
                 $scores['behavioral_compliance_evaluation'] = $scores['compliance_evaluation'];
         } else {
 
-                for ($i = 1; $i <= 10; $i++) {
+                for ($i = 1; $i <= 30; $i++) {
                         $interruption_from_date[] = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
                         $interruption_to_date[] = $db->pselectOne("SELECT {$i}_interruption_to_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
                         $interruption_from_date_status[] = $db->pselectOne("SELECT {$i}_interruption_to_date_status from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));

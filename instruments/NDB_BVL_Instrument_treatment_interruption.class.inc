@@ -104,7 +104,7 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 
                 $db =& Database::singleton();
 
-                for ($i = 1; $i <= 10; $i++) {
+                for ($i = 1; $i <= 30; $i++) {
                                 $this->form->addElement('header', 'instrument_title', "Treatment Interruption $i");
 
                                 $this->addDateElement("{$i}_form_completed", '<b>A.</b> Date form completed: ', $this->dateOptions);
