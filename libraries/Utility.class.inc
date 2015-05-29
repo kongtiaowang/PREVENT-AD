@@ -618,6 +618,15 @@ class Utility extends PEAR
         return $instruments;
     }
 
+    function getAllInstrumentsExcept($exception) {
+        $DB =& Database::singleton();
+        $instruments_q = $DB->pselect("SELECT Test_name,Full_name FROM test_names where Test_name!=:exception", array('exception'=>$exception));
+        foreach($instruments_q as $key){
+            $instruments[$key['Test_name']]=$key['Full_name'];
+        }
+
+        return $instruments;
+    }
 
     function getScoredInstruments() {
         $All = Utility::getAllInstruments();
