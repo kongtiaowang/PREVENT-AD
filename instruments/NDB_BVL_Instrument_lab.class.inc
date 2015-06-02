@@ -31,6 +31,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                             "17_ggt_result_units", "17_ggt_normal_range",
                             "18_hba1c_result_units", "18_hba1c_normal_range",
                             "19_tsh_result_units", "19_tsh_normal_range",
+                            "19_5_b12_result_units", "19_5_b12_normal_range",
                             "20_pt_result_units", "20_pt_normal_range",
                             "21_inr_result_units", "21_inr_normal_range",
                             "22_ptt_result_units", "22_ptt_normal_range"
@@ -150,7 +151,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
         $this->form->addElement("header", null, "<b>CBC:</b>");
 
         $questions_CBC = array("1_hb"=>"1. HB", "2_ht"=>"2. HT", "3_wbc"=>"3. WBC", "4_rbc"=>"4. RBC", "5_platelet"=>"5. Platelet");
-        $questions_biochemistry = array("6_sodium"=>"6. Sodium", "7_potassium"=>"7. Potassium", "8_chloride"=>"8. Chloride", "9_urea"=>"9. Urea", "10_creatinine"=>"10. Creatinine", "11_protein_tot"=>"11. Protein total", "12_bilirubin_tot"=>"12. Bilirubine total", "13_alk_phosph"=>"13. Phosphatase Alkalin", "14_alt"=>"14. ALT", "15_ast"=>"15. AST", "16_albumin"=>"16. Albumin", "17_ggt"=>"17. GGT", "18_hba1c"=>"18. HBA1C", "19_tsh"=>"19. TSH", "20_pt"=>"20. PT", "21_inr"=>"21. INR", "22_ptt"=>"22. PTT", "23_other"=>"23. Other", "24_other"=>"24. Other", "25_other"=>"25. Other", "26_other"=>"26. Other", "27_other"=>"27. Other", "28_other"=>"28. Other");
+        $questions_biochemistry = array("6_sodium"=>"6. Sodium", "7_potassium"=>"7. Potassium", "8_chloride"=>"8. Chloride", "9_urea"=>"9. Urea", "10_creatinine"=>"10. Creatinine", "11_protein_tot"=>"11. Protein total", "12_bilirubin_tot"=>"12. Bilirubine total", "13_alk_phosph"=>"13. Phosphatase Alkalin", "14_alt"=>"14. ALT", "15_ast"=>"15. AST", "16_albumin"=>"16. Albumin", "17_ggt"=>"17. GGT", "18_hba1c"=>"18. HBA1C", "19_tsh"=>"19. TSH", "19_5_b12"=>"19.5 B12", "20_pt"=>"20. PT", "21_inr"=>"21. INR", "22_ptt"=>"22. PTT", "23_other"=>"23. Other", "24_other"=>"24. Other", "25_other"=>"25. Other", "26_other"=>"26. Other", "27_other"=>"27. Other", "28_other"=>"28. Other");
 
         $group[] =&$this->form->createElement("static", "", null);
         $group[] =&$this->form->createElement("static", "test_done_header", null);
@@ -197,7 +198,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                 $group[] =&$this->form->createElement("static", "", "", $value);
                 $group[] =&$this->form->createElement("select", $field, "", $this->yesNo);
                 $group[] =&$this->form->createElement("text", "{$field}_result");
-                $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "micromoles"=>"umol/L", "millimole"=>"mmol/L", "milliunits"=>"mU/L", "grams"=>"g/L", "international_units"=>"IU/L", "sec"=>"sec", "not_answered"=>"Not Answered"));
+                $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "micromoles"=>"umol/L", "millimole"=>"mmol/L", "pmol"=>"pmol/L", "milliunits"=>"mU/L", "grams"=>"g/L", "international_units"=>"IU/L", "sec"=>"sec", "not_answered"=>"Not Answered"));
                 $group[] =&$this->form->createElement("text", "{$field}_normal_range");
                 $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
                 unset($group);
@@ -306,6 +307,8 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             $scores["18_hba1c_normal_range"] = '0.05-0.06';
             $scores["19_tsh_result_units"] = 'milliunits';
             $scores["19_tsh_normal_range"] = '0.34-5.60';
+            $scores["19_5_b12_result_units"] = 'pmol';
+            $scores["19_5_b12_normal_range"] = '100-550';
             $scores["20_pt_result_units"] = 'sec';
             $scores["20_pt_normal_range"] = '9.5-12.3';
             $scores["21_inr_result_units"] = '';
