@@ -120,6 +120,8 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
 	$this->form->addElement("header", null, "Auditory Processing");
         $this->form->addElement("static", null, "</br>");
 
+        $this->addTextElement("visit_administered", "At what point  was this test administered?<br>Please input the Visit Label");
+
         $diagnosed_impairment = array(null=>"", "yes"=>"Yes", "no"=>"No", "accouphene"=>"Accouphène", "not_answered"=>"Not Answered");
         $this->form->addElement("select", "diagnosed_impairment", "Diagnosed hearing impairment?", $diagnosed_impairment);
 
