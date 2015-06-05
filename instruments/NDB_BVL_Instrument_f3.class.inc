@@ -768,7 +768,7 @@ echo '9';
         if (empty($treatment_interruption_commentID)) {
                 $scores['behavioral_compliance_evaluation'] = $scores['compliance_evaluation'];
         } else {
-
+echo '10';
                 for ($i = 1; $i <= 30; $i++) {
                         $interruption_from_date[] = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
                         $interruption_to_date[] = $db->pselectOne("SELECT {$i}_interruption_to_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
@@ -784,17 +784,22 @@ echo '9';
                                 if (strtotime($value) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_returned_date)) {
                                         $enoughInfoBehavioral = false;
                                         break;
+                                } elseif (strtotime($interruption_to_date[$key]) >= strtotime($drug_issued_date) && strtotime($interruption_to_date[$key]) <= strtotime($drug_returned_date)) {
+                                        $enoughInfoBehavioral = false;
+                                        break;
                                 }
                         }
                 }
 
                 $interruptions = array();
                 if ($enoughInfoBehavioral) {
+echo '11';
                         foreach ($interruption_from_date as $key => $value) {
                                 if ($treatment_termination[$key] == 'yes' && $interruption_to_date_status[$key] == 'not_answered') {
                                         $interruption_to_date[$key] = $drug_returned_date;
                                 }
                                 if (strtotime($value) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_returned_date)) {
+echo '12';
                                         $last_date = strtotime($interruption_to_date[$key]) < strtotime($drug_returned_date) ? $interruption_to_date[$key] : $drug_returned_date;
                                         $start_date = new DateTime($value);
                                         $last_date = new DateTime($last_date);
@@ -807,7 +812,13 @@ echo '9';
                                         } else {
                                                 $interruptions[] = ($start_date->diff($last_date,true)->days+1) * 2;
                                         }
+                                } elseif (strtotime($interruption_to_date[$key]) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_issued_date)) {
+                                        $last_date = strtotime($interruption_to_date[$key]) < strtotime($drug_returned_date) ? $interruption_to_date[$key] : $drug_returned_date;
+                                        $start_date = new DateTime($drug_issued_date);
+                                        $last_date = new DateTime($last_date);
+                                        $interruptions[] = (($start_date->diff($last_date,true)->days+1) * 2) - 1;
                                 }
+
                         }
                         foreach ($interruptions as $key => $value) {
                                 $expected = $expected - $value;
