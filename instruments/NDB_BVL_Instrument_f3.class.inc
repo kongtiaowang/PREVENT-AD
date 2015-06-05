@@ -715,35 +715,32 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
     function score()
     {
-echo '1';
         if($this->_determineDataEntryCompletionStatus() == "Incomplete")
                 return;
-echo '2';
+
         //null scores
         $this->_nullScores($this->scoreLabels);
-echo '3';
+
         //get the saved scores
         $db =& Database::singleton();
         if(PEAR::isError($db)) {
                         return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
-echo '4';
+
         //don't calculate compliance if cohort
         $this->sessionID = $db->pselectOne("SELECT sessionid FROM flag where commentid=:cid", array("cid"=>$this->commentID));
         $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
         if (strpos($visit_label,'PRE') !== false) {
-echo '5';
             return;
         }
-echo '6';
+
         //don't calculate compliance if don't know pills returned or pills issued
         $pills_issued_status = $db->pselectOne("select pills_issued_status from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $pills_returned_status = $db->pselectOne("select pills_returned_status from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         if ($pills_returned_status === "not_answered" || $pills_issued_status === "not_answered") {
-echo '7';
             return;
         }
-echo '8';
+
         $drug_issued_date = $db->pselectOne("select drug_issued_date from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $drug_returned_date = $db->pselectOne("select drug_returned_date from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $datetime1 = new DateTime($drug_issued_date);
@@ -754,7 +751,7 @@ echo '8';
         $pills_returned = $db->pselectOne("select pills_returned from $this->table where CommentId=:cid", array('cid'=>$this->commentID));
         $taken = $pills_issued - $pills_returned;
         $scores['compliance_evaluation'] = ($taken / $expected) * 100;
-echo '9';
+
         $interruption_from_date = array();
         $interruption_to_date = array();
         $candid = $db->pselectOne("SELECT CandID from session where id=:sid",array('sid'=>$this->sessionID));
@@ -768,7 +765,6 @@ echo '9';
         if (empty($treatment_interruption_commentID)) {
                 $scores['behavioral_compliance_evaluation'] = $scores['compliance_evaluation'];
         } else {
-echo '10';
                 for ($i = 1; $i <= 30; $i++) {
                         $interruption_from_date[] = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
                         $interruption_to_date[] = $db->pselectOne("SELECT {$i}_interruption_to_date from treatment_interruption where CommentID =:cid",array("cid"=>$treatment_interruption_commentID));
@@ -793,13 +789,11 @@ echo '10';
 
                 $interruptions = array();
                 if ($enoughInfoBehavioral) {
-echo '11';
                         foreach ($interruption_from_date as $key => $value) {
                                 if ($treatment_termination[$key] == 'yes' && $interruption_to_date_status[$key] == 'not_answered') {
                                         $interruption_to_date[$key] = $drug_returned_date;
                                 }
                                 if (strtotime($value) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_returned_date)) {
-echo '12';
                                         $last_date = strtotime($interruption_to_date[$key]) < strtotime($drug_returned_date) ? $interruption_to_date[$key] : $drug_returned_date;
                                         $start_date = new DateTime($value);
                                         $last_date = new DateTime($last_date);
