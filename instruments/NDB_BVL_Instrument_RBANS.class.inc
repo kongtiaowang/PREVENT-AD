@@ -905,31 +905,26 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement('static', "immediate_memory_index_score", "1. Immediate Memory");
             $group[] =&$this->form->createElement('static', "immediate_memory_index_score", "");
-            $group[] =&$this->form->createElement("static", "immediate_memory_score", "");
             $this->form->addGroup($group, null, $this->indent . "1. Immediate Memory", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "visuospatial_constructional_index_score", "2. Visuospatial/Constructional");
             $group[] =&$this->form->createElement('static', "visuospatial_constructional_index_score", "");
-            $group[] =&$this->form->createElement("static", "visuospatial_constructional_score", "");
             $this->form->addGroup($group, null, $this->indent . "2. Visuospatial/Constructional", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "language_index_score", "3. Language");
             $group[] =&$this->form->createElement('static', "language_index_score", "");
-            $group[] =&$this->form->createElement("static", "language_score", "");
             $this->form->addGroup($group, null, $this->indent . "3. Language", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "attention_index_score", "4. Attention");
             $group[] =&$this->form->createElement('static', "attention_index_score", "");
-            $group[] =&$this->form->createElement("static", "attention_score", "");
             $this->form->addGroup($group, null, $this->indent . "4. Attention", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "delayed_memory_index_score", "5. Delayed Memory");
             $group[] =&$this->form->createElement('static', "delayed_memory_index_score", "");
-            $group[] =&$this->form->createElement("static", "delayed_memory_score", "");
             $this->form->addGroup($group, null, $this->indent . "5. Delayed Memory", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -1553,54 +1548,44 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>Immediate Memory</b>");
         $this->form->addElement("static", "list_learning_total_score", $this->indent . "List learning total score:");
         $this->form->addElement("static", "story_memory_total_score", $this->indent . "Story memory total score:");
-        $this->form->addElement("static", "immediate_memory_score", $this->indent . "Immediate memory:");
 
         $this->form->addElement('static', null, "<b>Visuospatial/Constructional</b>");
         $this->form->addElement("static", "figure_copy_total_score", $this->indent . "Figure copy total score:");
         $this->form->addElement("static", "line_orientation_total_score", $this->indent . "Line orientation total score:");
-        $this->form->addElement("static", "visuospatial_constructional_score", $this->indent . "Visuospatial/constructional:");
 
         $this->form->addElement('static', null, "<b>Language</b>");
         $this->form->addElement("static", "picture_naming_total_score", $this->indent . "Picture naming total score:");
         $this->form->addElement("static", "semantic_fluency_total_score", $this->indent . "Semantic fluency total score:");
-        $this->form->addElement("static", "language_score", $this->indent . "Language:");
 
         $this->form->addElement('static', null, "<b>Attention</b>");
         $this->form->addElement("static", "digit_span_total_score", $this->indent . "Digit span total score:");
         $this->form->addElement("static", "coding_total_score", $this->indent . "Coding total score:");
-        $this->form->addElement("static", "attention_score", $this->indent . "Attention:");
 
         $this->form->addElement('static', null, "<b>Delayed Memory</b>");
         $this->form->addElement("static", "list_recall_total_score", $this->indent . "List recall total score:");
         $this->form->addElement("static", "list_recognition_total_score", $this->indent . "List recognition total score:");
         $this->form->addElement("static", "story_recall_total_score", $this->indent . "Story recall total score:");
         $this->form->addElement("static", "figure_recall_total_score", $this->indent . "Figure recall total score:");
-        $this->form->addElement("static", "delayed_memory_score", $this->indent . "Delayed memory:");
         $this->form->addElement('static', null, "</br>");
 
         $this->form->addElement("static", "total_scale_score", $this->indent . "Total scale:");
 
         $this->XINRegisterRule('list_learning_total_score', array('list_learning_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('story_memory_total_score', array('story_memory_total_score{@}=={@}NEVER_REQIURED'));
-        $this->XINRegisterRule('immediate_memory_score', array('immediate_memory_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('figure_copy_total_score', array('figure_copy_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('line_orientation_total_score', array('line_orientation_total_score{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('visuospatial_constructional_score', array('visuospatial_constructional_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('picture_naming_total_score', array('picture_naming_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('semantic_fluency_total_score', array('semantic_fluency_total_score{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('language_score', array('language_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('digit_span_total_score', array('digit_span_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('coding_total_score', array('coding_total_score{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('attention_score', array('attention_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('list_recall_total_score', array('list_recall_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('list_recognition_total_score', array('list_recognition_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('story_recall_total_score', array('story_recall_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('figure_recall_total_score', array('figure_recall_total_score{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('delayed_memory_score', array('delayed_memory_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('total_scale_score', array('total_scale_score{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
