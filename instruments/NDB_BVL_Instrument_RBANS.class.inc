@@ -1046,13 +1046,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement("static", "verbal_memory_total_intrusions", $this->indent . "Total verbal # intrusions:");
             $group[] =&$this->form->createElement('static', "verbal_memory_total_intrusions", "");
-            $group[] =&$this->form->createElement("static", "total_verbal_num_intrusions", "");
             $this->form->addGroup($group, null, $this->indent . "Total verbal # intrusions:", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement("static", "verbal_memory_total_repetitions", $this->indent . "Total verbal # repetitions:");
             $group[] =&$this->form->createElement('static', "verbal_memory_total_repetitions", "");
-            $group[] =&$this->form->createElement("static", "total_verbal_num_repetitions", "");
             $this->form->addGroup($group, null, $this->indent . "Total verbal # repetitions:", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -1508,13 +1506,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>Raw and Index Scores</b>");
         $this->form->addElement('static', null, "</br>");
 
-
-        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>");
-        $this->form->addElement("static", "total_verbal_num_intrusions", $this->indent . "Total verbal # intrusions:");
-        $this->form->addElement("static", "total_verbal_num_repetitions", $this->indent . "Total verbal # repetitions:");
-        $this->XINRegisterRule('total_verbal_num_intrusions', array('total_verbal_num_intrusions{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('total_verbal_num_repetitions', array('total_verbal_num_repetitions{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement("static", null, "</br>");
         $this->addTextAreaElement("observations", "<b>Observations:</b>", array("observations{@}=={@}NEVER_REQUIRED"));
 
 
