@@ -690,7 +690,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement("static", "list_recall_score", $this->indent . "<b>Total Score (0-10)</b>");
             $group[] =&$this->form->createElement('static', "list_recall_score", "");
-            $group[] =&$this->form->createElement("static", "list_recall_total_score", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-10)</b>", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -707,25 +706,21 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement("static", "list_recall_primacy", $this->indent . "<b>Primacy</b>");
             $group[] =&$this->form->createElement('static', "list_recall_primacy", "");
-            $group[] =&$this->form->createElement("static", "9_list_recall_prim_effect", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Primacy</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement("static", "list_recall_mid", $this->indent . "<b>Middle</b>");
             $group[] =&$this->form->createElement('static', "list_recall_mid", "");
-            $group[] =&$this->form->createElement("static", "9_list_recall_middle", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Middle</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement("static", "list_recall_recency", $this->indent . "<b>Recency</b>");
             $group[] =&$this->form->createElement('static', "list_recall_recency", "");
-            $group[] =&$this->form->createElement("static", "9_list_recall_recency", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Recency</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement("static", "list_recall_failure_2", $this->indent . "<b>Failure to recall words said at least 2 times in subtest 1</b>");
             $group[] =&$this->form->createElement('static', "list_recall_failure_2", "");
-            $group[] =&$this->form->createElement("static", "9_failure_recall", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Failure to recall words said at least 2 times in subtest 1</b>", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -1524,27 +1519,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
         $this->form->addElement('static', null, "<b>Delayed Memory</b>");
-        $this->form->addElement("static", "list_recall_total_score", $this->indent . "List recall total score:");
         $this->form->addElement("static", "list_recognition_total_score", $this->indent . "List recognition total score:");
         $this->form->addElement("static", "story_recall_total_score", $this->indent . "Story recall total score:");
         $this->form->addElement("static", "figure_recall_total_score", $this->indent . "Figure recall total score:");
         $this->form->addElement('static', null, "</br>");
 
 
-        $this->XINRegisterRule('list_recall_total_score', array('list_recall_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('list_recognition_total_score', array('list_recognition_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('story_recall_total_score', array('story_recall_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('figure_recall_total_score', array('figure_recall_total_score{@}=={@}NEVER_REQUIRED'));
 
-        $this->form->addElement("static", null, "</br>");
-
-        $this->form->addElement('static', null, "<b>9. List Recall, total</b>");
-        $this->form->addElement("static", "9_list_recall_prim_effect", $this->indent . "List recall primacy effect:");
-        $this->form->addElement("static", "9_list_recall_middle", $this->indent . "List recall middle:");
-        $this->form->addElement("static", "9_list_recall_recency", $this->indent . "List recall recency:");
-        $this->XINRegisterRule('9_list_recall_prim_effect', array('9_list_recall_prim_effect{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('9_list_recall_middle', array('9_list_recall_middle{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('9_list_recall_recency', array('9_list_recall_recency{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>10. List Recognition</b>");
@@ -1566,10 +1550,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement('static', null, "<b>From working memory to long term memory</b>");
         $this->form->addElement('static', null, "<i>Specify number of words</i>");
-        $this->form->addElement("static", "9_failure_recall", $this->indent . "Failure to recall (subtest 9) words repeated at least twice in the learning (subtest 1)");
         $this->form->addElement("static", "10_failure_recognize", $this->indent . "Failure to recognize (subtest 10) words repeated at least twice in the learning (subtest 1)");
         $this->form->addElement("static", "11_failure_recall", $this->indent . "Failure to recall (subtest 11) words repeated twice in the learning (subtest 2)");
-        $this->XINRegisterRule('9_failure_recall', array('9_failure_recall{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('10_failure_recognize', array('10_failure_recognize{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('11_failure_recall', array('11_failure_recall{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
