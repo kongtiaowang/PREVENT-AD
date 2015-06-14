@@ -1322,7 +1322,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
 
-            $this->form->addElement('static', null, "<hr>");
+//            $this->form->addElement('static', null, "<hr>");
         }
 
         $this->form->addElement('static', "digit_span_score", $this->indent . "<b>Total Score (0-16)</b>");
