@@ -651,7 +651,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement('static', "digit_span_score", $this->indent . "<b>Total Score (0-16)</b>");
             $group[] =&$this->form->createElement('static', "digit_span_score", "");
-            $group[] =&$this->form->createElement("static", "digit_span_total_score", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-16)</b>", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -1526,7 +1525,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
         $this->form->addElement('static', null, "<b>Attention</b>");
-        $this->form->addElement("static", "digit_span_total_score", $this->indent . "Digit span total score:");
         $this->form->addElement("static", "coding_total_score", $this->indent . "Coding total score:");
 
         $this->form->addElement('static', null, "<b>Delayed Memory</b>");
@@ -1537,7 +1535,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
 
-        $this->XINRegisterRule('digit_span_total_score', array('digit_span_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('coding_total_score', array('coding_total_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('list_recall_total_score', array('list_recall_total_score{@}=={@}NEVER_REQUIRED'));
