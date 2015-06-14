@@ -1255,7 +1255,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         for ($i=0; $i<=35; $i++) {
             $group[] =&$this->form->createElement("static", "", "");
         }
-        $this->form->addGroup($group, null, "Drawing & Placement Totals (0-10)", "", false);
+        $this->form->addGroup($group, null, "<b>Drawing & Placement Totals (0-10)</b>", "", false);
         unset($group);
 
         $this->form->addElement('static', "figure_copy_score", $this->indent . "<b>Total Score (0-20)</b>");
