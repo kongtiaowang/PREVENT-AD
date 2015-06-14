@@ -1322,7 +1322,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
 
-//            $this->form->addElement('static', null, "<hr>");
         }
 
         $this->form->addElement('static', "digit_span_score", $this->indent . "<b>Total Score (0-16)</b>");
@@ -1414,8 +1413,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         //12. Figure Recall
         $this->form->addElement('static', null, "<b>12. Figure Recall</b>");
-        $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "</br>");
 
         $group[] =&$this->form->createElement("static", "drawing_header", "");
         $group[] =&$this->form->createElement("static", "placement_header", "");
@@ -1431,12 +1428,15 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
 
-            $this->form->addElement('static', null, "<hr>");
         }
 
         $group[] =&$this->form->createElement("static", "figure_recall_drawing_score", ""); //, $zeroToOne);
         $group[] =&$this->form->createElement("static", "figure_recall_placement_score", ""); //, "", $zeroToOne);
-        $this->form->addGroup($group, null, $this->indent . "<b>Total Drawing and Placement Scores (0-10)</b>", $this->_GUIDelimiter, false);
+//this is only for styling purposes, to lessen the gap within each row item
+        for ($i=0; $i<=35; $i++) {
+            $group[] =&$this->form->createElement("static", "", "");
+        }
+        $this->form->addGroup($group, null, "<b>Drawing & Placement Totals (0-10)</b>", $this->_GUIDelimiter, false);
         unset($group);
 
         $this->form->addElement('static', "figure_recall_score", $this->indent."<b>Total Score (0-20)</b>");
