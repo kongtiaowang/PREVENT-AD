@@ -388,7 +388,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->_requiredElements = array('Examiner','list_learning1_trial1','line_orientation1','digit_span1_string1','list_recognition1');
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner','general_comments'); 
 
-        $this->localDefaults = array_merge($this->localDefaults, array("current_scores_header"=>"<b>Current Scores</b>", "old_scores_header"=>"<b>Old Scores</b>", "trial_1_header"=>"<b>Trial 1</b>", "trial_2_header"=>"<b>Trial 2</b>", "trial_3_header"=>"<b>Trial 3</b>", "trial_4_header"=>"<b>Trial 4</b>", "item_score_header"=>"<b>Item Score</b>", "total_score_header"=>"<b>Total Score</b>", "drawing_header"=>"<b>Drawing</b>", "placement_header"=>"<b>Placement</b>", "first_string_header"=>"<b>1st String Score</b>", "second_string_header"=>"<b>2nd String Score</b>", "score_header"=>"<b>Score</b>", "difference_header"=>"<b>Difference</b>", "stat_sig_header"=>"<b>Stat. Sig. 0.05 Level</b>", "freq_diff_stand_header"=>"<b>Freq. Diff. in Standardization Sample</b>"));
+        $this->localDefaults = array_merge($this->localDefaults, array("current_scores_header"=>"<b>Current Scores</b>", "trial_1_header"=>"<b>Trial 1</b>", "trial_2_header"=>"<b>Trial 2</b>", "trial_3_header"=>"<b>Trial 3</b>", "trial_4_header"=>"<b>Trial 4</b>", "item_score_header"=>"<b>Item Score</b>", "total_score_header"=>"<b>Total Score</b>", "drawing_header"=>"<b>Drawing</b>", "placement_header"=>"<b>Placement</b>", "first_string_header"=>"<b>1st String Score</b>", "second_string_header"=>"<b>2nd String Score</b>", "score_header"=>"<b>Score</b>", "difference_header"=>"<b>Difference</b>", "stat_sig_header"=>"<b>Stat. Sig. 0.05 Level</b>", "freq_diff_stand_header"=>"<b>Freq. Diff. in Standardization Sample</b>"));
 
         //		$this->localDefaults = array_merge($this->localDefaults, array("index_score_header"=>"<b>Index Score</b>", "percentile_score_header"=>"<b>Percentile Score</b>"));
 
@@ -445,7 +445,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement('static', null, "</br>");
         $group[] =&$this->form->createElement("static", "current_scores_header", "");
-        $group[] =&$this->form->createElement("static", "old_scores_header", "");
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
 
@@ -1483,12 +1482,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
 
         $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "</br>");
 
         $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>");
         $this->form->addElement("static", "verbal_memory_total_intrusions", $this->indent . "Total verbal # intrusions:");
         $this->form->addElement("static", "verbal_memory_total_repetitions", $this->indent . "Total verbal # repetitions:");
 
+        $this->form->addElement('static', null, "</br>");
 
         $this->addTextAreaElement("observations", "<b>Observations:</b>", array("observations{@}=={@}NEVER_REQUIRED"));
 
