@@ -572,7 +572,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement('static', "figure_copy_score", $this->indent . "<b>Total Score (0-20)</b>");
             $group[] =&$this->form->createElement('static', "figure_copy_score", "");
-            $group[] =&$this->form->createElement("static", "figure_copy_total_score", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-20)</b>", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -1532,7 +1531,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
         $this->form->addElement('static', null, "<b>Visuospatial/Constructional</b>");
-        $this->form->addElement("static", "figure_copy_total_score", $this->indent . "Figure copy total score:");
         $this->form->addElement("static", "line_orientation_total_score", $this->indent . "Line orientation total score:");
 
         $this->form->addElement('static', null, "<b>Language</b>");
@@ -1552,7 +1550,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 
 
-        $this->XINRegisterRule('figure_copy_total_score', array('figure_copy_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('line_orientation_total_score', array('line_orientation_total_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('picture_naming_total_score', array('picture_naming_total_score{@}=={@}NEVER_REQUIRED'));
