@@ -1181,7 +1181,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->mid_array = array_slice($this->wordlist, $this->index+3, 4);
         $this->recency_array = array_slice($this->wordlist, $this->index+7, 3);
 
-        $this->form->addElement('static', null, "</br>");
         $group[] =&$this->form->createElement("static", "list_learning_trial1_score", "", "T1");
         $group[] =&$this->form->createElement("static", "list_learning_trial2_score", "", "T2");
         $group[] =&$this->form->createElement("static", "list_learning_trial3_score", "", "T3");
@@ -1192,7 +1191,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $twenty = array_combine(range(0, 20), range(0, 20));
         $totwenty = array(null=>"") + $twenty;
 
-        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
         $this->form->addElement('static', "list_learning_primacy_trial1", $this->indent . "<b>Primacy Trial 1</b>");
         $this->form->addElement('static', "list_learning_mid_trial1", $this->indent . "<b>Middle Trial 1</b>");
@@ -1204,7 +1202,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('select', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>",$totwenty);
 
 
-
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>2. Story Memory</b>");
 
@@ -1214,15 +1211,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
 
-
         for ($i=1; $i<=12; $i++) {
             $group[] =&$this->form->createElement("select", "story_memory{$i}_trial1", "", $this->zeroToOne);
             $group[] =&$this->form->createElement("select", "story_memory{$i}_trial2", "", $this->zeroToOne);
             $group[] =&$this->form->createElement("static", "story_memory{$i}_item_score", "");
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
-
-            $this->form->addElement('static', null, "<hr>");
         }
 
         $this->form->addElement('static', "story_memory_score", $this->indent . "<b>Total Score (0-24)</b>");
@@ -1239,9 +1233,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement('static', null, "<b>3. Figure Copy</b>");
 
-        $group[] =&$this->form->createElement("static", "drawing_header", "");
-        $group[] =&$this->form->createElement("static", "placement_header", "");
-        $group[] =&$this->form->createElement("static", "score_header", "");
+        $group[] =&$this->form->createElement("static", "drawing_header", null);
+        $group[] =&$this->form->createElement("static", "placement_header", null);
+        $group[] =&$this->form->createElement("static", "score_header", null);
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
 
@@ -1251,13 +1245,17 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $group[] =&$this->form->createElement("static", "figure_copy_score{$i}", ""); 
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
-
-            $this->form->addElement('static', null, "<hr>");
         }
+
+//        $this->form->addElement('static', null, "</br>");
 
         $group[] =&$this->form->createElement("static", "figure_copy_drawing_score", ""); //, $zeroToOne);
         $group[] =&$this->form->createElement("static", "figure_copy_placement_score", ""); //, "", $zeroToOne);
-        $this->form->addGroup($group, null, $this->indent . "<b>Total Drawing and Placement Scores (0-10)</b>", $this->_GUIDelimiter, false);
+//this is only for styling purposes, to lessen the gap within each row item
+        for ($i=0; $i<=35; $i++) {
+            $group[] =&$this->form->createElement("static", "", "");
+        }
+        $this->form->addGroup($group, null, "Drawing & Placement Totals (0-10)", "", false);
         unset($group);
 
         $this->form->addElement('static', "figure_copy_score", $this->indent . "<b>Total Score (0-20)</b>");
