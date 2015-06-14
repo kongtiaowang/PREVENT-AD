@@ -456,43 +456,36 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
             $group[] =&$this->form->createElement('static', "list_learning_score", "");
-            $group[] =&$this->form->createElement("static", "list_learning_total_score", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-40)</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "list_learning_primacy_trial1", $this->indent . "<b>Primacy Trial 1</b>");
             $group[] =&$this->form->createElement('static', "list_learning_primacy_trial1", "");
-            $group[] =&$this->form->createElement("static", "1_list_learning_prim_effect", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Primacy Trial 1</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "list_learning_mid_trial1", $this->indent . "<b>Middle Trial 1</b>");
             $group[] =&$this->form->createElement('static', "list_learning_mid_trial1", "");
-            $group[] =&$this->form->createElement("static", "1_list_learning_middle", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Middle Trial 1</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "list_learning_recency_trial1", $this->indent . "<b>Recency Trial 1</b>");
             $group[] =&$this->form->createElement('static', "list_learning_recency_trial1", "");
-            $group[] =&$this->form->createElement("static", "1_list_learning_recency", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Recency Trial 1</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "list_learning_primacy", $this->indent . "<b>Primacy Total</b>");
             $group[] =&$this->form->createElement('static', "list_learning_primacy", "");
-            $group[] =&$this->form->createElement("static", "1_list_learning_prim_effect_total", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Primacy Total</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "list_learning_mid", $this->indent . "<b>Middle Total</b>");
             $group[] =&$this->form->createElement('static', "list_learning_mid", "");
-            $group[] =&$this->form->createElement("static", "1_list_learning_middle_total", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Middle Total</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency Total</b>");
             $group[] =&$this->form->createElement('static', "list_learning_recency", "");
-            $group[] =&$this->form->createElement("static", "1_list_learning_recency_total", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Recency Total</b>", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -1545,7 +1538,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>Raw and Index Scores</b>");
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>Immediate Memory</b>");
-        $this->form->addElement("static", "list_learning_total_score", $this->indent . "List learning total score:");
         $this->form->addElement("static", "story_memory_total_score", $this->indent . "Story memory total score:");
 
         $this->form->addElement('static', null, "<b>Visuospatial/Constructional</b>");
@@ -1568,7 +1560,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
 
-        $this->XINRegisterRule('list_learning_total_score', array('list_learning_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('story_memory_total_score', array('story_memory_total_score{@}=={@}NEVER_REQIURED'));
 
         $this->XINRegisterRule('figure_copy_total_score', array('figure_copy_total_score{@}=={@}NEVER_REQUIRED'));
@@ -1585,24 +1576,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->XINRegisterRule('story_recall_total_score', array('story_recall_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('figure_recall_total_score', array('figure_recall_total_score{@}=={@}NEVER_REQUIRED'));
 
-        $this->form->addElement("static", null, "</br>");
-
-        $this->form->addElement('static', null, "<b>1. List Learning, 1st trial</b>");
-        $this->form->addElement("static", "1_list_learning_prim_effect", $this->indent . "List learning primacy effect:");
-        $this->form->addElement("static", "1_list_learning_middle", $this->indent . "List learning middle:");
-        $this->form->addElement("static", "1_list_learning_recency", $this->indent . "List learning recency:");
-        $this->XINRegisterRule('1_list_learning_prim_effect', array('1_list_learning_prim_effect{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('1_list_learning_middle', array('1_list_learning_middle{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('1_list_learning_recency', array('1_list_learning_recency{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement("static", null, "</br>");
-
-        $this->form->addElement('static', null, "<b>1. List Learning, total</b>");
-        $this->form->addElement("static", "1_list_learning_prim_effect_total", $this->indent . "List learning primacy effect:");
-        $this->form->addElement("static", "1_list_learning_middle_total", $this->indent . "List learning middle:");
-        $this->form->addElement("static", "1_list_learning_recency_total", $this->indent . "List learning recency:");
-        $this->XINRegisterRule('1_list_learning_prim_effect_total', array('1_list_learning_prim_effect_total{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('1_list_learning_middle_total', array('1_list_learning_middle_total{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('1_list_learning_recency_total', array('1_list_learning_recency_total{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>2. Story Memory, 1st trial</b>");
