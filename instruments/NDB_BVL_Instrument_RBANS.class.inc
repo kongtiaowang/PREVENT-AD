@@ -1490,22 +1490,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", "verbal_memory_total_repetitions", $this->indent . "Total verbal # repetitions:");
 
 
-
-        //old
-        $perc = array_combine(range(0, 100), range(0, 100));
-        $percentages = array(null=>"") + $perc + array("not_answered"=>"Not Answered");
-        $oneSixty = array_combine(range(0, 160), range(0, 160));
-        $toOneSixty = array(null=>"") + $oneSixty + array("not_answered"=>"Not Answered");
-
-        $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "<b>-----------(Old Section - manually entered scores)-----------</b>");
-        $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "<b>Raw and Index Scores</b>");
-        $this->form->addElement('static', null, "</br>");
-
         $this->addTextAreaElement("observations", "<b>Observations:</b>", array("observations{@}=={@}NEVER_REQUIRED"));
 
 
