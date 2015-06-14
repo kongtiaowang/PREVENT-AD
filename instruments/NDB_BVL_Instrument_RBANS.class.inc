@@ -590,7 +590,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement('static', "line_orientation_score", $this->indent . "<b>Total Score (0-20)</b>");
             $group[] =&$this->form->createElement('static', "line_orientation_score", "");
-            $group[] =&$this->form->createElement("static", "line_orientation_total_score", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-20)</b>", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -1530,9 +1529,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>Raw and Index Scores</b>");
         $this->form->addElement('static', null, "</br>");
 
-        $this->form->addElement('static', null, "<b>Visuospatial/Constructional</b>");
-        $this->form->addElement("static", "line_orientation_total_score", $this->indent . "Line orientation total score:");
-
         $this->form->addElement('static', null, "<b>Language</b>");
         $this->form->addElement("static", "picture_naming_total_score", $this->indent . "Picture naming total score:");
         $this->form->addElement("static", "semantic_fluency_total_score", $this->indent . "Semantic fluency total score:");
@@ -1548,9 +1544,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", "figure_recall_total_score", $this->indent . "Figure recall total score:");
         $this->form->addElement('static', null, "</br>");
 
-
-
-        $this->XINRegisterRule('line_orientation_total_score', array('line_orientation_total_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('picture_naming_total_score', array('picture_naming_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('semantic_fluency_total_score', array('semantic_fluency_total_score{@}=={@}NEVER_REQUIRED'));
