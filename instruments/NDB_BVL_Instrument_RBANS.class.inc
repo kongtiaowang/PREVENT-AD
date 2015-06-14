@@ -624,19 +624,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement('static', "semantic_fluency_score", $this->indent . "<b>Total Score (0-40)</b>");
             $group[] =&$this->form->createElement('static', "semantic_fluency_score", "");
-            $group[] =&$this->form->createElement("static", "semantic_fluency_total_score", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-40)</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement("static", "semantic_fluency_intrusions", $this->indent . "<b>Intrusions:</b>");
             $group[] =&$this->form->createElement('static', "semantic_fluency_intrusions", "");
-            $group[] =&$this->form->createElement("static", "6_semantic_fluency_num_intrusions", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Intrusions:</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement("static", "semantic_fluency_repetitions", $this->indent . "<b>Repetitions:</b>");
             $group[] =&$this->form->createElement('static', "semantic_fluency_repetitions", "");
-            $group[] =&$this->form->createElement("static", "6_semantic_fluency_num_repetitions", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Repetitions:</b>", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -1528,9 +1525,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>Raw and Index Scores</b>");
         $this->form->addElement('static', null, "</br>");
 
-        $this->form->addElement('static', null, "<b>Language</b>");
-        $this->form->addElement("static", "semantic_fluency_total_score", $this->indent . "Semantic fluency total score:");
-
         $this->form->addElement('static', null, "<b>Attention</b>");
         $this->form->addElement("static", "digit_span_total_score", $this->indent . "Digit span total score:");
         $this->form->addElement("static", "coding_total_score", $this->indent . "Coding total score:");
@@ -1542,8 +1536,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", "figure_recall_total_score", $this->indent . "Figure recall total score:");
         $this->form->addElement('static', null, "</br>");
 
-
-        $this->XINRegisterRule('semantic_fluency_total_score', array('semantic_fluency_total_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('digit_span_total_score', array('digit_span_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('coding_total_score', array('coding_total_score{@}=={@}NEVER_REQUIRED'));
@@ -1589,13 +1581,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->XINRegisterRule('9_failure_recall', array('9_failure_recall{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('10_failure_recognize', array('10_failure_recognize{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('11_failure_recall', array('11_failure_recall{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement("static", null, "</br>");
-
-        $this->form->addElement('static', null, "<b>6. Semantic Fluency Intrusions and Repetitions</b>");
-        $this->form->addElement("static", "6_semantic_fluency_num_intrusions", $this->indent . "Semantic fluency # intrusions:");
-        $this->form->addElement("static", "6_semantic_fluency_num_repetitions", $this->indent . "Semantic fluency # repetitions:");
-        $this->XINRegisterRule('6_semantic_fluency_num_intrusions', array('6_semantic_fluency_num_intrusions{@}=={@}NEVER_REQUIRED'));
-        $this->XINRegisterRule('6_semantic_fluency_num_repetitions', array('6_semantic_fluency_num_repetitions{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>");
