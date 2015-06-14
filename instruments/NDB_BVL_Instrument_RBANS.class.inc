@@ -842,7 +842,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement('static', "figure_recall_score", $this->indent."<b>Total Score (0-20)</b>");
             $group[] =&$this->form->createElement('static', "figure_recall_score", "");
-            $group[] =&$this->form->createElement("static", "figure_recall_total_score", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-20)</b>", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -1509,14 +1508,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>Raw and Index Scores</b>");
         $this->form->addElement('static', null, "</br>");
 
-        $this->form->addElement('static', null, "<b>Delayed Memory</b>");
-        $this->form->addElement("static", "figure_recall_total_score", $this->indent . "Figure recall total score:");
-        $this->form->addElement('static', null, "</br>");
-
-
-        $this->XINRegisterRule('figure_recall_total_score', array('figure_recall_total_score{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>");
         $this->form->addElement("static", "total_verbal_num_intrusions", $this->indent . "Total verbal # intrusions:");
