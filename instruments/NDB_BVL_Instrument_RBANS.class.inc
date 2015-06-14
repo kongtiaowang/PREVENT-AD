@@ -607,7 +607,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 //        $this->form->addElement('static', "picture_naming_score", $this->indent . "<b>Total Score (0-10)</b>");
             $group[] =&$this->form->createElement('static', "picture_naming_score", "");
-            $group[] =&$this->form->createElement("static", "picture_naming_total_score", "");
             $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-10)</b>", $this->_GUIDelimiter, false);
             unset($group);
 
@@ -1530,7 +1529,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
         $this->form->addElement('static', null, "<b>Language</b>");
-        $this->form->addElement("static", "picture_naming_total_score", $this->indent . "Picture naming total score:");
         $this->form->addElement("static", "semantic_fluency_total_score", $this->indent . "Semantic fluency total score:");
 
         $this->form->addElement('static', null, "<b>Attention</b>");
@@ -1545,7 +1543,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
 
-        $this->XINRegisterRule('picture_naming_total_score', array('picture_naming_total_score{@}=={@}NEVER_REQUIRED'));
         $this->XINRegisterRule('semantic_fluency_total_score', array('semantic_fluency_total_score{@}=={@}NEVER_REQUIRED'));
 
         $this->XINRegisterRule('digit_span_total_score', array('digit_span_total_score{@}=={@}NEVER_REQUIRED'));
