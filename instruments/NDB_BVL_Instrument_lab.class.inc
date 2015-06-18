@@ -322,8 +322,8 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             $scores["22_ptt_result_units"] = 'sec';
             $scores["22_ptt_normal_range"] = '25-41';
 
-            //determining range classification
-            $questions_CBC = array("1_hb"=>"1. HB", "2_ht"=>"2. HT", "3_wbc"=>"3. WBC", "4_rbc"=>"4. RBC", "5_platelet"=>"5. Platelet");
+            //determining range classification, excluding 1_hb, 2_ht, and 4_rbc as they do not have ranges
+            $questions_CBC = array(/*"1_hb"=>"1. HB", "2_ht"=>"2. HT",*/ "3_wbc"=>"3. WBC", /*"4_rbc"=>"4. RBC",*/ "5_platelet"=>"5. Platelet");
             $questions_biochemistry = array("6_sodium"=>"6. Sodium", "7_potassium"=>"7. Potassium", "8_chloride"=>"8. Chloride", "9_urea"=>"9. Urea", "10_creatinine"=>"10. Creatinine", "11_protein_tot"=>"11. Protein total", "12_bilirubin_tot"=>"12. Bilirubine total", "13_alk_phosph"=>"13. Phosphatase Alkalin", "14_alt"=>"14. ALT", "15_ast"=>"15. AST", "16_albumin"=>"16. Albumin", "17_ggt"=>"17. GGT", "18_hba1c"=>"18. HBA1C", "19_tsh"=>"19. TSH", "19_5_b12"=>"19.5 B12", "20_pt"=>"20. PT", "21_inr"=>"21. INR", "22_ptt"=>"22. PTT", "23_other"=>"23. Other", "24_other"=>"24. Other", "25_other"=>"25. Other", "26_other"=>"26. Other", "27_other"=>"27. Other", "28_other"=>"28. Other");
             foreach ($questions_CBC as $field=>$value) {
                 $field_result = $field . '_result';
