@@ -676,21 +676,9 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg", array(null=>"", "kg"=>"kg", "not_answered"=>"Not Answered"));
 		$this->form->addElement("static", null, "</br>");
 
-                $this->form->addElement("static", null, "</br>");
-                $this->addDateElement("drug_issued",  "Date drug issued:", $this->dateOptions);
-                $this->addTextElement("pills_issued", "Number of pills issued:");
-                $this->addDateElement("drug_returned", "Date drug returned:", $this->dateOptions);
-                $this->addTextElement("pills_returned", "Number of pills returned:");
-                $this->form->addElement("static", null, "</br>");
-
 		$this->addTextAreaElement("comments", "Comments:");
 		$this->XINRegisterRule("comments", array("comments{@}=={@}NEVER_REQUIRED"));
 		$this->form->addElement("static", null, "</br>");
-
-                $this->form->addElement('static', "compliance_evaluation", "Compliance evaluation (%):");
-		$this->form->addElement("static", null, "</br>");
-                $this->form->addElement('static', "behavioral_compliance_evaluation", "Behavioral Compliance evaluation (%):");
-                $this->form->addElement("static", null, "</br>");
 
 	}
 
