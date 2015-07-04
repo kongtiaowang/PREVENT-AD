@@ -674,6 +674,9 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg", array(null=>"", "kg"=>"kg", "not_answered"=>"Not Answered"));
 		$this->form->addElement("static", null, "</br>");
 
+                $this->form->addElement("static", null, "Note: Please enter Compliance related information in the Drug Compliance module.");
+                $this->form->addElement("static", null, "</br>");
+
 		$this->addTextAreaElement("comments", "Comments:");
 		$this->XINRegisterRule("comments", array("comments{@}=={@}NEVER_REQUIRED"));
 		$this->form->addElement("static", null, "</br>");
