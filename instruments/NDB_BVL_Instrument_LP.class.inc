@@ -306,7 +306,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
     function score()
     {
         $db =& Database::singleton();
-
+        $scores = null;
         $questions = array("1_fluid"=>"1. Fluid Appearance", "2_rbc"=>"2. RBCs", "3_neutrophils"=>"3. Neutrophils", "4_lymphocytes"=>"4. Lymphocytes", "5_mononuclears"=>"5. Mononuclears", "6_epithelial_cells"=>"6. Epithelial cells", "7_other_cells"=>"7. Other cells", "8_wbc"=>"8. Total WBCs", "9_glucose"=>"9. Glucose", "10_micro_protein"=>"10. Micro total protein", "11_other"=>"11. Other 1", "12_other"=>"12. Other 2", "13_other"=>"13. Other 3");
 
         foreach ($questions as $field=>$value) {
@@ -326,10 +326,12 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
             }
         }
 
-        // save scores
-        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if($db->isError($resultScores)) {
-                return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
+        if (!is_null($scores)) {
+                // save scores
+                $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
+                if($db->isError($resultScores)) {
+                        return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
+                }
         }
    }
 
