@@ -113,16 +113,13 @@ class NDB_Form_create_timepoint extends NDB_Form
                     //$values['visitLabel1'] = $cohort;
                     $this->form->addElement('select', 'visitLabel1', 'Visit label', $cohortOptions);
                     $this->form->addElement('select', 'visitLabel2', 'Visit label', $labelOptions);
+                    $this->form->addRule('visitLabel2', 'Visit label is required', 'required');
                     $this->form->addElement('select', 'visitLabel3', 'Visit label', $timePointOptions);
+                    $this->form->addRule('visitLabel3', 'Visit label is required', 'required');
                 }
             }
         }
     
-        // label rules
-      //  $this->form->addRule('visitLabel1', 'Visit label is required', 'required');
-        $this->form->addRule('visitLabel2', 'Visit label is required', 'required');
-        $this->form->addRule('visitLabel3', 'Visit label is required', 'required');
-
         $this->form->addFormRule(array(&$this, '_validate'));
     }
     
