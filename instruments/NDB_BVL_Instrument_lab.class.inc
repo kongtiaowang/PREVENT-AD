@@ -11,10 +11,10 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 	var $lowHigh = array(null=>"", "low"=>"Low", "high"=>"High", "panic"=>"Panic", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
 
     var $scoreLabels = array(//"lab_source", 
-                            "1_hb_result_units", /*"1_hb_normal_range",*/,
-                            "2_ht_result_units", /*"2_ht_normal_range",*/,
+                            "1_hb_result_units", /*"1_hb_normal_range",*/
+                            "2_ht_result_units", /*"2_ht_normal_range",*/
                             "3_wbc_result_units", "3_wbc_normal_range",
-                            "4_rbc_result_units", /*"4_rbc_normal_range",*/,
+                            "4_rbc_result_units", /*"4_rbc_normal_range",*/
                             "5_platelet_result_units", "5_platelet_normal_range",
                             "6_sodium_result_units", "6_sodium_normal_range",
                             "7_potassium_result_units", "7_potassium_normal_range",
