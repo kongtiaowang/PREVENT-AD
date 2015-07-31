@@ -1,7 +1,6 @@
 <?php
 require_once('RequiredIf.inc');
 
-
 class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 {
     var $ValidityEnabled = false;
@@ -12,29 +11,29 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 	var $lowHigh = array(null=>"", "low"=>"Low", "high"=>"High", "panic"=>"Panic", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
 
     var $scoreLabels = array(//"lab_source", 
-                            "1_hb_result_units", /*"1_hb_normal_range", */ "1_hb_range_classification",
-                            "2_ht_result_units", /*"2_ht_normal_range",*/ "2_ht_range_classification",
-                            "3_wbc_result_units", "3_wbc_normal_range", "3_wbc_range_classification",
-                            "4_rbc_result_units", /*"4_rbc_normal_range", */ "4_rbc_range_classification",
-                            "5_platelet_result_units", "5_platelet_normal_range", "5_platelet_range_classification",
-                            "6_sodium_result_units", "6_sodium_normal_range", "6_sodium_range_classification",
-                            "7_potassium_result_units", "7_potassium_normal_range", "7_potassium_range_classification",
-                            "8_chloride_result_units", "8_chloride_normal_range", "8_chloride_range_classification",
-                            "9_urea_result_units", "9_urea_normal_range", "9_urea_range_classification",
-                            "10_creatinine_result_units", "10_creatinine_normal_range", "10_creatinine_range_classification",
-                            "11_protein_tot_result_units", "11_protein_tot_normal_range", "11_protein_tot_range_classification",
-                            "12_bilirubin_tot_result_units", "12_bilirubin_tot_normal_range", "12_bilirubin_tot_range_classification",
-                            "13_alk_phosph_result_units", "13_alk_phosph_normal_range", "13_alk_phosph_range_classification",
-                            "14_alt_result_units", "14_alt_normal_range", "14_alt_range_classification",
-                            "15_ast_result_units", "15_ast_normal_range", "15_ast_range_classification",
-                            "16_albumin_result_units", "16_albumin_normal_range", "16_albumin_range_classification",
-                            "17_ggt_result_units", "17_ggt_normal_range", "17_ggt_range_classification",
-                            "18_hba1c_result_units", "18_hba1c_normal_range", "18_hba1c_range_classification",
-                            "19_tsh_result_units", "19_tsh_normal_range", "19_tsh_range_classification",
-                            "19_5_b12_result_units", "19_5_b12_normal_range", "19_5_b12_range_classification",
-                            "20_pt_result_units", "20_pt_normal_range", "20_pt_range_classification",
-                            "21_inr_result_units", "21_inr_normal_range", "21_inr_range_classification",
-                            "22_ptt_result_units", "22_ptt_normal_range", "22_ptt_range_classification",
+                            "1_hb_result_units", /*"1_hb_normal_range",*/,
+                            "2_ht_result_units", /*"2_ht_normal_range",*/,
+                            "3_wbc_result_units", "3_wbc_normal_range",
+                            "4_rbc_result_units", /*"4_rbc_normal_range",*/,
+                            "5_platelet_result_units", "5_platelet_normal_range",
+                            "6_sodium_result_units", "6_sodium_normal_range",
+                            "7_potassium_result_units", "7_potassium_normal_range",
+                            "8_chloride_result_units", "8_chloride_normal_range",
+                            "9_urea_result_units", "9_urea_normal_range",
+                            "10_creatinine_result_units", "10_creatinine_normal_range",
+                            "11_protein_tot_result_units", "11_protein_tot_normal_range",
+                            "12_bilirubin_tot_result_units", "12_bilirubin_tot_normal_range",
+                            "13_alk_phosph_result_units", "13_alk_phosph_normal_range",
+                            "14_alt_result_units", "14_alt_normal_range",
+                            "15_ast_result_units", "15_ast_normal_range",
+                            "16_albumin_result_units", "16_albumin_normal_range",
+                            "17_ggt_result_units", "17_ggt_normal_range",
+                            "18_hba1c_result_units", "18_hba1c_normal_range",
+                            "19_tsh_result_units", "19_tsh_normal_range",
+                            "19_5_b12_result_units", "19_5_b12_normal_range",
+                            "20_pt_result_units", "20_pt_normal_range",
+                            "21_inr_result_units", "21_inr_normal_range",
+                            "22_ptt_result_units", "22_ptt_normal_range",
                             );
 
 	/*
@@ -83,7 +82,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 		$this->_requiredElements = array('Examiner', '1_hb');
 		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 		
-         $this->localDefaults = array_merge($this->localDefaults, array("test_done_header"=>"Test done", "test_result_header"=>"Result", "units_header"=>"Units", "normal_range_header"=>"Normal Range", "range_classification_header"=>"Range Classification"));
+         $this->localDefaults = array_merge($this->localDefaults, array("test_done_header"=>"Test done", "test_result_header"=>"Result", "units_header"=>"Units", "normal_range_header"=>"Normal Range"));
 
 
 		$config =& NDB_Config::singleton();
@@ -158,7 +157,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
         $group[] =&$this->form->createElement("static", "test_result_header", null);
         $group[] =&$this->form->createElement("static", "units_header", null);
         $group[] =&$this->form->createElement("static", "normal_range_header", null);
-        $group[] =&$this->form->createElement("static", "range_classification_header", null);
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
 
@@ -169,7 +167,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             $group[] =&$this->form->createElement("text", "{$field}_result");
             $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "x10_9"=>"x10^9/L", "x10_12"=>"x10^12/L", "g/L"=>"g/L", "fl"=>"fL", "pg"=>"pg", "not_answered"=>"Not Answered"));
             $group[] =&$this->form->createElement("text", "{$field}_normal_range");
-            $group[] =&$this->form->createElement("text", "{$field}_range_classification");
             $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
             unset($group);
             $this->XINRegisterRule("$field", array("$field{@}=={@}"), "Required", "{$field}_gr");
@@ -182,7 +179,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             //$this->XINRegisterRule("{$field}_normal_range", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
                 $this->XINRegisterRule("{$field}_normal_range", array("{$field}_normal_range{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
-                $this->XINRegisterRule("{$field}_range_classification", array("{$field}_range_classification{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
         }
 
         $this->form->addElement("header", null, "<b>Biochemistry:</b>");
@@ -191,7 +187,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
         $group[] =&$this->form->createElement("static", "test_result_header", null);
         $group[] =&$this->form->createElement("static", "units_header", null);
         $group[] =&$this->form->createElement("static", "normal_range_header", null);
-        $group[] =&$this->form->createElement("static", "range_classification_header", null);
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
 
@@ -204,7 +199,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                 $group[] =&$this->form->createElement("text", "{$field}_result");
                 $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "micromoles"=>"umol/L", "millimole"=>"mmol/L", "pmol"=>"pmol/L", "milliunits"=>"mU/L", "grams"=>"g/L", "international_units"=>"IU/L", "sec"=>"sec", "not_answered"=>"Not Answered"));
                 $group[] =&$this->form->createElement("text", "{$field}_normal_range");
-                $group[] =&$this->form->createElement("text", "{$field}_range_classification");
                 $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
                 unset($group);
                 $this->XINRegisterRule("$field", array("$field{@}=={@}"), "Required", "{$field}_gr");
@@ -222,7 +216,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                 $group[] =&$this->form->createElement("text", "{$field}_result");
                 $group[] =&$this->form->createElement("text", "{$field}_result_units");
                 $group[] =&$this->form->createElement("text", "{$field}_normal_range");
-                $group[] =&$this->form->createElement("text", "{$field}_range_classification");
                 $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
                 unset($group);
                 $this->XINRegisterRule("$field", array("$field{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
@@ -232,7 +225,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             }
                 $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
                 $this->XINRegisterRule("{$field}_normal_range", array("{$field}_normal_range{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
-                $this->XINRegisterRule("{$field}_range_classification", array("{$field}_range_classification{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
 
         }
 
@@ -271,6 +263,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                 return PEAR::raiseError("Could not retrieve scores: " . $source->getMessage());
         }
 
+        $this->_nullScores($this->scoreLabels);
 
         if ($source == 'stopad') {
         //null scores
@@ -321,34 +314,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             $scores["21_inr_normal_range"] = '0.9-1.1';
             $scores["22_ptt_result_units"] = 'sec';
             $scores["22_ptt_normal_range"] = '25-41';
-
-            //determining range classification, excluding 1_hb, 2_ht, and 4_rbc as they do not have ranges
-            $questions_CBC = array(/*"1_hb"=>"1. HB", "2_ht"=>"2. HT",*/ "3_wbc"=>"3. WBC", /*"4_rbc"=>"4. RBC",*/ "5_platelet"=>"5. Platelet");
-            $questions_biochemistry = array("6_sodium"=>"6. Sodium", "7_potassium"=>"7. Potassium", "8_chloride"=>"8. Chloride", "9_urea"=>"9. Urea", "10_creatinine"=>"10. Creatinine", "11_protein_tot"=>"11. Protein total", "12_bilirubin_tot"=>"12. Bilirubine total", "13_alk_phosph"=>"13. Phosphatase Alkalin", "14_alt"=>"14. ALT", "15_ast"=>"15. AST", "16_albumin"=>"16. Albumin", "17_ggt"=>"17. GGT", "18_hba1c"=>"18. HBA1C", "19_tsh"=>"19. TSH", "19_5_b12"=>"19.5 B12", "20_pt"=>"20. PT", "21_inr"=>"21. INR", "22_ptt"=>"22. PTT", "23_other"=>"23. Other", "24_other"=>"24. Other", "25_other"=>"25. Other", "26_other"=>"26. Other", "27_other"=>"27. Other", "28_other"=>"28. Other");
-            foreach ($questions_CBC as $field=>$value) {
-                $field_result = $field . '_result';
-                $field_normal_range = $field . '_normal_range';
-                $field_range_classification = $field . '_range_classification';
-                $min_max = explode("-", $scores[$field_normal_range]);
-                $result = $db->pselectOne("SELECT $field_result FROM lab WHERE CommentID=:commentid", array("commentid"=>$this->getCommentID()));
-                if (is_numeric($result) && $result >= $min_max[0] && $result <= $min_max[1]) {
-                    $scores[$field_range_classification] = 'normal';
-                } elseif (is_numeric($result)) {
-                    $scores[$field_range_classification] = 'abnormal';
-                }
-            }
-            foreach ($questions_biochemistry as $field=>$value) {
-                $field_result = $field . '_result';
-                $field_normal_range = $field . '_normal_range';
-                $field_range_classification = $field . '_range_classification';
-                $min_max = explode("-", $scores[$field_normal_range]);
-                $result = $db->pselectOne("SELECT $field_result FROM lab WHERE CommentID=:commentid", array("commentid"=>$this->getCommentID()));
-                if (is_numeric($result) && $result >= $min_max[0] && $result <= $min_max[1]) {
-                    $scores[$field_range_classification] = 'normal';
-                } elseif (is_numeric($result)) {
-                    $scores[$field_range_classification] = 'abnormal';
-                }
-            }
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
