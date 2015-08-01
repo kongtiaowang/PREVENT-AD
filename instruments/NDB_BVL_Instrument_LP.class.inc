@@ -55,7 +55,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $this->_requiredElements = array('Examiner', 'platelets', 'post_LP_headache');
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
 
-        $this->localDefaults = array_merge($this->localDefaults, array("diagnosis_header"=>"Diagnosis", "current_past_header"=>"Current/Past", "date_header"=>"Date", "procedure_header"=>"Type of surgical procedure", "new_change_header"=>"New or change of medication", "test_done_header"=>"Test done", "test_result_header"=>"Result", "units_header"=>"Units", "normal_range_header"=>"Normal Range", "range_classification_header"=>"Range Classification"));
+        $this->localDefaults = array_merge($this->localDefaults, array("diagnosis_header"=>"Diagnosis", "current_past_header"=>"Current/Past", "date_header"=>"Date", "procedure_header"=>"Type of surgical procedure", "new_change_header"=>"New or change of medication", "test_done_header"=>"Test done", "test_result_header"=>"Result", "units_header"=>"Units", "normal_range_header"=>"Normal Range"));
 
         $config =& NDB_Config::singleton();
         $this->dateOptions = array(
@@ -149,7 +149,6 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $group[] =&$this->form->createElement("static", "test_result_header", null);
         $group[] =&$this->form->createElement("static", "units_header", null);
         $group[] =&$this->form->createElement("static", "normal_range_header", null);
-        $group[] =&$this->form->createElement("static", "range_classification_header", null);
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
 
@@ -174,7 +173,6 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
                 $group[] =&$this->form->createElement("text", "{$field}_result");
                 $group[] =&$this->form->createElement("static", "{$field}_result_units", "");
                 $group[] =&$this->form->createElement("static", "{$field}_normal_range", "");
-                $group[] =&$this->form->createElement("static", "{$field}_range_classification", "");
                 $this->form->addGroup($group, "{$field}_gr", $value, $this->_GUIDelimiter, false);
                 unset($group);
                 $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}"), "Required", "{$field}_gr");
@@ -187,7 +185,6 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
                 $group[] =&$this->form->createElement("text", "{$field}_result");
                 $group[] =&$this->form->createElement("text", "{$field}_result_units");
                 $group[] =&$this->form->createElement("text", "{$field}_normal_range");
-                $group[] =&$this->form->createElement("static", "{$field}_range_classification", "");
                 $this->form->addGroup($group, "{$field}_gr", $value, $this->_GUIDelimiter, false);
                 unset($group);
                 $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
@@ -302,38 +299,6 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
 
     }
-
-    function score()
-    {
-        $db =& Database::singleton();
-        $scores = null;
-        $questions = array("1_fluid"=>"1. Fluid Appearance", "2_rbc"=>"2. RBCs", "3_neutrophils"=>"3. Neutrophils", "4_lymphocytes"=>"4. Lymphocytes", "5_mononuclears"=>"5. Mononuclears", "6_epithelial_cells"=>"6. Epithelial cells", "7_other_cells"=>"7. Other cells", "8_wbc"=>"8. Total WBCs", "9_glucose"=>"9. Glucose", "10_micro_protein"=>"10. Micro total protein", "11_other"=>"11. Other 1", "12_other"=>"12. Other 2", "13_other"=>"13. Other 3");
-
-        foreach ($questions as $field=>$value) {
-            if ($field == "9_glucose" || $field == "10_micro_protein" || preg_match("/\_other$/", $field)) {
-                $field_result = $field . '_result';
-                $field_normal_range = $field . '_normal_range';
-                $result_normal_range = $db->pselectOne("SELECT $field_normal_range FROM LP WHERE CommentID=:commentid", array("commentid"=>$this->getCommentID()));
-                $field_range_classification = $field . '_range_classification';
-                $min_max = explode("-", $result_normal_range);
-                $result = $db->pselectOne("SELECT $field_result FROM LP WHERE CommentID=:commentid", array("commentid"=>$this->getCommentID()));
-
-                if (is_numeric($result) && $result >= $min_max[0] && $result <= $min_max[1]) {
-                    $scores[$field_range_classification] = 'normal';
-                } elseif (is_numeric($result)) {
-                    $scores[$field_range_classification] = 'abnormal';
-                }
-            }
-        }
-
-        if (!is_null($scores)) {
-                // save scores
-                $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-                if($db->isError($resultScores)) {
-                        return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-                }
-        }
-   }
 
     function nextPage()
     {
