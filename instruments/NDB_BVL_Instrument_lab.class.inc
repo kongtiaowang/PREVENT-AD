@@ -146,6 +146,8 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("select", "lab_source", "Was this lab done at the Stop-AD Centre or at an external laboratory?", array(null=>"", "stopad"=>"Stop-AD Centre", "external_lab"=>"External laboratory", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule("lab_source", array("lab_source{@}=={@}NEVER_REQUIRED"));
+        $this->form->addElement("static", null, "Note: Beware that by choosing 'Stop-AD Centre', the result units and ranges will be automatically populated and therefore anything entered for those columns will be overridden. This does not apply to the 'Normal Range' field for '1. HB', '2. HT', and '4. RBC', and additionally, the 'Other' tests at the bottom as it is not possible to know their default values beforehand.");
+
         $this->form->addElement("header", null, "<b>CBC:</b>");
 
         $questions_CBC = array("1_hb"=>"1. HB", "2_ht"=>"2. HT", "3_wbc"=>"3. WBC", "4_rbc"=>"4. RBC", "5_platelet"=>"5. Platelet");
