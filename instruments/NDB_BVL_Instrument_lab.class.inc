@@ -263,10 +263,9 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                 return PEAR::raiseError("Could not retrieve scores: " . $source->getMessage());
         }
 
+        if ($source == 'stopad') {
         //null scores
         $this->_nullScores($this->scoreLabels);
-
-        if ($source == 'stopad') {
             $scores["1_hb_result_units"] = 'g/L';
             //$scores["1_hb_normal_range"] = '120-160';
             $scores["2_ht_result_units"] = '';
