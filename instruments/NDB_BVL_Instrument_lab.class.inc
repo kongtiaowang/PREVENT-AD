@@ -6,9 +6,8 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
 
-
-	var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered", "not_applicable"=>"Not Applicable");
-	var $lowHigh = array(null=>"", "low"=>"Low", "high"=>"High", "panic"=>"Panic", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
+    var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered", "not_applicable"=>"Not Applicable");
+    var $lowHigh = array(null=>"", "low"=>"Low", "high"=>"High", "panic"=>"Panic", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
 
     var $scoreLabels = array(//"lab_source", 
                             "1_hb_result_units", /*"1_hb_normal_range",*/
@@ -249,8 +248,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                 }
         }
 
-       function score()
-        {
+       function score() {
 
         //get the saved scores
         $db =& Database::singleton();
@@ -313,14 +311,14 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             $scores["22_ptt_result_units"] = 'sec';
             $scores["22_ptt_normal_range"] = '25-41';
 
-        // save scores
-        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if($db->isError($resultScores)) {
+            // save scores
+            $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
+            if($db->isError($resultScores)) {
                 return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-                }
-        }
             }
+        }
 
+       }
 
 }
 ?>
