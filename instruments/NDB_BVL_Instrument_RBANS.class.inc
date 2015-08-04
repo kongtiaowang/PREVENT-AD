@@ -341,7 +341,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
     }
 
-
     /*
        insert into test_names values('', 'RBANS', 'Neuropsychometric Testing', '0', '1', NULL);
 
@@ -622,8 +621,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             unset($group);
 
 //        $this->form->addElement('static', "semantic_fluency_score", $this->indent . "<b>Total Score (0-40)</b>");
+            $group[] =&$this->form->createElement('static', "semantic_fluency_score_raw", "");
+            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-40) raw</b>", $this->_GUIDelimiter, false);
+            unset($group);
             $group[] =&$this->form->createElement('static', "semantic_fluency_score", "");
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-40)</b>", $this->_GUIDelimiter, false);
+            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-44) adjusted</b>", $this->_GUIDelimiter, false);
             unset($group);
 
 //        $this->form->addElement("static", "semantic_fluency_intrusions", $this->indent . "<b>Intrusions:</b>");
@@ -1292,11 +1294,14 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $fortyfour = array_combine(range(0, 44), range(0, 44));
         $toFortyFour = array(null=>"") + $fortyfour;
+        $forty = array_combine(range(0, 40), range(0, 40));
+        $toForty = array(null=>"") + $forty;
 
         //6. Semantic Fluency
         $this->form->addElement('static', null, "<b>6. Semantic Fluency</b>");
         $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('select', "semantic_fluency_score", $this->indent . "<b>Total Score (0-44)</b>", $toFortyFour);
+        $this->form->addElement('select', "semantic_fluency_score_raw", $this->indent . "<b>Total Score (0-40) raw</b>", $toForty);
+        $this->form->addElement('static', "semantic_fluency_score", $this->indent . "<b>Total Score (0-44) adjusted</b>", $toFortyFour);
         $this->form->addElement("select", "semantic_fluency_intrusions", $this->indent . "<b>Intrusions</b>", $this->toTen);
         $this->form->addElement("select", "semantic_fluency_repetitions", $this->indent . "<b>Repetitions</b>", $this->toTen);
         $this->form->addElement('static', null, "</br>");
@@ -1509,6 +1514,21 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
 
         $this->setupListRecognition();
+
+        //adjust semantic fluency scores before proceeding
+        $raw = null;
+        $adjusted = null;
+        $raw = $db->pselectOne("SELECT semantic_fluency_score_raw FROM RBANS WHERE CommentID = '$this->commentID'",null);
+        if ($this->test_version == 'A') {
+            $adjusted = $raw;
+        } elseif ($this->test_version == 'B') {
+            $adjusted = $raw + 4;
+        } elseif ($this->test_version == 'C') {
+            $adjusted = $raw + 4;
+        } elseif ($this->test_version == 'D') {
+            $adjusted = $raw + 2;
+        }
+        $db->update($this->table,array('semantic_fluency_score'=>$adjusted),array('CommentID'=>$this->commentID));
 
         $list_learning_trial1 = 0;
         $list_learning_trial2 = 0;
