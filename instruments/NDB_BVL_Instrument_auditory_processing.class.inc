@@ -61,7 +61,7 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'diagnosed_impairment');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments'); 
 		
 	    $this->localDefaults = array_merge($this->localDefaults, array());
 
@@ -122,8 +122,13 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
 
         $this->addTextElement("visit_administered", "At what point  was this test administered?<br>Please input the Visit Label");
 
-        $diagnosed_impairment = array(null=>"", "yes"=>"Yes", "no"=>"No", "accouphene"=>"Accouphène", "not_answered"=>"Not Answered");
+        $diagnosed_impairment = array(null=>"", "yes"=>"Yes", "no"=>"No", "tinnitus"=>"Tinnitus", "yes_tinnitus"=>"Yes+Tinnitus", "not_answered"=>"Not Answered");
         $this->form->addElement("select", "diagnosed_impairment", "Diagnosed hearing impairment?", $diagnosed_impairment);
+        $ear_diagnosed_impairment = array(null=>"", "left"=>"Left", "right"=>"Right", "both"=>"Both", "dont_know"=>"Don't know", "not_answered"=>"Not Answered");
+        $this->form->addElement("select", "diagnosed_impairment_ear", "If yes, which ear impaired?", $ear_diagnosed_impairment);
+        $this->XINRegisterRule("diagnosed_impairment_ear", array("diagnosed_impairment{@}=={@}yes|yes_tinnitus"), "Required if specified 'Yes' or 'Yes+Tinnitus'");
+        $this->form->addElement("select", "diagnosed_impairment_tinnitus", "If tinnitus, which ear?", $ear_diagnosed_impairment);
+        $this->XINRegisterRule("diagnosed_impairment_tinnitus", array("diagnosed_impairment{@}=={@}tinnitus|yes_tinnitus"), "Required if specified 'Tinnitus' or 'Yes+Tinnitus'");
 
         $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
         $this->form->addElement("select", "hearing_aid", "Hearing aid?", $yesNo);
@@ -165,6 +170,9 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
         $this->form->addElement("static", "dsi_r_l", "<b>DSI R - L</b>");
         $this->form->addElement("static", "dsi_ear_difference", "<b>DSI ear difference</b>");
         $this->form->addElement("static", "worse_ear_dsi", "<b>Worse ear score DSI</b>");
+
+        $this->form->addElement("textarea", "comments", "Comments:", array('cols'=>25, 'rows'=>4));
+        $this->XINRegisterRule("comments", array("{comments}{@}=={@}NEVER_REQUIRED"));
 
         }
 	
