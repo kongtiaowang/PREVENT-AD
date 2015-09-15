@@ -8,7 +8,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
     var $yes_no = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
     var $yes_no_partial = array(""=>NULL, "No"=>"No", "Complete"=>"Yes, Complete Acquisition", "Partial"=>"Yes, Partial Acquisition", "not_answered"=>"Not Answered");
     var $oneToTen = array();
-    var $uploadFiles = array('BOLD_Encoding_Enrollment_physiological_data1', 'BOLD_Encoding_Enrollment_physiological_data2', 'BOLD_Encoding_Enrollment_task1', 'BOLD_Encoding_Enrollment_task2', 'BOLD_Retrieval_Enrollment_physiological_data1', 'BOLD_Retrieval_Enrollment_physiological_data2', 'BOLD_Retrieval_Enrollment_task1', 'BOLD_Retrieval_Enrollment_task2', 'BOLD_Resting_physiological_data1', 'BOLD_Resting_physiological_data2', 'BOLD_Resting_physiological_data3', 'BOLD_Resting_physiological_data4', 'BOLD_Encoding_physiological_data1', 'BOLD_Encoding_physiological_data2', 'BOLD_Encoding_task1', 'BOLD_Encoding_task2', 'BOLD_Retrieval_physiological_data1', 'BOLD_Retrieval_physiological_data2', 'BOLD_Retrieval_task1', 'BOLD_Retrieval_task2', 'ASL_physiological_data1', 'directions_file');
+    var $uploadFiles = array('BOLD_Encoding_Enrollment_physiological_data1', 'BOLD_Encoding_Enrollment_physiological_data2', 'BOLD_Encoding_Enrollment_task1', 'BOLD_Encoding_Enrollment_task2', 'BOLD_Retrieval_Enrollment_physiological_data1', 'BOLD_Retrieval_Enrollment_physiological_data2', 'BOLD_Retrieval_Enrollment_task1', 'BOLD_Retrieval_Enrollment_task2', 'BOLD_Resting_physiological_data1', 'BOLD_Resting_physiological_data2', 'BOLD_Resting_physiological_data3', 'BOLD_Resting_physiological_data4', 'BOLD_Encoding_physiological_data1', 'BOLD_Encoding_physiological_data2', 'BOLD_Encoding_task1', 'BOLD_Encoding_task2', 'BOLD_Retrieval_physiological_data1', 'BOLD_Retrieval_physiological_data2', 'BOLD_Retrieval_task1', 'BOLD_Retrieval_task2', 'ASL_physiological_data1', 'Calibrated_fMRI_physiological_data1', 'Calibrated_fMRI_physiological_data2');
     var $visitLabel;
     var $lego_phantom;
     var $living_phantom;
@@ -39,7 +39,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
         //The array of dates/timestamps to convert to database dates/timestamps
         //Any HTML_Quickform date elements must be listed here
-        $this->dateTimeFields=array("Date_taken", "wait_time", "total_duration", "T1_Scan_done", "FLAIR_Scan_done", "Fieldmap_DTI_Scan_done", "DTI64_Scan_done", "Fieldmap_BOLD_Scan_done", "BOLD_Encoding_Enrollment_Scan_done", "BOLD_Retrieval_Enrollment_Scan_done", "BOLD_Resting_Scan_done", "BOLD_Encoding_Scan_done", "GRE_T2_star_Scan_done", "BOLD_Retrieval_Scan_done", "High_res_T1W_TI_Scan_done", "High_res_T1W_Scan_done", "ASL_Scan_done", "T1_Scan_done_50mm", "FLAIR_Scan_done_50mm", "GRE_T2_star_Scan_done_50mm", "GRE_T2_star_Scan_done_104mm", "GRE_T2_star_Scan_done_104mm_50mm", "DTI20_b0_Scan_done", "DTI20_b2000_Scan_done", "DTI20_b3000_Scan_done", "T1_2_Scan_done");
+        $this->dateTimeFields=array("Date_taken", "wait_time", "total_duration", "T1_Scan_done", "FLAIR_Scan_done", "Fieldmap_DTI_Scan_done", "DTI64_Scan_done", "Fieldmap_BOLD_Scan_done", "BOLD_Encoding_Enrollment_Scan_done", "BOLD_Retrieval_Enrollment_Scan_done", "BOLD_Resting_Scan_done", "BOLD_Encoding_Scan_done", "GRE_T2_star_Scan_done", "BOLD_Retrieval_Scan_done", "High_res_T1W_TI_Scan_done", "High_res_T1W_Scan_done", "ASL_Scan_done", "T1_Scan_done_50mm", "FLAIR_Scan_done_50mm", "GRE_T2_star_Scan_done_50mm", "GRE_T2_star_Scan_done_104mm", "GRE_T2_star_Scan_done_104mm_50mm", "DTI20_b0_Scan_done", "DTI20_b2000_Scan_done", "DTI20_b3000_Scan_done", "T1_2_Scan_done", "Calibrated_fMRI_Scan_done");
 
         $this->_requiredElements = array('Date_taken', 'Examiner', 'T1_Scan_done');
 
@@ -84,7 +84,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         }
 
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'general_comments', 'T1_Comments', 'FLAIR_Comments', 'Fieldmap_DTI_Comments', 'DTI64_Comments', 'Fieldmap_BOLD_Comments', 'BOLD_Encoding_Enrollment_Comments', 'BOLD_Retrieval_Enrollment_Comments', 'BOLD_Resting_Comments', 'BOLD_Encoding_Comments', 'GRE_T2_star_Comments', 'High_res_T1W_TI_Comments', 'High_res_T1W_Comments', 'BOLD_Retrieval_Comments', 'ASL_Comments', 'BOLD_Encoding_Enrollment_physiological_data1_file_name', 'BOLD_Encoding_Enrollment_physiological_data1_file_type', 'BOLD_Encoding_Enrollment_physiological_data1_data_dir', 'BOLD_Encoding_Enrollment_physiological_data2_file_name', 'BOLD_Encoding_Enrollment_physiological_data2_file_type', 'BOLD_Encoding_Enrollment_physiological_data2_data_dir', 'BOLD_Encoding_Enrollment_task1_file_name', 'BOLD_Encoding_Enrollment_task1_file_type', 'BOLD_Encoding_Enrollment_task1_data_dir', 'BOLD_Encoding_Enrollment_task2_file_name', 'BOLD_Encoding_Enrollment_task2_file_type', 'BOLD_Encoding_Enrollment_task2_data_dir', 'BOLD_Retrieval_Enrollment_physiological_data1_file_name', 'BOLD_Retrieval_Enrollment_physiological_data1_file_type', 'BOLD_Retrieval_Enrollment_physiological_data1_data_dir', 'BOLD_Retrieval_Enrollment_physiological_data2_file_name','BOLD_Retrieval_Enrollment_physiological_data2_file_type', 'BOLD_Retrieval_Enrollment_physiological_data2_data_dir', 'BOLD_Retrieval_Enrollment_task1_file_name', 'BOLD_Retrieval_Enrollment_task1_file_type', 'BOLD_Retrieval_Enrollment_task1_data_dir', 'BOLD_Retrieval_Enrollment_task2_file_name', 'BOLD_Retrieval_Enrollment_task2_file_type', 'BOLD_Retrieval_Enrollment_task2_data_dir', 'BOLD_Resting_physiological_data1_file_name', 'BOLD_Resting_physiological_data1_file_type', 'BOLD_Resting_physiological_data1_data_dir', 'BOLD_Resting_physiological_data2_file_name', 'BOLD_Resting_physiological_data2_file_type', 'BOLD_Resting_physiological_data2_data_dir', 'BOLD_Resting_physiological_data3_file_name', 'BOLD_Resting_physiological_data3_file_type', 'BOLD_Resting_physiological_data3_data_dir', 'BOLD_Resting_physiological_data4_file_name', 'BOLD_Resting_physiological_data4_file_type', 'BOLD_Resting_physiological_data4_data_dir', 'BOLD_Encoding_physiological_data1_file_name', 'BOLD_Encoding_physiological_data1_file_type', 'BOLD_Encoding_physiological_data1_data_dir', 'BOLD_Encoding_physiological_data2_file_name', 'BOLD_Encoding_physiological_data2_file_type', 'BOLD_Encoding_physiological_data2_data_dir', 'BOLD_Encoding_task1_file_name', 'BOLD_Encoding_task1_file_type', 'BOLD_Encoding_task1_data_dir', 'BOLD_Encoding_task2_file_name', 'BOLD_Encoding_task2_file_type', 'BOLD_Encoding_task2_data_dir', 'BOLD_Retrieval_physiological_data1_file_name', 'BOLD_Retrieval_physiological_data1_file_type', 'BOLD_Retrieval_physiological_data1_data_dir', 'BOLD_Retrieval_physiological_data2_file_name', 'BOLD_Retrieval_physiological_data2_file_type', 'BOLD_Retrieval_physiological_data2_data_dir', 
-        'BOLD_Retrieval_task1_file_name', 'BOLD_Retrieval_task1_file_name',  'BOLD_Retrieval_task1_file_type',  'BOLD_Retrieval_task1_data_dir', 'BOLD_Retrieval_task2_file_name', 'BOLD_Retrieval_task2_file_type', 'BOLD_Retrieval_task2_data_dir', 'ASL_physiological_data1_file_name','ASL_physiological_data1_file_type', 'ASL_physiological_data1_data_dir', 'directions_file_file_name', 'directions_file_file_type', 'directions_file_data_dir', 'T1_Comments_50mm', 'FLAIR_Comments_50mm', 'GRE_T2_star_Comments_50mm', 'GRE_T2_star_Comments_104mm', 'GRE_T2_star_Comments_104mm_50mm', 'DTI20_b0_Comments', 'DTI20_b2000_Comments', 'DTI20_b3000_Comments', 'T1_2_Comments'); 
+        'BOLD_Retrieval_task1_file_name', 'BOLD_Retrieval_task1_file_name',  'BOLD_Retrieval_task1_file_type',  'BOLD_Retrieval_task1_data_dir', 'BOLD_Retrieval_task2_file_name', 'BOLD_Retrieval_task2_file_type', 'BOLD_Retrieval_task2_data_dir', 'ASL_physiological_data1_file_name','ASL_physiological_data1_file_type', 'ASL_physiological_data1_data_dir', 'T1_Comments_50mm', 'FLAIR_Comments_50mm', 'GRE_T2_star_Comments_50mm', 'GRE_T2_star_Comments_104mm', 'GRE_T2_star_Comments_104mm_50mm', 'DTI20_b0_Comments', 'DTI20_b2000_Comments', 'DTI20_b3000_Comments', 'T1_2_Comments', 'Calibrated_fMRI_Comments', 'Calibrated_fMRI_physiological_data1_file_name', 'Calibrated_fMRI_physiological_data1_file_type', 'Calibrated_fMRI_physiological_data1_data_dir', 'Calibrated_fMRI_physiological_data2_file_name', 'Calibrated_fMRI_physiological_data2_file_type', 'Calibrated_fMRI_physiological_data2_data_dir'); 
         // setup the form
         $this->_setupForm();
     }
@@ -193,7 +193,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('T1_Scan_done_50mm_date', array('T1_Scan_done_50mm{@}=={@}Complete|Partial', 'T1_Scan_done_50mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_50mm_date_group');
         $this->XINRegisterRule('T1_Scan_done_50mm_date_status', array('T1_Scan_done_50mm{@}=={@}Complete|Partial', 'T1_Scan_done_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_50mm_date_group');
         $this->form->addElement("select", "T1_number_attempts_50mm", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('T1_Comments_50mm', 'Comments', array('T1_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->addTextAreaElement('T1_Comments_50mm', 'Comments', array('T1_Comments_50mm{@}=={@}NEVER_REQUIRED'));
 
         $this->form->addElement('header', null, 'High res. T1W (TI 900)');
         $this->form->addElement('static', null, 'SIEMENS: tfl');
@@ -318,7 +318,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', "Fieldmap_DTI_2_order", "Was scan 2 acquired before or after DTI?", array(""=>NULL, "before"=>"Before", "after"=>"After", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule('Fieldmap_DTI_1_order', array('Fieldmap_DTI_number_complete_scans{@}=={@}1|2'), 'Required if at least 1 complete scan');
         $this->XINRegisterRule('Fieldmap_DTI_2_order', array('Fieldmap_DTI_number_complete_scans{@}=={@}2'), 'Required if more than 1 complete scan');
-        $this->addTextAreaElement('Fieldmap_DTI_Comments', 'Comments', array('T1_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->addTextAreaElement('Fieldmap_DTI_Comments', 'Comments', array('Fieldmap_DTI_Comments{@}=={@}NEVER_REQUIRED'));
 
         $this->form->addElement('header', null, '64 Direction DTI');
         $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
@@ -424,12 +424,33 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('file', 'BOLD_Retrieval_task2', 'Upload the task file 2 (.txt file) (optional)');
         $this->form->addElement('static', 'BOLD_Retrieval_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
 
+        $this->form->addElement('header', null, 'Calibrated fMRI');
+        $this->form->addElement('static', null, 'USER: ep2d_DE_pcasl_phcorr_mosaic');
+        $this->form->addElement('select', 'Calibrated_fMRI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('Calibrated_fMRI_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('Calibrated_fMRI_Scan_done_date', array('Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Calibrated_fMRI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Calibrated_fMRI_Scan_done_date_group');
+        $this->XINRegisterRule('Calibrated_fMRI_Scan_done_status', array('Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Calibrated_fMRI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Calibrated_fMRI_Scan_done_date_group');
+        $this->form->addElement('select', "Calibrated_fMRI_number_attempts", "Number of scan attempts", $this->oneToTen);
+        $this->addTextAreaElement('Calibrated_fMRI_Comments', 'Comments', array('Calibrated_fMRI_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'Calibrated_fMRI_physiological_data1', 'Upload the physiological data file 1 (.acq file for first resting scan) (optional)');
+        $this->form->addElement('static', 'Calibrated_fMRI_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'Calibrated_fMRI_physiological_data2', 'Upload the physiological data file 2 (.txt file for first resting scan) (optional)');
+        $this->form->addElement('static', 'Calibrated_fMRI_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement("static", null, "</br>");
+
+        $this->form->addElement('header', null, 'Fieldmap for Calibrated fMRI');
+        $this->form->addElement('static', null, 'SIEMENS: gre_field_mapping');
+        $this->form->addElement('select', 'Fieldmap_Calibrated_fMRI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('Fieldmap_Calibrated_fMRI_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('Fieldmap_Calibrated_fMRI_Scan_done_date', array('Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_Calibrated_fMRI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_Calibrated_fMRI_Scan_done_date_group');
+        $this->XINRegisterRule('Fieldmap_Calibrated_fMRI_Scan_done_date_status', array('Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_Calibrated_fMRI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_Calibrated_fMRI_Scan_done_date_group');
+        $this->form->addElement('select', "Fieldmap_Calibrated_fMRI_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('Fieldmap_Calibrated_fMRI_Comments', 'Comments', array('Fieldmap_Calibrated_fMRI_Comments{@}=={@}NEVER_REQUIRED'));
+
+
         $this->form->addElement("static", null, "</br>");
 
         // Exclusions
-
-            $this->XINRegisterRule("", array("{@}=={@}NEVER_REQUIRED"));
-
         // EN00
         if (preg_match('/EN/', $this->visitLabel)) {
             $this->XINRegisterRule("ASL_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
@@ -469,6 +490,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Encoding_number_attempts", array("BOLD_Encoding_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Scan_done", array("BOLD_Retrieval_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
         // BL || FU12
@@ -506,6 +531,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Encoding_Enrollment_number_attempts", array("BOLD_Encoding_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Enrollment_Scan_done", array("BOLD_Retrieval_Enrollment_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Enrollment_number_attempts", array("BOLD_Retrieval_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
         // FU24
@@ -534,6 +563,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Encoding_Enrollment_number_attempts", array("BOLD_Encoding_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Enrollment_Scan_done", array("BOLD_Retrieval_Enrollment_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Enrollment_number_attempts", array("BOLD_Retrieval_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
         // FU36
@@ -601,6 +634,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Encoding_number_attempts", array("BOLD_Encoding_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Scan_done", array("BOLD_Retrieval_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
         // lego_phantom
@@ -639,6 +676,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Encoding_number_attempts", array("BOLD_Encoding_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Scan_done", array("BOLD_Retrieval_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
     } // End setupForm
@@ -782,6 +823,11 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $values['T1_2_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
         }
 
+        if(isset($values['Calibrated_fMRI_Scan_done_date'])) {
+            $date = $values['Calibrated_fMRI_Scan_done_date'];
+            $values['Calibrated_fMRI_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
         if(isset($values['wait_time'])) {
             $time = $values['wait_time'];
             $values['wait_time'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
@@ -792,7 +838,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $values['total_duration'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
         }
 
-        $uploadFiles = array('1'=>'BOLD_Encoding_Enrollment_physiological_data1', '2'=>'BOLD_Encoding_Enrollment_physiological_data2', '3'=>'BOLD_Encoding_Enrollment_task1', '4'=>"BOLD_Encoding_Enrollment_task2", '5'=>'BOLD_Retrieval_Enrollment_physiological_data1', '6'=>'BOLD_Retrieval_Enrollment_physiological_data2', '7'=>'BOLD_Retrieval_Enrollment_task1', '8'=>"BOLD_Retrieval_Enrollment_task2", '9'=>'BOLD_Resting_physiological_data1', '10'=>'BOLD_Resting_physiological_data2', '11'=>'BOLD_Resting_physiological_data3', '12'=>"BOLD_Resting_physiological_data4", '13'=>'BOLD_Encoding_physiological_data1', '14'=>'BOLD_Encoding_physiological_data2', '15'=>'BOLD_Encoding_task1', '16'=>"BOLD_Encoding_task2", '17'=>'BOLD_Retrieval_physiological_data1', '18'=>'BOLD_Retrieval_physiological_data2', '19'=>'BOLD_Retrieval_task1', '20'=>"BOLD_Retrieval_task2", '21'=>'ASL_physiological_data1', '22'=>'directions_file');
+        $uploadFiles = array('1'=>'BOLD_Encoding_Enrollment_physiological_data1', '2'=>'BOLD_Encoding_Enrollment_physiological_data2', '3'=>'BOLD_Encoding_Enrollment_task1', '4'=>"BOLD_Encoding_Enrollment_task2", '5'=>'BOLD_Retrieval_Enrollment_physiological_data1', '6'=>'BOLD_Retrieval_Enrollment_physiological_data2', '7'=>'BOLD_Retrieval_Enrollment_task1', '8'=>"BOLD_Retrieval_Enrollment_task2", '9'=>'BOLD_Resting_physiological_data1', '10'=>'BOLD_Resting_physiological_data2', '11'=>'BOLD_Resting_physiological_data3', '12'=>"BOLD_Resting_physiological_data4", '13'=>'BOLD_Encoding_physiological_data1', '14'=>'BOLD_Encoding_physiological_data2', '15'=>'BOLD_Encoding_task1', '16'=>"BOLD_Encoding_task2", '17'=>'BOLD_Retrieval_physiological_data1', '18'=>'BOLD_Retrieval_physiological_data2', '19'=>'BOLD_Retrieval_task1', '20'=>"BOLD_Retrieval_task2", '21'=>'ASL_physiological_data1', '22'=>'Calibrated_fMRI_physiological_data1', '23'=>'Calibrated_fMRI_physiological_data2');
         foreach ($uploadFiles as $f=>$v) {
             if(isset($values["{$v}"]) && !empty($values["{$v}"]['name'])) {
 
