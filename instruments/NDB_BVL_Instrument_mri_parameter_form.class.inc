@@ -432,9 +432,9 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('Calibrated_fMRI_Scan_done_status', array('Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Calibrated_fMRI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Calibrated_fMRI_Scan_done_date_group');
         $this->form->addElement('select', "Calibrated_fMRI_number_attempts", "Number of scan attempts", $this->oneToTen);
         $this->addTextAreaElement('Calibrated_fMRI_Comments', 'Comments', array('Calibrated_fMRI_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('file', 'Calibrated_fMRI_physiological_data1', 'Upload the physiological data file 1 (.acq file for first resting scan) (optional)');
+        $this->form->addElement('file', 'Calibrated_fMRI_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
         $this->form->addElement('static', 'Calibrated_fMRI_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'Calibrated_fMRI_physiological_data2', 'Upload the physiological data file 2 (.txt file for first resting scan) (optional)');
+        $this->form->addElement('file', 'Calibrated_fMRI_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
         $this->form->addElement('static', 'Calibrated_fMRI_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
         $this->form->addElement("static", null, "</br>");
 
