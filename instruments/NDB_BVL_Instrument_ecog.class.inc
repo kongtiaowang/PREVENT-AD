@@ -60,19 +60,19 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
 
     var $questions_french = array(
      "remember_shopping"=>"1. Se souvenir de quelques articles à acheter.",
-     "remember_recently"=>"2. Se souvenir d’évènements qui ont eu lieu récemment (sorties, évènements aux nouvelles)",
-     "recall_conversations"=>"3. Se rappeler de conversations quelques jours après qu’elles aient eu lieu.",
+     "remember_recently"=>"2. Se souvenir d'évènements qui ont eu lieu récemment (sorties, évènements aux nouvelles)",
+     "recall_conversations"=>"3. Se rappeler de conversations quelques jours après qu'elles aient eu lieu.",
      "remember_objects"=>"4. Se souvenir où vous avez placé des objets.",
      "repeat_stories_questions"=>"5. Répéter des histoires ou des questions.",
-     "remember_date"=>"6. Se souvenir de la date d’aujourd’hui ou du jour de la semaine.",
-     "remember_told_someone"=>"7. Se souvenir d’avoir déjà dit quelque chose à quelqu’un.",
+     "remember_date"=>"6. Se souvenir de la date d'aujourd'hui ou du jour de la semaine.",
+     "remember_told_someone"=>"7. Se souvenir d'avoir déjà dit quelque chose à quelqu'un.",
      "remember_appointments"=>"8. Se souvenir de rendez-vous, rencontres ou engagements.",
      "verbally_instructions"=>"9. Donner des instructions aux autres verbalement.",
      "follow_story"=>"10. Suivre le fil de l'histoire dans un livre.",
      "understand_point"=>"11. Comprendre ce que les autres essaient de vous dire.",
      "describe_program"=>"12. Décrire une émission de télévision que vous avez regardé.",
      "understand_directions"=>"13. Comprendre des directives ou instructions verbales.",
-     "forget_objects"=>"14. Se souvenir des noms d’objets.",
+     "forget_objects"=>"14. Se souvenir des noms d'objets.",
      "find_words"=>"15. Trouver les mots justes à utiliser dans une conversation.",
      "remember_meaning_words"=>"16. Se souvenir du sens de mots courants.",
      "communicate_thoughts"=>"17. Communiquer vos pensées dans une conversation.",
@@ -85,9 +85,9 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
      "find_house"=>"24. Trouver votre chemin dans une maison familère.",
      "plan_stops"=>"25. Planifier les différents endroits où arrêter en allant faire des courses.",
      "anticipate_weather"=>"26. Anticiper les changements de météo possible et prévoir en conséquence.",
-     "develop_schedule"=>"27. Élaborer un horaire en avance en fonction d’évènements à venir.",
+     "develop_schedule"=>"27. Élaborer un horaire en avance en fonction d'évènements à venir.",
      "think_ahead"=>"28. Réfléchir à l'avance.",
-     "think_through"=>"29. Bien réfléchir avant d’agir.",
+     "think_through"=>"29. Bien réfléchir avant d'agir.",
      "keep_space_organized"=>"30. Ranger les espaces de vie et de travail.",
      "balance_checkbook"=>"31. Tenir ses comptes quotidiens sans commettre d'erreur (Équilibrer votre livret de banque sans erreur).",
      "keep_financial"=>"32. Gérer ses finances..",
@@ -214,13 +214,13 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
         $yesNoWorried = array(null=>'','no'=>'No','yes_no_worried'=>'Yes, but I am not worried about it','yes_worried'=>'Yes, and I am worried about it (SCI)','not_answered'=>'Not Answered');
         $concerned = array(null=>'','alzheimer_family'=>'The history/antecedent of Alzheimer in your family','changes_abnormal'=>'You think the changes in your memory are abnormal','both'=>'a and b','not_answered'=>'Not Answered');
         $betterSameWorse = array(null=>'','better'=>'Better','about_same'=>'About the same','bit_worse'=>'A bit worse','much_worse'=>'Much worse','not_answered'=>'Not Answered');
-        $betterWorseDontknow = array(null=>'','better_no_change'=>'Better or no change','occassionally_worse'=>'Occasionally worse','consistently_little_worse'=>'Consistently a little worse','consistently_much_worse'=>'Consistently much worse','dont_know'=>"I don’t know",'not_answered'=>'Not Answered');
+        $betterWorseDontknow = array(null=>'','better_no_change'=>'Better or no change','occassionally_worse'=>'Occasionally worse','consistently_little_worse'=>'Consistently a little worse','consistently_much_worse'=>'Consistently much worse','dont_know'=>"I don't know",'not_answered'=>'Not Answered');
 
         $yesNo_french = array(null=>'','yes'=>'Oui','no'=>'Non','not_answered'=>'Not Answered');
         $yesNoWorried_french = array(null=>'','no'=>'Non','yes_no_worried'=>'Oui, mais ça ne me préoccupe pas','yes_worried'=>'Oui et ça me préoccupe (SCI)','not_answered'=>'Not Answered');
-        $concerned_french = array(null=>'','alzheimer_family'=>'vous avez un antécédent familial de maladie d’Alzheimer,','changes_abnormal'=>'vous éprouvez un changement au niveau de la mémoire que vous considéré comme anormal','both'=>'a et b','not_answered'=>'Not Answered');
+        $concerned_french = array(null=>'','alzheimer_family'=>'vous avez un antécédent familial de maladie d'Alzheimer,','changes_abnormal'=>'vous éprouvez un changement au niveau de la mémoire que vous considéré comme anormal','both'=>'a et b','not_answered'=>'Not Answered');
         $betterSameWorse_french = array(null=>'','better'=>'Meilleure','about_same'=>'Similaire','bit_worse'=>'Un peu moins bonne','much_worse'=>'Beaucoup moins bonne','not_answered'=>'Not Answered');
-        $betterWorseDontknow_french = array(null=>'','better_no_change'=>'Meilleure ou identique','occassionally_worse'=>'Questionnable/moins bonne à l’occasion','consistently_little_worse'=>'Toujours un peu moins bonne','consistently_much_worse'=>'Toujours vraiment moins bonne','dont_know'=>"Je ne sais pas",'not_answered'=>'Not Answered');
+        $betterWorseDontknow_french = array(null=>'','better_no_change'=>'Meilleure ou identique','occassionally_worse'=>'Questionnable/moins bonne à l'occasion','consistently_little_worse'=>'Toujours un peu moins bonne','consistently_much_worse'=>'Toujours vraiment moins bonne','dont_know'=>"Je ne sais pas",'not_answered'=>'Not Answered');
 
         if ($language == 'english') {
 
@@ -254,7 +254,7 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
                 $this->form->addElement('select', "{$key}", "{$value}", $betterWorseDontknow_french);
             }
 
-            $this->form->addElement('select', "mem_20_comparison", "41. Comparativement à vos habiletés de mémoire d’il y a 20 ans, comment percevez-vous votre mémoire présentement?", $betterSameWorse_french);
+            $this->form->addElement('select', "mem_20_comparison", "41. Comparativement à vos habiletés de mémoire d'il y a 20 ans, comment percevez-vous votre mémoire présentement?", $betterSameWorse_french);
 
         } else {
             $this->form->addElement('static', null, "*****<b> Error: Please select a language on Page 1. *****</b>");
