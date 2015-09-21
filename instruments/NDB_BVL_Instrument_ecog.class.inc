@@ -59,7 +59,7 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
     );
 
     var $questions_french = array(
-     "remember_shopping"=>"1. Se souvenir de quelques items à acheter en faisant des courses sans liste.",
+     "remember_shopping"=>"1. Se souvenir de quelques articles à acheter.",
      "remember_recently"=>"2. Se souvenir d’évènements qui ont eu lieu récemment (sorties, évènements aux nouvelles)",
      "recall_conversations"=>"3. Se rappeler de conversations quelques jours après qu’elles aient eu lieu.",
      "remember_objects"=>"4. Se souvenir où vous avez placé des objets.",
@@ -67,36 +67,36 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
      "remember_date"=>"6. Se souvenir de la date d’aujourd’hui ou du jour de la semaine.",
      "remember_told_someone"=>"7. Se souvenir d’avoir déjà dit quelque chose à quelqu’un.",
      "remember_appointments"=>"8. Se souvenir de rendez-vous, rencontres ou engagements.",
-     "verbally_instructions"=>"9. Donner des instructions verbales aux autres.",
-     "follow_story"=>"10. Suivre le fil de l’histoire dans un livre.",
+     "verbally_instructions"=>"9. Donner des instructions aux autres verbalement.",
+     "follow_story"=>"10. Suivre le fil de l'histoire dans un livre.",
      "understand_point"=>"11. Comprendre ce que les autres essaient de vous dire.",
      "describe_program"=>"12. Décrire une émission de télévision que vous avez regardé.",
      "understand_directions"=>"13. Comprendre des directives ou instructions verbales.",
      "forget_objects"=>"14. Se souvenir des noms d’objets.",
-     "find_words"=>"15. Trouver les mots justes dans une conversation.",
-     "remember_meaning_words"=>"16. Oublier le sens de mots communs.",
+     "find_words"=>"15. Trouver les mots justes à utiliser dans une conversation.",
+     "remember_meaning_words"=>"16. Se souvenir du sens de mots courants.",
      "communicate_thoughts"=>"17. Communiquer vos pensées dans une conversation.",
-     "follow_map"=>"18. S’orienter avec une carte pour trouver un nouvel endroit.",
-     "read_map_driving"=>"19. Lire une carte et aider à donner les directions quand quelqu’un d’autre conduit.",
-     "find_car"=>"20. Trouver votre voiture dans le stationnement.",
-     "find_way_back_spot"=>"21. Retrouver votre chemin pour se rendre à un point de rencontre dans un centre d’achats ou tout autre endroit.",
-     "find_neighborhood"=>"22. Trouver votre chemin dans le voisinage.",
-     "find_store"=>"23. Trouver votre chemin dans un commerce familier",
-     "find_house"=>"24. Trouver votre chemin dans une maison que vous avez déjà visité à plusieurs reprises.",
+     "follow_map"=>"18. Suivre une carte pour trouver un endroit inconnu.",
+     "read_map_driving"=>"19. Lire une carte et guider une autre personne qui conduit.",
+     "find_car"=>"20. Retrouver votre voiture dans le stationnement.",
+     "find_way_back_spot"=>"21. Retrouver votre chemin jusqu'à un point de rencontre dans un centre commercial ou tout autre endroit.",
+     "find_neighborhood"=>"22. Réussir à s'orienter dans le quartier familier.",
+     "find_store"=>"23. Trouver votre chemin dans un magasin familier",
+     "find_house"=>"24. Trouver votre chemin dans une maison familère.",
      "plan_stops"=>"25. Planifier les différents endroits où arrêter en allant faire des courses.",
-     "anticipate_weather"=>"26. Anticiper les changements de température possible et planifier en conséquence.",
+     "anticipate_weather"=>"26. Anticiper les changements de météo possible et prévoir en conséquence.",
      "develop_schedule"=>"27. Élaborer un horaire en avance en fonction d’évènements à venir.",
-     "think_ahead"=>"28. Penser à long terme.",
-     "think_through"=>"29. Réfléchir avant d’agir.",
-     "keep_space_organized"=>"30. Garder la maison et l’environnement de travail rangés.",
-     "balance_checkbook"=>"31. Équilibrer votre livret de banque sans erreur.",
-     "keep_financial"=>"32. Garder les papiers financiers bien organisés.",
-     "prioritize_tasks"=>"33. Prioriser les tâches en ordre d’importance.",
+     "think_ahead"=>"28. Réfléchir à l'avance.",
+     "think_through"=>"29. Bien réfléchir avant d’agir.",
+     "keep_space_organized"=>"30. Ranger les espaces de vie et de travail.",
+     "balance_checkbook"=>"31. Tenir ses comptes quotidiens sans commettre d'erreur (Équilibrer votre livret de banque sans erreur).",
+     "keep_financial"=>"32. Gérer ses finances..",
+     "prioritize_tasks"=>"33. Gérer les priorités entre les différentes tâches.",
      "use_strategy_medication"=>"34. Utiliser une stratégie pour bien prendre sa médication.",
-     "keep_mail_papers"=>"35. Garder ses lettres et courrier bien organisés.",
+     "keep_mail_papers"=>"35. Classer le courrier et les papiers.",
      "ability_two_things"=>"36. Être capable de faire deux choses en même temps.",
      "return_task_interrupted"=>"37. Retourner à une tâche après avoir été interrompu.",
-     "ability_concentrate"=>"38. Se concentrer sur une tâche sans être distrait par ce qui se passe dans l’environnement autour.",
+     "ability_concentrate"=>"38. Se concentrer sur une tâche sans être distrait par les évènements de l'environnement extérieur.",
      "cook_work_talk"=>"39. Cuisiner ou travailler et parler en même temps.",
      "remember_people"=>"40. Se souvenir des noms et visages des gens que vous avez rencontrés.",
     );
@@ -271,7 +271,7 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
             $this->form->addElement('select', "partner_worried", "4. Do you think your partner is worried about your memory?", $yesNo);
             $this->form->addElement('select', "other_people_memory", "5. Compared to other people your age, how do you feel about your memory?", $betterSameWorse);
 
-            foreach ($questions_english as $key => $value) {
+            foreach ($this->questions_english as $key => $value) {
                 $this->form->addElement('select', "{$key}", "{$value}", $betterWorseDontknow);
             } 
 
