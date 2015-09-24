@@ -266,7 +266,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
         if ($source == 'stopad') {
         //null scores
         $this->_nullScores($this->scoreLabels);
-            $candid = $db->pselectOne("SELECT candid FROM session WHERE id = '$this->getSessionID()'");
+            $candid = $db->pselectOne("SELECT candid FROM session WHERE id = '{$this->getSessionID()}'");
             $gender = $db->pselectOne("SELECT Gender FROM candidate WHERE candid = '$candid'");
             $scores["1_hb_result_units"] = 'g/L';
             if ($gender == 'Male') {
