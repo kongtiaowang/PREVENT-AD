@@ -205,11 +205,14 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
             $scores['worse_ear_dsi'] = $result['dsi_r'] < $result['dsi_l'] ? $result['dsi_r'] : $result['dsi_l'];
         }
 
-         // save scores
+
+        // save scores
+        if (isset($scores)) {
          $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
          if($db->isError($resultScores)) {
             return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
          }
+        }
 
     }
 
