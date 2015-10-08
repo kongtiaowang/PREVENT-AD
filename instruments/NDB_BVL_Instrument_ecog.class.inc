@@ -218,9 +218,9 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
 
         $yesNo_french = array(null=>'','yes'=>'Oui','no'=>'Non','not_answered'=>'Not Answered');
         $yesNoWorried_french = array(null=>'','no'=>'Non','yes_no_worried'=>'Oui, mais ça ne me préoccupe pas','yes_worried'=>'Oui et ça me préoccupe (SCI)','not_answered'=>'Not Answered');
-        $concerned_french = array(null=>'','alzheimer_family'=>'vous avez un antécédent familial de maladie d'Alzheimer,','changes_abnormal'=>'vous éprouvez un changement au niveau de la mémoire que vous considéré comme anormal','both'=>'a et b','not_answered'=>'Not Answered');
+        $concerned_french = array(null=>'','alzheimer_family'=>"vous avez un antécédent familial de maladie d'Alzheimer",'changes_abnormal'=>'vous éprouvez un changement au niveau de la mémoire que vous considéré comme anormal','both'=>'a et b','not_answered'=>'Not Answered');
         $betterSameWorse_french = array(null=>'','better'=>'Meilleure','about_same'=>'Similaire','bit_worse'=>'Un peu moins bonne','much_worse'=>'Beaucoup moins bonne','not_answered'=>'Not Answered');
-        $betterWorseDontknow_french = array(null=>'','better_no_change'=>'Meilleure ou identique','occassionally_worse'=>'Questionnable/moins bonne à l'occasion','consistently_little_worse'=>'Toujours un peu moins bonne','consistently_much_worse'=>'Toujours vraiment moins bonne','dont_know'=>"Je ne sais pas",'not_answered'=>'Not Answered');
+        $betterWorseDontknow_french = array(null=>'','better_no_change'=>'Meilleure ou identique','occassionally_worse'=>"Questionnable/moins bonne à l'occasion",'consistently_little_worse'=>'Toujours un peu moins bonne','consistently_much_worse'=>'Toujours vraiment moins bonne','dont_know'=>"Je ne sais pas",'not_answered'=>'Not Answered');
 
         if ($language == 'english') {
 
