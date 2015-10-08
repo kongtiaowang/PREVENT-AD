@@ -627,11 +627,11 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 //5_continue_trial supposed to be placed at the end for PREFU12 forms
         $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
                 $this->form->addElement("static", null, "Please answer only one of the following:");
-                $continueQuestion = array("PREFU12"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "PREFU24"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "NAPFU24"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the PREVENT-AD program?");
+                $continueQuestion = array("PREFU12"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "PREFU24"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "NAPFU24"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the PREVENT-AD program?", "PREFU36"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "NAPFU36"=>"Skip this question and the question below.");
                 if (array_key_exists($visit_label, $continueQuestion)) {
                     $this->form->addElement("select", "5_continue_cohort", $this->indent . $continueQuestion["{$visit_label}"], $this->yesNo);
                 } else {
-                    $this->form->addElement("select", "5_continue_cohort", $this->indent . "Use question below", $this->yesNo);
+                    $this->form->addElement("select", "5_continue_cohort", $this->indent . "Use question below.", $this->yesNo);
                 }
                 $this->form->addElement("static", null, "OR");
                 $this->form->addElement("select", "5_continue_trial", "At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
@@ -640,9 +640,13 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                 $this->form->addElement("static", null, "</br>");
                 $this->form->addElement("static", null, "</br>");
 
-        if ($visit_label != 'PREFU12' && $visit_label != 'PREFU24' && $visit_label != 'NAPFU24') {
+        if ($visit_label != 'PREFU12' && $visit_label != 'PREFU24' && $visit_label != 'NAPFU24' && $visit_label != 'PREFU36') {
                 $this->XINRegisterRule("5_continue_cohort", array("5_continue_cohort{@}=={@}NEVER_REQUIRED"));
         } else {
+                $this->XINRegisterRule("5_continue_trial", array("5_continue_trial{@}=={@}NEVER_REQUIRED"));
+        }
+        if ($visit_label == 'NAPFU36') {
+                //in addition to the 5_continue_cohort NEVER_REQUIRED rule above
                 $this->XINRegisterRule("5_continue_trial", array("5_continue_trial{@}=={@}NEVER_REQUIRED"));
         }
 
