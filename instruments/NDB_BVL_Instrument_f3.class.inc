@@ -62,13 +62,8 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
         // required fields for data entry completion status
 
-//differentiating PRE vs NAP form
-	$visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-	if ($visit_label != 'PREFU12' && $visit_label != 'PREFU24') {
-        	$this->_requiredElements = array('Examiner', '1_hospitalization','3_medical_questionnaire_a');
-	} else if ($visit_label == 'PREFU12' || $visit_label == 'PREFU24') {
-        	$this->_requiredElements = array('Examiner', '1_hospitalization','4_new_symptoms');
-	}
+        $this->_requiredElements = array('Examiner', '1_hospitalization','4_new_symptoms');
+
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments'); 
 
         $this->localDefaults = array_merge($this->localDefaults, array());
@@ -331,20 +326,23 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 	$this->form->addElement("static", null, "3. Medical questionnaire"); 
 	$this->form->addElement("static", null, $this->indent . "Since last visit, has the participant:"); 
 
-	$db =& Database::singleton();
+	$this->form->addElement("select", "3_medical_questionnaire_a", $this->indent . "a. Had any signs or symptoms suggestive of an ulcer", $this->yesNo); 
+	$this->form->addElement("select", "3_medical_questionnaire_b", $this->indent . "b. Been diagnosed with an uncomplicated ulcer", $this->yesNo); 
+	$this->form->addElement("select", "3_medical_questionnaire_c", $this->indent . "c. Had a peptic ulcer complicated by peforation, hemorrhage or obstruction", $this->yesNo); 
+	$this->form->addElement("static", "3_medical_questionnaire_d", $this->indent . "d. If the participant is currently experiencing any of the following symptoms or has experienced them since last visit, please select yes");
+	$this->form->addElement("static", null, "</br>");
+
+        $db =& Database::singleton();
 //differentiating PRE vs NAP form
-	$visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-	if ($visit_label != 'PREFU12' && $visit_label != 'PREFU24') {
+        $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
+        if ($visit_label == 'PREFU12' || $visit_label == 'PREFU24') {
+                $this->XINRegisterRule("3_medical_questionnaire_a", array("3_medical_questionnaire_a{@}=={@}NEVER_REQUIRED"), "3_medical_questionnaire_a");
+                $this->XINRegisterRule("3_medical_questionnaire_b", array("3_medical_questionnaire_b{@}=={@}NEVER_REQUIRED"), "3_medical_questionnaire_b");
+                $this->XINRegisterRule("3_medical_questionnaire_c", array("3_medical_questionnaire_c{@}=={@}NEVER_REQUIRED"), "3_medical_questionnaire_c");
+                $this->XINRegisterRule("3_medical_questionnaire_d", array("3_medical_questionnaire_d{@}=={@}NEVER_REQUIRED"), "3_medical_questionnaire_d");
+        }
 
-		$this->form->addElement("select", "3_medical_questionnaire_a", $this->indent . "a. Had any signs or symptoms suggestive of an ulcer", $this->yesNo); 
-		$this->form->addElement("select", "3_medical_questionnaire_b", $this->indent . "b. Been diagnosed with an uncomplicated ulcer", $this->yesNo); 
-		$this->form->addElement("select", "3_medical_questionnaire_c", $this->indent . "c. Had a peptic ulcer complicated by peforation, hemorrhage or obstruction", $this->yesNo); 
-		$this->form->addElement("static", "3_medical_questionnaire_d", $this->indent . "d. If the participant is currently experiencing any of the following symptoms or has experienced them since last visit, please select yes");
-		$this->form->addElement("static", null, "</br>");
-
-	}
-
-		$symptoms = array("drug_allergy"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "smell_loss"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_of_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "unexplained_weight_gain"=>"Unexplained weight gain", "unexplained_weight_loss"=>"Unexplained weight loss", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "acid_reflux"=>"Acid reflux", "other_abdominal_pain"=>"Other abdominal pain", "stomatitis_pharyngitis"=>"Stomatitis/pharyngitis", "vomiting"=>"Vomiting", "diarrhea"=>"Diarrhea", "costovertebral_tenderness_back"=>"Costovertebral angle tenderness in back", "lower_back_pain"=>"Lower back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness_tingling"=>"Numbness/tingling", "tremor_shakiness"=>"Tremor/shakiness", "falls"=>"Falls", "fainting_syncopy"=>"Fainting/syncopy", "uncontrolled_high_blood_pressure"=>"Uncontrolled high blood pressure", "uncontrolled_hyperglycemia"=>"Uncontrolled hyperglycemia", "other_symptom1"=>"Other symptom #1:", "other_symptom2"=>"Other symptom #2:", "other_symptom3"=>"Other symptom #3:", "other_symptom4"=>"Other symptom #4:", "other_symptom5"=>"Other symptom #5:"); 
+	$symptoms = array("drug_allergy"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "smell_loss"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_of_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "unexplained_weight_gain"=>"Unexplained weight gain", "unexplained_weight_loss"=>"Unexplained weight loss", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "acid_reflux"=>"Acid reflux", "other_abdominal_pain"=>"Other abdominal pain", "stomatitis_pharyngitis"=>"Stomatitis/pharyngitis", "vomiting"=>"Vomiting", "diarrhea"=>"Diarrhea", "costovertebral_tenderness_back"=>"Costovertebral angle tenderness in back", "lower_back_pain"=>"Lower back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness_tingling"=>"Numbness/tingling", "tremor_shakiness"=>"Tremor/shakiness", "falls"=>"Falls", "fainting_syncopy"=>"Fainting/syncopy", "uncontrolled_high_blood_pressure"=>"Uncontrolled high blood pressure", "uncontrolled_hyperglycemia"=>"Uncontrolled hyperglycemia", "other_symptom1"=>"Other symptom #1:", "other_symptom2"=>"Other symptom #2:", "other_symptom3"=>"Other symptom #3:", "other_symptom4"=>"Other symptom #4:", "other_symptom5"=>"Other symptom #5:"); 
 
 	foreach($symptoms as $s=>$t) {
 	    $this->form->addElement("select", $s, $this->indent. $this->indent . $t, array("no"=>"No", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "not_answered"=>"Not Answered"));
@@ -363,274 +361,225 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $age = array_combine(range(30, 110), range(30, 110));
         $age = array(null=>'', 'not_applicable'=>'N/A') + $age + array("not_answered"=>"Not Answered");
 
-        if ($this->timepoint == '24') {
-                $this->form->addElement("static", null, "5. Updates on family history:");
-                $this->form->addElement("select", "family_update", "Updates on Family History of first degree relative(s) with Alzheimer-like dementia since Eligibility visit?", $this->yesNo);
-                $this->form->addElement("static", null, "<b>(only complete related questions below if there has been a change since eligibility visit)</b>");
+        $this->form->addElement("static", null, "5. Updates on family history:");
+        $this->form->addElement("select", "family_update", "Updates on Family History of first degree relative(s) with Alzheimer-like dementia since Eligibility visit?", $this->yesNo);
+        $this->form->addElement("static", null, "<b>(only complete related questions below if there has been a change since eligibility visit)</b>");
 
-                $group[] =&$this->form->createElement("static", "age_onset_header", null);
-                $group[] =&$this->form->createElement("static", "age_death_header", null);
-                $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
-                unset($group);
+        $group[] =&$this->form->createElement("static", "age_onset_header", null);
+        $group[] =&$this->form->createElement("static", "age_death_header", null);
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
 
-                $group[] = &$this->form->createElement("select", "family_mother_onset_update", "", $age);
-                $group[] = &$this->form->createElement("select", "family_mother_death_update", "", $age);
-                $this->form->addGroup($group, "family_mother_onset_update", $this->indent . "Mother", $this->_GUIDelimiter, false);
-                unset($group);
-                $this->XINRegisterRule("family_mother_onset_update", array("family_mother_onset_update{@}=={@}NEVER_REQUIRED"), "family_mother_onset_update");
-                $this->XINRegisterRule("family_mother_death_update", array("family_mother_death_update{@}=={@}NEVER_REQUIRED"), "family_mother_death_update");
+        $group[] = &$this->form->createElement("select", "family_mother_onset_update", "", $age);
+        $group[] = &$this->form->createElement("select", "family_mother_death_update", "", $age);
+        $this->form->addGroup($group, "family_mother_onset_update", $this->indent . "Mother", $this->_GUIDelimiter, false);
+        unset($group);
+        $this->XINRegisterRule("family_mother_onset_update", array("family_mother_onset_update{@}=={@}NEVER_REQUIRED"), "family_mother_onset_update");
+        $this->XINRegisterRule("family_mother_death_update", array("family_mother_death_update{@}=={@}NEVER_REQUIRED"), "family_mother_death_update");
 
+        $group[] = &$this->form->createElement("select", "family_father_onset_update", "", $age);
+        $group[] = &$this->form->createElement("select", "family_father_death_update", "", $age);
+        $this->form->addGroup($group, "family_father_onset_update", $this->indent . "Father", $this->_GUIDelimiter, false);
+        unset($group);
+        $this->XINRegisterRule("family_father_onset_update", array("family_father_onset_update{@}=={@}NEVER_REQUIRED"), "family_father_onset_update");
+        $this->XINRegisterRule("family_father_death_update", array("family_father_death_update{@}=={@}NEVER_REQUIRED"), "family_father_death_update");
 
-                $group[] = &$this->form->createElement("select", "family_father_onset_update", "", $age);
-                $group[] = &$this->form->createElement("select", "family_father_death_update", "", $age);
-                $this->form->addGroup($group, "family_father_onset_update", $this->indent . "Father", $this->_GUIDelimiter, false);
-                unset($group);
-                $this->XINRegisterRule("family_father_onset_update", array("family_father_onset_update{@}=={@}NEVER_REQUIRED"), "family_father_onset_update");
-                $this->XINRegisterRule("family_father_death_update", array("family_father_death_update{@}=={@}NEVER_REQUIRED"), "family_father_death_update");
-
-                for ($i = 1; $i <= 6; $i++) { 
-                    $group[] = &$this->form->createElement("select", "family_sibling_{$i}_onset_update", "", $age);
-                    $group[] = &$this->form->createElement("select", "family_sibling_{$i}_death_update", "", $age);
-                    $this->form->addGroup($group, "family_sibling_{$i}_onset_update", $this->indent . "Sibling", $this->_GUIDelimiter, false);
-                    unset($group);
-                    $this->XINRegisterRule("family_sibling_{$i}_onset_update", array("family_sibling_{$i}_onset_update{@}=={@}NEVER_REQUIRED"), "family_sibling_{$i}_onset_update");
-                    $this->XINRegisterRule("family_sibling_{$i}_death_update", array("family_sibling_{$i}_death_update{@}=={@}NEVER_REQUIRED"), "family_sibling_{$i}_death_update");
-                }
-
-                $this->form->addElement("static", null, "</br>");
-
-                $this->form->addElement("select", "family_memory", "Have any other family members developed memory problems since Eligibility visit?", $this->yesNo);
-                $this->addTextAreaElement("family_memory_specify", $this->indent . "If yes, specify:", array("family_memory{@}=={@}yes"), "Required if developed memory problems");
-
-                $this->form->addElement("static", null, "</br>");
-
-                $this->form->addElement("select", "family_enrollment", "Do you have a family member who was enrolled in the PREVENT-AD STUDY since your eligibility visit?", $this->yesNo);
-
-                $this->form->addElement("static", null, "</br>");
-
-                $this->form->addElement("static", null, "</br>");
-
-                $this->form->addElement("static", null, "<b>Life Style Update</b>");
-                $this->form->addElement("select", "habits_update", "You have told us about your appetite/sleeping habits and about your tobacco/drug consumption at your EL visit. Is here any change in those habits since your EL visit?", $this->yesNo);
-                $this->form->addElement("static", null, "<b>IF NO: Go to question 14. IF YES: specify the changes below:</b>");
-                $normalAbnormal = array(NULL=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
-                $substanceConsumption = array(NULL=>"", "never"=>"Never", "stopped"=>"Stopped", "yes"=>"Yes", "not_answered"=>"Not Answered");
-                $this->form->addElement("select", "appetite_habits_update", "6. Appetite habits:", $normalAbnormal);
-                $this->addTextAreaElement("abnormal_appetite_update", $this->indent . "If abnormal, please specify:", array("appetite_habits_update{@}=={@}abnormal"), "Required if you specified 'abnormal'");
-                $this->form->addElement("select", "sleeping_habits_update", "7. Sleeping habits:", $normalAbnormal);
-                $this->addTextAreaElement("abnormal_sleeping_update", $this->indent . "If abnormal, please specify:", array("sleeping_habits_update{@}=={@}abnormal"), "Required if you specified 'abnormal'");
-
-                $this->form->addElement("select", "cigarette_smoking_update", "8. Cigarette smoking:", $substanceConsumption);
-                $this->addTextAreaElement("cigarette_stopped_update", $this->indent . "If stopped, when?", array("cigarette_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
-                $this->addTextAreaElement("cigarette_yes_update", $this->indent . "If yes, please specify quantity:", array("cigarette_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
-                $this->form->addElement("select", "cigar_smoking_update", "9. Cigar smoking:", $substanceConsumption);
-                $this->addTextAreaElement("cigar_stopped_update", $this->indent . "If stopped, when?", array("cigar_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
-                $this->addTextAreaElement("cigar_yes_update", $this->indent . "If yes, please specify quantity:", array("cigar_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
-                $this->form->addElement("select", "pipe_smoking_update", "10. Pipe smoking:", $substanceConsumption);
-                $this->addTextAreaElement("pipe_stopped_update", $this->indent . "If stopped, when?", array("pipe_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
-                $this->addTextAreaElement("pipe_yes_update", $this->indent . "If yes, please specify quantity:", array("pipe_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
-                $this->form->addElement("select", "drug_consumption_update", "11. Drug consumption", $substanceConsumption);
-                $this->addTextAreaElement("drug_stopped_update", $this->indent . "If stopped, when?", array("drug_consumption_update{@}=={@}stopped"), "Required if selected 'stopped'");
-                $this->addTextAreaElement("drug_yes_update", $this->indent . "If yes, please specify quantity:", array("drug_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
-                $this->form->addElement("select", "alcohol_consumption_update", "12. Alcohol consumption", $substanceConsumption);
-                $this->addTextAreaElement("alcohol_stopped_update", $this->indent . "If stopped, when?", array("alcohol_consumption_update{@}=={@}stopped"), "Required if selected 'stopped'");
-                $this->addTextAreaElement("alcohol_yes_update", $this->indent . "If yes, please specify quantity:", array("alcohol_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
-                $this->form->addElement("select", "dependency_update", "13. In the opinion of study physician is there any abuse or dependence?", $this->yesNo);
-                $this->form->addElement("static", null, "If yes, No longer eligible");
-
-                $this->XINRegisterRule("appetite_habits_update", array("appetite_habits_update{@}=={@}NEVER_REQUIRED"), "appetite_habits_update");
-                $this->XINRegisterRule("sleeping_habits_update", array("sleeping_habits_update{@}=={@}NEVER_REQUIRED"), "sleeping_habits_update");
-                $this->XINRegisterRule("cigarette_smoking_update", array("cigarette_smoking_update{@}=={@}NEVER_REQUIRED"), "cigarette_smoking_update");
-                $this->XINRegisterRule("cigar_smoking_update", array("cigar_smoking_update{@}=={@}NEVER_REQUIRED"), "cigar_smoking_update");
-                $this->XINRegisterRule("pipe_smoking_update", array("pipe_smoking_update{@}=={@}NEVER_REQUIRED"), "pipe_smoking_update");
-                $this->XINRegisterRule("drug_consumption_update", array("drug_consumption_update{@}=={@}NEVER_REQUIRED"), "drug_consumption_update");
-                $this->XINRegisterRule("alcohol_consumption_update", array("alcohol_consumption_update{@}=={@}NEVER_REQUIRED"), "alcohol_consumption_update");
-                $this->XINRegisterRule("dependency_update", array("dependency_update{@}=={@}NEVER_REQUIRED"), "dependency_update");
-
-                $this->form->addElement("static", null, "</br>");
-
-                $this->form->addElement("static", null, "<b>Physical Activity Level</b>");
-                $this->addTextAreaElement("physical_activity_description_update", "14. Description of physical activities: (type and hours per week)");
-                $activityLevels = array(NULL=>"", "light_intensity"=>"Light intensity", "reg_light_intensity"=>"Regular Light intensity", "reg_mod_intensity"=>"Regular Moderate intensity", "reg_high_intensity"=>"Regular High intensity", "not_answered"=>"Not Answered");
-                $this->form->addElement("select", "activity_level_update", $this->indent . "Physical activity level:", $activityLevels);
-
-                $this->form->addElement("static", null, "</br>");
-
+        for ($i = 1; $i <= 6; $i++) { 
+            $group[] = &$this->form->createElement("select", "family_sibling_{$i}_onset_update", "", $age);
+            $group[] = &$this->form->createElement("select", "family_sibling_{$i}_death_update", "", $age);
+            $this->form->addGroup($group, "family_sibling_{$i}_onset_update", $this->indent . "Sibling", $this->_GUIDelimiter, false);
+            unset($group);
+            $this->XINRegisterRule("family_sibling_{$i}_onset_update", array("family_sibling_{$i}_onset_update{@}=={@}NEVER_REQUIRED"), "family_sibling_{$i}_onset_update");
+            $this->XINRegisterRule("family_sibling_{$i}_death_update", array("family_sibling_{$i}_death_update{@}=={@}NEVER_REQUIRED"), "family_sibling_{$i}_death_update");
         }
 
-        if ($this->timepoint != '03') {
-            $this->form->addElement("select", "physical", "15. Was a physical examination completed at this visit?", $this->yesNo); 
-            $this->form->addElement("static", null, $this->indent . "If yes, summary of physical exam:");
-            $this->form->addElement("static", null, "</br>");
-            $this->form->addElement("static", null, "<b>Physical Examination</b>");
-            $physical = array("general_appearance"=>"General appearance (hygiene, mobility, cooperation, speech quality, mood)", "skin"=>"Skin (rashed, lesion, colour, scars)", "eyes"=>"Eyes (vision test result, visual aids)", "ears"=>"Ears (hearing aids, otoscopic exam)", "mouth"=>"Mouth (dentures, tongue, gum hygiene)", "head_neck"=>"Head and neck (inspection, lymph nodes, thyroid)", "heart"=>"Heart (rate, rhythm, murmur, pulses)", "lung"=>"Lung (auscultation, rales, wheezes, rhonchies)", "abdomen"=>"Abdomen (inspection, bowel sounds, tenderness, liver, mass)", "musculoskeletal"=>"Musculoskeletal (edema, deformities, colour, varicosities, strength, mass)");
+        $this->form->addElement("static", null, "</br>");
 
-            foreach ($physical as $field=>$value)
-            {
+        $this->form->addElement("select", "family_memory", "Have any other family members developed memory problems since Eligibility visit?", $this->yesNo);
+        $this->addTextAreaElement("family_memory_specify", $this->indent . "If yes, specify:", array("family_memory{@}=={@}yes"), "Required if developed memory problems");
 
-                $this->form->addElement("select", "$field", $this->indent . "$value:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
-                $this->XINRegisterRule("{$field}", array("physical{@}=={@}yes"), "Required if physical was done");
-                $this->addTextAreaElement("{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
-            }
+        $this->form->addElement("static", null, "</br>");
 
-            $this->form->addElement("select", "rectal_exam", "16. Was a rectal examination done at this visit?", $this->yesNo);
-            $this->form->addElement("select", "genital_exam", "17. Was a genital examination done at this visit?", $this->yesNo);
-            $this->form->addElement("select", "neurological_exam", "18. Was a neurological examination done at this visit?", $this->yesNo);
-            $this->form->addElement("static", null, $this->indent . "If yes, enter results below:");
-            $this->form->addElement("static", null, "</br>");
-            $this->form->addElement("static", null, "<b>Neurological Examination</b>");
-            $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("select", "family_enrollment", "Do you have a family member who was enrolled in the PREVENT-AD STUDY since your eligibility visit?", $this->yesNo);
 
-            $normAbnorm = array(null=>"", "1_normal"=>"1 Normal", "2_abnormal"=>"2 Abnormal", "not_answered"=>"Not Answered");
+        $this->form->addElement("static", null, "</br>");
 
-            $this->form->addElement("static", null, "<b>1. Cranial nerves</b>");
-            $cranial_nerves = array("II"=>"II", "perral"=>"Perral", "visual_fields"=>"Visual fields", "III_IV_VI"=>"III IV VI", "EOM"=>"EOMs", "nystagmus"=>"Nystagmus", "V"=>"V", "VII"=>"VII", "VIII"=>"VIII", "IX_X"=>"IX X", "XI"=>"XI", "XII"=>"XII");
+        $this->form->addElement("static", null, "</br>");
 
-            foreach ($cranial_nerves as $field=>$value) {
-                $this->form->addElement("select", "cranial_$field", $this->indent . "$value:", $normAbnorm);
-                $this->XINRegisterRule("cranial_{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-                $this->addTextAreaElement("cranial_{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("cranial_$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
-            }
+        $this->form->addElement("static", null, "<b>Life Style Update</b>");
+        $this->form->addElement("select", "habits_update", "You have told us about your appetite/sleeping habits and about your tobacco/drug consumption at your EL visit. Is here any change in those habits since your EL visit?", $this->yesNo);
+        $this->form->addElement("static", null, "<b>IF NO: Go to question 14. IF YES: specify the changes below:</b>");
+        $normalAbnormal = array(NULL=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered");
+        $substanceConsumption = array(NULL=>"", "never"=>"Never", "stopped"=>"Stopped", "yes"=>"Yes", "not_answered"=>"Not Answered");
+        $this->form->addElement("select", "appetite_habits_update", "6. Appetite habits:", $normalAbnormal);
+        $this->addTextAreaElement("abnormal_appetite_update", $this->indent . "If abnormal, please specify:", array("appetite_habits_update{@}=={@}abnormal"), "Required if you specified 'abnormal'");
+        $this->form->addElement("select", "sleeping_habits_update", "7. Sleeping habits:", $normalAbnormal);
+        $this->addTextAreaElement("abnormal_sleeping_update", $this->indent . "If abnormal, please specify:", array("sleeping_habits_update{@}=={@}abnormal"), "Required if you specified 'abnormal'");
 
-            $this->form->addElement("static", null, "<b>2. Motor</b>");
-            $motor = array("motor_arms_proximal"=>"Arms - proximal:", "motor_arms_distal"=>"Arms - distal:", "motor_legs_proximal"=>"Legs - proximal:", "motor_legs_distal"=>"Legs - distal:", "motor_tone"=>"Tone:", "motor_bulk"=>"Bulk:");
+        $this->form->addElement("select", "cigarette_smoking_update", "8. Cigarette smoking:", $substanceConsumption);
+        $this->addTextAreaElement("cigarette_stopped_update", $this->indent . "If stopped, when?", array("cigarette_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
+        $this->addTextAreaElement("cigarette_yes_update", $this->indent . "If yes, please specify quantity:", array("cigarette_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
+        $this->form->addElement("select", "cigar_smoking_update", "9. Cigar smoking:", $substanceConsumption);
+        $this->addTextAreaElement("cigar_stopped_update", $this->indent . "If stopped, when?", array("cigar_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
+        $this->addTextAreaElement("cigar_yes_update", $this->indent . "If yes, please specify quantity:", array("cigar_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
+        $this->form->addElement("select", "pipe_smoking_update", "10. Pipe smoking:", $substanceConsumption);
+        $this->addTextAreaElement("pipe_stopped_update", $this->indent . "If stopped, when?", array("pipe_smoking_update{@}=={@}stopped"), "Required if selected 'stopped'");
+        $this->addTextAreaElement("pipe_yes_update", $this->indent . "If yes, please specify quantity:", array("pipe_smoking_update{@}=={@}yes"), "Required if selected 'yes'");
+        $this->form->addElement("select", "drug_consumption_update", "11. Drug consumption", $substanceConsumption);
+        $this->addTextAreaElement("drug_stopped_update", $this->indent . "If stopped, when?", array("drug_consumption_update{@}=={@}stopped"), "Required if selected 'stopped'");
+        $this->addTextAreaElement("drug_yes_update", $this->indent . "If yes, please specify quantity:", array("drug_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
+        $this->form->addElement("select", "alcohol_consumption_update", "12. Alcohol consumption", $substanceConsumption);
+        $this->addTextAreaElement("alcohol_stopped_update", $this->indent . "If stopped, when?", array("alcohol_consumption_update{@}=={@}stopped"), "Required if selected 'stopped'");
+        $this->addTextAreaElement("alcohol_yes_update", $this->indent . "If yes, please specify quantity:", array("alcohol_consumption_update{@}=={@}yes"), "Required if selected 'yes'");
+        $this->form->addElement("select", "dependency_update", "13. In the opinion of study physician is there any abuse or dependence?", $this->yesNo);
+        $this->form->addElement("static", null, "If yes, No longer eligible");
 
-            foreach ($motor as $field => $value) {
-                $this->form->addElement("select", "$field", $this->indent . "$value", $normAbnorm);
-                $this->XINRegisterRule("{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-                $this->addTextAreaElement("{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
-            }
+        $this->XINRegisterRule("appetite_habits_update", array("appetite_habits_update{@}=={@}NEVER_REQUIRED"), "appetite_habits_update");
+        $this->XINRegisterRule("sleeping_habits_update", array("sleeping_habits_update{@}=={@}NEVER_REQUIRED"), "sleeping_habits_update");
+        $this->XINRegisterRule("cigarette_smoking_update", array("cigarette_smoking_update{@}=={@}NEVER_REQUIRED"), "cigarette_smoking_update");
+        $this->XINRegisterRule("cigar_smoking_update", array("cigar_smoking_update{@}=={@}NEVER_REQUIRED"), "cigar_smoking_update");
+        $this->XINRegisterRule("pipe_smoking_update", array("pipe_smoking_update{@}=={@}NEVER_REQUIRED"), "pipe_smoking_update");
+        $this->XINRegisterRule("drug_consumption_update", array("drug_consumption_update{@}=={@}NEVER_REQUIRED"), "drug_consumption_update");
+        $this->XINRegisterRule("alcohol_consumption_update", array("alcohol_consumption_update{@}=={@}NEVER_REQUIRED"), "alcohol_consumption_update");
+        $this->XINRegisterRule("dependency_update", array("dependency_update{@}=={@}NEVER_REQUIRED"), "dependency_update");
 
-            $this->form->addElement("static", null, "<b>3. Sensory</b>");
-            $sensory = array("pinprick"=>"Pinprick", "fine_touch"=>"Fine touch", "position"=>"Position", "vibration"=>"Vibration");
+        $this->form->addElement("static", null, "</br>");
 
-            foreach ($sensory as $field=>$value) {
-                $this->form->addElement("select", "sensory_$field", $this->indent . "$value:", $normAbnorm);
-                $this->XINRegisterRule("sensory_{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-                $this->addTextAreaElement("sensory_{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("sensory_$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
-            }
+        $this->form->addElement("static", null, "<b>Physical Activity Level</b>");
+        $this->addTextAreaElement("physical_activity_description_update", "14. Description of physical activities: (type and hours per week)");
+        $activityLevels = array(NULL=>"", "light_intensity"=>"Light intensity", "reg_light_intensity"=>"Regular Light intensity", "reg_mod_intensity"=>"Regular Moderate intensity", "reg_high_intensity"=>"Regular High intensity", "not_answered"=>"Not Answered");
+        $this->form->addElement("select", "activity_level_update", $this->indent . "Physical activity level:", $activityLevels);
 
-            $this->form->addElement("static", null, "<b>4. Cerebellar</b>");
-            $this->form->addElement("select", "cerebellar_finger_nose", $this->indent . "Finger to nose:", $normAbnorm);
-            $this->XINRegisterRule("cerebellar_finger_nose", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-            $this->addTextAreaElement("cerebellar_finger_nose_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("cerebellar_finger_nose{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
-            $this->form->addElement("select", "cerebellar_heel_shin", $this->indent . "Heel to shin:", $normAbnorm);
-            $this->XINRegisterRule("cerebellar_heel_shin", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-            $this->addTextAreaElement("cerebellar_heel_shin_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("cerebellar_heel_shin{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+        $this->form->addElement("static", null, "</br>");
 
-            $this->form->addElement("static", null, "<b>5. Frontal Lobe</b>");
-            $frontal_lobe = array("suck"=>"Suck", "snout"=>"Snout", "grasp"=>"Grasp", "palmo_mental"=>"Palmo mental", "glabellar"=>"Glabellar");
-
-            foreach ($frontal_lobe as $field=>$value) {
-                $this->form->addElement("select", "frontal_lobe_$field", $this->indent . "$value:", $normAbnorm);
-                $this->XINRegisterRule("frontal_lobe_{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-                $this->addTextAreaElement("frontal_lobe_{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("frontal_lobe_$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
-            }
-
-
-            $this->form->addElement("static", null, "<b>6. Gait</b>");
-            $this->form->addElement("select", "gait_standard", $this->indent . "Standard:", $normAbnorm);
-            $this->XINRegisterRule("gait_standard", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-            $this->addTextAreaElement("gait_standard_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("gait_standard{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
-            $this->form->addElement("select", "gait_tandem", $this->indent . "Tandem:", $normAbnorm);
-            $this->XINRegisterRule("gait_tandem", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-            $this->addTextAreaElement("gait_tandem_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("gait_tandem{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
-            $this->form->addElement("select", "gait_rhomberg", $this->indent . "Rhomberg:", $normAbnorm);
-            $this->XINRegisterRule("gait_rhomberg", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-            $this->addTextAreaElement("gait_rhomberg_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("gait_rhomberg{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
-            $this->form->addElement("static", null, "</br>");
-
-            $normAbnorm = array(null=>"", "0_absent"=>"0 Absent", "1_decrease"=>"1 Decrease", "2_normal"=>"2 Normal", "3_increase"=>"3 Increase", "4_hyperactive"=>"4 Hyperactive", "not_answered"=>"Not Answered");
-
-            $this->form->addElement("static", null, "<b>7.</b>");
-            $bodyPart = array("biceps_right"=>"Biceps - right", "biceps_left"=>"Biceps - left", "triceps_right"=>"Triceps - right", "triiceps_left"=>"Triceps - left", "brachioradialis_right"=>"Brachioradialis - right", "brachioradialis_left"=>"Brachioradialis - left", "knee_right"=>"Knee - right", "knee_left"=>"Knee - left", "ankle_right"=>"Ankle - right", "ankle_left"=>"Ankle - left", "plantar_response_right"=>"Plantar response- right", "plantar_response_left"=>"Plantar response - left");
-
-            foreach($bodyPart as $field=>$value) {
-                $this->form->addElement("select", "$field", $this->indent . "$value:", $normAbnorm);
-                $this->XINRegisterRule("{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-                $this->addTextAreaElement("{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("{$field}_abnormalities{@}=={@}NEVER_REQUIRED"));
-            }
-
-            $this->form->addElement("static", null, "</br>");
-  
-            $neurological = array("cranial_nerve"=>"Cranial nerve functions", "tendon_reflexes"=>"Deep tendon reflexes (including Babinski)", "motor_exam"=>"Motor examination, including muscle tone, tremor or cog-wheeling", "gait_station"=>"Gait and station (including Rombe procedure)", "primitive_reflexes"=>"Primitive reflexes (snout, visual or tactile suck, grasp, glabellar Palmomental)", "sensorium"=>"Sensorium", "range_affect"=>"Range or affect", "expressive_speech"=>"Expressive speech");
-
-            $this->form->addElement("static", null, "4e. Summary of neurological findings:");
-            $this->form->addElement("static", null, "</br>");
-
-            foreach ($neurological as $field=>$value)
-            {
-                $this->form->addElement("select", "$field", $this->indent . "$value:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
-                $this->XINRegisterRule("{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
-                $this->addTextAreaElement("{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
-            }
-            $this->form->addElement("static", null, "</br>");
+        if ($this->timepoint != '24' && $this->timepoint != '36') {
+                $this->XINRegisterRule("family_update", array("family_update{@}=={@}NEVER_REQUIRED"), "family_update");
+                $this->XINRegisterRule("age_onset_header", array("age_onset_header{@}=={@}NEVER_REQUIRED"), "age_onset_header");
+                $this->XINRegisterRule("age_death_header", array("age_death_header{@}=={@}NEVER_REQUIRED"), "age_death_header");
+                $this->XINRegisterRule("family_memory", array("family_memory{@}=={@}NEVER_REQUIRED"), "family_memory");
+                $this->XINRegisterRule("family_enrollment", array("family_enrollment{@}=={@}NEVER_REQUIRED"), "family_enrollment");
+                $this->XINRegisterRule("habits_update", array("habits_update{@}=={@}NEVER_REQUIRED"), "habits_update");
+                $this->XINRegisterRule("physical_activity_description_update", array("physical_activity_description_update{@}=={@}NEVER_REQUIRED"), "physical_activity_description_update");
+                $this->XINRegisterRule("activity_level_update", array("activity_level_update{@}=={@}NEVER_REQUIRED"), "activity_level_update");
         }
 
-//differentiating PRE vs NAP form
-//5_continue_trial placed at the end for PREFU12 forms
-	$visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-	if ($visit_label == 'PREFU12' || $visit_label == 'PREFU24') {
 
-		$this->form->addElement("select", "6_blood_labs", "5. Was blood collected for routine labs at this visit?", $this->yesNo);
-		$this->addTextAreaElement("6_blood_labs_reason", $this->indent . "If no, reason:", array("6_blood_labs{@}=={@}no"), "Please specify a reason");
-		$this->form->addElement("select", "6_blood_biosamples", "Was blood collected for biosamples at this visit?", $this->yesNo);
-		$this->addTextAreaElement("6_blood_biosamples_reason", $this->indent . "If no, reason:", array("6_blood_biosamples{@}=={@}no"), "Please Specify a reason");
-		$this->form->addElement("static", null, "</br>");
+        $this->form->addElement("select", "physical", "15. Was a physical examination completed at this visit?", $this->yesNo); 
+        $this->form->addElement("static", null, $this->indent . "If yes, summary of physical exam:");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "<b>Physical Examination</b>");
+        $physical = array("general_appearance"=>"General appearance (hygiene, mobility, cooperation, speech quality, mood)", "skin"=>"Skin (rashed, lesion, colour, scars)", "eyes"=>"Eyes (vision test result, visual aids)", "ears"=>"Ears (hearing aids, otoscopic exam)", "mouth"=>"Mouth (dentures, tongue, gum hygiene)", "head_neck"=>"Head and neck (inspection, lymph nodes, thyroid)", "heart"=>"Heart (rate, rhythm, murmur, pulses)", "lung"=>"Lung (auscultation, rales, wheezes, rhonchies)", "abdomen"=>"Abdomen (inspection, bowel sounds, tenderness, liver, mass)", "musculoskeletal"=>"Musculoskeletal (edema, deformities, colour, varicosities, strength, mass)");
 
-		$this->form->addElement("select", "7_urinalysis_chemstrip", "6. Was urinalysis by Chemstrip done at this visit?", $this->yesNo);
-		$this->addTextAreaElement("7_urinalysis_chemstrip_reason", $this->indent . "If no, reason:", array("7_urinalysis_chemstrip{@}=={@}no"), "Please specify a reason");
-		$this->form->addElement("select", "7_urine_biosamples", "Was urine collected for biosamples at this visit?", $this->yesNo);
-		$this->addTextAreaElement("7_urine_biosamples_reason", $this->indent . "If no, reason:", array("7_urine_biosamples{@}=={@}no"), "Please specify a reason");
-		$this->form->addElement("static", null, "</br>");
+        foreach ($physical as $field=>$value)
+        {
+            $this->form->addElement("select", "$field", $this->indent . "$value:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
+            $this->XINRegisterRule("{$field}", array("physical{@}=={@}yes"), "Required if physical was done");
+            $this->addTextAreaElement("{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
+        }
 
-		$this->form->addElement("select", "7_glucose", $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "300"=>"300mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "7_protein", $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
-		$this->XINRegisterRule("7_glucose", array("7_urine_biosamples{@}=={@}yes"), "Required if urinalysis done");
-		$this->XINRegisterRule("7_protein", array("7_urine_biosamples{@}=={@}yes"), "Required if urinalysis done");
-		$this->form->addElement("static", null, "</br>");
+        $this->form->addElement("select", "rectal_exam", "16. Was a rectal examination done at this visit?", $this->yesNo);
+        $this->form->addElement("select", "genital_exam", "17. Was a genital examination done at this visit?", $this->yesNo);
+        $this->form->addElement("select", "neurological_exam", "18. Was a neurological examination done at this visit?", $this->yesNo);
+        $this->form->addElement("static", null, $this->indent . "If yes, enter results below:");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "<b>Neurological Examination</b>");
+        $this->form->addElement("static", null, "</br>");
 
-		$this->form->addElement("select", "8_EKG", "7. Was resting EKG done at this visit?", $this->yesNo);
-		$this->addTextAreaElement("8_EKG_no_reason", $this->indent . "If no, reason:", array("8_EKG{@}=={@}no"), "Please specify a reason"); 
-		$this->form->addElement("select", "8_EKG_result", $this->indent . "If yes, is resting EKG:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered")); 
-		$this->XINRegisterRule("8_EKG_result", array("8_EKG{@}=={@}yes"), "Required if EKG done");
-		$this->addTextAreaElement("8_EKG_abnormal", $this->indent . "If abnormal, interpretation:", array("8_EKG_result{@}=={@}abnormal"), "Required if abnormal result"); 
-		$this->form->addElement("static", null, "</br>");
+        $normAbnorm = array(null=>"", "1_normal"=>"1 Normal", "2_abnormal"=>"2 Abnormal", "not_answered"=>"Not Answered");
 
-		$this->form->addElement("static", null, "8. Blood pressure:");
-		$this->addTextElement("9_systolic_bp", $this->indent . "Systolic:");
-		$this->addTextElement("9_diastolic_bp", $this->indent . "Diastolic:");
-		$this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "<b>1. Cranial nerves</b>");
+        $cranial_nerves = array("II"=>"II", "perral"=>"Perral", "visual_fields"=>"Visual fields", "III_IV_VI"=>"III IV VI", "EOM"=>"EOMs", "nystagmus"=>"Nystagmus", "V"=>"V", "VII"=>"VII", "VIII"=>"VIII", "IX_X"=>"IX X", "XI"=>"XI", "XII"=>"XII");
 
-		$this->form->addElement("select", "10_bp_range", "9. Are the BP values recorded considered to be in the normal range?", $this->yesNo);
-		$this->form->addElement("static", null, $this->indent . "<i>If no, record as an AE</i>");
-		$this->form->addElement("static", null, "</br>");
+        foreach ($cranial_nerves as $field=>$value) {
+            $this->form->addElement("select", "cranial_$field", $this->indent . "$value:", $normAbnorm);
+            $this->XINRegisterRule("cranial_{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+            $this->addTextAreaElement("cranial_{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("cranial_$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+        }
 
-		$this->addTextElement("11_pulse", "10. Pulse (/min):");
-		$this->form->addElement("select", "11_pulse_regularity", $this->indent . "Is pulse regular or irregular?", array(null=>"", "regular"=>"Regular", "irregular"=>"Irregular", "not_answered"=>"Not Answered"));
-		$this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "<b>2. Motor</b>");
+        $motor = array("motor_arms_proximal"=>"Arms - proximal:", "motor_arms_distal"=>"Arms - distal:", "motor_legs_proximal"=>"Legs - proximal:", "motor_legs_distal"=>"Legs - distal:", "motor_tone"=>"Tone:", "motor_bulk"=>"Bulk:");
 
-		$this->addTextElement("12_weight", "11. Weight:");
-		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg", array(null=>"", "kg"=>"kg", "not_answered"=>"Not Answered"));
-		$this->form->addElement("static", null, "</br>");
+        foreach ($motor as $field => $value) {
+            $this->form->addElement("select", "$field", $this->indent . "$value", $normAbnorm);
+            $this->XINRegisterRule("{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+            $this->addTextAreaElement("{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+        }
+
+        $this->form->addElement("static", null, "<b>3. Sensory</b>");
+        $sensory = array("pinprick"=>"Pinprick", "fine_touch"=>"Fine touch", "position"=>"Position", "vibration"=>"Vibration");
+
+        foreach ($sensory as $field=>$value) {
+            $this->form->addElement("select", "sensory_$field", $this->indent . "$value:", $normAbnorm);
+            $this->XINRegisterRule("sensory_{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+            $this->addTextAreaElement("sensory_{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("sensory_$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+        }
+
+        $this->form->addElement("static", null, "<b>4. Cerebellar</b>");
+        $this->form->addElement("select", "cerebellar_finger_nose", $this->indent . "Finger to nose:", $normAbnorm);
+        $this->XINRegisterRule("cerebellar_finger_nose", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+        $this->addTextAreaElement("cerebellar_finger_nose_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("cerebellar_finger_nose{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+        $this->form->addElement("select", "cerebellar_heel_shin", $this->indent . "Heel to shin:", $normAbnorm);
+        $this->XINRegisterRule("cerebellar_heel_shin", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+        $this->addTextAreaElement("cerebellar_heel_shin_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("cerebellar_heel_shin{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+
+        $this->form->addElement("static", null, "<b>5. Frontal Lobe</b>");
+        $frontal_lobe = array("suck"=>"Suck", "snout"=>"Snout", "grasp"=>"Grasp", "palmo_mental"=>"Palmo mental", "glabellar"=>"Glabellar");
+
+        foreach ($frontal_lobe as $field=>$value) {
+            $this->form->addElement("select", "frontal_lobe_$field", $this->indent . "$value:", $normAbnorm);
+            $this->XINRegisterRule("frontal_lobe_{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+            $this->addTextAreaElement("frontal_lobe_{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("frontal_lobe_$field{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+        }
 
 
-		$this->form->addElement("select", "5_continue_cohort", "12. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", $this->yesNo);
-		$this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
-		$this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "<b>6. Gait</b>");
+        $this->form->addElement("select", "gait_standard", $this->indent . "Standard:", $normAbnorm);
+        $this->XINRegisterRule("gait_standard", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+        $this->addTextAreaElement("gait_standard_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("gait_standard{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+        $this->form->addElement("select", "gait_tandem", $this->indent . "Tandem:", $normAbnorm);
+        $this->XINRegisterRule("gait_tandem", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+        $this->addTextAreaElement("gait_tandem_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("gait_tandem{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+        $this->form->addElement("select", "gait_rhomberg", $this->indent . "Rhomberg:", $normAbnorm);
+        $this->XINRegisterRule("gait_rhomberg", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+        $this->addTextAreaElement("gait_rhomberg_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("gait_rhomberg{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
+        $this->form->addElement("static", null, "</br>");
 
-		$this->addTextAreaElement("comments", "Comments:");
-		$this->XINRegisterRule("comments", array("comments{@}=={@}NEVER_REQUIRED"));
-		$this->form->addElement("static", null, "</br>");
+        $normAbnorm = array(null=>"", "0_absent"=>"0 Absent", "1_decrease"=>"1 Decrease", "2_normal"=>"2 Normal", "3_increase"=>"3 Increase", "4_hyperactive"=>"4 Hyperactive", "not_answered"=>"Not Answered");
 
-	} else {
-                if ($visit_label == 'NAPFU24') {
-        		$this->form->addElement("select", "5_continue_cohort", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the PREVENT-AD program?", $this->yesNo);
-                } else {
-        		$this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
-        		$this->form->addElement("static", null, $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form</i>");
-                }
-        		$this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "<b>7.</b>");
+        $bodyPart = array("biceps_right"=>"Biceps - right", "biceps_left"=>"Biceps - left", "triceps_right"=>"Triceps - right", "triiceps_left"=>"Triceps - left", "brachioradialis_right"=>"Brachioradialis - right", "brachioradialis_left"=>"Brachioradialis - left", "knee_right"=>"Knee - right", "knee_left"=>"Knee - left", "ankle_right"=>"Ankle - right", "ankle_left"=>"Ankle - left", "plantar_response_right"=>"Plantar response- right", "plantar_response_left"=>"Plantar response - left");
+
+        foreach($bodyPart as $field=>$value) {
+            $this->form->addElement("select", "$field", $this->indent . "$value:", $normAbnorm);
+            $this->XINRegisterRule("{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+            $this->addTextAreaElement("{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("{$field}_abnormalities{@}=={@}NEVER_REQUIRED"));
+        }
+
+        $this->form->addElement("static", null, "</br>");
+ 
+        $neurological = array("cranial_nerve"=>"Cranial nerve functions", "tendon_reflexes"=>"Deep tendon reflexes (including Babinski)", "motor_exam"=>"Motor examination, including muscle tone, tremor or cog-wheeling", "gait_station"=>"Gait and station (including Rombe procedure)", "primitive_reflexes"=>"Primitive reflexes (snout, visual or tactile suck, grasp, glabellar Palmomental)", "sensorium"=>"Sensorium", "range_affect"=>"Range or affect", "expressive_speech"=>"Expressive speech");
+
+        $this->form->addElement("static", null, "4e. Summary of neurological findings:");
+        $this->form->addElement("static", null, "</br>");
+
+        foreach ($neurological as $field=>$value)
+        {
+            $this->form->addElement("select", "$field", $this->indent . "$value:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
+            $this->XINRegisterRule("{$field}", array("neurological_exam{@}=={@}yes"), "Required if neurological exam was done");
+            $this->addTextAreaElement("{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
+        }
+        $this->form->addElement("static", null, "</br>");
+
+        if ($this->timepoint == '03') {
+            $this->XINRegisterRule("physical", array("physical{@}=={@}NEVER_REQUIRED"), "physical");
+            $this->XINRegisterRule("rectal_exam", array("rectal_exam{@}=={@}NEVER_REQUIRED"), "rectal_exam");
+            $this->XINRegisterRule("genital_exam", array("genital_exam{@}=={@}NEVER_REQUIRED"), "genital_exam");
+            $this->XINRegisterRule("neurological_exam", array("neurological_exam{@}=={@}NEVER_REQUIRED"), "neurological_exam");
+        }
+
+
+
+
 
 		$this->form->addElement("select", "6_blood_labs", "6. Was blood collected for routine labs at this visit?", $this->yesNo);
 		$this->addTextAreaElement("6_blood_labs_reason", $this->indent . "If no, reason:", array("6_blood_labs{@}=={@}no"), "Please specify a reason");
@@ -674,14 +623,36 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 		$this->form->addElement("select", "12_weight_units", $this->indent . "Kg", array(null=>"", "kg"=>"kg", "not_answered"=>"Not Answered"));
 		$this->form->addElement("static", null, "</br>");
 
-                $this->form->addElement("static", null, "Note: Please enter Compliance related information in the Drug Compliance module.");
+//differentiating PRE vs NAP form
+//5_continue_trial supposed to be placed at the end for PREFU12 forms
+        $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
+                $this->form->addElement("static", null, "Please answer only one of the following:");
+                $continueQuestion = array("PREFU12"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "PREFU24"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "NAPFU24"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the PREVENT-AD program?");
+                if (array_key_exists($visit_label, $continueQuestion)) {
+                    $this->form->addElement("select", "5_continue_cohort", $this->indent . $continueQuestion["{$visit_label}"], $this->yesNo);
+                } else {
+                    $this->form->addElement("select", "5_continue_cohort", $this->indent . "Use question below", $this->yesNo);
+                }
+                $this->form->addElement("static", null, "OR");
+                $this->form->addElement("select", "5_continue_trial", "At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
+                $this->form->addElement("static", null, "</br>");
+                $this->form->addElement("static", null, $this->indent . $this->indent . "<i>If yes, stop drug and fill out Study Treatment Interruption form, if applicable</i>");
+                $this->form->addElement("static", null, "</br>");
+                $this->form->addElement("static", null, "</br>");
+
+        if ($visit_label != 'PREFU12' && $visit_label != 'PREFU24' && $visit_label != 'NAPFU24') {
+                $this->XINRegisterRule("5_continue_cohort", array("5_continue_cohort{@}=={@}NEVER_REQUIRED"));
+        } else {
+                $this->XINRegisterRule("5_continue_trial", array("5_continue_trial{@}=={@}NEVER_REQUIRED"));
+        }
+
+                $this->form->addElement("static", null, "Note: Please enter Compliance related information in the Drug Compliance module, if applicable.");
                 $this->form->addElement("static", null, "</br>");
 
 		$this->addTextAreaElement("comments", "Comments:");
 		$this->XINRegisterRule("comments", array("comments{@}=={@}NEVER_REQUIRED"));
 		$this->form->addElement("static", null, "</br>");
 
-	}
 
         $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
 
