@@ -53,7 +53,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
 
         // required fields for data entry completion status
         $this->_requiredElements = array('Examiner', 'platelets', 'post_LP_headache');
-        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner'); 
+        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
 
         $this->localDefaults = array_merge($this->localDefaults, array("diagnosis_header"=>"Diagnosis", "current_past_header"=>"Current/Past", "date_header"=>"Date", "procedure_header"=>"Type of surgical procedure", "new_change_header"=>"New or change of medication", "test_done_header"=>"Test done", "test_result_header"=>"Result", "units_header"=>"Units", "normal_range_header"=>"Normal Range"));
 
