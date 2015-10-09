@@ -64,7 +64,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
         $this->_requiredElements = array('Examiner', '1_hospitalization','4_new_symptoms');
 
-        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner', 'comments'); 
+        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'comments'); 
 
         $this->localDefaults = array_merge($this->localDefaults, array());
 
