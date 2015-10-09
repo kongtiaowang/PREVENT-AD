@@ -60,7 +60,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_age');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'UserID', 'Testdate', 'Examiner', 'Window_Difference', 'Candidate_Age', 'comments'); 
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'UserID', 'Testdate', 'Window_Difference', 'Candidate_Age', 'comments'); 
 		
                 $config =& NDB_Config::singleton();
 
