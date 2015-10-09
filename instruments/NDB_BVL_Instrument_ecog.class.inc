@@ -138,7 +138,7 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
 
         // required fields for data entry completion status
         $this->_requiredElements = array('Examiner','test_language');
-        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner','general_comments'); 
+        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'general_comments'); 
 
         $this->localDefaults = array_merge($this->localDefaults, array("index_score_header"=>"<b>Index Score</b>", "percentile_score_header"=>"<b>Percentile Score</b>"));
 
