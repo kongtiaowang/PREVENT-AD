@@ -52,7 +52,7 @@ class NDB_BVL_Instrument_psychosocial_info extends NDB_BVL_Instrument
 
         // required fields for data entry completion status
         $this->_requiredElements = array('Examiner', 'retrograde_memory');
-        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner');
+        $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate');
 
         // setup the form
         $this->_setupForm();
