@@ -52,7 +52,7 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_form_completed_date');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'Examiner');
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate');
 		
 		// setup the form
 		$this->_setupForm();
