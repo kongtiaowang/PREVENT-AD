@@ -360,6 +360,15 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             $scores["21_inr_normal_range"] = '0.9-1.1';
             $scores["22_ptt_result_units"] = 'sec';
             $scores["22_ptt_normal_range"] = '25-41';
+            $scores["lipid_triglycerides_result_units"] = 'millimole';
+            $scores["lipid_triglycerides_normal_range"] = '0.40-1.80';
+            $scores["lipid_cholesterol_result_units"] = 'millimole';
+            $scores["lipid_cholesterol_normal_range"] = '2.8-5.2';
+            $scores["lipid_HDL_result_units"] = 'millimole';
+            $scores["lipid_HDL_normal_range"] = '0.90-2.00';
+            $scores["lipid_LDL_result_units"] = 'millimole';
+            $scores["lipid_LDL_normal_range"] = '0.00-3.40';
+
 
             // save scores
             $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
