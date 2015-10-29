@@ -231,6 +231,46 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "</br>");
 
+        $this->form->addElement("header", null, "<b>Lipid profile (non-fasting):</b>");
+        $questions_lipid = array("lipid_triglycerides"=>"Triglycerides", "lipid_cholesterol"=>"Cholesterol", "lipid_HDL"=>"HDL", "lipid_LDL"=>"LDL", "lipid_TC_HDL_ratio"=>"TC/HDL ratio");
+
+        $group[] =&$this->form->createElement("static", "", null);
+        $group[] =&$this->form->createElement("static", "test_done_header", null);
+        $group[] =&$this->form->createElement("static", "test_result_header", null);
+        $group[] =&$this->form->createElement("static", "units_header", null);
+        $group[] =&$this->form->createElement("static", "normal_range_header", null);
+        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
+        unset($group);
+
+        foreach ($questions_lipid as $field=>$value)
+        {
+            $group[] =&$this->form->createElement("static", "", "", $value);
+            $group[] =&$this->form->createElement("select", $field, "", $this->yesNo);
+            $group[] =&$this->form->createElement("text", "{$field}_result");
+            $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "millimole"=>"mmol/L", "not_answered"=>"Not Answered"));
+            $group[] =&$this->form->createElement("text", "{$field}_normal_range");
+            $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
+            unset($group);
+            $this->XINRegisterRule("$field", array("$field{@}=={@}"), "Required", "{$field}_gr");
+            $this->XINRegisterRule("{$field}_result", array("{$field}{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+            $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+            $this->XINRegisterRule("{$field}_normal_range", array("{$field}_normal_range{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+        }
+
+        $db =& Database::singleton();
+        $visit_label = $db->pselectOne("select visit_label from session where ID =:sid", array("sid"=>$this->getSessionID()));
+        foreach ($questions_lipid as $field=>$value)
+        {
+            if ($visit_label != "PREEL00") {
+                $this->XINRegisterRule("{$field}", array("{$field}{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result", array("{$field}_result{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+                $this->XINRegisterRule("{$field}_normal_range", array("{$field}_normal_range{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
+            }
+        }
+
+        $this->form->addElement("static", null, "</br>");
+
 		$url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
 
 	}
