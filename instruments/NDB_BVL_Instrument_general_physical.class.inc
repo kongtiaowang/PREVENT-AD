@@ -230,6 +230,17 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                 $this->form->addElement("static", "bmi", "<b>BMI</b>");
 
                 $this->form->addElement("static", null, "</br>");
+
+                $this->form->addElement("static", "CAIDE_age_subscore", "CAIDE_age_subscore");
+                $this->form->addElement("static", "CAIDE_education_subscore", "CAIDE_education_subscore");
+                $this->form->addElement("static", "CAIDE_sex_subscore", "CAIDE_sex_subscore");
+                $this->form->addElement("static", "CAIDE_BMI_subscore", "CAIDE_BMI_subscore");
+                $this->form->addElement("static", "CAIDE_cholesterol_subscore", "CAIDE_cholesterol_subscore");
+                $this->form->addElement("static", "CAIDE_activity_subscore", "CAIDE_activity_subscore");
+                $this->form->addElement("static", "CAIDE", "CAIDE");
+
+                $this->form->addElement("static", null, "</br>");
+
 	}
 
 
@@ -376,6 +387,39 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
         } else {
                 $scores["bmi"] = null;
         }
+
+        $scores["CAIDE_age_subscore"] = 5;
+
+        $education = $db->pselectOne("SELECT 4_education from general_information where CommentID=:cid", array("cid"=>$this->getCommentID()));
+        switch ($education) {
+            case ($education >= 10):
+                $scores["CAIDE_education_subscore"] = 0;
+                break;
+            case ($education >= 7):
+                $scores["CAIDE_education_subscore"] = 3;
+                break;
+            case ($education >= 0):
+                $scores["CAIDE_education_subscore"] = 4;
+                break;
+            default:
+                $scores["CAIDE_education_subscore"] = null;
+        }
+
+        $sessionid = $db->pselectOne("SELECT sessionid from flag where CommentID=:cid", array("cid"=>$this->getCommentID()));
+        $candid = $db->pselectOne("SELECT candid from session where sessionid=:sid", array("sid"=>$sessionid));
+        $gender = $db->pselectOne("SELECT Gender from candidate where candid=:cid", array("cid"=>$candid));
+        switch ($gender) {
+            case "Female":
+                $scores["CAIDE_sex_subscore"] = 0;
+                break;
+            case "Male":
+                $scores["CAIDE_sex_subscore"] = 1;
+                break;
+            default:
+                $scores["CAIDE_sex_subscore"] = null;
+        }
+
+
 
 //	print_r($scores);
 
