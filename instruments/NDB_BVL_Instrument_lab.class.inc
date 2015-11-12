@@ -166,7 +166,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
             $group[] =&$this->form->createElement("static", "", "", $value);
             $group[] =&$this->form->createElement("select", $field, "", $this->yesNo);
             $group[] =&$this->form->createElement("text", "{$field}_result");
-            $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "x10_9"=>"x10^9/L", "x10_12"=>"x10^12/L", "d/L"=>"d/L", "g/L"=>"g/L", "fl"=>"fL", "pg"=>"pg", "not_answered"=>"Not Answered"));
+            $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "x10_9"=>"x10^9/L", "x10_12"=>"x10^12/L", "g/dL"=>"g/dL", "mg/dL"=>"mg/dL", "d/L"=>"d/L", "g/L"=>"g/L", "fl"=>"fL", "pg"=>"pg", "not_answered"=>"Not Answered"));
             $group[] =&$this->form->createElement("text", "{$field}_normal_range");
             $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
             unset($group);
@@ -198,7 +198,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
                 $group[] =&$this->form->createElement("static", "", "", $value);
                 $group[] =&$this->form->createElement("select", $field, "", $this->yesNo);
                 $group[] =&$this->form->createElement("text", "{$field}_result");
-                $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "micromoles"=>"umol/L", "millimole"=>"mmol/L", "pmol"=>"pmol/L", "milliunits"=>"mU/L", "d/L"=>"d/L", "grams"=>"g/L", "international_units"=>"IU/L", "sec"=>"sec", "not_answered"=>"Not Answered"));
+                $group[] =&$this->form->createElement("select", "{$field}_result_units", "", array(null=>"", "micromoles"=>"umol/L", "millimole"=>"mmol/L", "pmol"=>"pmol/L", "milliunits"=>"mU/L", "g/dL"=>"g/dL", "mg/dL"=>"mg/dL", "d/L"=>"d/L", "grams"=>"g/L", "international_units"=>"IU/L", "sec"=>"sec", "not_answered"=>"Not Answered"));
                 $group[] =&$this->form->createElement("text", "{$field}_normal_range");
                 $this->form->addGroup($group, "{$field}_gr", "", $this->_GUIDelimiter, false);
                 unset($group);
