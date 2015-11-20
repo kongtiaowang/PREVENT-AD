@@ -234,9 +234,11 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                 $this->form->addElement("static", "CAIDE_age_subscore", "CAIDE_age_subscore");
                 $this->form->addElement("static", "CAIDE_education_subscore", "CAIDE_education_subscore");
                 $this->form->addElement("static", "CAIDE_sex_subscore", "CAIDE_sex_subscore");
+                $this->form->addElement("static", "CAIDE_systolic_bp_subscore", "CAIDE_systolic_bp_subscore");
                 $this->form->addElement("static", "CAIDE_BMI_subscore", "CAIDE_BMI_subscore");
                 $this->form->addElement("static", "CAIDE_cholesterol_subscore", "CAIDE_cholesterol_subscore");
                 $this->form->addElement("static", "CAIDE_activity_subscore", "CAIDE_activity_subscore");
+                $this->form->addElement("static", "CAIDE_APOE_4_subscore", "CAIDE_APOE_4_subscore");
                 $this->form->addElement("static", "CAIDE", "CAIDE");
 
                 $this->form->addElement("static", null, "</br>");
@@ -389,36 +391,83 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
         }
 
         $scores["CAIDE_age_subscore"] = 5;
-
-        $education = $db->pselectOne("SELECT 4_education from general_information where CommentID=:cid", array("cid"=>$this->getCommentID()));
-        switch ($education) {
-            case ($education >= 10):
-                $scores["CAIDE_education_subscore"] = 0;
-                break;
-            case ($education >= 7):
-                $scores["CAIDE_education_subscore"] = 3;
-                break;
-            case ($education >= 0):
-                $scores["CAIDE_education_subscore"] = 4;
-                break;
-            default:
-                $scores["CAIDE_education_subscore"] = null;
-        }
+        $scores["CAIDE_education_subscore"] = null;
+        $scores["CAIDE_sex_subscore"] = null;
+        $scores["CAIDE_systolic_bp_subscore"] = null;
+        $scores["CAIDE_BMI_subscore"] = null;
+        $scores["CAIDE_cholesterol_subscore"] = null;
+        $scores["CAIDE_activity_subscore"] = null;
+        $scores["CAIDE_APOE_4_subscore"] = null;
+        $scores["CAIDE"] = null;
 
         $sessionid = $db->pselectOne("SELECT sessionid from flag where CommentID=:cid", array("cid"=>$this->getCommentID()));
-        $candid = $db->pselectOne("SELECT candid from session where sessionid=:sid", array("sid"=>$sessionid));
+        $general_information_commentid = $db->pselectOne("SELECT commentid from flag where sessionid={$sessionid} and test_name='general_information'", array());
+        $lab_commentid = $db->pselectOne("SELECT commentid from flag where sessionid={$sessionid} and test_name='lab'", array());
+
+        $education = $db->pselectOne("SELECT 4_education from general_information where CommentID=:cid", array("cid"=>$general_information_commentid));
+        if ($education >= 10) {
+            $scores["CAIDE_education_subscore"] = '0';
+        } elseif ($education >= 7) {
+            $scores["CAIDE_education_subscore"] = '3';
+        } elseif ($education >= 0) {
+            $scores["CAIDE_education_subscore"] = '4';
+        }
+
+        $candid = $db->pselectOne("SELECT candid from session where id=:sid", array("sid"=>$sessionid));
         $gender = $db->pselectOne("SELECT Gender from candidate where candid=:cid", array("cid"=>$candid));
         switch ($gender) {
             case "Female":
-                $scores["CAIDE_sex_subscore"] = 0;
+                $scores["CAIDE_sex_subscore"] = '0';
                 break;
             case "Male":
-                $scores["CAIDE_sex_subscore"] = 1;
+                $scores["CAIDE_sex_subscore"] = '1';
                 break;
-            default:
-                $scores["CAIDE_sex_subscore"] = null;
         }
 
+        $bp = $db->pselectOne("SELECT 1_blood_pressure from general_physical where CommentID=:cid", array("cid"=>$this->getCommentID()));
+        if (substr_count($bp, '/') == 1) {
+            $systolic = current(explode("/", $bp));
+            if ($systolic <= 140) {
+                $scores["CAIDE_systolic_bp_subscore"] = '0';
+            } elseif ($systolic > 140) {
+                $scores["CAIDE_systolic_bp_subscore"] = '2';
+            }
+        }
+
+        if ($scores["bmi"] <= 30) {
+            $scores["CAIDE_BMI_subscore"] = '0';
+        } elseif ($scores["bmi"] > 30) {
+            $scores["CAIDE_BMI_subscore"] = '2';
+        }
+
+        $cholesterol = $db->pselectOne("SELECT lipid_cholesterol_result from lab where CommentID=:cid", array("cid"=>$lab_commentid));
+        if ($cholesterol <= 6.5) {
+            $scores["CAIDE_cholesterol_subscore"] = '0';
+        } elseif ($cholesterol > 6.5) {
+            $scores["CAIDE_cholesterol_subscore"] = '1';
+        }
+
+        $activity = $db->pselectOne("SELECT 22_activity_level from general_information where CommentID=:cid", array("cid"=>$general_information_commentid));
+        if (!empty($activity) && $activity != 'not_answered') {
+            if ($activity == 'light_intensity' || $activity == 'reg_light_intensity') {
+                $scores["CAIDE_activity_subscore"] = '1';
+            } elseif ($activity == 'reg_mod_intensity' || $activity == 'reg_high_intensity') {
+                $scores["CAIDE_activity_subscore"] = '0';
+            }
+        }
+
+        $pscid = $db->pselectOne("SELECT PSCID from candidate where candid=:cid", array("cid"=>$candid));
+        $apoe = $db->pselectOne("SELECT apoE_allele_no from genetics where PSCID='{$pscid}'", array());
+        if ($apoe == 0) {
+            $scores["CAIDE_APOE_4_subscore"] = '0';
+        } elseif ($apoe == 1 || $apoe == 2) {
+            $scores["CAIDE_APOE_4_subscore"] = '2';
+        }
+
+
+        if ($scores["CAIDE_age_subscore"] != null && $scores["CAIDE_education_subscore"] != null && $scores["CAIDE_sex_subscore"] != null && $scores["CAIDE_systolic_bp_subscore"] != null && $scores["CAIDE_BMI_subscore"] != null && $scores["CAIDE_cholesterol_subscore"] != null && $scores["CAIDE_activity_subscore"] != null && $scores["CAIDE_APOE_4_subscore"] != null) {
+            $scores["CAIDE"] = $scores["CAIDE_age_subscore"] + $scores["CAIDE_education_subscore"] + $scores["CAIDE_sex_subscore"] + $scores["CAIDE_systolic_bp_subscore"] + $scores["CAIDE_BMI_subscore"] + $scores["CAIDE_cholesterol_subscore"] + $scores["CAIDE_activity_subscore"] + $scores["CAIDE_APOE_4_subscore"];
+        }
 
 
 //	print_r($scores);
