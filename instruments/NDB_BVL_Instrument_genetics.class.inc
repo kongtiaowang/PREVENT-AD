@@ -78,8 +78,6 @@ class NDB_BVL_Instrument_genetics extends NDB_BVL_Instrument
     function _page1(){
         
         $this->form->addElement("static", "ApoE", "ApoE");
-        $this->form->addElement("static", "ApoE_112", "ApoE_112");
-        $this->form->addElement("static", "ApoE_158", "ApoE_158");
         $this->form->addElement("static", "apoE_allele_no", "apoE_allele_no");
         $this->form->addElement("static", "E4_allele_Bin", "E4_allele_Bin");
         $this->form->addElement("static", "Technicien_ApoE", "Technicien_ApoE");
@@ -99,6 +97,7 @@ class NDB_BVL_Instrument_genetics extends NDB_BVL_Instrument
         $this->form->addElement("static", "Reference_BDNF", "Reference_BDNF");
         $this->form->addElement("static", "HMGR_Intron_M", "HMGR_Intron_M");
         $this->form->addElement("static", "Intron_M_allele_no", "Intron_M_allele_no");
+        $this->form->addElement("static", "Intron_M_protective", "Intron_M_protective");
         $this->form->addElement("static", "Technicien_M", "Technicien_M");
         $this->form->addElement("static", "Method_M", "Method_M");
         $this->form->addElement("static", "Reference_M", "Reference_M");
@@ -113,8 +112,13 @@ class NDB_BVL_Instrument_genetics extends NDB_BVL_Instrument
         $this->form->addElement("static", "Technicien_ppp2r1a", "Technicien_ppp2r1a");
         $this->form->addElement("static", "Method_ppp2r1a", "Method_ppp2r1a");
         $this->form->addElement("static", "Reference_ppp2r1a", "Reference_ppp2r1a");
+        $this->form->addElement("static", "CDK5RAP2_rs10984186", "CDK5RAP2_rs10984186");
+        $this->form->addElement("static", "CDK5RAP2_rs10984186_allele_bin", "CDK5RAP2_rs10984186_allele_bin");
+        $this->form->addElement("static", "CDK5RAP2_rs10984186_allele_no", "CDK5RAP2_rs10984186_allele_no");
+        $this->form->addElement("static", "Method_CDK5RAP2", "Method_CDK5RAP2");
+        $this->form->addElement("static", "Reference_CDK5RAP2", "Reference_CDK5RAP2");
+        $this->form->addElement("static", "Technicien_CDK5RAP2", "Technicien_CDK5RAP2");
         $this->form->addElement("static", "comments", "comments");
-        $this->form->addElement("static", "is_destroyed", "is_destroyed");
 
 
         
