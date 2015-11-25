@@ -434,14 +434,14 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
             }
         }
 
-        if ($scores["bmi"] <= 30) {
+        if ($scores["bmi"] <= 30 && $scores["bmi"] > 0) {
             $scores["CAIDE_BMI_subscore"] = '0';
         } elseif ($scores["bmi"] > 30) {
             $scores["CAIDE_BMI_subscore"] = '2';
         }
 
         $cholesterol = $db->pselectOne("SELECT lipid_cholesterol_result from lab where CommentID=:cid", array("cid"=>$lab_commentid));
-        if ($cholesterol <= 6.5) {
+        if ($cholesterol <= 6.5 && $cholesterol = 0) {
             $scores["CAIDE_cholesterol_subscore"] = '0';
         } elseif ($cholesterol > 6.5) {
             $scores["CAIDE_cholesterol_subscore"] = '1';
