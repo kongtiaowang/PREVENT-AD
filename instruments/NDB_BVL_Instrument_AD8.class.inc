@@ -160,11 +160,19 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
             return PEAR::raiseError ("Could not connect to database".$answers->getMessage());
         }
 
-        $scores['total_score'] = null; 
+        $scores['total_score'] = 0; 
         foreach ($answers as $ans_array) {
             foreach ($ans_array as $field=>$answer) {
-                if ($answer == 'yes')
+                if ($answer == 'yes') {
                     $scores['total_score'] += 1; 
+                } elseif ($answer != 'yes' && $answer != 'no') {
+                    $dontScore = true;
+                    break;
+                }
+            }
+            if ($dontScore) {
+                $scores['total_score'] = null;
+                break;
             }
         }
 
