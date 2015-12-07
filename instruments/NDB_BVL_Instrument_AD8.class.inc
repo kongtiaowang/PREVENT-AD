@@ -151,12 +151,12 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
 
         //get the saved scores
         $db =& Database::singleton();
-        if(Utility::isErrorX($db)) {
+        if (Utility::isErrorX($db)) {
             return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
 
         $answers = $db->pselect("SELECT 1_judgment_problems, 2_less_interest, 3_repeat, 4_trouble_learning_tool, 5_forget_month_year, 6_trouble_financial_affairs, 7_trouble_appointments, 8_daily_memory_trouble from AD8 where CommentID=:cid", array("cid"=>$this->commentID));
-        if(Utility::isErrorX($answers)) {
+        if (Utility::isErrorX($answers)) {
             return PEAR::raiseError ("Could not connect to database".$answers->getMessage());
         }
 
@@ -177,9 +177,10 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
         }
 
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if($db->isError($resultScores)) {
+        if ($db->isError($resultScores)) {
             return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
         }
+
     }
 
     function nextPage()
@@ -190,8 +191,7 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
         $nextPage = $thisPage + 1;
         $size = sizeof($record);
 
-        if ($thisPage < $size)
-        {
+        if ($thisPage < $size) {
             $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$this->commentID."&subtest=".$this->testName."_page".$nextPage;
             $this->form->addElement("link", null, "", $url, $this->indent . $this->indent . $this->indent . $this->indent .$this->indent .$this->indent .$this->indent . "Next Page (is this page saved?)");
         }
