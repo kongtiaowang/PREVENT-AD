@@ -1,28 +1,56 @@
 <?php
-require_once 'PEAR.php';
-require_once 'NDB_Config.class.inc';
-
 /**
- * A set of (static) utility functions
+ * This file contains any static helper functions used by Loris that don't
+ * fit elsewhere or are used in many different modules.
  *
- * @access public
- * @package main
+ * PHP Version 5
+ *
+ * @category Main
+ * @package  Loris
+ * @author   Loris Team <loris.mni@bic.mni.mcgill.ca>
+ * @license  http://www.gnu.org/licenses/gpl-3.0.txt GPLv3
+ * @link     https://www.github.com/aces/Loris/
+ */
+require_once 'PEAR.php';
+require_once "NDB_Config.class.inc";
+require_once 'NDB_Factory.class.inc';
+/**
+ * A class for holding a set of (static) utility/helper functions in a
+ * single namespace.
+ *
+ * @category Main
+ * @package  Loris
+ * @author   Loris Team <loris.mni@bic.mni.mcgill.ca>
+ * @license  http://www.gnu.org/licenses/gpl-3.0.txt GPLv3
+ * @link     https://www.github.com/aces/Loris/
  */
 class Utility extends PEAR
 {
-    // This is identical to Utility::isErrorX, only the function
-    // has the static keyword
-    static function isErrorX($data, $code=null) {
+    /**
+     * This is identical to PEAR::isError from PEAR only the function
+     * has the static keyword. This is required because PEAR::isError
+     * being called staticly throws a warning in newer versions of PHP
+     * It should be used everywhere in the code instead of PEAR::isError
+     *
+     * @param object         $data The data to check if it is an error
+     * @param string|integer $code If a string, check that data also has
+     *                             the message of $code before returning true.
+     *                             If an integer, the error must also have
+     *                             the same error code for isErrorX to be
+     *                             true
+     *
+     * @return boolean true if data is a PEAR error object
+     */
+    static function isErrorX($data, $code=null)
+    {
         if (!is_a($data, 'PEAR_Error')) {
             return false;
         }
-
         if (is_null($code)) {
             return true;
         } elseif (is_string($code)) {
             return $data->getMessage() == $code;
         }
-
         return $data->getCode() == $code;
     }
 
@@ -290,7 +318,8 @@ class Utility extends PEAR
      */
     function getExistingVisitLabels($projectID = null)
     {
-        $db =& Database::singleton();
+        $factory = NDB_Factory::singleton();
+        $db = $factory->database();
         if($projectID != null) {
             $ExtraProject_Criteria = ' AND (c.ProjectID IS NULL OR c.ProjectID=' . $projectID . ')';
         } else {
@@ -324,25 +353,6 @@ class Utility extends PEAR
         $list = array();
         foreach ($result as $row) {
             $list[$row["Visit_label"]] = $row["Visit_label"];
-        }
-        return $list;
-    }
-
-    /**
-     * Returns a list of study Subprojects
-     * @throws PEAR_Error
-     * @return array       an associative array("SubprojectID" => "Subproject title")
-     * @access public
-     * @static
-     */
-    function getSubprojectList()
-    {
-        $config =& NDB_Config::singleton();
-
-        // get the list of Subprojects
-        $subprojectSettings= $config->getSetting('subprojects');
-        foreach(Utility::toArray($subprojectSettings['subproject']) AS $subproject){
-            $list[$subproject['id']]=$subproject['title'];
         }
         return $list;
     }
@@ -727,57 +737,96 @@ class Utility extends PEAR
         //$DB->run("delete from session_status WHERE SessionID IN ($IDs_string) AND Name='Grant Status'");
     }
     
-        /**
-         * Returns a list of study Projects
-         * @return array an associative array("projectID" => "project title")
-         * @access public
-         */
-    function getProjectList() {
-        $config =& NDB_Config::singleton();
-
-        // get the list of Subprojects
-        $projectSettings= $config->getSetting('Projects');
-        foreach(Utility::toArray($projectSettings['project']) AS $project){
-
-            $list[$project['id']]=$project['title'];
+    /**
+     * Get the list of sites as an associative array
+     *
+     * @param boolean $study_site if true only return study sites from psc
+     *                            table
+     * @param boolean $DCC        Whether the DCC should be included or not
+     *
+     * @return Associative array of the form CenterID => Site Name.
+     *         Note that even though CenterID is numeric, the array
+     *         should be interpreted as an associative array since the keys
+     *         refer to the centerID, not the array index.
+     */
+    function getAssociativeSiteList($study_site = true, $DCC = true)
+    {
+        $DB =& Database::singleton();
+        // get the list of study sites - to be replaced by the Site object
+        $query = "SELECT CenterID, Name FROM psc ";
+        if ($study_site) {
+            $query .= "WHERE Study_site='Y'";
+        }
+        if (!$DCC) {
+            $query .= " AND Name != 'DCC'";
+        }
+        $result = $DB->pselect($query, array());
+        // fix the array
+        $list = array();
+        foreach ($result as $row) {
+            $list[$row["CenterID"]] = $row["Name"];
         }
         return $list;
     }
-    
+
     /**
-     * Returns a list of study Subprojects associated with a project
-     * @throws PEAR_Error
-     * @return array       an associative array("SubprojectID" => "Subproject title")
+     * Returns a list of study Projects
+     *
+     * @return array an associative array("projectID" => "project title")
      * @access public
      */
-    function getSubprojectsForProject($projectID = null) {
+    static function getProjectList()
+    {
+        $factory = NDB_Factory::singleton();
+        $DB      = $factory->database();
+        // get the list of projects
+        $projects = $DB->pselect("SELECT * FROM Project", array());
+        $project  = array();
+        foreach ($projects as $row) {
+            $project[$row['ProjectID']] = $row['Name'];
+        }
+        return $project;
+    }
     
-    	$db =& Database::singleton();
-    	$config =& NDB_Config::singleton();
-    	$subprojectSettings= $config->getSetting('subprojects');
-    	foreach(Utility::toArray($subprojectSettings['subproject']) AS $subproject){
-    		$allSubprojects[$subproject['id']]=$subproject['title'];
-    	}
-    	if($projectID != null) {
-    		$query = "SELECT SubprojectID FROM project_rel WHERE ProjectID=:pID";
-    		$subprojList = $db->pselect($query, array('pID' => $projectID));
-    
-    		if(Utility::isErrorX($subprojList)) {
-    			return PEAR::raiseError("Could not list of subprojects ".$subprojList->getMessage());
-    		}
-    		foreach($subprojList as $row) {
-    			$subList[] = $row['SubprojectID'];
-    		}
-    		$list = array();
-    		foreach($subList as $row) {
-    			$list[$row] = $allSubprojects[$row];
-    		}
-    		return $list;
-    	} else {
-    		return $allSubprojects;
-    
-    	}
-    
+    /**
+     * Returns a list of study Subprojects
+     *
+     * @param integer $projectID The project for which you would like
+     *                           to get the subprojects
+     *
+     * @return array       an associative array("SubprojectID" => "Subproject title")
+     */
+    static function getSubprojectList($projectID = null)
+    {
+        $factory = NDB_Factory::singleton();
+        $DB      = $factory->database();
+        $config  = $factory->config();
+        if (!is_null($projectID)) {
+            $subprojects = $DB->pselect(
+                "SELECT * FROM subproject " .
+                "JOIN project_rel USING (SubprojectID) WHERE ProjectID=:pID",
+                array('pID' => $projectID)
+            );
+        } else {
+            $subprojects = $DB->pselect("SELECT * FROM subproject", array());
+        }
+        $subprojs = array();
+        foreach ($subprojects as $row) {
+            $subprojs[$row['SubprojectID']] = $row['title'];
+        }
+        return $subprojs;
+    }
+    /**
+     * Returns a list of study Subprojects associated with a project
+     *
+     * @param integer $projectID The project for which you would like
+     *                           to get the subprojects
+     *
+     * @return array an associative array("SubprojectID" => "Subproject title")
+     */
+    static function getSubprojectsForProject($projectID = null)
+    {
+        return self::getSubprojectList($projectID);
     }
     
     static function NumericArray($arr) {
@@ -838,6 +887,136 @@ class Utility extends PEAR
             }
         }
         return $prefixStr;
+    }
+
+    /**
+    * Coverts array into CSV string
+    *
+    * @param array $array the array to be converted
+    *
+    * @return string CSV string of data
+    */
+    static function arrayToCSV($array)
+    {
+        $fp = fopen("php://temp", 'w+');
+        fputcsv($fp, $array['headers']);
+        foreach ($array['data'] as $item) {
+            fputcsv($fp, $item);
+        }
+        // Read what we have written.
+        rewind($fp);
+        $csv_string = stream_get_contents($fp);
+        fclose($fp);
+        return $csv_string;
+    }
+
+    /**
+     * Get all the sourcefrom instruments from parameter_type (which
+     * exist in the data_integrity flag table)
+     *
+     * @return  Associative array of the form array('Full Name' => 'Full Name')
+     * @note    This should be moved out of the Utility class into whatever
+     *       module uses it. (Data team helper?)
+     * @note    Function comment written by Dave, not the author of this function.
+     * @cleanup
+     */
+    static function getSourcefrom()
+    {
+        $DB =& Database::singleton();
+        $sourcefrom = $DB->pselect(
+            "SELECT DISTINCT t.Full_name FROM parameter_type pt
+            JOIN data_integrity_flag di ON (pt.Name = di.Name)
+            JOIN test_names t ON (t.test_name = pt.sourcefrom)
+            WHERE pt.sourcefrom IS NOT NULL
+            ORDER BY t.Full_name",
+            array()
+        );
+        foreach ($sourcefrom as $table) {
+            if (!is_null($table)) {
+                $result[$table['Full_name']] = $table['Full_name'];
+            }
+        }
+        return $result;
+    }
+    /**
+     * Returns all the sourcefrom instruments from parameter_type
+     *
+     * @param string $instrument If specified, return fields from this
+     *                           test_name
+     * @param string $commentID  If specified, return fields for this
+     *                           commentid
+     * @param string $name       If specified, return fields for this
+     *                           parameter_type name
+     *
+     * @return  Array of the form array(
+     *              0 => array(
+     *                   'SourceField' => value
+     *                   'Name'        => name
+     *
+     *              )
+     *         )
+     * @note    This should be moved out of the Utility class into whatever
+     *       module uses it. (Data team helper?)
+     * @note    Function comment written by Dave, not the author of this function.
+     * @cleanup
+     */
+    static function getSourcefields($instrument=null,$commentID=null,$name=null)
+    {
+        $DB =& Database::singleton();
+        //get sourcefield using instrument
+        if (!is_null($instrument)) {
+            $sourcefields = $DB->pselect(
+                "SELECT SourceField, Name FROM parameter_type
+                WHERE queryable='1' AND sourcefrom = :sf
+                ORDER BY Name",
+                array('sf' => $instrument)
+            );
+        } elseif (!is_null($commentID)) { //get sourcefield using commentid
+            $instrument   = $DB->pselectOne(
+                "SELECT Test_name FROM flag WHERE CommentID = :cid",
+                array('cid' => $commentID)
+            );
+            $sourcefields = $DB->pselect(
+                "SELECT SourceField, Name FROM parameter_type 
+                WHERE queryable = '1' AND sourcefrom = :instrument
+                ORDER BY Name",
+                array('instrument' => $instrument)
+            );
+        } elseif (!is_null($name)) { //get all source fields
+            $sourcefields = $DB->pselectRow(
+                "SELECT * FROM parameter_type WHERE Name = :pn",
+                array('pn' => $name)
+            );
+        }
+        return $sourcefields;
+    }
+
+    /**
+     * Replace the empty string with null in specified field
+     * in an array passed in as an argument. This undoes the
+     * damage that Smarty causes by making nulls in a dropdown
+     * the empty string.
+     *
+     * This is needed before calling $db->insert() on any integer
+     * fields, because mysql considers '' to be 0, not null if
+     * the database column is of type integer. Failing to call this
+     * function will result in '' being saved as 0 for fields where
+     * the backend data type is int.
+     *
+     * @param array  $arr   A reference to an array being saved to
+     *                      the database. This array may be modified
+     *                      by calls to this function.
+     * @param string $field The field for which '' should be converted
+     *                      to null.
+     *
+     * @return array The same array passed in, after modifications.
+     */
+    public static function nullifyEmpty(&$arr, $field)
+    {
+        if ($arr[$field] === '') {
+            $arr[$field] = null;
+        }
+        return $arr;
     }
     
 }
