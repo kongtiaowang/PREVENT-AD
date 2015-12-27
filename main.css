@@ -27,6 +27,10 @@ body {
 	background-color: red;/*ligthgrey; */
 	font-family: verdana, sans-serif;
 	font-size: 70%;
+
+background-image:url('home-icon.png');
+background-repeat:no-repeat;
+
 }
 
 
