@@ -992,17 +992,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
         }
 
-        $db=& Database::singleton();
-
-        ///Setting trackchanges to false because getting error messages
-        $db->_trackChanges = false;
-        ////////////////////////////////////////////////////////////////
+        $db =& Database::singleton();
 
         $result = $db->update($this->testName, $values, array('CommentID'=>$args['CommentID']));
-        if($this->isError($result)) {
-            print $result->getMessage();
-            return $this->raiseError('Could not save to database');
-        }
+
         return true;
     }
 
