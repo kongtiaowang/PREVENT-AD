@@ -78,6 +78,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                 'emptyOptionValue' => null
                 );
 
+        $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
         $this->timepoint = substr($visit_label, 5, 2);
 
         // setup the form
