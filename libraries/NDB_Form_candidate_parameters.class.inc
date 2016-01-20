@@ -26,7 +26,7 @@ class NDB_Form_candidate_parameters extends NDB_Form
         }
 
         // check user permissions
-        return ($user->hasPermission('candidate_edit') && $user->getData('CenterID') == $candidate->getData('CenterID'));
+        return ($user->getData('CenterID') == $candidate->getData('CenterID'));
     }
 
     function _getDefaults()
@@ -53,6 +53,9 @@ class NDB_Form_candidate_parameters extends NDB_Form
         $DB =& Database::singleton();
         $user =& User::singleton();
 
+        if (!$user->hasPermission('candidate_edit')) {
+            return;
+        }
         //delete old values
 //        $DB->delete("parameter_candidate", array("CandID"=>$this->identifier));
 
