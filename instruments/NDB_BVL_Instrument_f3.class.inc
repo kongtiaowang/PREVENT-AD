@@ -628,11 +628,11 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 //5_continue_trial supposed to be placed at the end for PREFU12 forms
         $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
                 $this->form->addElement("static", null, "Please answer only one of the following:");
-                $continueQuestion = array("PREFU12"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "PREFU24"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "NAPFU24"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the PREVENT-AD program?", "PREFU36"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "NAPFU36"=>"Skip this question and the question below.");
+                $continueQuestion = array("PREFU12"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "PREFU24"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "NAPFU24"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the PREVENT-AD program?", "PREFU36"=>"At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the cohort trial?", "NAPFU36"=>'Skip this question and the question below since it is NAPFU36. Ignore the "OR".');
                 if (array_key_exists($visit_label, $continueQuestion)) {
                     $this->form->addElement("select", "5_continue_cohort", $this->indent . $continueQuestion["{$visit_label}"], $this->yesNo);
                 } else {
-                    $this->form->addElement("select", "5_continue_cohort", $this->indent . "Use question below.", $this->yesNo);
+                    $this->form->addElement("select", "5_continue_cohort", $this->indent . 'Use the question directly below, ignore the word "OR".', $this->yesNo);
                 }
                 $this->form->addElement("static", null, "OR");
                 $this->form->addElement("select", "5_continue_trial", "At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
