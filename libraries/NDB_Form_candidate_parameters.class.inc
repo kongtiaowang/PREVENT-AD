@@ -53,7 +53,12 @@ class NDB_Form_candidate_parameters extends NDB_Form
         $DB =& Database::singleton();
         $user =& User::singleton();
 
-        if (!$user->hasPermission('candidate_edit')) {
+        // using candidate_parameter_edit permission to only allow edits to Mother tongue
+        if ($user->hasPermission('candidate_parameter_edit') && !$user->hasPermission('candidate_edit')) {
+           $tmp['Mother_tongue_CandID_' . $this->identifier] = $values['Mother_tongue_CandID_' . $this->identifier];
+           $values = $tmp;
+        }
+        elseif (!$user->hasPermission('candidate_edit')) {
             return;
         }
         //delete old values
