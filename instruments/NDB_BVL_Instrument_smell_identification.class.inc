@@ -129,7 +129,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $db =& Database::singleton();
         $this->sessionID = $_REQUEST['sessionID'];
         $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-        if ($visit_label == 'PREFU24' || $visit_label == 'NAPFU24' || $visit_label == 'PREFU36' || $visit_label == 'NAPFU36' ||$visit_label == 'PREFU48' || $visit_label == 'NAPFU48') {
+        if (!($visit_label == 'PREFU24' || $visit_label == 'NAPFU24' || $visit_label == 'PREFU36' || $visit_label == 'NAPFU36' ||$visit_label == 'PREFU48' || $visit_label == 'NAPFU48')) {
             $this->XINRegisterRule("perceive_weak_normal", array('perceive_weak_normal{@}=={@}NEVER_REQUIRED'));
             $this->XINRegisterRule("perceive_weak_2yrs_ago", array('perceive_weak_2yrs_ago{@}=={@}NEVER_REQUIRED'));
         }
