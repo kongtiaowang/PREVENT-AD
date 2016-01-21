@@ -120,14 +120,22 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
         $this->form->addElement("select", "test_language", "Was this test done in English or French?", array(null=>"", "english"=>"English", "french"=>"French", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule("test_language", array("test_done{@}!={@}no"), "Required if test was done");
-        //24M
+
+        $this->form->addElement("static", null, "</br>");
+
+        $this->form->addElement("static", null, "These two 'perceive weak odor' questions are for Follow Up 24/36/48:");
+        $this->form->addElement("select", "perceive_weak_normal", "According to you, how is your ability to perceive weak odors compared to normal?", array(null=>"", "no_ability"=>"no ability", "worse_than_normal"=>"worse than normal", "normal"=>"normal", "better_than_normal"=>"better than normal", "not_answered"=>"Not Answered"));
+        $this->form->addElement("select", "perceive_weak_2yrs_ago", "According to you, how is your ability to perceive weak odors comparatively to two years ago (start of study)?", array(null=>"", "much_better_now"=>"much better now", "better_now"=>"better now", "about_the_same"=>"about the same", "worse_now"=>"worse now", "much_more_worse"=>"much more worse", "not_answered"=>"Not Answered"));
         $db =& Database::singleton();
         $this->sessionID = $_REQUEST['sessionID'];
         $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-        if ($visit_label == 'PREFU24' || $visit_label == 'NAPFU24') {
-                $this->form->addElement("select", "perceive_weak_normal", "According to you, how is your ability to perceive weak odors compared to normal?", array(null=>"", "no_ability"=>"no ability", "worse_than_normal"=>"worse than normal", "normal"=>"normal", "better_than_normal"=>"better than normal", "not_answered"=>"Not Answered"));
-                $this->form->addElement("select", "perceive_weak_2yrs_ago", "According to you, how is your ability to perceive weak odors comparatively to two years ago (start of study)?", array(null=>"", "much_better_now"=>"much better now", "better_now"=>"better now", "about_the_same"=>"about the same", "worse_now"=>"worse now", "much_more_worse"=>"much more worse", "not_answered"=>"Not Answered"));
+        if ($visit_label == 'PREFU24' || $visit_label == 'NAPFU24' || $visit_label == 'PREFU36' || $visit_label == 'NAPFU36' ||$visit_label == 'PREFU48' || $visit_label == 'NAPFU48') {
+            $this->XINRegisterRule("perceive_weak_normal", array('perceive_weak_normal{@}=={@}NEVER_REQUIRED'));
+            $this->XINRegisterRule("perceive_weak_2yrs_ago", array('perceive_weak_2yrs_ago{@}=={@}NEVER_REQUIRED'));
         }
+
+        $this->form->addElement("static", null, "</br>");
+
         $this->form->addElement("select", "smoke_now", "Do you smoke?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule("smoke_now", array("test_done{@}!={@}no"), "Required if test was done");
         $this->addTextElement("smoke_now_cigarettes_day", $this->indent . "Cigarettes/day:", array("smoke_now{@}=={@}yes"), "Required if smoke");
