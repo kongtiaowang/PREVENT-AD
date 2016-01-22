@@ -443,7 +443,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
         $cholesterol = $db->pselectOne("SELECT lipid_cholesterol_result from lab where CommentID=:cid", array("cid"=>$lab_commentid));
         if (!is_null($cholesterol) || $cholesterol != '') {
             $cholesterol = floatval($cholesterol);
-            if ($cholesterol <= 6.5 && $cholesterol == 0) {
+            if ($cholesterol <= 6.5 && $cholesterol >= 0.0) {
                 $scores["CAIDE_cholesterol_subscore"] = '0';
             } elseif ($cholesterol > 6.5) {
                 $scores["CAIDE_cholesterol_subscore"] = '1';
