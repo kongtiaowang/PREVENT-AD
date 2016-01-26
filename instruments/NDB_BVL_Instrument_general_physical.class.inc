@@ -461,12 +461,13 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
         $pscid = $db->pselectOne("SELECT PSCID from candidate where candid=:cid", array("cid"=>$candid));
         $apoe = $db->pselectOne("SELECT apoE_allele_no from genetics where PSCID='{$pscid}'", array());
-        if ($apoe == 0) {
-            $scores["CAIDE_APOE_4_subscore"] = '0';
-        } elseif ($apoe == 1 || $apoe == 2) {
-            $scores["CAIDE_APOE_4_subscore"] = '2';
+        if (!is_null($apoe) && $apoe != '' && !is_array($apoe)) {
+            if ($apoe == '0') {
+                $scores["CAIDE_APOE_4_subscore"] = '0';
+            } elseif ($apoe == '1' || $apoe == '2') {
+                $scores["CAIDE_APOE_4_subscore"] = '2';
+            }
         }
-
 
         if ($scores["CAIDE_age_subscore"] != null && $scores["CAIDE_education_subscore"] != null && $scores["CAIDE_sex_subscore"] != null && $scores["CAIDE_systolic_bp_subscore"] != null && $scores["CAIDE_BMI_subscore"] != null && $scores["CAIDE_cholesterol_subscore"] != null && $scores["CAIDE_activity_subscore"] != null && $scores["CAIDE_APOE_4_subscore"] != null) {
             $scores["CAIDE"] = $scores["CAIDE_age_subscore"] + $scores["CAIDE_education_subscore"] + $scores["CAIDE_sex_subscore"] + $scores["CAIDE_systolic_bp_subscore"] + $scores["CAIDE_BMI_subscore"] + $scores["CAIDE_cholesterol_subscore"] + $scores["CAIDE_activity_subscore"] + $scores["CAIDE_APOE_4_subscore"];
