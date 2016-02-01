@@ -145,19 +145,13 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		$this->addTextElement("3_pulse", "3. Pulse:");
 		$this->form->addElement("select", "3_pulse_regularity", $this->indent . "Regular/Irregular:", array(null=>NULL, "regular"=>"Regular", "irregular"=>"Irregular", "not_answered"=>"Not Answered"));
 
-                $group[] =&$this->form->createElement("text","4_weight");
-                $group[] =&$this->form->createElement("select", "4_weight_units","Kg", array(null=>"", "kg"=>"Kg", "not_answered"=>"Not Answered")); 
-                $this->form->addGroup($group, "4_weight_gr", "4. Weight:", $this->_GUIDelimiter, false);
-                unset($group);
-                $group[] =&$this->form->createElement("text","5_height");
-                $group[] =&$this->form->createElement("select", "5_height_units","Cm", array(null=>"", "cm"=>"Cm", "not_answered"=>"Not Answered")); 
-                $this->form->addGroup($group, "5_height_gr", "5. Height:", $this->_GUIDelimiter, false);
-                unset($group);
+                $this->form->addElement("textarea", "4_weight", "4. Weight:", array('cols'=>25, 'rows'=>4));
+                $this->form->addElement("select","4_weight_units", $this->indent . "Units", array(null=>"", "kg"=>"Kg", "not_answered"=>"Not Answered"));
+                $this->form->addElement("textarea", "5_height", "5. Height:", array('cols'=>25, 'rows'=>4));
+                $this->form->addElement("select","5_height_units", $this->indent . "Units", array(null=>"", "cm"=>"Cm", "not_answered"=>"Not Answered")); 
+                $this->XINRegisterRule("4_weight", array("4_weight_units{@}=={@}kg"), "Weight and units are both required", "4_weight");
+                $this->XINRegisterRule("5_height", array("5_height_units{@}=={@}cm"), "Height and units are both required", "5_height");
 
-                $this->XINRegisterRule("4_weight", array("4_weight_units{@}=={@}kg"), "Weight and units are both required", "4_weight_gr");
-                $this->XINRegisterRule("5_height", array("5_height_units{@}=={@}cm"), "Height and units are both required", "5_height_gr");
-	
-	
 		$this->form->addElement("select", "6_blood_collection", "6. Blood collection: Was blood collected for eligibility screening visit?", $this->yesNo);
 		$this->addTextAreaElement("6_blood_collection_reason", $this->indent . "If no, reason:", array("6_blood_collection{@}=={@}no"), "Required if specified 'no'");
 
