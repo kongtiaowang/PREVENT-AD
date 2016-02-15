@@ -336,7 +336,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $db =& Database::singleton();
 //differentiating PRE vs NAP form
         $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-        if ($visit_label == 'PREFU12' || $visit_label == 'PREFU24' || $visit_label == 'PREFU36') {
+        if ($visit_label == 'PREFU12' || $visit_label == 'PREFU24' || $visit_label == 'PREFU36' || $visit_label == 'NAPFU36' || $visit_label == 'PREFU48' || $visit_label == 'NAPFU48' || $visit_label == 'PREFU60' || $visit_label == 'NAPFU60' || $visit_label == 'PREFU72' || $visit_label == 'NAPFU72') {
                 $this->XINRegisterRule("3_medical_questionnaire_a", array("3_medical_questionnaire_a{@}=={@}NEVER_REQUIRED"), "3_medical_questionnaire_a");
                 $this->XINRegisterRule("3_medical_questionnaire_b", array("3_medical_questionnaire_b{@}=={@}NEVER_REQUIRED"), "3_medical_questionnaire_b");
                 $this->XINRegisterRule("3_medical_questionnaire_c", array("3_medical_questionnaire_c{@}=={@}NEVER_REQUIRED"), "3_medical_questionnaire_c");
