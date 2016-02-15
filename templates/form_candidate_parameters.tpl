@@ -1,33 +1,28 @@
 <br />
 <form method="post" name="candidate_parameters" id="candidate_parameters">
-<table class="std">
 
-    <!-- table title -->
-    <tr><th colspan="2">Candidate Parameters</th></tr>
+    <h3>Candidate Info</h3>
 
     {foreach from=$form.errors item=error}
-    <tr>
-        <td nowrap="nowrap" colspan="2" class="error">{$error}</td>
-    </tr>
+    <div class="col-sm-12">
+        <label class="error col-sm-12">{$error}</label>
+    </div>
     {/foreach}
 	
     {foreach from=$elements_list item=element}
-	<tr>
-		<td nowrap="nowrap">{$form.$element.label}</td>
-		<td nowrap="nowrap">{$form.$element.html}</td>
-	</tr>
+        <div class="form-group col-sm-12">
+                <label class="col-sm-2">{$form.$element.label}</label>
+                <div class="col-sm-2">{$form.$element.html}</div>
+        </div>
 	{/foreach}
 
-	<tr>
-        <td nowrap="nowrap">&nbsp;</td>
-		<td nowrap="nowrap" colspan="2">
     {if not $success}
-        <input class="button" name="fire_away" value="Save" type="submit" />
-        <input class="button" value="Reset" type="reset" />
+        <div class="form-group col-sm-12">
+                <div class="col-sm-2 col-sm-offset-2"><input class="btn btn-primary col-sm-12" name="fire_away" value="Save" type="submit" /></div>
+        </div>
     {/if}
-        <input class="button" onclick="location.href='main.php?test_name=timepoint_list&candID={$candID}'" value="Return to profile" type="button" />
-        </td>
-	</tr>
-</table>
+        <div class="form-group col-sm-12">
+                <div class="col-sm-2 col-sm-offset-2"><input class="btn btn-primary col-sm-12" onclick="location.href='main.php?test_name=timepoint_list&candID={$candID}'" value="Return to profile" type="button" /></div>
+        </div>
 {$form.hidden}
 </form>
