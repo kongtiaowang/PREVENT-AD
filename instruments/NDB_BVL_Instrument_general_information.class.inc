@@ -150,8 +150,9 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
         $this->form->addElement("select", "8_residence", "8. Do you live in a(n):", array(null=>"", "house"=>"House", "condo"=>"Condo", "private_residence"=>"Private residence", "apartment"=>"Apartment", "other"=>"Other", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule("8_residence", array("7_language{@}=={@}english|french"), "This field is required");
         $this->addTextAreaElement("residence_other", $this->indent . "Other residence:", array("8_residence{@}=={@}other"), "Required if you specified 'other'"); 
-        $this->form->addElement("select", "9_living_situation", "9. Do you live with:", array(null=>"", "spouse"=>"Spouse", "alone"=>"Alone", "spouse_kids"=>"Spouse and kid(s)", "kids"=>"Kid(s)", "not_answered"=>"Not Answered"));
+        $this->form->addElement("select", "9_living_situation", "9. Do you live with:", array(null=>"", "spouse"=>"Spouse", "alone"=>"Alone", "spouse_kids"=>"Spouse and kid(s)", "kids"=>"Kid(s)", "other"=>"Other", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule("9_living_situation", array("7_language{@}!={@}other"), "This field is required");
+        $this->addTextAreaElement("living_situation_other", $this->indent . "Other living situation:", array("9_living_situation{@}=={@}other"), "Required if you specified 'other'");
         $this->form->addElement("select", "10_family_history_alzheimer", "10. Family history of first-degree relative(s) with Alzheimer-like dementia:", $this->yesNo);
         $this->XINRegisterRule("10_family_history_alzheimer", array("7_language{@}!={@}other"), "This field is required");
         $this->form->addElement("static", null, "</br>");
