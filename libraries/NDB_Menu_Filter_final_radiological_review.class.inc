@@ -116,24 +116,25 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
 
 //        $this->form->addElement('text', 'folder', 'DICOM Folder Name:', array("size"=>20, "maxlength"=>30));
 //        $this->form->addElement('text', 'dicomid', 'DICOM ID:', array("size"=>9, "maxlength"=>20));
-        $this->form->addElement('text', 'pscid', 'PSCID:', array("size"=>9, "maxlength"=>11));
-        $this->form->addElement('text', 'dccid', 'DCCID:', array("size"=>9, "maxlength"=>6));
+        $this->addBasicText('pscid', 'PSCID:', array("size"=>9, "maxlength"=>11));
+        $this->addBasicText('dccid', 'DCCID:', array("size"=>9, "maxlength"=>6));
+
     	$visits = array_merge(array('' => 'Any') + Utility::getVisitList());
-        $this->form->addElement('select', 'Visit_label', 'Visit Label:', $visits);
-	    $sites = array_merge(array('' => 'Any') + Utility::getSiteList(true, false));
-        $this->form->addElement('select', 'site', 'Site:', $sites); //array('' => 'Any', '2' => 'SEA', '3' => 'PHI', '4' => 'STL', '5' => 'UNC'));
-        $this->form->addElement('select', 'Review_done', 'Review Done:', $options_boolean);
+        $this->addSelect('Visit_label', 'Visit Label:', $visits);
+
+        $sites = array_merge(array('' => 'Any') + Utility::getSiteList(true, false));
+        $this->addSelect('site', 'Site:', $sites);
+        $this->addSelect('Review_done', 'Review Done:', $options_boolean);
 //        $this->form->addElement('select', 'Conflict1', 'Conflict between any reviews:', $conflict_options1);
-        $this->form->addElement('select', 'Conflict', 'Conflict between reviews:', $conflict_options2);
+        $this->addSelect('Conflict', 'Conflict between reviews:', $conflict_options2);
 
      //   $this->form->addElement('select', 'SAS', 'SAS (Subarachnoid Spaces):', $bob_score);
     //    $this->form->addElement('select', 'PVS', 'PVS (Perivascular Spaces):', $bob_score);
 
-        $this->form->addElement('select', 'Final_Review_Results', 'Results:', $abnormal_atypical);
-        $this->form->addElement('select', 'Exclusionary_Status', 'Exclusionary Status:', $exclude);
+        $this->addSelect('Final_Review_Results', 'Results:', $abnormal_atypical);
+        $this->addSelect('Exclusionary_Status', 'Exclusionary Status:', $exclude);
 
-        $this->form->addElement('select', 'Finalized', 'Finalized:', $options_boolean);
-
+        $this->addSelect('Finalized', 'Finalized:', $options_boolean);
 
     }
 
