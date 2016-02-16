@@ -603,7 +603,7 @@
 <td>&nbsp;</nbsp>
 </tr>
 </table>
-<input type="submit" name="fire_away" value="Save" />
+<input type="submit" class="btn btn-sm btn-primary col-xs-4 col-sm-2" name="fire_away" value="Save" />
 	
 {$form.hidden}
 </form>
