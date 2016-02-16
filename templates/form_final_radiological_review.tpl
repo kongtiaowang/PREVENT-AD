@@ -8,42 +8,52 @@
 {/if}
 
 <h1>General Information</h1>
-<table width="80%" class="instrument">
-<tr>
-</tr>
-<tr>
-    <td>{$form.PSCID.label}</td>
-    <td>{$form.PSCID.html}</td>
-</tr>
-<tr>
-    <td>{$form.CandID.label}</td>
-    <td>{$form.CandID.html}</td>
-</tr>
-<tr>
-    <td>{$form.Gender.label}</td>
-    <td>{$form.Gender.html}</td>
-</tr>
-<tr>
-    <td>{$form.Age.label}</td>
-    <td>{$form.Age.html}</td>
-</tr>
-<tr>
-    <td>{$form.Visit_label.label}</td>
-    <td>{$form.Visit_label.html}</td>
-</tr>
-<tr>
-    <td>{$form.DICOM_Folder_Name.label}</td>
-    <td>{$form.DICOM_Folder_Name.html}</td>
-</tr>
-<tr>
-    <td>Go to:</td>
-    <td><a href="main.php?test_name=imaging_browser&subtest=viewSession&sessionID={$form.SessionID.html}" target="_blank">Imaging Browser</a><br />
-        <a href="main.php?test_name=mri_parameter_form&candID={$form.CandID.html}&sessionID={$form.SessionID.html}&commentID={$mri_comment_id}" target="_blank">MRI Parameter Form</a></br>
-        <a href="main.php?test_name=general_medical_history&candID={$form.CandID.html}&sessionID={$form.SessionID.html}&commentID={$gen_med_comment_id}" target="_blank">General Medical History</a></td>
-</tr>
-</table>
 
-<h1>Review Values</h1>
+    <div class="col-sm-8 col-md-6 col-xs-12">
+        <div class="col-xs-12">
+            <label class="col-xs-6">{$form.PSCID.label}</label>
+            <div class="col-xs-6">{$form.PSCID.html}</div>
+        </div>
+        <div class="col-xs-12">
+            <label class="col-xs-6">{$form.CandID.label}</label>
+            <div class="col-xs-6">{$form.CandID.html}</div>
+        </div>
+        <div class="col-xs-12">
+            <label class="col-xs-6">{$form.Gender.label}</label>
+            <div class="col-xs-6">{$form.Gender.html}</div>
+        </div>
+        <div class="col-xs-12">
+            <label class="col-xs-6">{$form.Age.label}</label>
+            <div class="col-xs-6">{$form.Age.html}</div>
+        </div>
+        <div class="col-xs-12">
+            <label class="col-xs-6">{$form.Visit_label.label}</label>
+            <div class="col-xs-6">{$form.Visit_label.html}</div>
+        </div>
+        <div class="col-xs-12">
+            <label class="col-xs-6">{$form.DICOM_Folder_Name.label}</label>
+            <div class="col-xs-6">{$form.DICOM_Folder_Name.html}</div>
+        </div>
+        <div class="col-xs-12">
+            <label class="col-xs-6">Go to:</label>
+            <div class="col-xs-6">
+                <a href="main.php?test_name=imaging_browser&subtest=viewSession&sessionID={$form.SessionID.html}" target="_blank">Imaging Browser</a>
+            </div>
+            <div class="col-xs-6 col-xs-offset-6">
+                <a href="main.php?test_name=mri_parameter_form&candID={$form.CandID.html}&sessionID={$form.SessionID.html}&commentID={$mri_comment_id}" target="_blank">MRI Parameter Form</a></br>
+            </div>
+            <div class="col-xs-6 col-xs-offset-6">
+                <a href="main.php?test_name=general_medical_history&candID={$form.CandID.html}&sessionID={$form.SessionID.html}&commentID={$gen_med_comment_id}" target="_blank">General Medical History</a></td>
+            </div>
+        </div>
+    </div>
+
+<div class="row">
+    <div class="col-xs-12">
+        <h1>Review Values</h1>
+    </div>
+</div>
+
 <table width="80%" class="std">
 <tr>
     <th>Field</th>
