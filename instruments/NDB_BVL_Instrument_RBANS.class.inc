@@ -2142,6 +2142,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $scores["immediate_memory_index_score"] = $db->pselectOne("SELECT score FROM immediate_memory_index_scores_$age_range where list_learning_ts ='" . $scores['list_learning_score'] . "' AND story_memory_ts ='". $scores['story_memory_score'] . "'",null);
         $scores["visuospatial_constructional_index_score"] =  $db->pselectOne("SELECT score FROM visuospatial_constructional_index_scores_$age_range where figure_copy_ts ='" . $scores['figure_copy_score'] . "' AND line_orientation_ts ='". $scores['line_orientation_score'] . "'",null);
+        //semantic_fluency_ts according to lookup table doesn't differentiate 36+
+        if ($semantic_fluency_score > 36) {
+            $semantic_fluency_score = 36;
+        }
         $scores["language_index_score"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND semantic_fluency_ts ='". $semantic_fluency_score . "'",null);
         $scores["attention_index_score"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $scores["digit_span_score"] . "' AND coding_ts ='". $coding_score . "'",null);
         $scores["delayed_memory_index_score"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure,null);
