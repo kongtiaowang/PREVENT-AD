@@ -182,13 +182,13 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement('static', memory_sub_score, "Questions 1 to 8 Memory Subscore");
-        $this->form->addElement('static', language_sub_score, "Questions 9 to 17 Language Subscore");
-        $this->form->addElement('static', visuospatial_sub_score, "Questions 18 to 24 Visuospatial Subscore");
-        $this->form->addElement('static', planning_sub_score, "Questions 25 to 29 Planning Subscore");
-        $this->form->addElement('static', organization_sub_score, "Questions 30 to 35 Organization Subscore");
-        $this->form->addElement('static', attention_sub_score, "Questions 36 to 39 Attention Subscore");
-        $this->form->addElement('static', total_score, "Questions 1 to 39 Total Score");
+        $this->form->addElement('static', 'memory_sub_score', "Questions 1 to 8 Memory Subscore");
+        $this->form->addElement('static', 'language_sub_score', "Questions 9 to 17 Language Subscore");
+        $this->form->addElement('static', 'visuospatial_sub_score', "Questions 18 to 24 Visuospatial Subscore");
+        $this->form->addElement('static', 'planning_sub_score', "Questions 25 to 29 Planning Subscore");
+        $this->form->addElement('static', 'organization_sub_score', "Questions 30 to 35 Organization Subscore");
+        $this->form->addElement('static', 'attention_sub_score', "Questions 36 to 39 Attention Subscore");
+        $this->form->addElement('static', 'total_score', "Questions 1 to 39 Total Score");
 
     }
 
