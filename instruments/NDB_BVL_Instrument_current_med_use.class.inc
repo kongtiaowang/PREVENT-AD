@@ -168,8 +168,9 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
         //q. 8
         $this->form->addElement("static", null, "8. Is the participant currently taking any vitamins (select all that apply):");  
 		$this->form->addElement("select", "8_vitamins_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "multivitamins"=>"Multivitamins", "vit_b"=>"Vitamin B (any)", "vit_c"=>"Vitamin C", "vit_d"=>"Vitamin D", "vit_e"=>"Vitamin E", "vit_k"=>"Vitamin K", "other"=>"Other", "not_answered"=>"Not Answered"), "multiple size = '5'");
+                $this->addTextAreaElement("8_vitamins_su_other", $this->indent . $this->indent . "Other SU medication (specify):", array("8_vitamins_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "8_vitamins_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "multivitamins"=>"Multivitamins", "vit_b"=>"Vitamin B (any)", "vit_c"=>"Vitamin C", "vit_d"=>"Vitamin D", "vit_e"=>"Vitamin E", "vit_k"=>"Vitamin K", "other"=>"Other", "not_answered"=>"Not Answered"), "multiple size = '5'");
-//		$this->addTextAreaElement("8_vitamins_other", $this->indent . "Other vitamins (specify):", array("8_vitamins{@}=={@}other"), "This field is required if you specified 'other'");
+                $this->addTextAreaElement("8_vitamins_prn_other", $this->indent . $this->indent . "Other PRN medication (specify):", array("8_vitamins_prn{@}=={@}other"), "This field is required if you specified 'other'");
 
         //q. 9
         $this->form->addElement("static", null, "9. Is the participant currently taking any supplements (select all that apply):");  
