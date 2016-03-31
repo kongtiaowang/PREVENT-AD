@@ -2313,7 +2313,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	$scores["attention_index_score_60_69"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $scores["digit_span_score"] . "' AND coding_ts ='". $coding_score . "'",null);
 	$scores["delayed_memory_index_score_60_69"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure,null);
 	
-        $scores["language_index_score_60_69_raw_semantic"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND $semantic_fluency_score_raw . "'",null);
+        $scores["language_index_score_60_69_raw_semantic"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND semantic_fluency_ts='" . $semantic_fluency_score_raw . "'",null);
 
 	// statistical significance scores
 	$scores["ImmMem_VisuospConstr_stat_sig_60_69"] = $db->pselectOne("SELECT imm_vis_con from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
