@@ -904,6 +904,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->form->addGroup($group, null, $this->indent . "Total Scale Score:", $this->_GUIDelimiter, false);
             unset($group);
 
+            $group[] =&$this->form->createElement('static', "language_index_score_raw_semantic", "");
+            $this->form->addGroup($group, null, $this->indent . "Language Index Score with raw semantic:", $this->_GUIDelimiter, false);
+            unset($group);
+            $group[] =&$this->form->createElement('static', "total_scale_index_score_raw_semantic", "");
+            $this->form->addGroup($group, null, $this->indent . "Total Scale Score with raw semantic:", $this->_GUIDelimiter, false);
+            unset($group);
 
             $group[] =&$this->form->createElement('static', "", "");
             $group[] =&$this->form->createElement("static", "", "");
@@ -992,6 +998,14 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addGroup($group, null, $this->indent . "Total Scale Score:", $this->_GUIDelimiter, false);
         unset($group);
         
+            $group[] =&$this->form->createElement('static', "language_index_score_60_69_raw_semantic", "");
+            $this->form->addGroup($group, null, $this->indent . "Language Index Score with raw semantic:", $this->_GUIDelimiter, false);
+            unset($group);
+            $group[] =&$this->form->createElement('static', "total_scale_index_score_60_69_raw_semantic", "");
+            $this->form->addGroup($group, null, $this->indent . "Total Scale Score with raw semantic:", $this->_GUIDelimiter, false);
+            unset($group);
+
+
 
             $group[] =&$this->form->createElement('static', "", "");
             $group[] =&$this->form->createElement("static", "", "");
@@ -2150,6 +2164,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["attention_index_score"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $scores["digit_span_score"] . "' AND coding_ts ='". $coding_score . "'",null);
         $scores["delayed_memory_index_score"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure,null);
 
+        $semantic_fluency_score_raw = $db->pselectOne("SELECT semantic_fluency_score_raw FROM RBANS WHERE CommentID = '$this->commentID'",null);
+        if ($semantic_fluency_score_raw > 36) {
+            $semantic_fluency_score_raw = 36;
+        }
+        $scores["language_index_score_raw_semantic"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND semantic_fluency_ts ='". $semantic_fluency_score_raw . "'",null);
+
         // statistical significance scores
         $scores["ImmMem_VisuospConstr_stat_sig"] = $db->pselectOne("SELECT imm_vis_con from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
         $scores["ImmMem_Attention_stat_sig"] = $db->pselectOne("SELECT imm_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
@@ -2205,6 +2225,20 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
                 }
             }
             $scores["total_scale_index_score"] = $total_scale;
+        }
+
+        if(!empty($scores["language_index_score_raw_semantic"]) && !empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"])) {
+            $sum_index_scores_raw_semantic = $scores["immediate_memory_index_score"] + $scores["visuospatial_constructional_index_score"] + $scores["attention_index_score"] + $scores["language_index_score_raw_semantic"] + $scores["delayed_memory_index_score"];
+
+            $sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
+
+            for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
+                if ($sum_index_scores_raw_semantic >= $sum_index_scores_ranges[$i]) {
+                    $total_scale_raw_semantic = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i],null);
+                    break;
+                }
+            }
+            $scores["total_scale_index_score_raw_semantic"] = $total_scale_raw_semantic;
         }
 
 
@@ -2279,6 +2313,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	$scores["attention_index_score_60_69"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $scores["digit_span_score"] . "' AND coding_ts ='". $coding_score . "'",null);
 	$scores["delayed_memory_index_score_60_69"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure,null);
 	
+        $scores["language_index_score_60_69_raw_semantic"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND semantic_fluency_score_raw . "'",null);
+
 	// statistical significance scores
 	$scores["ImmMem_VisuospConstr_stat_sig_60_69"] = $db->pselectOne("SELECT imm_vis_con from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
 	$scores["ImmMem_Attention_stat_sig_60_69"] = $db->pselectOne("SELECT imm_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
@@ -2335,6 +2371,20 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 		$scores["total_scale_index_score_60_69"] = $total_scale;
 	}
 	
+	if(!empty($scores["language_index_score_60_69_raw_semantic"]) && !empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["visuospatial_constructional_index_score_60_69"]) && !empty($scores["attention_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"])) {
+		$sum_index_scores_raw_semantic = $scores["immediate_memory_index_score_60_69"] + $scores["visuospatial_constructional_index_score_60_69"] + $scores["attention_index_score_60_69"] + $scores["language_index_score_60_69_raw_semantic"] + $scores["delayed_memory_index_score_60_69"];
+	
+		$sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
+	
+		for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
+			if ($sum_index_scores_raw_semantic >= $sum_index_scores_ranges[$i]) {
+				$total_scale_raw_semantic = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i],null);
+				break;
+			}
+		}
+		$scores["total_scale_index_score_60_69_raw_semantic"] = $total_scale_raw_semantic;
+	}
+
 	
 	//Total scale differences
 	if(!empty($scores["immediate_memory_index_score_60_69"]))
