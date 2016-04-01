@@ -1496,47 +1496,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "</br>");
-
-        $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "<b>Index Scores</b>");
-        $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', "immediate_memory_index_score", "1. Immediate Memory");
-        $this->form->addElement('static', "visuospatial_constructional_index_score", "2. Visuospatial/Constructional");
-        $this->form->addElement('static', "language_index_score", "3. Language");
-        $this->form->addElement('static', "attention_index_score", "4. Attention");
-        $this->form->addElement('static', "delayed_memory_index_score", "5. Delayed Memory");
-        $this->form->addElement('static', null, "</br>");
-
-        $this->form->addElement('static', "total_scale_index_score", "Total Scale Score:");
-
-        $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "</br>");
-        $this->form->addElement('static', null, "<b>Index Differences</b>");
-        $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "Candidate age: $this->candidate_age");
-
-        $group[] =&$this->form->createElement("static", "difference_header", "");
-        $group[] =&$this->form->createElement("static", "stat_sig_header", "");
-        $group[] =&$this->form->createElement("static", "freq_diff_stand_header", "");
-        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
-        unset($group);
-
-        $index_diff_items = array("ImmMem_VisuospConstr"=>"Immediate Memory - Visuospatial/Constructional", "ImmMem_Attention"=>"Immediate Memory - Attention", "ImmMem_Language"=>"Immediate Memory - Language", "ImmMem_DelayedMem"=>"Immediate Memory - Delayed Memory", "ImmMem_TotalScale"=>"Immediate Memory - Total Scale", "VisuospConstr_Attention"=>"Visuospatial/Constructional - Attention", "VisuospConstr_Language"=>"Visuospatial/constructional - Language", "VisuospConstr_DelayedMem"=>"Visuospatial/Constructional - Delayed Memory", "VisuospConstr_TotalScale"=>"Visuospatial/Constructional - Total Scale", "Attention_Lang"=>"Attention - Language", "Attention_DelayedMem"=>"Attention - Delayed Memory", "Attention_TotalScale"=>"Attention - Total Scale", "Language_DelayedMem"=>"Language - Delayed Memory", "Language_TotalScale"=>"Language - Total Scale", "DelayedMem_TotalScale"=>"Delayed Memory - Total Scale");
-
-
-        foreach ($index_diff_items as $field=>$value) {
-            $group[] =&$this->form->createElement("static", "{$field}_difference", "");
-            $group[] =&$this->form->createElement("static", "{$field}_stat_sig", "");
-            $group[] =&$this->form->createElement("static", "{$field}_freq_diff_stand_sample", "");
-            $this->form->addGroup($group, null, "$value", $this->_GUIDelimiter, false);
-            unset($group);
-        }
-
-        $this->form->addElement('static', null, "</br>");
-
-        $this->form->addElement('static', null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>");
-        $this->form->addElement("static", "verbal_memory_total_intrusions", $this->indent . "Total verbal # intrusions:");
-        $this->form->addElement("static", "verbal_memory_total_repetitions", $this->indent . "Total verbal # repetitions:");
 
         $this->form->addElement('static', null, "</br>");
 
