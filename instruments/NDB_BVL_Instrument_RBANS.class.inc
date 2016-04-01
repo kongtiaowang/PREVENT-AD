@@ -926,26 +926,27 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $age_range = "80_89";
         }
 
-        $language_index_score_raw_semantic = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $picture_naming_score . "' AND semantic_fluency_ts ='". $semantic_fluency_score_raw . "'",null);
-        $immediate_memory_index_score = $db->pselectOne("SELECT immediate_memory_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-        $visuospatial_constructional_index_score = $db->pselectOne("SELECT visuospatial_constructional_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-        $attention_index_score = $db->pselectOne("SELECT attention_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-        $delayed_memory_index_score = $db->pselectOne("SELECT delayed_memory_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+        if ($age_range != "") {
+            $language_index_score_raw_semantic = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $picture_naming_score . "' AND semantic_fluency_ts ='". $semantic_fluency_score_raw . "'",null);
+            $immediate_memory_index_score = $db->pselectOne("SELECT immediate_memory_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+            $visuospatial_constructional_index_score = $db->pselectOne("SELECT visuospatial_constructional_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+            $attention_index_score = $db->pselectOne("SELECT attention_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+            $delayed_memory_index_score = $db->pselectOne("SELECT delayed_memory_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 
-        if(!empty($language_index_score_raw_semantic) && !empty($immediate_memory_index_score) && !empty($visuospatial_constructional_index_score) && !empty($attention_index_score) && !empty($delayed_memory_index_score)) {
-            $sum_index_scores_raw_semantic = $immediate_memory_index_score + $visuospatial_constructional_index_score + $attention_index_score + $language_index_score_raw_semantic + $delayed_memory_index_score;
+            if(!empty($language_index_score_raw_semantic) && !empty($immediate_memory_index_score) && !empty($visuospatial_constructional_index_score) && !empty($attention_index_score) && !empty($delayed_memory_index_score)) {
+                $sum_index_scores_raw_semantic = $immediate_memory_index_score + $visuospatial_constructional_index_score + $attention_index_score + $language_index_score_raw_semantic + $delayed_memory_index_score;
 
-            $sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
+                $sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
 
-            for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
-                if ($sum_index_scores_raw_semantic >= $sum_index_scores_ranges[$i]) {
-                    $total_scale_raw_semantic = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i],null);
-                    break;
+                for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
+                    if ($sum_index_scores_raw_semantic >= $sum_index_scores_ranges[$i]) {
+                        $total_scale_raw_semantic = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i],null);
+                        break;
+                    }
                 }
+                $total_scale_index_score_raw_semantic = $total_scale_raw_semantic;
             }
-            $total_scale_index_score_raw_semantic = $total_scale_raw_semantic;
         }
-
             $group[] =&$this->form->createElement('static', "", "");
             $this->form->addGroup($group, null, $this->indent . "Language Index Score with raw semantic: " . $language_index_score_raw_semantic, $this->_GUIDelimiter, false);
             unset($group);
