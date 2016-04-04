@@ -913,7 +913,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $query_candidate_age = $db->pselectOne("select Candidate_Age from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
         if (!empty($query_candidate_age))
-            $this->candidate_age = floor((query_candidate_age)/12);
+            $this->candidate_age = floor(($query_candidate_age)/12);
         $age_range = "";
         if ($this->candidate_age >= 50 && $this->candidate_age <= 59) {
             $age_range = "50_59";
