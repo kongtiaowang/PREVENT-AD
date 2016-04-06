@@ -71,7 +71,7 @@ class NDB_Form_candidate_parameters extends NDB_Form
             if ($field == 'DoB') {
                 if ($value['M'] < 10 && strlen($value['M']) === 1)
                     $value['M'] = '0' . $value['M'];
-                if ($value['d'] < 10 && strlen($value['M']) === 1)
+                if ($value['d'] < 10 && strlen($value['d']) === 1)
                     $value['d'] = '0' . $value['d'];
                 $value = $value['Y']."-".$value['M']."-".$value['d'];
             }
