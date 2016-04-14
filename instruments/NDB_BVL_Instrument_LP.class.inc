@@ -142,7 +142,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         //$this->form->addElement("header", null, "<b>CBC:</b>");
         //$this->addTextElement("select", "rbc", "RBCs", array("clear"=>"Clear", "other"=>"Other", "not_answered"=>"Not Answered")); 
 
-        $questions = array("1_fluid"=>"1. Fluid Appearance", "2_rbc"=>"2. RBCs", "3_neutrophils"=>"3. Neutrophils", "4_lymphocytes"=>"4. Lymphocytes", "5_mononuclears"=>"5. Mononuclears", "6_epithelial_cells"=>"6. Epithelial cells", "7_other_cells"=>"7. Other cells", "8_wbc"=>"8. Total WBCs", "9_glucose"=>"9. Glucose", "10_micro_protein"=>"10. Micro total protein", "11_other"=>"11. Other 1", "12_other"=>"12. Other 2", "13_other"=>"13. Other 3");
+        $questions = array("1_fluid"=>"1. Fluid Appearance", "2_rbc"=>"2. RBCs", "3_neutrophils"=>"3. Neutrophils", "4_lymphocytes"=>"4. Lymphocytes", "5_mononuclears"=>"5. Mononuclears", "6_epithelial_cells"=>"6. Epithelial cells", "aspect_fl"=>"Aspect (FL)", "nucleated_cells_fl"=>"Nucleated cells (FL)", "erythrocytes_fl"=>"Erythrocytes (FL)", "lymphocytes_fl"=>"Lymphocytes (FL)", "neutrophiles_fl"=>"Neutrophiles (FL)", "7_other_cells"=>"Other cells 1", "other_cells_2"=>"Other cells 2", "other_cells_3"=>"Other Cells 3", "8_wbc"=>"8. Total WBCs", "9_glucose"=>"9. Glucose", "10_micro_protein"=>"10. Micro total protein", "11_other"=>"11. Other 1", "12_other"=>"12. Other 2", "13_other"=>"13. Other 3");
 
         $group[] =&$this->form->createElement("static", "", null);
         $group[] =&$this->form->createElement("static", "test_done_header", null);
@@ -154,7 +154,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
 
         foreach ($questions as $field=>$value)
         {
-            if ($field == "1_fluid") {
+            if ($field == "1_fluid" || $field == "aspect_fl") {
                 $group[] =&$this->form->createElement("static", "", null);
                 $group[] =&$this->form->createElement("select", "{$field}_done", "", $this->yesNo);
                 $group[] =&$this->form->createElement("select", "{$field}_result", "", array(null=>'', "clear"=>"Clear", "other"=>"Other", "not_answered"=>"Not Answered"));
@@ -200,7 +200,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
                 $group[] =&$this->form->createElement("static", "", null);
                 $group[] =&$this->form->createElement("select", "{$field}_done", "", $this->yesNo);
 
-                if ($field != '2_rbc')
+                if ($field != '2_rbc' && $field != 'erythrocytes_fl')
                     $group[] =&$this->form->createElement("select", "{$field}_result", "", $results);
                 else
                     $group[] =&$this->form->createElement("text", "{$field}_result", "");
