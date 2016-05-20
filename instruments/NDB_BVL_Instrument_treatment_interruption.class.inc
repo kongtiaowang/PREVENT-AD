@@ -104,6 +104,8 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 
                 $db =& Database::singleton();
 
+                $this->form->addElement("static", terminated_total_treatment_days, "Terminated Total Treatment Days: ");
+
                 for ($i = 1; $i <= 30; $i++) {
                                 $this->form->addElement('header', 'instrument_title', "Treatment Interruption $i");
 
@@ -191,11 +193,29 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                 }
         }
 
-        function score()
-        {
+        function score() {
 
-        if($this->_determineDataEntryCompletionStatus() == "Incomplete") 
+            if($this->_determineDataEntryCompletionStatus() == "Incomplete") 
                 return;
+
+            $db =& Database::singleton();
+
+            for ($i = 1; $i <= 30; $i++) {
+                $termination = $db->pselectOne("SELECT {$i}_treatment_termination from treatment_interruption where CommentID='$this->commentID'",array());
+                if ($termination == 'yes') {
+                    $lastDate = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID='$this->commentID'",array());
+                    $candid = $db->pselectOne("SELECT candid from treatment_interruption join flag using (commentid) join session on (flag.sessionid=session.id) where treatment_interruption.commentid='$this->commentID'",array());
+                    $startDate = $db->pselectOne("SELECT drug_issued_date from drug_compliance where candid=$candid and drug_issued_date!='0000-00-00' and drug_issued_date is not null and drug_issued_date!='' order by drug_issued_date asc",array());
+                    if (!empty($lastDate) && !empty($startDate)) {
+                        $datetime1 = new DateTime($startDate);
+                        $datetime2 = new DateTime($lastDate);
+                        $interval = $datetime1->diff($datetime2,true);
+                        $update = array('terminated_total_treatment_days'=>$interval->days);
+                        $success = $db->update("treatment_interruption", $update, array('CommentID'=>$this->commentID));
+                        break;
+                    }
+                }
+            }
 
         }
 
