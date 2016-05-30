@@ -188,9 +188,9 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
                 $this->form->addGroup($group, "{$field}_gr", $value, $this->_GUIDelimiter, false);
                 unset($group);
                 $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
-                $this->XINRegisterRule("{$field}_result", array("{$field}_done{@}!={@}"), "All fields are required if test was done", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_result", array("{$field}_done{@}!={@}"), "Result is required if test was done", "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
-                $this->XINRegisterRule("{$field}_normal_range", array("{$field}_done{@}!={@}"), "All fields are required if test was done", "{$field}_gr");
+                $this->XINRegisterRule("{$field}_normal_range", array("{$field}_normal_range{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
             }
             
             else {
