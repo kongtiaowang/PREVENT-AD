@@ -1,5 +1,6 @@
 <?php
 require_once('RequiredIf.inc');
+require_once (__DIR__ . '/../../modules/drug_compliance/php/NDB_Form_drug_compliance.class.inc');
 
 class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 {
@@ -104,8 +105,6 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
 
                 $db =& Database::singleton();
 
-                $this->form->addElement("static", terminated_total_treatment_days, "Terminated Total Treatment Days: ");
-
                 for ($i = 1; $i <= 30; $i++) {
                                 $this->form->addElement('header', 'instrument_title', "Treatment Interruption $i");
 
@@ -201,7 +200,14 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
             $db =& Database::singleton();
 
             $candid = $db->pselectOne("SELECT candid from treatment_interruption join flag using (commentid) join session on (flag.sessionid=session.id) where treatment_interruption.commentid='$this->commentID'",array());
+            // only needs to recalculate using CandID + random related compliance ID
+            $complianceID = $db->pselectRow("SELECT ID FROM drug_compliance WHERE CandID = $candid");
+            if (!empty($complianceID)) {
+                NDB_Form_drug_compliance::calculate($candid,$complianceID['ID']);
+            }
+/*
             $pscid = $db->pselectOne("SELECT PSCID FROM candidate WHERE candid={$candid}",array());
+            $visit_label = $db->pselectOne("SELECT visit_label FROM flag join session on (flag.sessionid=session.id) AND flag.commentid='$this->commentID'",array());
 
             $completed = $db->pselectOne("SELECT drug_returned_date from drug_compliance where candid=$candid and visit_label='NAPFU24' and drug_returned_date!='0000-00-00' and drug_returned_date is not null and drug_returned_date!=''",array());
             if (!empty($completed)) {
@@ -211,8 +217,17 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                         $datetime1 = new DateTime($startDate);
                         $datetime2 = new DateTime($lastDate);
                         $interval = $datetime1->diff($datetime2,true);
-                        $update = array('terminated_total_treatment_days'=>$interval->days);
-                        $success = $db->update("treatment_interruption", $update, array('CommentID'=>$this->commentID));
+
+                        if ($visit_label == "NAPTI00") {
+                            $ID = $db->pselectOne("SELECT ID FROM treatment_duration WHERE Candid=$candid AND Trial='Naproxen'",array());
+                            if (!empty($ID)) {
+                                $update = array('treatment_duration'=>$interval->days);
+                                $success = $db->update("treatment_duration", $update, array('ID'=>$ID));
+                            } else {
+                                $insert = array('CandID'=>$candid,'Trial'=>'Naproxen','treatment_duration'=>$interval->days);
+                                $success = $db->insert("treatment_duration", $insert);
+                            }
+                        }
                     }
             } else {
                 for ($i = 1; $i <= 30; $i++) {
@@ -224,13 +239,24 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
                             $datetime1 = new DateTime($startDate);
                             $datetime2 = new DateTime($lastDate);
                             $interval = $datetime1->diff($datetime2,true);
-                            $update = array('terminated_total_treatment_days'=>$interval->days);
-                            $success = $db->update("treatment_interruption", $update, array('CommentID'=>$this->commentID));
+
+                            if ($visit_label == "NAPTI00") {
+                                $ID = $db->pselectOne("SELECT ID FROM treatment_duration WHERE Candid=$candid AND Trial='Naproxen'",array());
+                                if (!empty($ID)) {
+                                    $update = array('treatment_duration'=>$interval->days);
+                                    $success = $db->update("treatment_duration", $update, array('ID'=>$ID));
+                                } else {
+                                    $insert = array('CandID'=>$candid,'Trial'=>'Naproxen','treatment_duration'=>$interval->days);
+                                    $success = $db->insert("treatment_duration", $insert);
+                                }
+                            }
+
                             break;
                         }
                     }
                 }
             }
+*/
         }
 
 }
