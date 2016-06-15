@@ -205,58 +205,7 @@ class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
             if (!empty($complianceID)) {
                 NDB_Form_drug_compliance::calculate($candid,$complianceID['ID']);
             }
-/*
-            $pscid = $db->pselectOne("SELECT PSCID FROM candidate WHERE candid={$candid}",array());
-            $visit_label = $db->pselectOne("SELECT visit_label FROM flag join session on (flag.sessionid=session.id) AND flag.commentid='$this->commentID'",array());
 
-            $completed = $db->pselectOne("SELECT drug_returned_date from drug_compliance where candid=$candid and visit_label='NAPFU24' and drug_returned_date!='0000-00-00' and drug_returned_date is not null and drug_returned_date!=''",array());
-            if (!empty($completed)) {
-                $startDate = $db->pselectOne("SELECT drug_issued_date from drug_compliance where candid=$candid and drug_issued_date!='0000-00-00' and drug_issued_date is not null and drug_issued_date!='' order by drug_issued_date asc",array());
-                $lastDate = $completed;
-                    if (!empty($lastDate) && !empty($startDate)) {
-                        $datetime1 = new DateTime($startDate);
-                        $datetime2 = new DateTime($lastDate);
-                        $interval = $datetime1->diff($datetime2,true);
-
-                        if ($visit_label == "NAPTI00") {
-                            $ID = $db->pselectOne("SELECT ID FROM treatment_duration WHERE Candid=$candid AND Trial='Naproxen'",array());
-                            if (!empty($ID)) {
-                                $update = array('treatment_duration'=>$interval->days);
-                                $success = $db->update("treatment_duration", $update, array('ID'=>$ID));
-                            } else {
-                                $insert = array('CandID'=>$candid,'Trial'=>'Naproxen','treatment_duration'=>$interval->days);
-                                $success = $db->insert("treatment_duration", $insert);
-                            }
-                        }
-                    }
-            } else {
-                for ($i = 1; $i <= 30; $i++) {
-                    $termination = $db->pselectOne("SELECT {$i}_treatment_termination from treatment_interruption where CommentID='$this->commentID'",array());
-                    if ($termination == 'yes') {
-                        $lastDate = $db->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID='$this->commentID'",array());
-                        $startDate = $db->pselectOne("SELECT drug_issued_date from drug_compliance where candid=$candid and drug_issued_date!='0000-00-00' and drug_issued_date is not null and drug_issued_date!='' order by drug_issued_date asc",array());
-                        if (!empty($lastDate) && !empty($startDate)) {
-                            $datetime1 = new DateTime($startDate);
-                            $datetime2 = new DateTime($lastDate);
-                            $interval = $datetime1->diff($datetime2,true);
-
-                            if ($visit_label == "NAPTI00") {
-                                $ID = $db->pselectOne("SELECT ID FROM treatment_duration WHERE Candid=$candid AND Trial='Naproxen'",array());
-                                if (!empty($ID)) {
-                                    $update = array('treatment_duration'=>$interval->days);
-                                    $success = $db->update("treatment_duration", $update, array('ID'=>$ID));
-                                } else {
-                                    $insert = array('CandID'=>$candid,'Trial'=>'Naproxen','treatment_duration'=>$interval->days);
-                                    $success = $db->insert("treatment_duration", $insert);
-                                }
-                            }
-
-                            break;
-                        }
-                    }
-                }
-            }
-*/
         }
 
 }
