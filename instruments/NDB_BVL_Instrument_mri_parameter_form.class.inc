@@ -129,6 +129,9 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->addTextAreaElement('session_attempts_comments', 'Comments', array('session_attempts_comments{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
+        $this->form->addElement('select', 'coil_selection', 'Coil selection:', array(""=>NULL, "12ch"=>"12ch", "32ch"=>"32ch","not_answered"=>"Not Answered"));
+        $this->form->addElement("static", null, "</br>");
+
         $this->form->addElement("static", null, "<i>Enter data only for the scans acquired at this visit as indicated below (leave the remainder blank):</i>");
         if (preg_match('/EN/', $this->visitLabel)) {
             $this->form->addElement("static", null, "1. T1W ADNI</br>2. FLAIR</br>3. Fieldmap for DTI</br>4. DTI</br>5. Encoding (enrolment)</br>6. Retrieval (enrolment)</br></br>");
