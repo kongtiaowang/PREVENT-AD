@@ -162,6 +162,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "</br>");
 
+    }
+
+    function rules() {
+
         // Exclusions
         // EN00
         if (preg_match('/EN/', $this->visitLabel)) {
@@ -416,6 +420,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('file', 'ASL_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
         $this->form->addElement('static', 'ASL_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
 
+        $this->rules();
+
     }
 
     //T1
@@ -461,6 +467,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('High_res_T1W_Scan_done_date_status', array('High_res_T1W_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_Scan_done_date_group');
         $this->form->addElement('select', "High_res_T1W_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('High_res_T1W_Comments', 'Comments', array('High_res_T1W_Comments{@}=={@}NEVER_REQUIRED'));
+
+        $this->rules();
 
     }
 
@@ -571,6 +579,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('file', 'BOLD_Retrieval_task2', 'Upload the task file 2 (.txt file) (optional)');
         $this->form->addElement('static', 'BOLD_Retrieval_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
 
+        $this->rules();
+
     }
 
     //FLAIR
@@ -592,6 +602,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('FLAIR_Scan_done_50mm_date_status', array('FLAIR_Scan_done_50mm{@}=={@}Complete|Partial', 'FLAIR_Scan_done_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_50mm_date_group');
         $this->form->addElement('select', "FLAIR_number_attempts_50mm", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('FLAIR_Comments_50mm', 'Comments', array('FLAIR_Comments_50mm{@}=={@}NEVER_REQUIRED'));
+
+        $this->rules();
 
     }
 
@@ -630,6 +642,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('GRE_T2_star_Scan_done_104mm_50mm_date_status', array('GRE_T2_star_Scan_done_104mm_50mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_104mm_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_104mm_50mm_date_group');
         $this->form->addElement('select', "GRE_T2_star_number_attempts_104mm_50mm", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('GRE_T2_star_Comments_104mm_50mm', 'Comments', array('GRE_T2_star_Comments_104mm_50mm{@}=={@}NEVER_REQUIRED'));
+
+        $this->rules();
 
     }
 
@@ -684,6 +698,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', "DTI20_b3000_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('DTI20_b3000_Comments', 'Comments', array('DTI20_b3000_Comments{@}=={@}NEVER_REQUIRED'));
 
+        $this->rules();
+
     }
 
     //Calibrated
@@ -710,6 +726,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('Fieldmap_Calibrated_fMRI_Scan_done_date_status', array('Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_Calibrated_fMRI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_Calibrated_fMRI_Scan_done_date_group');
         $this->form->addElement('select', "Fieldmap_Calibrated_fMRI_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('Fieldmap_Calibrated_fMRI_Comments', 'Comments', array('Fieldmap_Calibrated_fMRI_Comments{@}=={@}NEVER_REQUIRED'));
+
+        $this->rules();
 
     }
 
