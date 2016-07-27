@@ -731,6 +731,20 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
     }
 
+    //MP2RAGE
+    function _page9(){
+
+        $this->form->addElement('header', null, 'MP2RAGE');
+        $this->form->addElement('static', null, 'USER: tfl_wip900b17a');
+        $this->form->addElement('select', 'MP2RAGE_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('MP2RAGE_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('MP2RAGE_Scan_done_date', array('MP2RAGE_Scan_done{@}=={@}Complete|Partial', 'MP2RAGE_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'MP2RAGE_Scan_done_date_group');
+        $this->XINRegisterRule('MP2RAGE_Scan_done_date_status', array('MP2RAGE_Scan_done{@}=={@}Complete|Partial', 'MP2RAGE_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'MP2RAGE_Scan_done_date_group');
+        $this->form->addElement("select", "MP2RAGE_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('MP2RAGE_Comments', 'Comments', array('MP2RAGE_Comments{@}=={@}NEVER_REQUIRED'));
+
+    }
+
     // methods available to all children
     /**
      * preprocesses the array of values to be saved into the database
