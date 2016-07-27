@@ -160,297 +160,6 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('header', null, 'Localizer + T2 Sag');
         $this->form->addElement('static', null, 'Scan time: 1-2 min (exact details are not critical)');
 
-        $this->form->addElement('header', null, 'ASL');
-        $this->form->addElement('static', null, 'USER: ep2d_pcasl_UI_PHC');
-        $this->form->addElement('select', 'ASL_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('ASL_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('ASL_Scan_done_date', array('ASL_Scan_done{@}=={@}Complete|Partial', 'ASL_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'ASL_Scan_done_date_group');
-        $this->XINRegisterRule('ASL_Scan_done_date_status', array('ASL_Scan_done{@}=={@}Complete|Partial', 'ASL_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'ASL_Scan_done_date_group');
-        $this->form->addElement('select', "ASL_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('ASL_Comments', 'Comments', array('ASL_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('file', 'ASL_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
-        $this->form->addElement('static', 'ASL_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-
-        $this->form->addElement('header', null, 'T1W ADNI');
-        $this->form->addElement('static', null, 'SIEMENS: tfl');
-        $this->form->addElement('static', null, '<b>Centered</b>');
-        $this->form->addElement('static', null, '<b>Scan 1</b>');
-        $this->form->addElement('select', 'T1_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('T1_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('T1_Scan_done_date', array('T1_Scan_done{@}=={@}Complete|Partial', 'T1_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_date_group');
-        $this->XINRegisterRule('T1_Scan_done_date_status', array('T1_Scan_done{@}=={@}Complete|Partial', 'T1_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_date_group');
-        $this->form->addElement("select", "T1_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('T1_Comments', 'Comments', array('T1_Comments{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('static', null, '<b>Scan 2</b>');
-        $this->form->addElement('select', 'T1_2_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('T1_2_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('T1_2_Scan_done_date', array('T1_2_Scan_done{@}=={@}Complete|Partial', 'T1_2_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'T1_2_Scan_done_date_group');
-        $this->XINRegisterRule('T1_2_Scan_done_date_status', array('T1_2_Scan_done{@}=={@}Complete|Partial', 'T1_2_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'T1_2_Scan_done_date_group');
-        $this->form->addElement("select", "T1_2_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('T1_2_Comments', 'Comments', array('T1_2_Comments{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('static', null, '<b>+50mm</b>');
-        $this->form->addElement('select', 'T1_Scan_done_50mm', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('T1_Scan_done_50mm', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('T1_Scan_done_50mm_date', array('T1_Scan_done_50mm{@}=={@}Complete|Partial', 'T1_Scan_done_50mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_50mm_date_group');
-        $this->XINRegisterRule('T1_Scan_done_50mm_date_status', array('T1_Scan_done_50mm{@}=={@}Complete|Partial', 'T1_Scan_done_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_50mm_date_group');
-        $this->form->addElement("select", "T1_number_attempts_50mm", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('T1_Comments_50mm', 'Comments', array('T1_Comments_50mm{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, 'High res. T1W (TI 900)');
-        $this->form->addElement('static', null, 'SIEMENS: tfl');
-        $this->form->addElement('select', 'High_res_T1W_TI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('High_res_T1W_TI_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('High_res_T1W_TI_Scan_done_date', array('High_res_T1W_TI_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_TI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_TI_Scan_done_date_group');
-        $this->XINRegisterRule('High_res_T1W_TI_Scan_done_date_status', array('High_res_T1W_TI_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_TI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_TI_Scan_done_date_group');
-        $this->form->addElement('select', "High_res_T1W_TI_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('High_res_T1W_TI_Comments', 'Comments', array('High_res_T1W_TI_Comments{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, 'High res. T1W (no TI)');
-        $this->form->addElement('static', null, 'SIEMENS: tfl');
-        $this->form->addElement('select', 'High_res_T1W_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('High_res_T1W_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('High_res_T1W_Scan_done_date', array('High_res_T1W_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_Scan_done_date_group');
-        $this->XINRegisterRule('High_res_T1W_Scan_done_date_status', array('High_res_T1W_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_Scan_done_date_group');
-        $this->form->addElement('select', "High_res_T1W_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('High_res_T1W_Comments', 'Comments', array('High_res_T1W_Comments{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, 'Fieldmap for BOLD');
-        $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
-        $this->form->addElement('select', 'Fieldmap_BOLD_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('Fieldmap_BOLD_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('Fieldmap_BOLD_Scan_done_date', array('Fieldmap_BOLD_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_BOLD_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_BOLD_Scan_done_date_group');
-        $this->XINRegisterRule('Fieldmap_BOLD_Scan_done_date_status', array('Fieldmap_BOLD_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_BOLD_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_BOLD_Scan_done_date_group');
-        $this->form->addElement('select', "Fieldmap_BOLD_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
-        $this->form->addElement('select', "Fieldmap_BOLD_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
-        $this->form->addElement('select', "Fieldmap_BOLD_3_number_attempts", "Number of attempts for scan 3:", $this->oneToTen);
-        $this->form->addElement('select', 'Fieldmap_BOLD_number_complete_scans', 'Number of complete scans:', array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","6"=>"6", "not_answered"=>"Not Answered"));
-        $this->XINRegisterRule('Fieldmap_BOLD_number_complete_scans', array('Fieldmap_BOLD_Scan_done{@}=={@}Complete'), "Required if this sequence was acquired");
-        $this->form->addElement('select', 'Fieldmap_BOLD1_order', 'When was the first sequence acquired?', array(null=>"", "before_resting_BOLD"=>"Before the first resting BOLD", "before_encoding_BOLD"=>"Before the encoding BOLD", "before_retrieval_BOLD"=>"Before the retrieval BOLD", "after_resting_BOLD"=>"After the second resting BOLD", "not_answered"=>"Not Answered"));
-        $this->form->addElement('select', 'Fieldmap_BOLD2_order', 'When was the second sequence acquired?', array(null=>"", "before_resting_BOLD"=>"Before the first resting BOLD", "before_encoding_BOLD"=>"Before the encoding BOLD", "before_retrieval_BOLD"=>"Before the retrieval BOLD", "after_resting_BOLD"=>"After the second resting BOLD", "not_answered"=>"Not Answered"));
-        $this->form->addElement('select', 'Fieldmap_BOLD3_order', 'When was the third sequence acquired?', array(null=>"", "before_resting_BOLD"=>"Before the first resting BOLD", "before_encoding_BOLD"=>"Before the encoding BOLD", "before_retrieval_BOLD"=>"Before the retrieval BOLD", "after_resting_BOLD"=>"After the second resting BOLD", "not_answered"=>"Not Answered"));
-        $this->XINRegisterRule('Fieldmap_BOLD1_order', array('Fieldmap_BOLD_number_complete_scans{@}=={@}1|2|3'), "Required if one or more complete scans");
-        $this->XINRegisterRule('Fieldmap_BOLD2_order', array('Fieldmap_BOLD_number_complete_scans{@}=={@}2|3'), "Required if two or more complete scans");
-        $this->XINRegisterRule('Fieldmap_BOLD3_order', array('Fieldmap_BOLD_number_complete_scans{@}=={@}3'), "Required if three or more complete scans");
-        $this->addTextAreaElement('Fieldmap_BOLD_Comments', 'Comments', array('Fieldmap_BOLD_Comments{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, 'Resting BOLD');
-        $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
-        $this->form->addElement('select', 'BOLD_Resting_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('BOLD_Resting_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('BOLD_Resting_Scan_done_date', array('BOLD_Resting_Scan_done{@}=={@}Complete|Partial', 'BOLD_Resting_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Resting_Scan_done_date_group');
-        $this->XINRegisterRule('BOLD_Resting_Scan_done_date_status', array('BOLD_Resting_Scan_done{@}=={@}Complete|Partial', 'BOLD_Resting_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Resting_Scan_done_date_group');
-        $this->form->addElement('select', "BOLD_Resting_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
-        $this->form->addElement('select', "BOLD_Resting_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
-        $this->form->addElement('select', 'BOLD_Resting_number_complete_scans', 'Number of complete scans:', array(""=>NULL, "1"=>"1", "2"=>"2","3"=>"3","4"=>"4", "not_answered"=>"Not Answered"));
-        $this->XINRegisterRule('BOLD_Resting_number_complete_scans', array('BOLD_Resting_Scan_done{@}=={@}Complete'), "Required if this sequence was acquired");
-        $this->addTextAreaElement('BOLD_Resting_Comments', 'Comments', array('BOLD_Resting_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('file', 'BOLD_Resting_physiological_data1', 'Upload the physiological data file 1 (.acq file for first resting scan) (optional)');
-        $this->form->addElement('static', 'BOLD_Resting_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Resting_physiological_data2', 'Upload the physiological data file 2 (.txt file for first resting scan) (optional)');
-        $this->form->addElement('static', 'BOLD_Resting_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Resting_physiological_data3', 'Upload the physiological data file 3 (.acq file for second resting scan) (optional)');
-        $this->form->addElement('static', 'BOLD_Resting_physiological_data3_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Resting_physiological_data4', 'Upload the physiological data file 4 (.txt file for second resting scan) (optional)');
-        $this->form->addElement('static', 'BOLD_Resting_physiological_data4_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement("static", null, "</br>");
-
-        $this->form->addElement('header', null, 'FLAIR');
-        $this->form->addElement('static', null, 'SIEMENS: tse');
-        $this->form->addElement('static', null, '<b>Centered</b>');
-        $this->form->addElement('select', 'FLAIR_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('FLAIR_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('FLAIR_Scan_done_date', array('FLAIR_Scan_done{@}=={@}Complete|Partial', 'FLAIR_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_date_group');
-        $this->XINRegisterRule('FLAIR_Scan_done_date_status', array('FLAIR_Scan_done{@}=={@}Complete|Partial', 'FLAIR_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_date_group');
-        $this->form->addElement('select', "FLAIR_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('FLAIR_Comments', 'Comments', array('FLAIR_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('static', null, '<b>+50mm</b>');
-        $this->form->addElement('select', 'FLAIR_Scan_done_50mm', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('FLAIR_Scan_done_50mm', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('FLAIR_Scan_done_50mm_date', array('FLAIR_Scan_done_50mm{@}=={@}Complete|Partial', 'FLAIR_Scan_done_50mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_50mm_date_group');
-        $this->XINRegisterRule('FLAIR_Scan_done_50mm_date_status', array('FLAIR_Scan_done_50mm{@}=={@}Complete|Partial', 'FLAIR_Scan_done_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_50mm_date_group');
-        $this->form->addElement('select', "FLAIR_number_attempts_50mm", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('FLAIR_Comments_50mm', 'Comments', array('FLAIR_Comments_50mm{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, 'GRE T2 star');
-        $this->form->addElement('static', null, 'SIEMENS: gre');
-        $this->form->addElement('static', null, '<b>Centered</b>');
-        $this->form->addElement('select', 'GRE_T2_star_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('GRE_T2_star_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('GRE_T2_star_Scan_done_date', array('GRE_T2_star_Scan_done{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_date_group');
-        $this->XINRegisterRule('GRE_T2_star_Scan_done_date_status', array('GRE_T2_star_Scan_done{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_date_group');
-        $this->form->addElement('select', "GRE_T2_star_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('GRE_T2_star_Comments', 'Comments', array('GRE_T2_star_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('static', null, '<b>+50mm</b>');
-        $this->form->addElement('select', 'GRE_T2_star_Scan_done_50mm', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('GRE_T2_star_Scan_done_50mm', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('GRE_T2_star_Scan_done_50mm_date', array('GRE_T2_star_Scan_done_50mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_50mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_50mm_date_group');
-        $this->XINRegisterRule('GRE_T2_star_Scan_done_50mm_date_status', array('GRE_T2_star_Scan_done_50mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_50mm_date_group');
-        $this->form->addElement('select', "GRE_T2_star_number_attempts_50mm", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('GRE_T2_star_Comments_50mm', 'Comments', array('GRE_T2_star_Comments_50mm{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, 'GRE T2 star(-104mm)');
-        $this->form->addElement('static', null, 'SIEMENS: gre');
-        $this->form->addElement('static', null, '<b>Centered</b>');
-        $this->form->addElement('select', 'GRE_T2_star_Scan_done_104mm', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('GRE_T2_star_Scan_done_104mm', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('GRE_T2_star_Scan_done_104mm_date', array('GRE_T2_star_Scan_done_104mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_104mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_104mm_date_group');
-        $this->XINRegisterRule('GRE_T2_star_Scan_done_date_104mm_status', array('GRE_T2_star_Scan_done_104mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_104mm_date{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_104mm_date_group');
-        $this->form->addElement('select', "GRE_T2_star_number_attempts_104mm", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('GRE_T2_star_Comments_104mm', 'Comments', array('GRE_T2_star_Comments_104mm{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('static', null, '<b>+50mm</b>');
-        $this->form->addElement('select', 'GRE_T2_star_Scan_done_104mm_50mm', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('GRE_T2_star_Scan_done_104mm_50mm', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('GRE_T2_star_Scan_done_104mm_50mm_date', array('GRE_T2_star_Scan_done_104mm_50mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_104mm_50mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_104mm_50mm_date_group');
-        $this->XINRegisterRule('GRE_T2_star_Scan_done_104mm_50mm_date_status', array('GRE_T2_star_Scan_done_104mm_50mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_104mm_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_104mm_50mm_date_group');
-        $this->form->addElement('select', "GRE_T2_star_number_attempts_104mm_50mm", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('GRE_T2_star_Comments_104mm_50mm', 'Comments', array('GRE_T2_star_Comments_104mm_50mm{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, 'Fieldmap for DTI');
-        $this->form->addElement('static', null, 'SIEMENS: ep2d_diff');
-        $this->form->addElement('select', 'Fieldmap_DTI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('Fieldmap_DTI_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('Fieldmap_DTI_Scan_done_date', array('Fieldmap_DTI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_DTI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_DTI_Scan_done_date_group');
-        $this->XINRegisterRule('Fieldmap_DTI_Scan_done_date_status', array('Fieldmap_DTI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_DTI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_DTI_Scan_done_date_group');
-        $this->form->addElement('select', "Fieldmap_DTI_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
-        $this->form->addElement('select', "Fieldmap_DTI_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
-        $this->form->addElement('select', "Fieldmap_DTI_number_complete_scans", "Number of complete scans:", array(""=>NULL, "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","6"=>"6", "not_answered"=>"Not Answered"));
-        $this->XINRegisterRule('Fieldmap_DTI_number_complete_scans', array('Fieldmap_DTI_Scan_done{@}=={@}Complete'), 'Required if this sequence was acquired');
-        $this->form->addElement('select', "Fieldmap_DTI_1_order", "Was scan 1 acquired before or after DTI?", array(""=>NULL, "before"=>"Before", "after"=>"After", "not_answered"=>"Not Answered"));
-        $this->form->addElement('select', "Fieldmap_DTI_2_order", "Was scan 2 acquired before or after DTI?", array(""=>NULL, "before"=>"Before", "after"=>"After", "not_answered"=>"Not Answered"));
-        $this->XINRegisterRule('Fieldmap_DTI_1_order', array('Fieldmap_DTI_number_complete_scans{@}=={@}1|2'), 'Required if at least 1 complete scan');
-        $this->XINRegisterRule('Fieldmap_DTI_2_order', array('Fieldmap_DTI_number_complete_scans{@}=={@}2'), 'Required if more than 1 complete scan');
-        $this->addTextAreaElement('Fieldmap_DTI_Comments', 'Comments', array('Fieldmap_DTI_Comments{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, '64 Direction DTI');
-        $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
-        $this->form->addElement('select', 'DTI64_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('DTI64_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('DTI64_Scan_done_date', array('DTI64_Scan_done{@}=={@}Complete|Partial', 'DTI64_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'DTI64_Scan_done_date_group');
-        $this->XINRegisterRule('DTI64_Scan_done_date_status', array('DTI64_Scan_done{@}=={@}Complete|Partial', 'DTI64_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'DTI64_Scan_done_date_group');
-        $this->form->addElement('select', "DTI64_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('DTI64_Comments', 'Comments', array('DTI64_Comments{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, '20 Direction DTI b0');
-        $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
-        $this->form->addElement('select', 'DTI20_b0_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('DTI20_b0_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('DTI20_b0_Scan_done_date', array('DTI20_b0_Scan_done{@}=={@}Complete|Partial', 'DTI20_b0_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b0_Scan_done_date_group');
-        $this->XINRegisterRule('DTI20_b0_Scan_done_date_status', array('DTI20_b0_Scan_done{@}=={@}Complete|Partial', 'DTI20_b0_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b0_Scan_done_date_group');
-        $this->form->addElement('select', "DTI20_b0_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('DTI20_b0_Comments', 'Comments', array('DTI20_b0_Comments{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, '20 Direction DTI b2000');
-        $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
-        $this->form->addElement('select', 'DTI20_b2000_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('DTI20_b2000_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('DTI20_b2000_Scan_done_date', array('DTI20_b2000_Scan_done{@}=={@}Complete|Partial', 'DTI20_b2000_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b2000_Scan_done_date_group');
-        $this->XINRegisterRule('DTI20_b2000_Scan_done_date_status', array('DTI20_b2000_Scan_done{@}=={@}Complete|Partial', 'DTI20_b2000_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b2000_Scan_done_date_group');
-        $this->form->addElement('select', "DTI20_b2000_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('DTI20_b2000_Comments', 'Comments', array('DTI20_b2000_Comments{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, '20 Direction DTI b3000');
-        $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
-        $this->form->addElement('select', 'DTI20_b3000_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('DTI20_b3000_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('DTI20_b3000_Scan_done_date', array('DTI20_b3000_Scan_done{@}=={@}Complete|Partial', 'DTI20_b3000_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b3000_Scan_done_date_group');
-        $this->XINRegisterRule('DTI20_b3000_Scan_done_date_status', array('DTI20_b3000_Scan_done{@}=={@}Complete|Partial', 'DTI20_b3000_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b3000_Scan_done_date_group');
-        $this->form->addElement('select', "DTI20_b3000_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('DTI20_b3000_Comments', 'Comments', array('DTI20_b3000_Comments{@}=={@}NEVER_REQUIRED'));
-
-        $this->form->addElement('header', null, 'Encoding BOLD (Enrolment)');
-        $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
-        $this->form->addElement('select', 'BOLD_Encoding_Enrollment_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('BOLD_Encoding_Enrollment_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('BOLD_Encoding_Enrollment_Scan_done_date', array('BOLD_Encoding_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Enrollment_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Enrollment_Scan_done_date_group');
-        $this->XINRegisterRule('BOLD_Encoding_Enrollment_Scan_done_date_status', array('BOLD_Encoding_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Enrollment_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Enrollment_Scan_done_date_group');
-        $this->form->addElement('select', "BOLD_Encoding_Enrollment_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('BOLD_Encoding_Enrollment_Comments', 'Comments', array('BOLD_Encoding_Enrollment_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('file', 'BOLD_Encoding_Enrollment_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
-        $this->form->addElement('static', 'BOLD_Encoding_Enrollment_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Encoding_Enrollment_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
-        $this->form->addElement('static', 'BOLD_Encoding_Enrollment_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Encoding_Enrollment_task1', 'Upload the task file 1 (.edat2 file) (optional)');
-        $this->form->addElement('static', 'BOLD_Encoding_Enrollment_task1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Encoding_Enrollment_task2', 'Upload the task file 2 (.txt file) (optional)');
-        $this->form->addElement('static', 'BOLD_Encoding_Enrollment_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-
-        $this->form->addElement('header', null, 'Retrieval BOLD (Enrolment)');
-        $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
-        $this->form->addElement('select', 'BOLD_Retrieval_Enrollment_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('BOLD_Retrieval_Enrollment_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('BOLD_Retrieval_Enrollment_Scan_done_date', array('BOLD_Retrieval_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Enrollment_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Enrollment_Scan_done_date_group');
-        $this->XINRegisterRule('BOLD_Retrieval_Enrollment_Scan_done_date_status', array('BOLD_Retrieval_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Enrollment_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Enrollment_Scan_done_date_group');
-        $this->form->addElement('select', "BOLD_Retrieval_Enrollment_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('BOLD_Retrieval_Enrollment_Comments', 'Comments', array('BOLD_Retrieval_Enrollment_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('file', 'BOLD_Retrieval_Enrollment_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
-        $this->form->addElement('static', 'BOLD_Retrieval_Enrollment_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Retrieval_Enrollment_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
-        $this->form->addElement('static', 'BOLD_Retrieval_Enrollment_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Retrieval_Enrollment_task1', 'Upload the task file 1 (.edat2 file) (optional)');
-        $this->form->addElement('static', 'BOLD_Retrieval_Enrollment_task1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Retrieval_Enrollment_task2', 'Upload the task file 2 (.txt file) (optional)');
-        $this->form->addElement('static', 'BOLD_Retrieval_Enrollment_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-
-        $this->form->addElement('header', null, 'Encoding BOLD (Not Enrolment)');
-        $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
-        $this->form->addElement('select', 'BOLD_Encoding_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('BOLD_Encoding_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('BOLD_Encoding_Scan_done_date', array('BOLD_Encoding_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Scan_done_date_group');
-        $this->XINRegisterRule('BOLD_Encoding_Scan_done_date_status', array('BOLD_Encoding_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Scan_done_date_group');
-        $this->form->addElement('select', "BOLD_Encoding_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('BOLD_Encoding_Comments', 'Comments', array('BOLD_Encoding_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('file', 'BOLD_Encoding_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
-        $this->form->addElement('static', 'BOLD_Encoding_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Encoding_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
-        $this->form->addElement('static', 'BOLD_Encoding_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Encoding_task1', 'Upload the task file (.edat2 file) (optional)');
-        $this->form->addElement('static', 'BOLD_Encoding_task1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Encoding_task2', 'Upload the task file (.txt file) (optional)');
-        $this->form->addElement('static', 'BOLD_Encoding_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-
-        $this->form->addElement('header', null, 'Retrieval BOLD (Not Enrolment)');
-        $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
-        $this->form->addElement('select', 'BOLD_Retrieval_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('BOLD_Retrieval_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('BOLD_Retrieval_Scan_done_date', array('BOLD_Retrieval_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Scan_done_date_group');
-        $this->XINRegisterRule('BOLD_Retrieval_Scan_done_date_status', array('BOLD_Retrieval_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Scan_done_date_group');
-        $this->form->addElement('select', "BOLD_Retrieval_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('BOLD_Retrieval_Comments', 'Comments', array('BOLD_Retrieval_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('file', 'BOLD_Retrieval_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
-        $this->form->addElement('static', 'BOLD_Retrieval_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Retrieval_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
-        $this->form->addElement('static', 'BOLD_Retrieval_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Retrieval_task1', 'Upload the task file 1 (.edat2 file) (optional)');
-        $this->form->addElement('static', 'BOLD_Retrieval_task1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'BOLD_Retrieval_task2', 'Upload the task file 2 (.txt file) (optional)');
-        $this->form->addElement('static', 'BOLD_Retrieval_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-
-        $this->form->addElement('header', null, 'Calibrated fMRI');
-        $this->form->addElement('static', null, 'USER: ep2d_DE_pcasl_phcorr_mosaic');
-        $this->form->addElement('select', 'Calibrated_fMRI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('Calibrated_fMRI_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('Calibrated_fMRI_Scan_done_date', array('Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Calibrated_fMRI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Calibrated_fMRI_Scan_done_date_group');
-        $this->XINRegisterRule('Calibrated_fMRI_Scan_done_status', array('Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Calibrated_fMRI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Calibrated_fMRI_Scan_done_date_group');
-        $this->form->addElement('select', "Calibrated_fMRI_number_attempts", "Number of scan attempts", $this->oneToTen);
-        $this->addTextAreaElement('Calibrated_fMRI_Comments', 'Comments', array('Calibrated_fMRI_Comments{@}=={@}NEVER_REQUIRED'));
-        $this->form->addElement('file', 'Calibrated_fMRI_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
-        $this->form->addElement('static', 'Calibrated_fMRI_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement('file', 'Calibrated_fMRI_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
-        $this->form->addElement('static', 'Calibrated_fMRI_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-        $this->form->addElement("static", null, "</br>");
-
-        $this->form->addElement('header', null, 'Fieldmap for Calibrated fMRI');
-        $this->form->addElement('static', null, 'SIEMENS: gre_field_mapping');
-        $this->form->addElement('select', 'Fieldmap_Calibrated_fMRI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
-        $this->addDateElement('Fieldmap_Calibrated_fMRI_Scan_done', 'If so, when?', $this->dateOptions);
-        $this->XINRegisterRule('Fieldmap_Calibrated_fMRI_Scan_done_date', array('Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_Calibrated_fMRI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_Calibrated_fMRI_Scan_done_date_group');
-        $this->XINRegisterRule('Fieldmap_Calibrated_fMRI_Scan_done_date_status', array('Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_Calibrated_fMRI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_Calibrated_fMRI_Scan_done_date_group');
-        $this->form->addElement('select', "Fieldmap_Calibrated_fMRI_number_attempts", "Number of scan attempts:", $this->oneToTen);
-        $this->addTextAreaElement('Fieldmap_Calibrated_fMRI_Comments', 'Comments', array('Fieldmap_Calibrated_fMRI_Comments{@}=={@}NEVER_REQUIRED'));
-
-
         $this->form->addElement("static", null, "</br>");
 
         // Exclusions
@@ -691,8 +400,318 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
-    } // End setupForm
+    }
 
+    //ASL
+    function _page2(){
+
+        $this->form->addElement('header', null, 'ASL');
+        $this->form->addElement('static', null, 'USER: ep2d_pcasl_UI_PHC');
+        $this->form->addElement('select', 'ASL_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('ASL_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('ASL_Scan_done_date', array('ASL_Scan_done{@}=={@}Complete|Partial', 'ASL_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'ASL_Scan_done_date_group');
+        $this->XINRegisterRule('ASL_Scan_done_date_status', array('ASL_Scan_done{@}=={@}Complete|Partial', 'ASL_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'ASL_Scan_done_date_group');
+        $this->form->addElement('select', "ASL_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('ASL_Comments', 'Comments', array('ASL_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'ASL_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'ASL_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+
+    }
+
+    //T1
+    function _page3(){
+
+        $this->form->addElement('header', null, 'T1W ADNI');
+        $this->form->addElement('static', null, 'SIEMENS: tfl');
+        $this->form->addElement('static', null, '<b>Centered</b>');
+        $this->form->addElement('static', null, '<b>Scan 1</b>');
+        $this->form->addElement('select', 'T1_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('T1_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('T1_Scan_done_date', array('T1_Scan_done{@}=={@}Complete|Partial', 'T1_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_date_group');
+        $this->XINRegisterRule('T1_Scan_done_date_status', array('T1_Scan_done{@}=={@}Complete|Partial', 'T1_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_date_group');
+        $this->form->addElement("select", "T1_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('T1_Comments', 'Comments', array('T1_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('static', null, '<b>Scan 2</b>');
+        $this->form->addElement('select', 'T1_2_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('T1_2_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('T1_2_Scan_done_date', array('T1_2_Scan_done{@}=={@}Complete|Partial', 'T1_2_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'T1_2_Scan_done_date_group');
+        $this->XINRegisterRule('T1_2_Scan_done_date_status', array('T1_2_Scan_done{@}=={@}Complete|Partial', 'T1_2_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'T1_2_Scan_done_date_group');
+        $this->form->addElement("select", "T1_2_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('T1_2_Comments', 'Comments', array('T1_2_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('static', null, '<b>+50mm</b>');
+        $this->form->addElement('select', 'T1_Scan_done_50mm', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('T1_Scan_done_50mm', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('T1_Scan_done_50mm_date', array('T1_Scan_done_50mm{@}=={@}Complete|Partial', 'T1_Scan_done_50mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_50mm_date_group');
+        $this->XINRegisterRule('T1_Scan_done_50mm_date_status', array('T1_Scan_done_50mm{@}=={@}Complete|Partial', 'T1_Scan_done_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'T1_Scan_done_50mm_date_group');
+        $this->form->addElement("select", "T1_number_attempts_50mm", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('T1_Comments_50mm', 'Comments', array('T1_Comments_50mm{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('header', null, 'High res. T1W (TI 900)');
+        $this->form->addElement('static', null, 'SIEMENS: tfl');
+        $this->form->addElement('select', 'High_res_T1W_TI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('High_res_T1W_TI_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('High_res_T1W_TI_Scan_done_date', array('High_res_T1W_TI_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_TI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_TI_Scan_done_date_group');
+        $this->XINRegisterRule('High_res_T1W_TI_Scan_done_date_status', array('High_res_T1W_TI_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_TI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_TI_Scan_done_date_group');
+        $this->form->addElement('select', "High_res_T1W_TI_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('High_res_T1W_TI_Comments', 'Comments', array('High_res_T1W_TI_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('header', null, 'High res. T1W (no TI)');
+        $this->form->addElement('static', null, 'SIEMENS: tfl');
+        $this->form->addElement('select', 'High_res_T1W_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('High_res_T1W_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('High_res_T1W_Scan_done_date', array('High_res_T1W_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_Scan_done_date_group');
+        $this->XINRegisterRule('High_res_T1W_Scan_done_date_status', array('High_res_T1W_Scan_done{@}=={@}Complete|Partial', 'High_res_T1W_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T1W_Scan_done_date_group');
+        $this->form->addElement('select', "High_res_T1W_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('High_res_T1W_Comments', 'Comments', array('High_res_T1W_Comments{@}=={@}NEVER_REQUIRED'));
+
+    }
+
+    //BOLD
+    function _page4(){
+
+        $this->form->addElement('header', null, 'Fieldmap for BOLD');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
+        $this->form->addElement('select', 'Fieldmap_BOLD_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('Fieldmap_BOLD_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('Fieldmap_BOLD_Scan_done_date', array('Fieldmap_BOLD_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_BOLD_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_BOLD_Scan_done_date_group');
+        $this->XINRegisterRule('Fieldmap_BOLD_Scan_done_date_status', array('Fieldmap_BOLD_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_BOLD_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_BOLD_Scan_done_date_group');
+        $this->form->addElement('select', "Fieldmap_BOLD_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
+        $this->form->addElement('select', "Fieldmap_BOLD_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
+        $this->form->addElement('select', "Fieldmap_BOLD_3_number_attempts", "Number of attempts for scan 3:", $this->oneToTen);
+        $this->form->addElement('select', 'Fieldmap_BOLD_number_complete_scans', 'Number of complete scans:', array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","6"=>"6", "not_answered"=>"Not Answered"));
+        $this->XINRegisterRule('Fieldmap_BOLD_number_complete_scans', array('Fieldmap_BOLD_Scan_done{@}=={@}Complete'), "Required if this sequence was acquired");
+        $this->form->addElement('select', 'Fieldmap_BOLD1_order', 'When was the first sequence acquired?', array(null=>"", "before_resting_BOLD"=>"Before the first resting BOLD", "before_encoding_BOLD"=>"Before the encoding BOLD", "before_retrieval_BOLD"=>"Before the retrieval BOLD", "after_resting_BOLD"=>"After the second resting BOLD", "not_answered"=>"Not Answered"));
+        $this->form->addElement('select', 'Fieldmap_BOLD2_order', 'When was the second sequence acquired?', array(null=>"", "before_resting_BOLD"=>"Before the first resting BOLD", "before_encoding_BOLD"=>"Before the encoding BOLD", "before_retrieval_BOLD"=>"Before the retrieval BOLD", "after_resting_BOLD"=>"After the second resting BOLD", "not_answered"=>"Not Answered"));
+        $this->form->addElement('select', 'Fieldmap_BOLD3_order', 'When was the third sequence acquired?', array(null=>"", "before_resting_BOLD"=>"Before the first resting BOLD", "before_encoding_BOLD"=>"Before the encoding BOLD", "before_retrieval_BOLD"=>"Before the retrieval BOLD", "after_resting_BOLD"=>"After the second resting BOLD", "not_answered"=>"Not Answered"));
+        $this->XINRegisterRule('Fieldmap_BOLD1_order', array('Fieldmap_BOLD_number_complete_scans{@}=={@}1|2|3'), "Required if one or more complete scans");
+        $this->XINRegisterRule('Fieldmap_BOLD2_order', array('Fieldmap_BOLD_number_complete_scans{@}=={@}2|3'), "Required if two or more complete scans");
+        $this->XINRegisterRule('Fieldmap_BOLD3_order', array('Fieldmap_BOLD_number_complete_scans{@}=={@}3'), "Required if three or more complete scans");
+        $this->addTextAreaElement('Fieldmap_BOLD_Comments', 'Comments', array('Fieldmap_BOLD_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('header', null, 'Resting BOLD');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
+        $this->form->addElement('select', 'BOLD_Resting_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('BOLD_Resting_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('BOLD_Resting_Scan_done_date', array('BOLD_Resting_Scan_done{@}=={@}Complete|Partial', 'BOLD_Resting_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Resting_Scan_done_date_group');
+        $this->XINRegisterRule('BOLD_Resting_Scan_done_date_status', array('BOLD_Resting_Scan_done{@}=={@}Complete|Partial', 'BOLD_Resting_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Resting_Scan_done_date_group');
+        $this->form->addElement('select', "BOLD_Resting_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
+        $this->form->addElement('select', "BOLD_Resting_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
+        $this->form->addElement('select', 'BOLD_Resting_number_complete_scans', 'Number of complete scans:', array(""=>NULL, "1"=>"1", "2"=>"2","3"=>"3","4"=>"4", "not_answered"=>"Not Answered"));
+        $this->XINRegisterRule('BOLD_Resting_number_complete_scans', array('BOLD_Resting_Scan_done{@}=={@}Complete'), "Required if this sequence was acquired");
+        $this->addTextAreaElement('BOLD_Resting_Comments', 'Comments', array('BOLD_Resting_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'BOLD_Resting_physiological_data1', 'Upload the physiological data file 1 (.acq file for first resting scan) (optional)');
+        $this->form->addElement('static', 'BOLD_Resting_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Resting_physiological_data2', 'Upload the physiological data file 2 (.txt file for first resting scan) (optional)');
+        $this->form->addElement('static', 'BOLD_Resting_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Resting_physiological_data3', 'Upload the physiological data file 3 (.acq file for second resting scan) (optional)');
+        $this->form->addElement('static', 'BOLD_Resting_physiological_data3_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Resting_physiological_data4', 'Upload the physiological data file 4 (.txt file for second resting scan) (optional)');
+        $this->form->addElement('static', 'BOLD_Resting_physiological_data4_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement("static", null, "</br>");
+
+        $this->form->addElement('header', null, 'Encoding BOLD (Enrolment)');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
+        $this->form->addElement('select', 'BOLD_Encoding_Enrollment_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('BOLD_Encoding_Enrollment_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('BOLD_Encoding_Enrollment_Scan_done_date', array('BOLD_Encoding_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Enrollment_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Enrollment_Scan_done_date_group');
+        $this->XINRegisterRule('BOLD_Encoding_Enrollment_Scan_done_date_status', array('BOLD_Encoding_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Enrollment_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Enrollment_Scan_done_date_group');
+        $this->form->addElement('select', "BOLD_Encoding_Enrollment_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('BOLD_Encoding_Enrollment_Comments', 'Comments', array('BOLD_Encoding_Enrollment_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'BOLD_Encoding_Enrollment_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'BOLD_Encoding_Enrollment_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Encoding_Enrollment_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
+        $this->form->addElement('static', 'BOLD_Encoding_Enrollment_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Encoding_Enrollment_task1', 'Upload the task file 1 (.edat2 file) (optional)');
+        $this->form->addElement('static', 'BOLD_Encoding_Enrollment_task1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Encoding_Enrollment_task2', 'Upload the task file 2 (.txt file) (optional)');
+        $this->form->addElement('static', 'BOLD_Encoding_Enrollment_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('header', null, 'Retrieval BOLD (Enrolment)');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
+        $this->form->addElement('select', 'BOLD_Retrieval_Enrollment_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('BOLD_Retrieval_Enrollment_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('BOLD_Retrieval_Enrollment_Scan_done_date', array('BOLD_Retrieval_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Enrollment_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Enrollment_Scan_done_date_group');
+        $this->XINRegisterRule('BOLD_Retrieval_Enrollment_Scan_done_date_status', array('BOLD_Retrieval_Enrollment_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Enrollment_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Enrollment_Scan_done_date_group');
+        $this->form->addElement('select', "BOLD_Retrieval_Enrollment_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('BOLD_Retrieval_Enrollment_Comments', 'Comments', array('BOLD_Retrieval_Enrollment_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'BOLD_Retrieval_Enrollment_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'BOLD_Retrieval_Enrollment_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Retrieval_Enrollment_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
+        $this->form->addElement('static', 'BOLD_Retrieval_Enrollment_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Retrieval_Enrollment_task1', 'Upload the task file 1 (.edat2 file) (optional)');
+        $this->form->addElement('static', 'BOLD_Retrieval_Enrollment_task1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Retrieval_Enrollment_task2', 'Upload the task file 2 (.txt file) (optional)');
+        $this->form->addElement('static', 'BOLD_Retrieval_Enrollment_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('header', null, 'Encoding BOLD (Not Enrolment)');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
+        $this->form->addElement('select', 'BOLD_Encoding_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('BOLD_Encoding_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('BOLD_Encoding_Scan_done_date', array('BOLD_Encoding_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Scan_done_date_group');
+        $this->XINRegisterRule('BOLD_Encoding_Scan_done_date_status', array('BOLD_Encoding_Scan_done{@}=={@}Complete|Partial', 'BOLD_Encoding_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Encoding_Scan_done_date_group');
+        $this->form->addElement('select', "BOLD_Encoding_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('BOLD_Encoding_Comments', 'Comments', array('BOLD_Encoding_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'BOLD_Encoding_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'BOLD_Encoding_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Encoding_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
+        $this->form->addElement('static', 'BOLD_Encoding_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Encoding_task1', 'Upload the task file (.edat2 file) (optional)');
+        $this->form->addElement('static', 'BOLD_Encoding_task1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Encoding_task2', 'Upload the task file (.txt file) (optional)');
+        $this->form->addElement('static', 'BOLD_Encoding_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('header', null, 'Retrieval BOLD (Not Enrolment)');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_pace');
+        $this->form->addElement('select', 'BOLD_Retrieval_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('BOLD_Retrieval_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('BOLD_Retrieval_Scan_done_date', array('BOLD_Retrieval_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Scan_done_date_group');
+        $this->XINRegisterRule('BOLD_Retrieval_Scan_done_date_status', array('BOLD_Retrieval_Scan_done{@}=={@}Complete|Partial', 'BOLD_Retrieval_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'BOLD_Retrieval_Scan_done_date_group');
+        $this->form->addElement('select', "BOLD_Retrieval_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('BOLD_Retrieval_Comments', 'Comments', array('BOLD_Retrieval_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'BOLD_Retrieval_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'BOLD_Retrieval_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Retrieval_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
+        $this->form->addElement('static', 'BOLD_Retrieval_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Retrieval_task1', 'Upload the task file 1 (.edat2 file) (optional)');
+        $this->form->addElement('static', 'BOLD_Retrieval_task1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'BOLD_Retrieval_task2', 'Upload the task file 2 (.txt file) (optional)');
+        $this->form->addElement('static', 'BOLD_Retrieval_task2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+
+    }
+
+    //FLAIR
+    function _page5(){
+
+        $this->form->addElement('header', null, 'FLAIR');
+        $this->form->addElement('static', null, 'SIEMENS: tse');
+        $this->form->addElement('static', null, '<b>Centered</b>');
+        $this->form->addElement('select', 'FLAIR_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('FLAIR_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('FLAIR_Scan_done_date', array('FLAIR_Scan_done{@}=={@}Complete|Partial', 'FLAIR_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_date_group');
+        $this->XINRegisterRule('FLAIR_Scan_done_date_status', array('FLAIR_Scan_done{@}=={@}Complete|Partial', 'FLAIR_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_date_group');
+        $this->form->addElement('select', "FLAIR_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('FLAIR_Comments', 'Comments', array('FLAIR_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('static', null, '<b>+50mm</b>');
+        $this->form->addElement('select', 'FLAIR_Scan_done_50mm', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('FLAIR_Scan_done_50mm', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('FLAIR_Scan_done_50mm_date', array('FLAIR_Scan_done_50mm{@}=={@}Complete|Partial', 'FLAIR_Scan_done_50mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_50mm_date_group');
+        $this->XINRegisterRule('FLAIR_Scan_done_50mm_date_status', array('FLAIR_Scan_done_50mm{@}=={@}Complete|Partial', 'FLAIR_Scan_done_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'FLAIR_Scan_done_50mm_date_group');
+        $this->form->addElement('select', "FLAIR_number_attempts_50mm", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('FLAIR_Comments_50mm', 'Comments', array('FLAIR_Comments_50mm{@}=={@}NEVER_REQUIRED'));
+
+    }
+
+    //T2
+    function _page6(){
+
+        $this->form->addElement('header', null, 'GRE T2 star');
+        $this->form->addElement('static', null, 'SIEMENS: gre');
+        $this->form->addElement('static', null, '<b>Centered</b>');
+        $this->form->addElement('select', 'GRE_T2_star_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('GRE_T2_star_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('GRE_T2_star_Scan_done_date', array('GRE_T2_star_Scan_done{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_date_group');
+        $this->XINRegisterRule('GRE_T2_star_Scan_done_date_status', array('GRE_T2_star_Scan_done{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_date_group');
+        $this->form->addElement('select', "GRE_T2_star_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('GRE_T2_star_Comments', 'Comments', array('GRE_T2_star_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('static', null, '<b>+50mm</b>');
+        $this->form->addElement('select', 'GRE_T2_star_Scan_done_50mm', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('GRE_T2_star_Scan_done_50mm', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('GRE_T2_star_Scan_done_50mm_date', array('GRE_T2_star_Scan_done_50mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_50mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_50mm_date_group');
+        $this->XINRegisterRule('GRE_T2_star_Scan_done_50mm_date_status', array('GRE_T2_star_Scan_done_50mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_50mm_date_group');
+        $this->form->addElement('select', "GRE_T2_star_number_attempts_50mm", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('GRE_T2_star_Comments_50mm', 'Comments', array('GRE_T2_star_Comments_50mm{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('header', null, 'GRE T2 star(-104mm)');
+        $this->form->addElement('static', null, 'SIEMENS: gre');
+        $this->form->addElement('static', null, '<b>Centered</b>');
+        $this->form->addElement('select', 'GRE_T2_star_Scan_done_104mm', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('GRE_T2_star_Scan_done_104mm', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('GRE_T2_star_Scan_done_104mm_date', array('GRE_T2_star_Scan_done_104mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_104mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_104mm_date_group');
+        $this->XINRegisterRule('GRE_T2_star_Scan_done_date_104mm_status', array('GRE_T2_star_Scan_done_104mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_104mm_date{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_104mm_date_group');
+        $this->form->addElement('select', "GRE_T2_star_number_attempts_104mm", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('GRE_T2_star_Comments_104mm', 'Comments', array('GRE_T2_star_Comments_104mm{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('static', null, '<b>+50mm</b>');
+        $this->form->addElement('select', 'GRE_T2_star_Scan_done_104mm_50mm', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('GRE_T2_star_Scan_done_104mm_50mm', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('GRE_T2_star_Scan_done_104mm_50mm_date', array('GRE_T2_star_Scan_done_104mm_50mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_104mm_50mm_date_status{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_104mm_50mm_date_group');
+        $this->XINRegisterRule('GRE_T2_star_Scan_done_104mm_50mm_date_status', array('GRE_T2_star_Scan_done_104mm_50mm{@}=={@}Complete|Partial', 'GRE_T2_star_Scan_done_104mm_50mm_date{@}=={@}'), 'Required if sequence was acquired', 'GRE_T2_star_Scan_done_104mm_50mm_date_group');
+        $this->form->addElement('select', "GRE_T2_star_number_attempts_104mm_50mm", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('GRE_T2_star_Comments_104mm_50mm', 'Comments', array('GRE_T2_star_Comments_104mm_50mm{@}=={@}NEVER_REQUIRED'));
+
+    }
+
+    //DTI
+    function _page7(){
+
+        $this->form->addElement('header', null, 'Fieldmap for DTI');
+        $this->form->addElement('static', null, 'SIEMENS: ep2d_diff');
+        $this->form->addElement('select', 'Fieldmap_DTI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('Fieldmap_DTI_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('Fieldmap_DTI_Scan_done_date', array('Fieldmap_DTI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_DTI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_DTI_Scan_done_date_group');
+        $this->XINRegisterRule('Fieldmap_DTI_Scan_done_date_status', array('Fieldmap_DTI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_DTI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_DTI_Scan_done_date_group');
+        $this->form->addElement('select', "Fieldmap_DTI_1_number_attempts", "Number of attempts for scan 1:", $this->oneToTen);
+        $this->form->addElement('select', "Fieldmap_DTI_2_number_attempts", "Number of attempts for scan 2:", $this->oneToTen);
+        $this->form->addElement('select', "Fieldmap_DTI_number_complete_scans", "Number of complete scans:", array(""=>NULL, "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","6"=>"6", "not_answered"=>"Not Answered"));
+        $this->XINRegisterRule('Fieldmap_DTI_number_complete_scans', array('Fieldmap_DTI_Scan_done{@}=={@}Complete'), 'Required if this sequence was acquired');
+        $this->form->addElement('select', "Fieldmap_DTI_1_order", "Was scan 1 acquired before or after DTI?", array(""=>NULL, "before"=>"Before", "after"=>"After", "not_answered"=>"Not Answered"));
+        $this->form->addElement('select', "Fieldmap_DTI_2_order", "Was scan 2 acquired before or after DTI?", array(""=>NULL, "before"=>"Before", "after"=>"After", "not_answered"=>"Not Answered"));
+        $this->XINRegisterRule('Fieldmap_DTI_1_order', array('Fieldmap_DTI_number_complete_scans{@}=={@}1|2'), 'Required if at least 1 complete scan');
+        $this->XINRegisterRule('Fieldmap_DTI_2_order', array('Fieldmap_DTI_number_complete_scans{@}=={@}2'), 'Required if more than 1 complete scan');
+        $this->addTextAreaElement('Fieldmap_DTI_Comments', 'Comments', array('Fieldmap_DTI_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('header', null, '64 Direction DTI');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
+        $this->form->addElement('select', 'DTI64_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('DTI64_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('DTI64_Scan_done_date', array('DTI64_Scan_done{@}=={@}Complete|Partial', 'DTI64_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'DTI64_Scan_done_date_group');
+        $this->XINRegisterRule('DTI64_Scan_done_date_status', array('DTI64_Scan_done{@}=={@}Complete|Partial', 'DTI64_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'DTI64_Scan_done_date_group');
+        $this->form->addElement('select', "DTI64_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('DTI64_Comments', 'Comments', array('DTI64_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('header', null, '20 Direction DTI b0');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
+        $this->form->addElement('select', 'DTI20_b0_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('DTI20_b0_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('DTI20_b0_Scan_done_date', array('DTI20_b0_Scan_done{@}=={@}Complete|Partial', 'DTI20_b0_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b0_Scan_done_date_group');
+        $this->XINRegisterRule('DTI20_b0_Scan_done_date_status', array('DTI20_b0_Scan_done{@}=={@}Complete|Partial', 'DTI20_b0_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b0_Scan_done_date_group');
+        $this->form->addElement('select', "DTI20_b0_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('DTI20_b0_Comments', 'Comments', array('DTI20_b0_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('header', null, '20 Direction DTI b2000');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
+        $this->form->addElement('select', 'DTI20_b2000_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('DTI20_b2000_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('DTI20_b2000_Scan_done_date', array('DTI20_b2000_Scan_done{@}=={@}Complete|Partial', 'DTI20_b2000_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b2000_Scan_done_date_group');
+        $this->XINRegisterRule('DTI20_b2000_Scan_done_date_status', array('DTI20_b2000_Scan_done{@}=={@}Complete|Partial', 'DTI20_b2000_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b2000_Scan_done_date_group');
+        $this->form->addElement('select', "DTI20_b2000_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('DTI20_b2000_Comments', 'Comments', array('DTI20_b2000_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('header', null, '20 Direction DTI b3000');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff');
+        $this->form->addElement('select', 'DTI20_b3000_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('DTI20_b3000_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('DTI20_b3000_Scan_done_date', array('DTI20_b3000_Scan_done{@}=={@}Complete|Partial', 'DTI20_b3000_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b3000_Scan_done_date_group');
+        $this->XINRegisterRule('DTI20_b3000_Scan_done_date_status', array('DTI20_b3000_Scan_done{@}=={@}Complete|Partial', 'DTI20_b3000_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'DTI20_b3000_Scan_done_date_group');
+        $this->form->addElement('select', "DTI20_b3000_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('DTI20_b3000_Comments', 'Comments', array('DTI20_b3000_Comments{@}=={@}NEVER_REQUIRED'));
+
+    }
+
+    //Calibrated
+    function _page8(){
+
+        $this->form->addElement('header', null, 'Calibrated fMRI');
+        $this->form->addElement('static', null, 'USER: ep2d_DE_pcasl_phcorr_mosaic');
+        $this->form->addElement('select', 'Calibrated_fMRI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('Calibrated_fMRI_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('Calibrated_fMRI_Scan_done_date', array('Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Calibrated_fMRI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Calibrated_fMRI_Scan_done_date_group');
+        $this->XINRegisterRule('Calibrated_fMRI_Scan_done_status', array('Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Calibrated_fMRI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Calibrated_fMRI_Scan_done_date_group');
+        $this->form->addElement('select', "Calibrated_fMRI_number_attempts", "Number of scan attempts", $this->oneToTen);
+        $this->addTextAreaElement('Calibrated_fMRI_Comments', 'Comments', array('Calibrated_fMRI_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'Calibrated_fMRI_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'Calibrated_fMRI_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement('file', 'Calibrated_fMRI_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
+        $this->form->addElement('static', 'Calibrated_fMRI_physiological_data2_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement('header', null, 'Fieldmap for Calibrated fMRI');
+        $this->form->addElement('static', null, 'SIEMENS: gre_field_mapping');
+        $this->form->addElement('select', 'Fieldmap_Calibrated_fMRI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('Fieldmap_Calibrated_fMRI_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('Fieldmap_Calibrated_fMRI_Scan_done_date', array('Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_Calibrated_fMRI_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_Calibrated_fMRI_Scan_done_date_group');
+        $this->XINRegisterRule('Fieldmap_Calibrated_fMRI_Scan_done_date_status', array('Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Fieldmap_Calibrated_fMRI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Fieldmap_Calibrated_fMRI_Scan_done_date_group');
+        $this->form->addElement('select', "Fieldmap_Calibrated_fMRI_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('Fieldmap_Calibrated_fMRI_Comments', 'Comments', array('Fieldmap_Calibrated_fMRI_Comments{@}=={@}NEVER_REQUIRED'));
+
+    }
 
     // methods available to all children
     /**
