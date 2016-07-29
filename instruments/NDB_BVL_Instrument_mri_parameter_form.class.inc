@@ -65,6 +65,9 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $record = array();
         }
 
+        $range = array_combine(range(0, 10), range(0, 10));
+        $this->oneToTen = array(null=>"") + ($range) + array("not_answered" => "Not Answered");
+
         $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
         // necessary for DQT purposes...to catch all fields on form
         if (empty($_REQUEST['sessionID'])) {
@@ -122,8 +125,6 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
     function _page1(){
         $this->form->addElement('header', 'instrument_title', "MRI Parameter Form");
         $this->form->addElement("static", null, "</br>");
-        $range = array_combine(range(0, 10), range(0, 10));
-        $this->oneToTen = array(null=>"") + ($range) + array("not_answered" => "Not Answered");
 
         $this->form->addElement('select', 'session_attempts', 'Number of session attempts', array(""=>NULL, "0"=>"0", "1"=>"1", "2"=>"2", "3"=>"3","4"=>"4","5"=>"5","not_answered"=>"Not Answered"));
         $this->addTextAreaElement('session_attempts_comments', 'Comments', array('session_attempts_comments{@}=={@}NEVER_REQUIRED'));
@@ -165,6 +166,12 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
     }
 
     function rules() {
+
+        $db =& Database::singleton();
+
+        $coil_selection = $db->pselectOne("SELECT coil_selection FROM mri_parameter_form", array());
+
+
 
         // Exclusions
         // EN00
@@ -643,6 +650,24 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', "GRE_T2_star_number_attempts_104mm_50mm", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('GRE_T2_star_Comments_104mm_50mm', 'Comments', array('GRE_T2_star_Comments_104mm_50mm{@}=={@}NEVER_REQUIRED'));
 
+        $this->form->addElement('header', null, 'Multi-echo T2*');
+        $this->form->addElement('static', null, 'SIEMENS: gre');
+        $this->form->addElement('select', 'Multi_echo_T2_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('Multi_echo_T2_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('Multi_echo_T2_Scan_done_date', array('Multi_echo_T2_Scan_done{@}=={@}Complete|Partial', 'Multi_echo_T2_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'Multi_echo_T2_Scan_done_date_group');
+        $this->XINRegisterRule('Multi_echo_T2_Scan_done_date_status', array('Multi_echo_T2_Scan_done{@}=={@}Complete|Partial', 'Multi_echo_T2_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Multi_echo_T2_Scan_done_date_group');
+        $this->form->addElement('select', "Multi_echo_T2_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('Multi_echo_T2_Comments', 'Comments', array('Multi_echo_T2_Comments{@}=={@}NEVER_REQUIRED'));
+
+        $this->form->addElement('header', null, 'High res. T2');
+        $this->form->addElement('static', null, 'SIEMENS: tse-vfl');
+        $this->form->addElement('select', 'High_res_T2_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('High_res_T2_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('High_res_T2_Scan_done_date', array('High_res_T2_Scan_done{@}=={@}Complete|Partial', 'High_res_T2_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'High_res_T2_Scan_done_date_group');
+        $this->XINRegisterRule('High_res_T2_Scan_done_date_status', array('High_res_T2_Scan_done{@}=={@}Complete|Partial', 'High_res_T2_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'High_res_T2_Scan_done_date_group');
+        $this->form->addElement('select', "High_res_T2_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('High_res_T2_Comments', 'Comments', array('High_res_T2_Comments{@}=={@}NEVER_REQUIRED'));
+
         $this->rules();
 
     }
@@ -698,6 +723,88 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->form->addElement('select', "DTI20_b3000_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('DTI20_b3000_Comments', 'Comments', array('DTI20_b3000_Comments{@}=={@}NEVER_REQUIRED'));
 
+        $this->form->addElement('header', null, 'msDWI b0 AP');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff_SliceAcc_v3');
+        $this->form->addElement('select', 'msDWI_b0_AP_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('msDWI_b0_AP_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('msDWI_b0_AP_Scan_done_date', array('msDWI_b0_AP_Scan_done{@}=={@}Complete|Partial', 'msDWI_b0_AP_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b0_AP_Scan_done_date_group');
+        $this->XINRegisterRule('msDWI_b0_AP_Scan_done_date_status', array('msDWI_b0_AP_Scan_done{@}=={@}Complete|Partial', 'msDWI_b0_AP_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b0_AP_Scan_done_date_group');
+        $this->form->addElement('select', "msDWI_b0_AP_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('msDWI_b0_AP_Comments', 'Comments', array('msDWI_b0_AP_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'msDWI_b0_AP_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'msDWI_b0_AP_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+
+        $this->form->addElement('header', null, 'msDWI b0 PA');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff_SliceAcc_v3');
+        $this->form->addElement('select', 'msDWI_b0_PA_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('msDWI_b0_PA_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('msDWI_b0_PA_Scan_done_date', array('msDWI_b0_PA_Scan_done{@}=={@}Complete|Partial', 'msDWI_b0_PA_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b0_PA_Scan_done_date_group');
+        $this->XINRegisterRule('msDWI_b0_PA_Scan_done_date_status', array('msDWI_b0_PA_Scan_done{@}=={@}Complete|Partial', 'msDWI_b0_PA_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b0_PA_Scan_done_date_group');
+        $this->form->addElement('select', "msDWI_b0_PA_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('msDWI_b0_PA_Comments', 'Comments', array('msDWI_b0_PA_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'msDWI_b0_PA_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'msDWI_b0_PA_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+
+        $this->form->addElement('header', null, 'msDWI b1000 AP');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff_SliceAcc_v3');
+        $this->form->addElement('select', 'msDWI_b1000_AP_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('msDWI_b1000_AP_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('msDWI_b1000_AP_Scan_done_date', array('msDWI_b1000_AP_Scan_done{@}=={@}Complete|Partial', 'msDWI_b1000_AP_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b1000_AP_Scan_done_date_group');
+        $this->XINRegisterRule('msDWI_b1000_AP_Scan_done_date_status', array('msDWI_b1000_AP_Scan_done{@}=={@}Complete|Partial', 'msDWI_b1000_AP_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b1000_AP_Scan_done_date_group');
+        $this->form->addElement('select', "msDWI_b1000_AP_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('msDWI_b1000_AP_Comments', 'Comments', array('msDWI_b1000_AP_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'msDWI_b1000_AP_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'msDWI_b1000_AP_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+
+        $this->form->addElement('header', null, 'msDWI b1000 PA');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff_SliceAcc_v3');
+        $this->form->addElement('select', 'msDWI_b1000_PA_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('msDWI_b1000_PA_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('msDWI_b1000_PA_Scan_done_date', array('msDWI_b1000_PA_Scan_done{@}=={@}Complete|Partial', 'msDWI_b1000_PA_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b1000_PA_Scan_done_date_group');
+        $this->XINRegisterRule('msDWI_b1000_PA_Scan_done_date_status', array('msDWI_b1000_PA_Scan_done{@}=={@}Complete|Partial', 'msDWI_b1000_PA_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b1000_PA_Scan_done_date_group');
+        $this->form->addElement('select', "msDWI_b1000_PA_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('msDWI_b1000_PA_Comments', 'Comments', array('msDWI_b1000_PA_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'msDWI_b1000_PA_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'msDWI_b1000_PA_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+
+        $this->form->addElement('header', null, 'msDWIb2000 AP');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff_SliceAcc_v3');
+        $this->form->addElement('select', 'msDWI_b2000_AP_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('msDWI_b2000_AP_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('msDWI_b2000_AP_Scan_done_date', array('msDWI_b2000_AP_Scan_done{@}=={@}Complete|Partial', 'msDWI_b2000_AP_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b2000_AP_Scan_done_date_group');
+        $this->XINRegisterRule('msDWI_b2000_AP_Scan_done_date_status', array('msDWI_b2000_AP_Scan_done{@}=={@}Complete|Partial', 'msDWI_b2000_AP_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b2000_AP_Scan_done_date_group');
+        $this->form->addElement('select', "msDWI_b2000_AP_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('msDWI_b2000_AP_Comments', 'Comments', array('msDWI_b2000_AP_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'msDWI_b2000_AP_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'msDWI_b2000_AP_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+
+        $this->form->addElement('header', null, 'msDWIb2000 PA');
+        $this->form->addElement('static', null, 'SIEMENS: epd2_diff_SliceAcc_v3');
+        $this->form->addElement('select', 'msDWI_b2000_PA_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
+        $this->addDateElement('msDWI_b2000_PA_Scan_done', 'If so, when?', $this->dateOptions);
+        $this->XINRegisterRule('msDWI_b2000_PA_Scan_done_date', array('msDWI_b2000_PA_Scan_done{@}=={@}Complete|Partial', 'msDWI_b2000_PA_Scan_done_date_status{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b2000_PA_Scan_done_date_group');
+        $this->XINRegisterRule('msDWI_b2000_PA_Scan_done_date_status', array('msDWI_b2000_PA_Scan_done{@}=={@}Complete|Partial', 'msDWI_b2000_PA_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'msDWI_b2000_PA_Scan_done_date_group');
+        $this->form->addElement('select', "msDWI_b2000_PA_number_attempts", "Number of scan attempts:", $this->oneToTen);
+        $this->addTextAreaElement('msDWI_b2000_PA_Comments', 'Comments', array('msDWI_b2000_PA_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('file', 'msDWI_b2000_PA_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
+        $this->form->addElement('static', 'msDWI_b2000_PA_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         $this->rules();
 
     }
@@ -742,6 +849,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('MP2RAGE_Scan_done_date_status', array('MP2RAGE_Scan_done{@}=={@}Complete|Partial', 'MP2RAGE_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'MP2RAGE_Scan_done_date_group');
         $this->form->addElement("select", "MP2RAGE_number_attempts", "Number of scan attempts:", $this->oneToTen);
         $this->addTextAreaElement('MP2RAGE_Comments', 'Comments', array('MP2RAGE_Comments{@}=={@}NEVER_REQUIRED'));
+
+        $this->rules();
 
     }
 
