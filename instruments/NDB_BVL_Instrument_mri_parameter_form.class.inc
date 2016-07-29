@@ -420,6 +420,60 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("msDWI_b2000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
+        // POIWA00
+        if (preg_match('/POIWA00/', $this->visitLabel)) {
+            $this->XINRegisterRule("ASL_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("ASL_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T1W_TI_Scan_done", array("High_res_T1W_TI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T1W_TI_number_attempts", array("High_res_T1W_TI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T1W_Scan_done", array("High_res_T1W_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T1W_number_attempts", array("High_res_T1W_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_BOLD_Scan_done", array("Fieldmap_BOLD_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_BOLD_1_number_attempts", array("Fieldmap_BOLD_1_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_BOLD_2_number_attempts", array("Fieldmap_BOLD_2_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_BOLD_3_number_attempts", array("Fieldmap_BOLD_3_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Resting_Scan_done", array("BOLD_Resting_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Resting_1_number_attempts", array("BOLD_Resting_1_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Resting_2_number_attempts", array("BOLD_Resting_2_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Encoding_Enrollment_Scan_done", array("BOLD_Encoding_Enrollment_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Encoding_Enrollment_number_attempts", array("BOLD_Encoding_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Retrieval_Enrollment_Scan_done", array("BOLD_Retrieval_Enrollment_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Retrieval_Enrollment_number_attempts", array("BOLD_Retrieval_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Encoding_Scan_done", array("BOLD_Encoding_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Encoding_number_attempts", array("BOLD_Encoding_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Retrieval_Scan_done", array("BOLD_Retrieval_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("GRE_T2_star_Scan_done", array("GRE_T2_star_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("GRE_T2_star_number_attempts", array("GRE_T2_star_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("GRE_T2_star_Scan_done_50mm", array("GRE_T2_star_Scan_done_50mm{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("GRE_T2_star_number_attempts_50mm", array("GRE_T2_star_number_attempts_50mm{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("GRE_T2_star_Scan_done_104mm", array("GRE_T2_star_Scan_done_104mm{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("GRE_T2_star_number_attempts_104mm", array("GRE_T2_star_number_attempts_104mm{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("GRE_T2_star_Scan_done_104mm_50mm", array("GRE_T2_star_Scan_done_104mm_50mm{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("GRE_T2_star_number_attempts_104mm_50mm", array("GRE_T2_star_number_attempts_104mm_50mm{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_DTI_Scan_done", array("Fieldmap_DTI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_DTI_1_number_attempts", array("Fieldmap_DTI_1_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_DTI_2_number_attempts", array("Fieldmap_DTI_2_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("DTI64_Scan_done", array("DTI64_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("DTI64_number_attempts", array("DTI64_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("DTI20_b0_Scan_done", array("DTI20_b0_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("DTI20_b0_number_attempts", array("DTI20_b0_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("DTI20_b2000_Scan_done", array("DTI20_b2000_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("DTI20_b2000_number_attempts", array("DTI20_b2000_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("DTI20_b3000_Scan_done", array("DTI20_b3000_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("DTI20_b3000_number_attempts", array("DTI20_b3000_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+        }
+
         // living_phantom
         if (preg_match('/living_phantom/', $this->visitLabel)) {
             $this->XINRegisterRule("T1_2_Scan_done", array("T1_2_Scan_done{@}=={@}NEVER_REQUIRED"));
@@ -460,7 +514,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("High_res_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("High_res_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Multi_echo_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
-            $this->XINRegisterRule("Multi_echo_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));            
+            $this->XINRegisterRule("Multi_echo_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("msDWI_b0_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("msDWI_b0_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("msDWI_b0_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
