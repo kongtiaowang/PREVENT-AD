@@ -169,9 +169,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
 
         $db =& Database::singleton();
 
-        $coil_selection = $db->pselectOne("SELECT coil_selection FROM mri_parameter_form", array());
-
-
+        $coil_selection = $db->pselectOne("SELECT coil_selection FROM mri_parameter_form WHERE CommentID='".$this->getCommentID()."'",array());
 
         // Exclusions
         // EN00
@@ -217,6 +215,32 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+
+            if ($coil_selection == '12ch') {
+                $this->XINRegisterRule("Multi_echo_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("Multi_echo_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            } elseif ($coil_selection == '32ch') {
+                $this->XINRegisterRule("BOLD_Encoding_Enrollment_Scan_done", array("BOLD_Encoding_Enrollment_Scan_done{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("BOLD_Encoding_Enrollment_number_attempts", array("BOLD_Encoding_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("BOLD_Retrieval_Enrollment_Scan_done", array("BOLD_Retrieval_Enrollment_Scan_done{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("BOLD_Retrieval_Enrollment_number_attempts", array("BOLD_Retrieval_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
+            }
         }
 
         // BL || FU12
@@ -258,6 +282,34 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+
+            if ($coil_selection == '12ch') {
+                $this->XINRegisterRule("High_res_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("High_res_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("MP2RAGE_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            } elseif ($coil_selection == '32ch') {
+                $this->XINRegisterRule("Fieldmap_BOLD_2_number_attempts", array("Fieldmap_BOLD_2_number_attempts{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("Fieldmap_BOLD_3_number_attempts", array("Fieldmap_BOLD_3_number_attempts{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("BOLD_Encoding_Scan_done", array("BOLD_Encoding_Scan_done{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("BOLD_Encoding_number_attempts", array("BOLD_Encoding_number_attempts{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("BOLD_Retrieval_Scan_done", array("BOLD_Retrieval_Scan_done{@}=={@}NEVER_REQUIRED"));
+                $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
+            }
         }
 
         // FU24
@@ -290,6 +342,24 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
         // FU36
@@ -330,6 +400,24 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Encoding_number_attempts", array("BOLD_Encoding_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Scan_done", array("BOLD_Retrieval_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));            
+            $this->XINRegisterRule("msDWI_b0_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
         // living_phantom
@@ -367,6 +455,24 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));            
+            $this->XINRegisterRule("msDWI_b0_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
         // lego_phantom
@@ -409,6 +515,24 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("MP2RAGE_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("High_res_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Multi_echo_T2_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));            
+            $this->XINRegisterRule("msDWI_b0_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b0_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b1000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_AP_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("msDWI_b2000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
     }
@@ -788,22 +912,6 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->addTextAreaElement('msDWI_b2000_PA_Comments', 'Comments', array('msDWI_b2000_PA_Comments{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement('file', 'msDWI_b2000_PA_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
         $this->form->addElement('static', 'msDWI_b2000_PA_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
         $this->rules();
 
