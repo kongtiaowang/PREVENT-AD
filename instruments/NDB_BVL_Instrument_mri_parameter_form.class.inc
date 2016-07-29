@@ -8,7 +8,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
     var $yes_no = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
     var $yes_no_partial = array(""=>NULL, "No"=>"No", "Complete"=>"Yes, Complete Acquisition", "Partial"=>"Yes, Partial Acquisition", "not_answered"=>"Not Answered");
     var $oneToTen = array();
-    var $uploadFiles = array('BOLD_Encoding_Enrollment_physiological_data1', 'BOLD_Encoding_Enrollment_physiological_data2', 'BOLD_Encoding_Enrollment_task1', 'BOLD_Encoding_Enrollment_task2', 'BOLD_Retrieval_Enrollment_physiological_data1', 'BOLD_Retrieval_Enrollment_physiological_data2', 'BOLD_Retrieval_Enrollment_task1', 'BOLD_Retrieval_Enrollment_task2', 'BOLD_Resting_physiological_data1', 'BOLD_Resting_physiological_data2', 'BOLD_Resting_physiological_data3', 'BOLD_Resting_physiological_data4', 'BOLD_Encoding_physiological_data1', 'BOLD_Encoding_physiological_data2', 'BOLD_Encoding_task1', 'BOLD_Encoding_task2', 'BOLD_Retrieval_physiological_data1', 'BOLD_Retrieval_physiological_data2', 'BOLD_Retrieval_task1', 'BOLD_Retrieval_task2', 'ASL_physiological_data1', 'Calibrated_fMRI_physiological_data1', 'Calibrated_fMRI_physiological_data2');
+    var $uploadFiles = array('BOLD_Encoding_Enrollment_physiological_data1', 'BOLD_Encoding_Enrollment_physiological_data2', 'BOLD_Encoding_Enrollment_task1', 'BOLD_Encoding_Enrollment_task2', 'BOLD_Retrieval_Enrollment_physiological_data1', 'BOLD_Retrieval_Enrollment_physiological_data2', 'BOLD_Retrieval_Enrollment_task1', 'BOLD_Retrieval_Enrollment_task2', 'BOLD_Resting_physiological_data1', 'BOLD_Resting_physiological_data2', 'BOLD_Resting_physiological_data3', 'BOLD_Resting_physiological_data4', 'BOLD_Encoding_physiological_data1', 'BOLD_Encoding_physiological_data2', 'BOLD_Encoding_task1', 'BOLD_Encoding_task2', 'BOLD_Retrieval_physiological_data1', 'BOLD_Retrieval_physiological_data2', 'BOLD_Retrieval_task1', 'BOLD_Retrieval_task2', 'ASL_physiological_data1', 'Calibrated_fMRI_physiological_data1', 'Calibrated_fMRI_physiological_data2', 'msDWI_b0_AP_physiological_data1', 'msDWI_b0_PA_physiological_data1', 'msDWI_b1000_AP_physiological_data1', 'msDWI_b1000_PA_physiological_data1', 'msDWI_b2000_AP_physiological_data1', 'msDWI_b2000_PA_physiological_data1');
     var $visitLabel;
     var $lego_phantom;
     var $living_phantom;
@@ -87,7 +87,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         }
 
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'general_comments', 'T1_Comments', 'FLAIR_Comments', 'Fieldmap_DTI_Comments', 'DTI64_Comments', 'Fieldmap_BOLD_Comments', 'BOLD_Encoding_Enrollment_Comments', 'BOLD_Retrieval_Enrollment_Comments', 'BOLD_Resting_Comments', 'BOLD_Encoding_Comments', 'GRE_T2_star_Comments', 'High_res_T1W_TI_Comments', 'High_res_T1W_Comments', 'BOLD_Retrieval_Comments', 'ASL_Comments', 'BOLD_Encoding_Enrollment_physiological_data1_file_name', 'BOLD_Encoding_Enrollment_physiological_data1_file_type', 'BOLD_Encoding_Enrollment_physiological_data1_data_dir', 'BOLD_Encoding_Enrollment_physiological_data2_file_name', 'BOLD_Encoding_Enrollment_physiological_data2_file_type', 'BOLD_Encoding_Enrollment_physiological_data2_data_dir', 'BOLD_Encoding_Enrollment_task1_file_name', 'BOLD_Encoding_Enrollment_task1_file_type', 'BOLD_Encoding_Enrollment_task1_data_dir', 'BOLD_Encoding_Enrollment_task2_file_name', 'BOLD_Encoding_Enrollment_task2_file_type', 'BOLD_Encoding_Enrollment_task2_data_dir', 'BOLD_Retrieval_Enrollment_physiological_data1_file_name', 'BOLD_Retrieval_Enrollment_physiological_data1_file_type', 'BOLD_Retrieval_Enrollment_physiological_data1_data_dir', 'BOLD_Retrieval_Enrollment_physiological_data2_file_name','BOLD_Retrieval_Enrollment_physiological_data2_file_type', 'BOLD_Retrieval_Enrollment_physiological_data2_data_dir', 'BOLD_Retrieval_Enrollment_task1_file_name', 'BOLD_Retrieval_Enrollment_task1_file_type', 'BOLD_Retrieval_Enrollment_task1_data_dir', 'BOLD_Retrieval_Enrollment_task2_file_name', 'BOLD_Retrieval_Enrollment_task2_file_type', 'BOLD_Retrieval_Enrollment_task2_data_dir', 'BOLD_Resting_physiological_data1_file_name', 'BOLD_Resting_physiological_data1_file_type', 'BOLD_Resting_physiological_data1_data_dir', 'BOLD_Resting_physiological_data2_file_name', 'BOLD_Resting_physiological_data2_file_type', 'BOLD_Resting_physiological_data2_data_dir', 'BOLD_Resting_physiological_data3_file_name', 'BOLD_Resting_physiological_data3_file_type', 'BOLD_Resting_physiological_data3_data_dir', 'BOLD_Resting_physiological_data4_file_name', 'BOLD_Resting_physiological_data4_file_type', 'BOLD_Resting_physiological_data4_data_dir', 'BOLD_Encoding_physiological_data1_file_name', 'BOLD_Encoding_physiological_data1_file_type', 'BOLD_Encoding_physiological_data1_data_dir', 'BOLD_Encoding_physiological_data2_file_name', 'BOLD_Encoding_physiological_data2_file_type', 'BOLD_Encoding_physiological_data2_data_dir', 'BOLD_Encoding_task1_file_name', 'BOLD_Encoding_task1_file_type', 'BOLD_Encoding_task1_data_dir', 'BOLD_Encoding_task2_file_name', 'BOLD_Encoding_task2_file_type', 'BOLD_Encoding_task2_data_dir', 'BOLD_Retrieval_physiological_data1_file_name', 'BOLD_Retrieval_physiological_data1_file_type', 'BOLD_Retrieval_physiological_data1_data_dir', 'BOLD_Retrieval_physiological_data2_file_name', 'BOLD_Retrieval_physiological_data2_file_type', 'BOLD_Retrieval_physiological_data2_data_dir', 
-        'BOLD_Retrieval_task1_file_name', 'BOLD_Retrieval_task1_file_name',  'BOLD_Retrieval_task1_file_type',  'BOLD_Retrieval_task1_data_dir', 'BOLD_Retrieval_task2_file_name', 'BOLD_Retrieval_task2_file_type', 'BOLD_Retrieval_task2_data_dir', 'ASL_physiological_data1_file_name','ASL_physiological_data1_file_type', 'ASL_physiological_data1_data_dir', 'T1_Comments_50mm', 'FLAIR_Comments_50mm', 'GRE_T2_star_Comments_50mm', 'GRE_T2_star_Comments_104mm', 'GRE_T2_star_Comments_104mm_50mm', 'DTI20_b0_Comments', 'DTI20_b2000_Comments', 'DTI20_b3000_Comments', 'T1_2_Comments', 'Calibrated_fMRI_Comments', 'Calibrated_fMRI_physiological_data1_file_name', 'Calibrated_fMRI_physiological_data1_file_type', 'Calibrated_fMRI_physiological_data1_data_dir', 'Calibrated_fMRI_physiological_data2_file_name', 'Calibrated_fMRI_physiological_data2_file_type', 'Calibrated_fMRI_physiological_data2_data_dir', 'Fieldmap_Calibrated_fMRI_Comments'); 
+        'BOLD_Retrieval_task1_file_name', 'BOLD_Retrieval_task1_file_name',  'BOLD_Retrieval_task1_file_type',  'BOLD_Retrieval_task1_data_dir', 'BOLD_Retrieval_task2_file_name', 'BOLD_Retrieval_task2_file_type', 'BOLD_Retrieval_task2_data_dir', 'ASL_physiological_data1_file_name','ASL_physiological_data1_file_type', 'ASL_physiological_data1_data_dir', 'T1_Comments_50mm', 'FLAIR_Comments_50mm', 'GRE_T2_star_Comments_50mm', 'GRE_T2_star_Comments_104mm', 'GRE_T2_star_Comments_104mm_50mm', 'DTI20_b0_Comments', 'DTI20_b2000_Comments', 'DTI20_b3000_Comments', 'T1_2_Comments', 'Calibrated_fMRI_Comments', 'Calibrated_fMRI_physiological_data1_file_name', 'Calibrated_fMRI_physiological_data1_file_type', 'Calibrated_fMRI_physiological_data1_data_dir', 'Calibrated_fMRI_physiological_data2_file_name', 'Calibrated_fMRI_physiological_data2_file_type', 'Calibrated_fMRI_physiological_data2_data_dir', 'Fieldmap_Calibrated_fMRI_Comments', 'msDWI_b0_AP_physiological_data1_file_name', 'msDWI_b0_AP_physiological_data1_file_type', 'msDWI_b0_AP_physiological_data1_data_dir', 'msDWI_b0_PA_physiological_data1_file_name', 'msDWI_b0_PA_physiological_data1_file_type', 'msDWI_b0_PA_physiological_data1_data_dir', 'msDWI_b1000_AP_physiological_data1_file_name', 'msDWI_b1000_AP_physiological_data1_file_type', 'msDWI_b1000_AP_physiological_data1_data_dir', 'msDWI_b1000_PA_physiological_data1_file_name', 'msDWI_b1000_PA_physiological_data1_file_type', 'msDWI_b1000_PA_physiological_data1_data_dir', 'msDWI_b2000_AP_physiological_data1_file_name', 'msDWI_b2000_AP_physiological_data1_file_type','msDWI_b2000_AP_physiological_data1_data_dir', 'msDWI_b2000_PA_physiological_data1_file_name', 'msDWI_b2000_PA_physiological_data1_file_type', 'msDWI_b2000_PA_physiological_data1_data_dir'); 
         // setup the form
         $this->_setupForm();
     }
@@ -1002,6 +1002,36 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $values['Fieldmap_Calibrated_fMRI_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
         }
 
+        if(isset($values['msDWI_b0_AP_Scan_done_date'])) {
+            $date = $values['msDWI_b0_AP_Scan_done_date'];
+            $values['msDWI_b0_AP_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['msDWI_b0_PA_Scan_done_date'])) {
+            $date = $values['msDWI_b0_PA_Scan_done_date'];
+            $values['msDWI_b0_PA_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['msDWI_b1000_AP_Scan_done_date'])) {
+            $date = $values['msDWI_b1000_AP_Scan_done_date'];
+            $values['msDWI_b1000_AP_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['msDWI_b1000_PA_Scan_done_date'])) {
+            $date = $values['msDWI_b1000_PA_Scan_done_date'];
+            $values['msDWI_b1000_PA_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['msDWI_b2000_AP_Scan_done_date'])) {
+            $date = $values['msDWI_b2000_AP_Scan_done_date'];
+            $values['msDWI_b2000_AP_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['msDWI_b2000_PA_Scan_done_date'])) {
+            $date = $values['msDWI_b2000_PA_Scan_done_date'];
+            $values['msDWI_b2000_PA_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
         if(isset($values['wait_time'])) {
             $time = $values['wait_time'];
             $values['wait_time'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
@@ -1012,7 +1042,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $values['total_duration'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
         }
 
-        $uploadFiles = array('1'=>'BOLD_Encoding_Enrollment_physiological_data1', '2'=>'BOLD_Encoding_Enrollment_physiological_data2', '3'=>'BOLD_Encoding_Enrollment_task1', '4'=>"BOLD_Encoding_Enrollment_task2", '5'=>'BOLD_Retrieval_Enrollment_physiological_data1', '6'=>'BOLD_Retrieval_Enrollment_physiological_data2', '7'=>'BOLD_Retrieval_Enrollment_task1', '8'=>"BOLD_Retrieval_Enrollment_task2", '9'=>'BOLD_Resting_physiological_data1', '10'=>'BOLD_Resting_physiological_data2', '11'=>'BOLD_Resting_physiological_data3', '12'=>"BOLD_Resting_physiological_data4", '13'=>'BOLD_Encoding_physiological_data1', '14'=>'BOLD_Encoding_physiological_data2', '15'=>'BOLD_Encoding_task1', '16'=>"BOLD_Encoding_task2", '17'=>'BOLD_Retrieval_physiological_data1', '18'=>'BOLD_Retrieval_physiological_data2', '19'=>'BOLD_Retrieval_task1', '20'=>"BOLD_Retrieval_task2", '21'=>'ASL_physiological_data1', '22'=>'Calibrated_fMRI_physiological_data1', '23'=>'Calibrated_fMRI_physiological_data2');
+        $uploadFiles = array('1'=>'BOLD_Encoding_Enrollment_physiological_data1', '2'=>'BOLD_Encoding_Enrollment_physiological_data2', '3'=>'BOLD_Encoding_Enrollment_task1', '4'=>"BOLD_Encoding_Enrollment_task2", '5'=>'BOLD_Retrieval_Enrollment_physiological_data1', '6'=>'BOLD_Retrieval_Enrollment_physiological_data2', '7'=>'BOLD_Retrieval_Enrollment_task1', '8'=>"BOLD_Retrieval_Enrollment_task2", '9'=>'BOLD_Resting_physiological_data1', '10'=>'BOLD_Resting_physiological_data2', '11'=>'BOLD_Resting_physiological_data3', '12'=>"BOLD_Resting_physiological_data4", '13'=>'BOLD_Encoding_physiological_data1', '14'=>'BOLD_Encoding_physiological_data2', '15'=>'BOLD_Encoding_task1', '16'=>"BOLD_Encoding_task2", '17'=>'BOLD_Retrieval_physiological_data1', '18'=>'BOLD_Retrieval_physiological_data2', '19'=>'BOLD_Retrieval_task1', '20'=>"BOLD_Retrieval_task2", '21'=>'ASL_physiological_data1', '22'=>'Calibrated_fMRI_physiological_data1', '23'=>'Calibrated_fMRI_physiological_data2', '24'=>'msDWI_b0_AP_physiological_data1', '25'=>'msDWI_b0_PA_physiological_data1', '26'=>'msDWI_b1000_AP_physiological_data1', '27'=>'msDWI_b1000_PA_physiological_data1', '28'=>'msDWI_b2000_AP_physiological_data1', '29'=>'msDWI_b2000_PA_physiological_data1');
         foreach ($uploadFiles as $f=>$v) {
             if(isset($values["{$v}"]) && !empty($values["{$v}"]['name'])) {
 
