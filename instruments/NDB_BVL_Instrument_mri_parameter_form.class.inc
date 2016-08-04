@@ -303,7 +303,6 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
                 $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
                 $this->XINRegisterRule("MP2RAGE_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
             } elseif ($coil_selection == '32ch') {
-                $this->XINRegisterRule("Fieldmap_BOLD_2_number_attempts", array("Fieldmap_BOLD_2_number_attempts{@}=={@}NEVER_REQUIRED"));
                 $this->XINRegisterRule("Fieldmap_BOLD_3_number_attempts", array("Fieldmap_BOLD_3_number_attempts{@}=={@}NEVER_REQUIRED"));
                 $this->XINRegisterRule("BOLD_Encoding_Scan_done", array("BOLD_Encoding_Scan_done{@}=={@}NEVER_REQUIRED"));
                 $this->XINRegisterRule("BOLD_Encoding_number_attempts", array("BOLD_Encoding_number_attempts{@}=={@}NEVER_REQUIRED"));
