@@ -2356,7 +2356,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	
 	//Total scale scores
 	if(!empty($scores["language_index_score_60_69"]) && !empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["visuospatial_constructional_index_score_60_69"]) && !empty($scores["attention_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"])) {
-		$sum_index_scores = $scores["immediate_memory_index_score_60_69"] + $scores["visuospatial_constructional_index_score_60_69"] + $scores["attention_index_score_60_69"] + $scores["language_index_score_60_69"] + $scores["delayed_memory_index_score_60_69"];
+		$sum_index_scores = round($scores["immediate_memory_index_score_60_69"] + $scores["visuospatial_constructional_index_score_60_69"] + $scores["attention_index_score_60_69"] + $scores["language_index_score_60_69"] + $scores["delayed_memory_index_score_60_69"]);
 	
 		$sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
 	
