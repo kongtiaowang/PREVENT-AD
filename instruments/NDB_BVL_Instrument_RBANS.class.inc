@@ -2401,17 +2401,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	}
 
 
-        $semantic_fluency_score_raw = $db->pselectOne("SELECT semantic_fluency_score_raw FROM RBANS WHERE CommentID = '$this->commentID'",null);
-        if ($semantic_fluency_score_raw > 36) {
-            $semantic_fluency_score_raw = 36;
-        }
-
-//do you want separate new fields for each index score even though they're the same except for the language index score?
-//do you want the 'Difference', 'Stat Sig', 'Freq diff'?
-
-
-
-
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
         if($db->isError($resultScores)) {
