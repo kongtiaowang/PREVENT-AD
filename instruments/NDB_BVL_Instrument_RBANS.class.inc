@@ -2293,23 +2293,23 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         // Fudge factor calculations
         if ($this->test_language == 'French') {
             if ($this->test_version == 'B') {
-                $scores["immediate_memory_index_score_60_69"] = $scores["immediate_memory_index_score_60_69"] - 5.7159;
-                $scores["visuospatial_constructional_index_score_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] + 3.8361;
-                $scores["language_index_score_60_69"] = $scores["language_index_score_60_69"] + 6.2905;
-                $scores["attention_index_score_60_69"] = $scores["attention_index_score_60_69"] + 1.6267;
-                $scores["delayed_memory_index_score_60_69"] = $scores["delayed_memory_index_score_60_69"] - 3.2349;
+                $scores["immediate_memory_index_score_60_69"] = $scores["immediate_memory_index_score_60_69"] - 5.9598;
+                $scores["visuospatial_constructional_index_score_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] + 3.8369;
+                $scores["language_index_score_60_69"] = $scores["language_index_score_60_69"] + 6.3926;
+                $scores["attention_index_score_60_69"] = $scores["attention_index_score_60_69"] + 1.413;
+                $scores["delayed_memory_index_score_60_69"] = $scores["delayed_memory_index_score_60_69"] - 3.3616;
             } elseif ($this->test_version == 'C') {
-                $scores["immediate_memory_index_score_60_69"] = $scores["immediate_memory_index_score_60_69"] + 1.8491;
-                $scores["visuospatial_constructional_index_score_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] + 4.6283;
-                $scores["language_index_score_60_69"] = $scores["language_index_score_60_69"] + 9.3617;
-                $scores["attention_index_score_60_69"] = $scores["attention_index_score_60_69"] + 1.5193;
-                $scores["delayed_memory_index_score_60_69"] = $scores["delayed_memory_index_score_60_69"] - 1.0118;
+                $scores["immediate_memory_index_score_60_69"] = $scores["immediate_memory_index_score_60_69"] + 2.0226;
+                $scores["visuospatial_constructional_index_score_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] + 4.5874;
+                $scores["language_index_score_60_69"] = $scores["language_index_score_60_69"] + 9.1845;
+                $scores["attention_index_score_60_69"] = $scores["attention_index_score_60_69"] + 1.7904;
+                $scores["delayed_memory_index_score_60_69"] = $scores["delayed_memory_index_score_60_69"] - 0.963;
             } elseif ($this->test_version == 'D') {
-                $scores["immediate_memory_index_score_60_69"] = $scores["immediate_memory_index_score_60_69"] - 6.9787;
-                $scores["visuospatial_constructional_index_score_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] + 0.62559;
-                $scores["language_index_score_60_69"] = $scores["language_index_score_60_69"] - 2.0261;
-                $scores["attention_index_score_60_69"] = $scores["attention_index_score_60_69"] - 1.8552;
-                $scores["delayed_memory_index_score_60_69"] = $scores["delayed_memory_index_score_60_69"] - 3.0395;
+                $scores["immediate_memory_index_score_60_69"] = $scores["immediate_memory_index_score_60_69"] - 6.9488;
+                $scores["visuospatial_constructional_index_score_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] + 0.63253;
+                $scores["language_index_score_60_69"] = $scores["language_index_score_60_69"] - 2.0214;
+                $scores["attention_index_score_60_69"] = $scores["attention_index_score_60_69"] - 1.8393;
+                $scores["delayed_memory_index_score_60_69"] = $scores["delayed_memory_index_score_60_69"] - 3.0236;
             }
         }
 
