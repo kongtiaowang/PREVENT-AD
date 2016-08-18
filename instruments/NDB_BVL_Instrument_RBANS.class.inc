@@ -2289,7 +2289,30 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	$scores["language_index_score_60_69"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND semantic_fluency_ts ='". $semantic_fluency_score . "'",null);
 	$scores["attention_index_score_60_69"]  = $db->pselectOne("SELECT score FROM attention_index_scores_$age_range where digit_span_ts ='" . $scores["digit_span_score"] . "' AND coding_ts ='". $coding_score . "'",null);
 	$scores["delayed_memory_index_score_60_69"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure,null);
-	
+
+        // Fudge factor calculations
+        if ($this->test_language == 'French') {
+            if ($this->test_version == 'B') {
+                $scores["immediate_memory_index_score_60_69"] = $scores["immediate_memory_index_score_60_69"] - 5.7159;
+                $scores["visuospatial_constructional_index_score_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] + 3.8361;
+                $scores["language_index_score_60_69"] = $scores["language_index_score_60_69"] + 6.2905;
+                $scores["attention_index_score_60_69"] = $scores["attention_index_score_60_69"] + 1.6267;
+                $scores["delayed_memory_index_score_60_69"] = $scores["delayed_memory_index_score_60_69"] - 3.2349;
+            } elseif ($this->test_version == 'C') {
+                $scores["immediate_memory_index_score_60_69"] = $scores["immediate_memory_index_score_60_69"] + 1.8491;
+                $scores["visuospatial_constructional_index_score_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] + 4.6283;
+                $scores["language_index_score_60_69"] = $scores["language_index_score_60_69"] + 9.3617;
+                $scores["attention_index_score_60_69"] = $scores["attention_index_score_60_69"] + 1.5193;
+                $scores["delayed_memory_index_score_60_69"] = $scores["delayed_memory_index_score_60_69"] - 1.0118;
+            } elseif ($this->test_version == 'D') {
+                $scores["immediate_memory_index_score_60_69"] = $scores["immediate_memory_index_score_60_69"] - 6.9787;
+                $scores["visuospatial_constructional_index_score_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] + 0.62559;
+                $scores["language_index_score_60_69"] = $scores["language_index_score_60_69"] - 2.0261;
+                $scores["attention_index_score_60_69"] = $scores["attention_index_score_60_69"] - 1.8552;
+                $scores["delayed_memory_index_score_60_69"] = $scores["delayed_memory_index_score_60_69"] - 3.0395;
+            }
+        }
+
 	// statistical significance scores
 	$scores["ImmMem_VisuospConstr_stat_sig_60_69"] = $db->pselectOne("SELECT imm_vis_con from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
 	$scores["ImmMem_Attention_stat_sig_60_69"] = $db->pselectOne("SELECT imm_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
@@ -2376,8 +2399,19 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 		//}
 	
 	}
-	
-	
+
+
+        $semantic_fluency_score_raw = $db->pselectOne("SELECT semantic_fluency_score_raw FROM RBANS WHERE CommentID = '$this->commentID'",null);
+        if ($semantic_fluency_score_raw > 36) {
+            $semantic_fluency_score_raw = 36;
+        }
+
+//do you want separate new fields for each index score even though they're the same except for the language index score?
+//do you want the 'Difference', 'Stat Sig', 'Freq diff'?
+
+
+
+
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
         if($db->isError($resultScores)) {
