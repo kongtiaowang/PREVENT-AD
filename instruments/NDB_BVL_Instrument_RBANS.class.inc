@@ -2331,7 +2331,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	$scores["DelayedMem_TotalScale_stat_sig_60_69"] = $db->pselectOne("SELECT del_mem_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
 	
 	if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["visuospatial_constructional_index_score_60_69"]))
-		$scores["ImmMem_VisuospConstr_difference_60_69"] = $scores["immediate_memory_index_score_60_69"]- $scores["visuospatial_constructional_index_score_60_69"];
+		$scores["ImmMem_VisuospConstr_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $scores["visuospatial_constructional_index_score_60_69"];
 	if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["attention_index_score_60_69"]))
 		$scores["ImmMem_Attention_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $scores["attention_index_score_60_69"];
 	if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["language_index_score_60_69"]))
