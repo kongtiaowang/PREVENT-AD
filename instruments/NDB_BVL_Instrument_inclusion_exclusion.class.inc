@@ -168,7 +168,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->form->addElement('static', null, "<b>Exclusion Criteria</b>");
 
 		
-		$this->form->addElement("select", "11_memory_disorder", "11. Is the participant known to have or been diagnosed for memory disorder by a health care provider?", $this->yesNo); 
+		$this->form->addElement("select", "11_memory_disorder", "11. Is the participant known to have or been diagnosed for memory disorder by a health care provider or PREVENT-AD staff?", $this->yesNo); 
 		$this->form->addElement("select", "12_memory_medication", "12. Is the participant using available medication for his/her memory (such as memantine, donepezil, rivastigmine or galantamine?)", $this->yesNo); 
 		$this->form->addElement("select", "13_cognitive_enhansers", "13. Is the participant taking ginkgo biloba, DHA or other OTC cognitive enhancer 4 doses per week or more?", $this->yesNo); 
 		$this->form->addElement("select", "14_vitamin_e", "14. Is the participant using vitamine E at greater than 600 i.u. per day?", $this->yesNo);  
