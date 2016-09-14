@@ -180,6 +180,10 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->form->addElement("select", "20_allergies", "20. Does the participant have any history of hypersensitivity or allergic response to sulphonamide antibiotics like Bactrim, Septra or to aspirin or other NSAIDs like ibuprofen, diclofenac, naproxen, celecoxib or to probucol, imipramine or trimipramine?", $this->yesNo); 
 		$this->form->addElement("select", "21_pain_opiates", "21. Does the participant suffer from any inflammatory or chronic pain condition that necessitates regular use of opiates like oxycodone, hydrocodone, tramadol, meperidine, hydromorphone, NSAIDs or aspirin (>325 mg per day)?", $this->yesNo); 
 		$this->form->addElement("select", "22_insulin", "22. Is the participant taking insulin or a modified prepared dietary formulation?", $this->yesNo); 
+
+                //wow what the english
+                $this->form->addElement("select", "adhd_diagnosis", "Does the participant has been diagnosed by an health care provider with ADHD (attention deficit hyperactivity disorder) and currently treated?", $this->yesNo); 
+
 		$this->form->addElement("select", "23_trial_interference", "23. Is the participant in another trial that interferes with PREVENT-AD or any of its derivative protocols?", $this->yesNo); 
 		$this->form->addElement("select", "24_plasma_creatinine", "24. Is current plasma Creatinine> 1.5 mg/dl (132 mmol/l)?", $this->yesNo); 
 		$this->form->addElement("select", "25_substance_dependence", "25. Is the participant on current alcohol, barbiturate or benzodiazepine use or dependence (in the opinion of the study physician)?", $this->yesNo); 
