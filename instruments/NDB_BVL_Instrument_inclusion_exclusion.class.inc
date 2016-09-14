@@ -201,6 +201,22 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 	    $this->addTextAreaElement("comments", "30. Comments:", array('comments{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
 
+                $db =& Database::singleton();
+                $dateTaken = $db->pselectOne("SELECT Date_taken FROM inclusion_exclusion WHERE CommentID=:cid", array("cid"=>$this->commentID));
+                if ($dateTaken > '2015-12-31') {
+                    $this->XINRegisterRule("15_ulcer_complications", array("15_ulcer_complications{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("16_uncomplicated_ulcer", array("16_uncomplicated_ulcer{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("20_allergies", array("20_allergies{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("22_insulin", array("22_insulin{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("26_other_condition_drug", array("26_other_condition_drug{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("27_other_condition_intra_nasal", array("27_other_condition_intra_nasal{@}=={@}NEVER_REQUIRED"));
+
+                } elseif ($dateTaken < '2015-12-31') {
+
+
+
+                }
+
 	}
 
         function nextPage()
@@ -217,5 +233,6 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
                         $this->form->addElement("link", null, "", $url, $this->indent . $this->indent . $this->indent . $this->indent .$this->indent .$this->indent .$this->indent . "Next Page (is this page saved?)");
                 }
         }	
+
 }
 ?>
