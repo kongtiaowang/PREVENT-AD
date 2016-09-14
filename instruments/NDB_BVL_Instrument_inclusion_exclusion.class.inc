@@ -216,9 +216,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
                     $this->XINRegisterRule("27_other_condition_intra_nasal", array("27_other_condition_intra_nasal{@}=={@}NEVER_REQUIRED"));
 
                 } elseif ($dateTaken < '2015-12-31') {
-
-
-
+                    $this->XINRegisterRule("adhd_diagnosis", array("adhd_diagnosis{@}=={@}NEVER_REQUIRED"));
                 }
 
 	}
