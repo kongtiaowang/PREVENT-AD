@@ -311,8 +311,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             }
         }
 
-        // FU24
-        if (preg_match('/FU24/', $this->visitLabel)) {
+        // FU24 || FU48
+        if (preg_match('/FU24/', $this->visitLabel) || preg_match('/FU48/', $this->visitLabel)) {
             $this->XINRegisterRule("T1_Scan_done_50mm", array("T1_Scan_done_50mm{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("T1_number_attempts_50mm", array("T1_number_attempts_50mm{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("High_res_T1W_TI_Scan_done", array("High_res_T1W_TI_Scan_done{@}=={@}NEVER_REQUIRED"));
