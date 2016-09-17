@@ -105,7 +105,7 @@ class NDB_Form_candidate_parameters extends NDB_Form
             'language' => 'en',
             'format'   => 'YMd',
             'minYear'  => $config->getSetting('startYear') - 91,
-            'maxYear'  => $config->getSetting('startYear') - 51,
+            'maxYear'  => $config->getSetting('startYear') - 50,
             'addEmptyOption' => true,
             'emptyOptionValue' => null
             );
