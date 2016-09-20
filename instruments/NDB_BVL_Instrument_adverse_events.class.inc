@@ -8,6 +8,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
     var $ValidityRequired = false;
 
 	var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+        var $dateAccuracy = array(null=>"", "actual"=>"Actual", "guess"=>"Guess");
 
 	/*
 	INSERT INTO test_names VALUES ('', 'adverse_events', 'Adverse Events Form', '0', '1', NULL);
@@ -124,7 +125,9 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 			$this->form->addElement("header",null, "Adverse Event $i");
 			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
 			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_start_date_accuracy", $this->indent . "Start Date Accuracy", $this->dateAccuracy);
 			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_end_date_accuracy", $this->indent . "End Date Accuracy", $this->dateAccuracy);
 			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
 			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
 			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
@@ -138,7 +141,9 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 			{
 				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
 				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+                                $this->XINRegisterRule("{$i}_start_date_accuracy", array("{$i}_start_date_accuracy{@}!={@}"), "Required if specified adverse event");   
 				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+                                $this->XINRegisterRule("{$i}_end_date_accuracy", array("{$i}_end_date_accuracy{@}!={@}"), "Required if specified adverse event");   
 				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
 				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
 				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
@@ -195,7 +200,42 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
                 if (!empty($result)) {
                         $scores["event_comments"] .= $result . ";";
                 }
+
+                $query = "SELECT {$i}_start_date_date FROM $this->table WHERE CommentID = '$this->commentID'";
+                $result = array();
+                $result = $db->selectOne($query);
+                if (PEAR::isError($result)) {
+                        return PEAR::raiseError("Could not retrieve scores: " . $result->getMessage());
+                }
+                $query = "SELECT {$i}_start_date_date_status FROM $this->table WHERE CommentID = '$this->commentID'";
+                $result2 = array();
+                $result2 = $db->selectOne($query);
+                if (PEAR::isError($result2)) {
+                        return PEAR::raiseError("Could not retrieve scores: " . $result2->getMessage());
+                }
+                if (($result != '0000-00-00' && $result != null) || $result2 == 'not_answered') {
+                        $scores["{$i}_start_date_accuracy"] = 'actual';
+                }
+
+                $query = "SELECT {$i}_end_date_date FROM $this->table WHERE CommentID = '$this->commentID'";
+                $result = array();
+                $result = $db->selectOne($query);
+                if (PEAR::isError($result)) {
+                        return PEAR::raiseError("Could not retrieve scores: " . $result->getMessage());
+                }
+                $query = "SELECT {$i}_end_date_date_status FROM $this->table WHERE CommentID = '$this->commentID'";
+                $result2 = array();
+                $result2 = $db->selectOne($query);
+                if (PEAR::isError($result2)) {
+                        return PEAR::raiseError("Could not retrieve scores: " . $result2->getMessage());
+                }
+                if (($result != '0000-00-00' && $result != null) || $result2 == 'not_answered') {
+                        $scores["{$i}_end_date_accuracy"] = 'actual';
+                }
+
         }
+
+
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
