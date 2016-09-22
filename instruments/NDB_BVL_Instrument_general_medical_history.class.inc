@@ -160,6 +160,11 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
                 //bad engrish
                 $this->form->addElement("select", "planned_surgery", "16. Has the participant have surgery planned for the following years (eliective surgeries?)", $this->yesNo);
                 $this->addTextAreaElement("planned_surgery_specify", $this->indent . "If yes, list each surgical procedure planned and year planned:", array("planned_surgery{@}=={@}yes"), "Required if specified 'yes'");
+                $db =& Database::singleton();
+                $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
+                if ($visitLabel != 'POIEP00') {
+                    $this->XINRegisterRule("planned_surgery", array("planned_surgery{@}=={@}NEVER_REQUIRED"));
+                }
 
 		$this->form->addElement("select", "16_hospitalizations", "17. Has the participant had any hospitalizations in the past?", $this->yesNo);
 		$this->addTextAreaElement("16_hospitalizations_number", $this->indent . "If yes, number of hospitalizations and total number of days (approx.):", array("16_hospitalizations{@}=={@}yes"), "Required if specified 'yes'");
