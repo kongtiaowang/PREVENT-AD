@@ -201,38 +201,6 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
                         $scores["event_comments"] .= $result . ";";
                 }
 
-                $query = "SELECT {$i}_start_date_date FROM $this->table WHERE CommentID = '$this->commentID'";
-                $result = array();
-                $result = $db->selectOne($query);
-                if (PEAR::isError($result)) {
-                        return PEAR::raiseError("Could not retrieve scores: " . $result->getMessage());
-                }
-                $query = "SELECT {$i}_start_date_date_status FROM $this->table WHERE CommentID = '$this->commentID'";
-                $result2 = array();
-                $result2 = $db->selectOne($query);
-                if (PEAR::isError($result2)) {
-                        return PEAR::raiseError("Could not retrieve scores: " . $result2->getMessage());
-                }
-                if (($result != '0000-00-00' && $result != null) || $result2 == 'not_answered') {
-                        $scores["{$i}_start_date_accuracy"] = 'actual';
-                }
-
-                $query = "SELECT {$i}_end_date_date FROM $this->table WHERE CommentID = '$this->commentID'";
-                $result = array();
-                $result = $db->selectOne($query);
-                if (PEAR::isError($result)) {
-                        return PEAR::raiseError("Could not retrieve scores: " . $result->getMessage());
-                }
-                $query = "SELECT {$i}_end_date_date_status FROM $this->table WHERE CommentID = '$this->commentID'";
-                $result2 = array();
-                $result2 = $db->selectOne($query);
-                if (PEAR::isError($result2)) {
-                        return PEAR::raiseError("Could not retrieve scores: " . $result2->getMessage());
-                }
-                if (($result != '0000-00-00' && $result != null) || $result2 == 'not_answered') {
-                        $scores["{$i}_end_date_accuracy"] = 'actual';
-                }
-
         }
 
 
