@@ -157,7 +157,11 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
 //		$this->addTextElement("15_surgery_1_year", $this->indent . "If yes, specify surgery 1 year:", array("15_surgery{@}=={@}yes"), "Required if specified 'yes'" );
 //		$this->addTextAreaElement("15_surgery_2", $this->indent . "If yes, specify surgery 2:", array("15_surgery_2{@}=={@}NEVER_REQUIRED"));
 		
-		$this->form->addElement("select", "16_hospitalizations", "16. Has the participant had any hospitalizations in the past?", $this->yesNo);
+                //bad engrish
+                $this->form->addElement("select", "planned_surgery", "16. Has the participant have surgery planned for the following years (eliective surgeries?)", $this->yesNo);
+                $this->addTextAreaElement("planned_surgery_specify", $this->indent . "If yes, list each surgical procedure planned and year planned:", array("planned_surgery{@}=={@}yes"), "Required if specified 'yes'");
+
+		$this->form->addElement("select", "16_hospitalizations", "17. Has the participant had any hospitalizations in the past?", $this->yesNo);
 		$this->addTextAreaElement("16_hospitalizations_number", $this->indent . "If yes, number of hospitalizations and total number of days (approx.):", array("16_hospitalizations{@}=={@}yes"), "Required if specified 'yes'");
 //		$this->addTextAreaElement("16_hospitalizations_days", $this->indent . "If yes, specify total number of days (approx.):", array("16_hospitalizations{@}=={@}yes"), "Required if specified 'yes'");
         	$this->form->addElement("static", null, "</br>");
