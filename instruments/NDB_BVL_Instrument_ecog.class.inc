@@ -184,9 +184,9 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
 
         $this->form->addElement('static', 'memory_sub_score', "Questions 1 to 8 Memory Subscore");
         $this->form->addElement('static', 'language_sub_score', "Questions 9 to 17 Language Subscore");
-        $this->form->addElement('static', 'visuospatial_sub_score', "Questions 18 to 24 Visuospatial Subscore");
-        $this->form->addElement('static', 'planning_sub_score', "Questions 25 to 29 Planning Subscore");
-        $this->form->addElement('static', 'organization_sub_score', "Questions 30 to 35 Organization Subscore");
+        $this->form->addElement('static', 'visuospatial_sub_score', "Questions 18 to 25 Visuospatial Subscore");
+        $this->form->addElement('static', 'planning_sub_score', "Questions 26 to 30 Planning Subscore");
+        $this->form->addElement('static', 'organization_sub_score', "Questions 31 to 35 Organization Subscore");
         $this->form->addElement('static', 'attention_sub_score', "Questions 36 to 39 Attention Subscore");
         $this->form->addElement('static', 'total_score', "Questions 1 to 39 Total Score");
 
@@ -300,6 +300,8 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
             return PEAR::raiseError ("Could not connect to database".$db->getMessage());
         }
 
+
+        $memory_questions_count = 8;
         $memory = $db->pselectRow("SELECT remember_shopping,remember_recently,recall_conversations,remember_objects,repeat_stories_questions,remember_date,remember_told_someone,remember_appointments FROM ecog where CommentID=:cid", array('cid'=>$this->commentID));        
         foreach ($memory as $key => $value) {
             if ($value == 'better_no_change') {
@@ -310,9 +312,12 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
                 $scores['memory_sub_score'] = $scores['memory_sub_score'] + 3;
             } elseif ($value == 'consistently_much_worse') {
                 $scores['memory_sub_score'] = $scores['memory_sub_score'] + 4;
+            } elseif ($value == 'dont_know') {
+                $memory_questions_count = $memory_questions_count - 1;
             }
         }
 
+        $language_questions_count = 9;
         $language = $db->pselectRow("SELECT verbally_instructions,follow_story,understand_point,describe_program,understand_directions,forget_objects,find_words,remember_meaning_words,communicate_thoughts FROM ecog where CommentID=:cid", array('cid'=>$this->commentID));
         foreach ($language as $key => $value) {
             if ($value == 'better_no_change') {
@@ -323,9 +328,12 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
                 $scores['language_sub_score'] = $scores['language_sub_score'] + 3;
             } elseif ($value == 'consistently_much_worse') {
                 $scores['language_sub_score'] = $scores['language_sub_score'] + 4;
+            } elseif ($value == 'dont_know') {
+                $language_questions_count = $language_questions_count - 1;
             }
         }
 
+        $visuospatial_questions_count = 8;
         $visuospatial = $db->pselectRow("SELECT follow_map,read_map_driving,find_car,find_way_back_spot,find_neighborhood,find_store,find_house,plan_stops FROM ecog where CommentID=:cid", array('cid'=>$this->commentID));
         foreach ($visuospatial as $key => $value) {
             if ($value == 'better_no_change') {
@@ -336,9 +344,12 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
                 $scores['visuospatial_sub_score'] = $scores['visuospatial_sub_score'] + 3;
             } elseif ($value == 'consistently_much_worse') {
                 $scores['visuospatial_sub_score'] = $scores['visuospatial_sub_score'] + 4;
+            } elseif ($value == 'dont_know') {
+                $visuospatial_questions_count = $visuospatial_questions_count - 1;
             }
         }
 
+        $planning_questions_count = 5;
         $planning = $db->pselectRow("SELECT anticipate_weather,develop_schedule,think_ahead,think_through,keep_space_organized FROM ecog where CommentID=:cid", array('cid'=>$this->commentID));
         foreach ($planning as $key => $value) {
             if ($value == 'better_no_change') {
@@ -349,9 +360,12 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
                 $scores['planning_sub_score'] = $scores['planning_sub_score'] + 3;
             } elseif ($value == 'consistently_much_worse') {
                 $scores['planning_sub_score'] = $scores['planning_sub_score'] + 4;
+            } elseif ($value == 'dont_know') {
+                $planning_questions_count = $planning_questions_count - 1;
             }
         }
 
+        $organization_questions_count = 5;
         $organization = $db->pselectRow("SELECT balance_checkbook,keep_financial,prioritize_tasks,use_strategy_medication,keep_mail_papers FROM ecog where CommentID=:cid", array('cid'=>$this->commentID));
         foreach ($organization as $key => $value) {
             if ($value == 'better_no_change') {
@@ -362,9 +376,12 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
                 $scores['organization_sub_score'] = $scores['organization_sub_score'] + 3;
             } elseif ($value == 'consistently_much_worse') {
                 $scores['organization_sub_score'] = $scores['organization_sub_score'] + 4;
+            } elseif ($value == 'dont_know') {
+                $organization_questions_count = $organization_questions_count - 1;
             }
         }
 
+        $attention_questions_count = 4;
         $attention = $db->pselectRow("SELECT ability_two_things,return_task_interrupted,ability_concentrate,cook_work_talk FROM ecog where CommentID=:cid", array('cid'=>$this->commentID));
         foreach ($attention as $key => $value) {
             if ($value == 'better_no_change') {
@@ -375,16 +392,18 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
                 $scores['attention_sub_score'] = $scores['attention_sub_score'] + 3;
             } elseif ($value == 'consistently_much_worse') {
                 $scores['attention_sub_score'] = $scores['attention_sub_score'] + 4;
+            } elseif ($value == 'dont_know') {
+                $attention_questions_count = $attention_questions_count - 1;
             }
         }
 
-        $scores['total_score'] = ($scores['memory_sub_score'] + $scores['language_sub_score'] + $scores['visuospatial_sub_score'] + $scores['planning_sub_score'] + $scores['organization_sub_score'] + $scores['attention_sub_score']) / 39;
-        $scores['memory_sub_score'] = $scores['memory_sub_score'] / 8;
-        $scores['language_sub_score'] = $scores['language_sub_score'] / 9;
-        $scores['visuospatial_sub_score'] = $scores['visuospatial_sub_score'] / 8;
-        $scores['planning_sub_score'] = $scores['planning_sub_score'] / 5;
-        $scores['organization_sub_score'] = $scores['organization_sub_score'] / 5;
-        $scores['attention_sub_score'] = $scores['attention_sub_score'] / 4;
+        $scores['total_score'] = ($scores['memory_sub_score'] + $scores['language_sub_score'] + $scores['visuospatial_sub_score'] + $scores['planning_sub_score'] + $scores['organization_sub_score'] + $scores['attention_sub_score']) / ($memory_questions_count + $language_questions_count + $visuospatial_questions_count + $planning_questions_count + $organization_questions_count + $attention_questions_count);
+        $scores['memory_sub_score'] = $scores['memory_sub_score'] / $memory_questions_count;
+        $scores['language_sub_score'] = $scores['language_sub_score'] / $language_questions_count;
+        $scores['visuospatial_sub_score'] = $scores['visuospatial_sub_score'] / $visuospatial_questions_count;
+        $scores['planning_sub_score'] = $scores['planning_sub_score'] / $planning_questions_count;
+        $scores['organization_sub_score'] = $scores['organization_sub_score'] / $organization_questions_count;
+        $scores['attention_sub_score'] = $scores['attention_sub_score'] / $attention_questions_count;
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
