@@ -288,8 +288,8 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
     function score()
     {
 
-//        if($this->_determineDataEntryCompletionStatus() == "Incomplete") 
-//		return;
+        if($this->_determineDataEntryCompletionStatus() == "Incomplete") 
+		return;
 
         //null scores
                 $this->_nullScores($this->scoreLabels);
