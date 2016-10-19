@@ -8,6 +8,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
     var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+    var $hereOther = array(null=>"", "here"=>"Here", "other"=>"Other", "not_answered"=>"Not Answered");
 
 //    var	$scoreLabels = array("9_drug_reaction", "9_sinusitis", "9_loss_smell", "9_pruritis", "9_urticaria", "9_pigmentation_changes", "9_erythema_rash", "9_bruising", "9_petechiae_purpura", "9_epistaxis", "9_hemoptysis", "9_hematemesis", "9_melena", "9_rectal_bleeding", "9_hematochezia", "9_vaginal_bleeding", "9_hematuria", "9_anemia", "9_hemorrhage", "9_urinary_output_reduction", "9_incontinence", "9_shortness_breath", "9_peripheral_oedema", "9_weight_gain", "9_weight_loss", "9_dysphagia", "9_dyspepsia", "9_nausea", "9_acid_reflux", "9_abdominal_pain", "9_stomatitis_pharyngitis", "9_vomiting", "9_diarrhea", "9_costovertebral_tenderness", "9_lower_back_pain", "9_tinnitus", "9_dizziness_vertigo", "9_insomnia", "9_headache", "9_numbness", "9_tremor", "9_falls", "9_fainting", "9_other_1");
 
@@ -141,7 +142,12 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		$this->form->addElement("select", "2_blood_pressure_range", "2. Are the values recorded for BP considered in the normal range?", $this->yesNo); 
 		$this->form->addElement("static", null, $this->indent . "<i>Out of range if: Systolic BP > 160mmHg, Diastolic BP > 100</i>");
 		$this->form->addElement("static", null, $this->indent . "<b>If no, not eligible at the moment. Stop.</b>");
-        	$this->form->addElement("static", null, "</br>");
+                $this->addTextAreaElement("blood_pressure_out_of_range", "If out of range: Measure BP again after 5 minute rest.");
+                $db =& Database::singleton();
+                $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
+                if ($visitLabel != 'POIEP00') {
+                    $this->XINRegisterRule("blood_pressure_out_of_range", array("blood_pressure_out_of_range{@}=={@}NEVER_REQUIRED"));
+                }
 		$this->addTextElement("3_pulse", "3. Pulse:");
 		$this->form->addElement("select", "3_pulse_regularity", $this->indent . "Regular/Irregular:", array(null=>NULL, "regular"=>"Regular", "irregular"=>"Irregular", "not_answered"=>"Not Answered"));
 
@@ -152,14 +158,32 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                 $this->XINRegisterRule("4_weight", array("4_weight_units{@}=={@}kg"), "Weight and units are both required", "4_weight");
                 $this->XINRegisterRule("5_height", array("5_height_units{@}=={@}cm"), "Height and units are both required", "5_height");
 
-		$this->form->addElement("select", "6_blood_collection", "6. Blood collection: Was blood collected for eligibility screening visit?", $this->yesNo);
+                if ($visitLabel == 'POIEP00') {
+		    $this->form->addElement("select", "6_blood_collection", "6. Blood collection: Was blood collected for routine labs?", $this->yesNo);
+                } else {
+                    $this->form->addElement("select", "6_blood_collection", "6. Blood collection: Was blood collected for eligibility screening visit?", $this->yesNo);
+                }
 		$this->addTextAreaElement("6_blood_collection_reason", $this->indent . "If no, reason:", array("6_blood_collection{@}=={@}no"), "Required if specified 'no'");
 
 		$this->form->addElement("select", "7_urinalysis", "7. Urinalysis by Chemstrip: Was a urine specimen collected at the visit?", $this->yesNo);
 		$this->addTextAreaElement("7_urinalysis_reason", $this->indent . "If no, reason:", array("7_urinalysis{@}=={@}no"), "Required if specified 'no'");
 		$this->form->addElement("select", "7_glucose", $this->indent . "Glucose:", array(null=>"", "normal"=>"Normal", "50"=>"50mg/dl", "100"=>"100mg/dl", "250"=>"250mg/dl", "500"=>"500mg/dl", "1000"=>"1000mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
 		$this->form->addElement("select", "7_protein", $this->indent . "Protein:", array(null=>"", "negative"=>"Negative", "30"=>"+30mg/dl", "100"=>"+100mg/dl", "500"=>"+500mg/dl", "not_done"=>"Not Done", "not_answered"=>"Not Answered"));
+
+                $this->form->addElement("select", "urine_other_abnormalities", "Other abnormalities detected in urine?", $this->yesNo);
+                if ($visitLabel != 'POIEP00') {
+                    $this->XINRegisterRule("urine_other_abnormalities", array("urine_other_abnormalities{@}=={@}NEVER_REQUIRED"));
+                }
+                $this->addTextAreaElement("urine_other_abnormalities_specify", $this->indent . "If yes:", array("urine_other_abnormalities{@}=={@}yes"), "Required if specified 'yes'");
+
 		$this->form->addElement("select", "8_resting_ekg", "8. Resting EKG done at this visit?", $this->yesNo);
+                $this->form->addElement("select", "resting_ekg_yes_location", "If Yes", $this->hereOther);
+                $this->addTextAreaElement("resting_ekg_yes_location_specify", $this->indent . "Specify:");
+                $this->addTextAreaElement("resting_ekg_no_location_reason", $this->indent . "If No: Reason", array("{@}=={@}no"), "Required if specified 'No'");
+                $this->form->addElement("select", "resting_ekg_interpretation", $this->indent . "Based on interpretation report, is resting EKG", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
+                $this->addTextAreaElement("resting_ekg_interpretation_abnormal", $this->indent . "If abnormal, interpretation", array("{@}=={@}abnormal"), "Required if specified 'Abnormal'");
+
+
 //		$this->addTextAreaElement("8_resting_ekg_specify", $this->indent . "If abnormal, specify:", array("8_resting_ekg{@}=={@}abnormal"), "Required if you specified 'abnormal'");
 		$this->form->addElement("static", null, "9. Does the participant currently have or has the participant had in the past 28 days, any of the following symptoms?");
 		$this->form->addElement("select", "9_no_symptoms", " </br><i> Check only one in each sub-item. If the answer for all items is 'None' specify here:</i>", array(null=>"", "none"=>"None of the below", "not_answered"=>"Not Answered"));
