@@ -192,21 +192,28 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                 $this->form->addElement("static", null, $this->indent . "Male > 450 msec");
                 $this->form->addElement("static", null, $this->indent . "Female > 470 msec");
 
-
 //		$this->addTextAreaElement("8_resting_ekg_specify", $this->indent . "If abnormal, specify:", array("8_resting_ekg{@}=={@}abnormal"), "Required if you specified 'abnormal'");
-		$this->form->addElement("static", null, "9. Does the participant currently have or has the participant had in the past 28 days, any of the following symptoms?");
+                if ($visitLabel == 'POIEP00') {
+                    $this->form->addElement("static", null, "If the participant is currently experiencing any of the following symptoms or has experienced them regularly in the past please check the boxes that apply (only one in each sub item(");
+                } else {
+                    $this->form->addElement("static", null, "9. Does the participant currently have or has the participant had in the past 28 days, any of the following symptoms?");
+                }
 		$this->form->addElement("select", "9_no_symptoms", " </br><i> Check only one in each sub-item. If the answer for all items is 'None' specify here:</i>", array(null=>"", "none"=>"None of the below", "not_answered"=>"Not Answered"));
 		$this->XINRegisterRule("9_no_symptoms", array("9_no_symptoms{@}=={@}NEVER_REQUIRED"));
 		$this->form->addElement("static", null, "</br>");
 
-
-		$symptoms = array("drug_reaction"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "loss_smell"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_output_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "weight_gain"=>"Unexplained weight gain", "weight_loss"=>"Unexplained weight loss", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "acid_reflux"=>"Acid reflux", "abdominal_pain"=>"Other abdominal pain", "stomatitis_pharyngitis"=>"Stomatitis/pharyngitis", "vomiting"=>"Vomiting", "diarrhea"=>"Diarrhea", "costovertebral_tenderness"=>"Costovertebral angle tenderness in back", "lower_back_pain"=>"Lower back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness"=>"Numbness/tingling", "tremor"=>"Tremor/shakiness", "falls"=>"Falls", "fainting"=>"Fainting");
+		$symptoms = array("drug_reaction"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "loss_smell"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_output_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "weight_gain"=>"Unexplained weight gain", "weight_loss"=>"Unexplained weight loss", "acid_reflux_heartburn"=>"Acid reflux / heartburn", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "acid_reflux"=>"Acid reflux", "abdominal_pain"=>"Other abdominal pain", "stomatitis_pharyngitis"=>"Stomatitis/pharyngitis", "vomiting"=>"Vomiting", "diarrhea"=>"Diarrhea", "costovertebral_tenderness"=>"Costovertebral angle tenderness in back", "lower_back_pain"=>"Lower back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness"=>"Numbness/tingling", "tremor"=>"Tremor/shakiness", "falls"=>"Falls", "heart_palpitations"=>"Heart Palpitations", "lightheadedness"=>"Lightheadedness", "fainting"=>"Fainting", "generalized_weakness"=>"Generalized weakness");
 
 		foreach ($symptoms as $field=>$value)
 		{
 			$this->form->addElement("select", "9_$field", $this->indent . "$value:", array(null=>"", "none"=>"None", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "not_answered"=>"Not Answered"));
 			$this->XINRegisterRule("9_$field", array("9_no_symptoms{@}=={@}|not_answered"), "Required");
-
+                        if ($visitLabel != 'POIEP00') {
+                            $this->XINRegisterRule("9_acid_reflux_heartburn", array("9_acid_reflux_heartburn{@}=={@}NEVER_REQUIRED"));
+                            $this->XINRegisterRule("9_heart_palpitations", array("9_heart_palpitations{@}=={@}NEVER_REQUIRED"));
+                            $this->XINRegisterRule("9_lightheadedness", array("9_heart_palpitations{@}=={@}NEVER_REQUIRED"));
+                            $this->XINRegisterRule("9_generalized_weakness", array("9_generalized_weakness{@}=={@}NEVER_REQUIRED"));
+                        }
 		//	elseif ($q9 == 'none')
 		//		$db->update($this->table, array("9_$field"=>'none'), array("CommentID"=>$this->commentID));	
 		
