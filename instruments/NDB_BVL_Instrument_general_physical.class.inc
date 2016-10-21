@@ -183,6 +183,15 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                 $this->form->addElement("select", "resting_ekg_interpretation", $this->indent . "Based on interpretation report, is resting EKG", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
                 $this->addTextAreaElement("resting_ekg_interpretation_abnormal", $this->indent . "If abnormal, interpretation", array("{@}=={@}abnormal"), "Required if specified 'Abnormal'");
 
+                $this->addTextElement("el_qtcb_interval", "EL: QTcB interval:");
+                $this->form->addElement("static", null, "TO ENTER AFTER BL VISIT:");
+                $this->addTextElement("bl_qtcb_interval", "BL: QTcB interval:");
+                $this->form->addElement("static", null, "Reference for future lectures");
+                $this->addTextElement("el_bl_average_qtcb_interval", "AVERAGE (EL+BL/2) = mean QTcB interval:");
+                $this->form->addElement("static", null, $this->indent . "QTcB Abnormal if:");
+                $this->form->addElement("static", null, $this->indent . "Male > 450 msec");
+                $this->form->addElement("static", null, $this->indent . "Female > 470 msec");
+
 
 //		$this->addTextAreaElement("8_resting_ekg_specify", $this->indent . "If abnormal, specify:", array("8_resting_ekg{@}=={@}abnormal"), "Required if you specified 'abnormal'");
 		$this->form->addElement("static", null, "9. Does the participant currently have or has the participant had in the past 28 days, any of the following symptoms?");
@@ -287,6 +296,12 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 	
 		$this->form->addElement("select", "11_rectal_exam", "11. Was a rectal examination done at this visit?", $this->yesNo);
 		$this->form->addElement("select", "12_genital_exam", "12. Was a genital examination done at this visit?", $this->yesNo);
+                $db =& Database::singleton();
+                $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
+                if ($visitLabel == 'POIEP00') {
+                    $this->XINRegisterRule("11_rectal_exam", array("11_rectal_exam{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("12_genital_exam", array("12_genital_exam{@}=={@}NEVER_REQUIRED"));
+                }
 		$this->form->addElement("select", "13_exclusionary_conditions", "13. At this point, does the participant have any condition (s) that makes it medically inappropriate to enrol in the PREVENT-AD program?", $this->yesNo);
         	$this->form->addElement("static", null, "</br>");
 		$this->form->addElement("static", null, $this->indent . "<b>If yes, stop.</b>");
