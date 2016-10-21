@@ -178,10 +178,14 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
 		$this->form->addElement("select", "8_resting_ekg", "8. Resting EKG done at this visit?", $this->yesNo);
                 $this->form->addElement("select", "resting_ekg_yes_location", "If Yes", $this->hereOther);
-                $this->addTextAreaElement("resting_ekg_yes_location_specify", $this->indent . "Specify:");
+                $this->addTextAreaElement("resting_ekg_yes_location_specify", $this->indent . "Specify:", array("resting_ekg_yes_location_specify{@}=={@}NEVER_REQUIRED"));
                 $this->addTextAreaElement("resting_ekg_no_location_reason", $this->indent . "If No: Reason", array("{@}=={@}no"), "Required if specified 'No'");
                 $this->form->addElement("select", "resting_ekg_interpretation", $this->indent . "Based on interpretation report, is resting EKG", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
                 $this->addTextAreaElement("resting_ekg_interpretation_abnormal", $this->indent . "If abnormal, interpretation", array("{@}=={@}abnormal"), "Required if specified 'Abnormal'");
+                if ($visitLabel != 'POIEP00') {
+                    $this->XINRegisterRule("resting_ekg_yes_location", array("resting_ekg_yes_location{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("resting_ekg_interpretation", array("resting_ekg_interpretation{@}=={@}NEVER_REQUIRED"));
+                }
 
                 $this->addTextElement("el_qtcb_interval", "EL: QTcB interval:");
                 $this->form->addElement("static", null, "TO ENTER AFTER BL VISIT:");
@@ -191,6 +195,11 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                 $this->form->addElement("static", null, $this->indent . "QTcB Abnormal if:");
                 $this->form->addElement("static", null, $this->indent . "Male > 450 msec");
                 $this->form->addElement("static", null, $this->indent . "Female > 470 msec");
+                if ($visitLabel != 'POIEP00') {
+                    $this->XINRegisterRule("el_qtcb_interval", array("el_qtcb_interval{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("bl_qtcb_interval", array("bl_qtcb_interval{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("el_bl_average_qtcb_interval", array("el_bl_average_qtcb_interval{@}=={@}NEVER_REQUIRED"));
+                }
 
 //		$this->addTextAreaElement("8_resting_ekg_specify", $this->indent . "If abnormal, specify:", array("8_resting_ekg{@}=={@}abnormal"), "Required if you specified 'abnormal'");
                 if ($visitLabel == 'POIEP00') {
