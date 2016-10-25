@@ -227,6 +227,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
                 if ($visitLabel == 'POIEP00') {
                      $this->form->addElement("static", null, $this->indent . "[Probucol]Note: participants with treated hypertension who are normotensive as a result of an intervention may be enrolled");
                 }
+                $this->form->addElement("select", "concurrent_med_prolong", "Does the particant use concurrent OTC or prescription medicines (e.g., tricyclic antidepressants, anti-histamines) known to prolong QTc interval, or to potentiate the tendency of probucol to prolong this interval, in the opinion of a study physician", $this->yesNo);
 		$this->form->addElement("select", "18_corticosteroids", "18. Does the participant regularly use systemic or inhalation corticosteroids 4 or more times a week?", $this->yesNo); 
 		$this->form->addElement("select", "19_anticoagulant", "19. Does the participant use warfarine, ticlopidine, clopidrogel, or similar anticoagulant?", $this->yesNo); 
 		$this->form->addElement("select", "20_allergies", "20. Does the participant have any history of hypersensitivity or allergic response to sulphonamide antibiotics like Bactrim, Septra or to aspirin or other NSAIDs like ibuprofen, diclofenac, naproxen, celecoxib or to probucol, imipramine or trimipramine?", $this->yesNo); 
@@ -242,6 +243,15 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->form->addElement("select", "26_other_condition_drug", "26. Is there any other medical condition that, in the opinion of the study physician, makes it inadvisable for the participant to be assigned a regular dosage of probucol or another drug chosen to be administered as an apoE inducer?", $this->yesNo); 
 		$this->form->addElement("select", "27_other_condition_intra_nasal", "27. Is there any other medical condition, that in the opinion of the study physician, makes it inadvisable for the participant to be assigned regular insufflations of intra-nasal insulin?", $this->yesNo); 
 		$this->form->addElement("select", "28_other_condition", "28. Is there any other condition that, in the opinion of the study physician, makes it medically inappropriate for the participant to enrol in the program?", $this->yesNo);  
+                if ($visitLabel != 'POIEP00') {
+                     $this->XINRegisterRule("concurrent_med_prolong", array("concurrent_med_prolong{@}=={@}NEVER_REQUIRED"));
+                } elseif ($visitLabel == 'POIEP00') {
+                     $this->XINRegisterRule("20_allergies", array("20_allergies{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("22_insulin", array("22_insulin{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("26_other_condition_drug", array("26_other_condition_drug{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("27_other_condition_intra_nasal", array("27_other_condition_intra_nasal{@}=={@}NEVER_REQUIRED"));
+                }
+
         	$this->form->addElement("static", null, "</br>");
 		$this->form->addElement("static", null, $this->indent . "<b>All exclusion criteria should be answered 'no'.");
 		$this->form->addElement("static", null, $this->indent . "<b>If not, not eligible.");
