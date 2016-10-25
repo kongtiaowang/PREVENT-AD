@@ -8,6 +8,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
     var $ValidityEnabled = false;
     var $ValidityRequired = false;
     var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
+    var $yesNoNA = array(null=>"", "yes"=>"Yes", "no"=>"No", "N/A"=>"N/A","not_answered"=>"Not Answered");
 
 /*
 	var $education_choices = array(null => "", "not_answered" => "Not Answered", "j_high" => "Junior High", "some_hs" => "Some Highschool", "some_college_12yr_degree" => "Some College 12yr Degree", "college_degree" => "College Degree", "some_grad_level" => "Some Graduate Level", "grad_degree" => "Graduate Degree");
@@ -158,15 +159,42 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
                 $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
                 if ($visitLabel == 'POIEP00') {
 		     $this->form->addElement("select", "4_alzheimer_family_history", "4. Family history of a parent or multiple siblings who developed Alzheimer-like dementia,", $this->yesNo);
+		     $this->form->addElement("select", "5_collateral_respondent", "5. Does the participant have a collateral respondent who is available to provide information on the cognitive and health status of the participant and someone to come for Lumbar Puncture procedure?", $this->yesNo);
                 } else {
                      $this->form->addElement("select", "4_alzheimer_family_history", "4. Does the participant have a positive family of Alzheimer-like dementia?", $this->yesNo);
+		     $this->form->addElement("select", "5_collateral_respondent", "5. Does the participant have a collateral respondent who is available to provide information on the cognitive and health status of the participant and willing to come to each follow-up visit?", $this->yesNo); 
                 }
-		$this->form->addElement("select", "5_collateral_respondent", "5. Does the participant have a collateral respondent who is available to provide information on the cognitive and health status of the participant and willing to come to each follow-up visit?", $this->yesNo); 
-		$this->form->addElement("select", "6_blood_urine", "6. Is the participant willing to undergo blood test and urine donation annually?", $this->yesNo); 
+		$this->form->addElement("select", "genetic_testing", "Has the participant given prior informed consent to undergo genetic testing for APOE and other known or suspected genetic risk factors?", $this->yesNo);
+                if ($visitLabel == 'POIEP00') {
+                     $this->form->addElement("select", "6_blood_urine", "6. Is the participant willing to undergo blood test and urine donation?", $this->yesNo);
+                } else {
+                     $this->form->addElement("select", "6_blood_urine", "6. Is the participant willing to undergo blood test and urine donation annually?", $this->yesNo); 
+                }
+		$this->form->addElement("select", "lp_csf_collection", "Is the participant willing to undergo four lumbar punctures for collection of CSF?", $this->yesNo);
+		$this->form->addElement("select", "mri_fmri_scans", "Is the participant capable and willing to undergo two MRI/ fMRI scans?", $this->yesNo);
+
 		$this->form->addElement("select", "7_sub_studies", "7. Is the participant willing to consider participation in one or more sub-studies?", $this->yesNo); 
 		$this->form->addElement("select", "8_limit_med_use", "8. Is the participant willing to limit the use of a number of different over-the-counter or prescription medicines (if possible)?", $this->yesNo); 
 		$this->form->addElement("select", "9_regular_visits", "9. Is the participant willing to participate in regular visits?", $this->yesNo);
-		$this->form->addElement("select", "10_consent", "10. Is the participant willing to sign a consent form?", $this->yesNo);
+                $this->form->addElement("select", "limit_med_prolong_QTc", "Is the participant willing to limit use of number of different over-the-counter or prescription medicines (e.g., tricyclic antidepressants, anti-histamines, etc) known to prolong QTc interval?", $this->yesNo);
+                $this->form->addElement("select", "remain_lipid_lowering", "Is the participant willing to remain on a stable dose of statin or other lipid lowering drug, during the trial period, if, in the opinion of study physician these medications can safely be co-administered with probucol?", $this->yesNoNA);
+                if ($visitLabel == 'POIEP00') {
+                     $this->form->addElement("select", "10_consent", "Is the participant willing to sign the consent form for all specified procedures?", $this->yesNo);
+                } else {
+		     $this->form->addElement("select", "10_consent", "10. Is the participant willing to sign a consent form?", $this->yesNo);
+                }
+
+                if ($visitLabel != 'POIEP00') {
+                     $this->XINRegisterRule("genetic_testing", array("genetic_testing{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("lp_csf_collection", array("lp_csf_collection{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("mri_fmri_scans", array("mri_fmri_scans{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("limit_med_prolong_QTc", array("limit_med_prolong_QTc{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("remain_lipid_lowering", array("remain_lipid_lowering{@}=={@}NEVER_REQUIRED"));
+                } elseif ($visitLabel == 'POIEP00') {
+                     $this->XINRegisterRule("7_sub_studies", array("7_sub_studies{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("8_limit_med_use", array("8_limit_med_use{@}=={@}NEVER_REQUIRED"));
+                }
+
 		$this->form->addElement("static", null, "</br>");
 		$this->form->addElement("static", null, $this->indent . "<b>If answers to all of the above are yes, continue with exclusion criteria.</b>");
 		$this->form->addElement("static", null, $this->indent . "<b>If not, not eligible.");
@@ -174,13 +202,30 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->form->addElement('static', null, "<b>Exclusion Criteria</b>");
 
 		
-		$this->form->addElement("select", "11_memory_disorder", "11. Is the participant known to have or been diagnosed for memory disorder by a health care provider or PREVENT-AD staff?", $this->yesNo); 
+                if ($visitLabel == 'POIEP00') {
+		    $this->form->addElement("select", "11_memory_disorder", "Has the participant been diagnosed for memory disorder (including ADHD) previously by a physician, psychologist, nurse-clinician, or other health care provider, or by StoP-AD staff ?", $this->yesNo); 
+                } else {
+		    $this->form->addElement("select", "11_memory_disorder", "11. Is the participant known to have or been diagnosed for memory disorder by a health care provider or PREVENT-AD staff?", $this->yesNo);
+                }
 		$this->form->addElement("select", "12_memory_medication", "12. Is the participant using available medication for his/her memory (such as memantine, donepezil, rivastigmine or galantamine?)", $this->yesNo); 
 		$this->form->addElement("select", "13_cognitive_enhansers", "13. Is the participant taking ginkgo biloba, DHA or other OTC cognitive enhancer 4 doses per week or more?", $this->yesNo); 
 		$this->form->addElement("select", "14_vitamin_e", "14. Is the participant using vitamine E at greater than 600 i.u. per day?", $this->yesNo);  
 		$this->form->addElement("select", "15_ulcer_complications", "15. Does the participant have any history of peptic ulcer disease complicated by perforation, hemorrhage, or obstruction?", $this->yesNo); 
 		$this->form->addElement("select", "16_uncomplicated_ulcer", "16. Does the participant have history of uncomplicated peptic ulcer disease with symptoms in the last 28 days?", $this->yesNo); 
+                $this->form->addElement("select", "heart_history", "Does the participant have history of heart disease, myocardial infarction or documented acute coronary syndrome, or arrhythmia (including atrial fibrillation)", $this->yesNo);
+                $this->form->addElement("select", "corrected_QT_interval", "Does the participant have corrected QT interval using Bazett's formula (QTcB) interval > 450 msec for males or 470 msec for females, as revealed by EKG and confirmed by reviewing cardiologies", $this->yesNo);
+                if ($visitLabel != 'POIEP00') {
+                     $this->XINRegisterRule("heart_history", "heart_history{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("corrected_QT_interval", "corrected_QT_interval{@}=={@}NEVER_REQUIRED"));
+                } elseif ($visitLabel == 'POIEP00') {
+                     $this->XINRegisterRule("13_cognitive_enhansers", "13_cognitive_enhansers{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("14_vitamin_e", "14_vitamin_e{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("15_ulcer_complications", "15_ulcer_complications{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("16_uncomplicated_ulcer", "16_uncomplicated_ulcer{@}=={@}NEVER_REQUIRED"));
+                }
+
 		$this->form->addElement("select", "17_clinically_significant_condition", "17. Does the participant have a clinically significant hypertension, anemia, liver disease, or kidney disease in opinion of a study physician?", $this->yesNo); 
+
 		$this->form->addElement("select", "18_corticosteroids", "18. Does the participant regularly use systemic or inhalation corticosteroids 4 or more times a week?", $this->yesNo); 
 		$this->form->addElement("select", "19_anticoagulant", "19. Does the participant use warfarine, ticlopidine, clopidrogel, or similar anticoagulant?", $this->yesNo); 
 		$this->form->addElement("select", "20_allergies", "20. Does the participant have any history of hypersensitivity or allergic response to sulphonamide antibiotics like Bactrim, Septra or to aspirin or other NSAIDs like ibuprofen, diclofenac, naproxen, celecoxib or to probucol, imipramine or trimipramine?", $this->yesNo); 
