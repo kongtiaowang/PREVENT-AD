@@ -9,6 +9,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
     var $ValidityRequired = false;
     var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
     var $yesNoNA = array(null=>"", "yes"=>"Yes", "no"=>"No", "N/A"=>"N/A","not_answered"=>"Not Answered");
+    var $yesNoDecisionpostpone = array(null=>"", "yes"=>"Yes", "no"=>"No", "decision_postpone"=>"Decision Postpone", "not_answered"=>"Not Answered");
 
 /*
 	var $education_choices = array(null => "", "not_answered" => "Not Answered", "j_high" => "Junior High", "some_hs" => "Some Highschool", "some_college_12yr_degree" => "Some College 12yr Degree", "college_degree" => "College Degree", "some_grad_level" => "Some Graduate Level", "grad_degree" => "Graduate Degree");
@@ -257,12 +258,23 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->form->addElement("static", null, $this->indent . "<b>If not, not eligible.");
 		$this->form->addElement("static", null, "</br>");
 		$this->form->addElement("select", "29_eligibility", "29. After revision of lab results, neuropsychological evaluation, and physical examination, does the participant meet all eligibility criteria for admisssion to the PREVENT-AD COHORT?", $this->yesNo); 
-
 		$this->addDateElement("eligibility_date", $this->indent . "<b>If yes</b>, date of eligibility:", $this->dateOptions);
 		$this->XINRegisterRule("eligibility_date_date", array("29_eligibility{@}=={@}yes", "eligibility_date_date_status{@}=={@}"), "Date or Not Answered required if specified 'yes'", "eligibility_date_date_group");
 		$this->XINRegisterRule("eligibility_date_date_status", array("29_eligibility{@}=={@}yes", "eligibility_date_date{@}=={@}"), "Date or Not Answered required if specified 'yes'", "eligibility_date_date_group");
 		$this->form->addElement("select", "enroll_agreement", $this->indent . $this->indent . "Does participant agree to enroll?", $this->yesNo);
 		$this->XINRegisterRule("enroll_agreement",  array("29_eligibility{@}=={@}yes"), "Required if specified 'yes'"); 
+
+                $this->form->addElement("static", null, "</br>");
+                $this->form->addElement("select", "eligibility_probucol", "After the revision of all laboratory results, data questionnaires and cognitive evaluations, is this participant meeting all criteria for eligibility in PROBUCOL - TRIAL 1?", $this->yesNoDecisionpostpone);
+                $this->addTextAreaElement("eligibility_probucol_comments", "Comments:", array('eligibility_probucol_comments{@}=={@}NEVER_REQUIRED'));
+                $this->addDateElement("eligibility_probucol_date", $this->indent . "<b>If yes</b>, date of eligibility:", $this->dateOptions);
+		$this->XINRegisterRule("eligibility_probucol_date_date", array("eligibility_probucol{@}=={@}yes", "eligibility_probucol_date_date_status{@}=={@}"), "Date or Not Answered required if specified 'yes'", "eligibility_probucol_date_date_group");
+		$this->XINRegisterRule("eligibility_probucol_date_date_status", array("eligibility_probucol{@}=={@}yes", "eligibility_probucol_date_date{@}=={@}"), "Date or Not Answered required if specified 'yes'", "eligibility_probucol_date_date_group");
+		$this->form->addElement("select", "enroll_agreement_probucol", $this->indent . $this->indent . "Does participant agree to enroll?", $this->yesNo);
+		$this->XINRegisterRule("enroll_agreement_probucol",  array("eligibility_probucol{@}=={@}yes"), "Required if specified 'yes'");
+                $this->form->addElement("select", "eligibility_probucol_postpone_final", "IF POSTPONE: FINAL DECISION IS:", $this->yesNo);
+
+                $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("static", null, "Please record DNA destruction data within the Participant Status module."); 
 	    $this->addTextAreaElement("comments", "30. Comments:", array('comments{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement("static", null, "</br>");
