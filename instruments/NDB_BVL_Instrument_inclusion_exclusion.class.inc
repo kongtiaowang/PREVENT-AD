@@ -203,7 +203,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 
 		
                 if ($visitLabel == 'POIEP00') {
-		    $this->form->addElement("select", "11_memory_disorder", "Has the participant been diagnosed for memory disorder (including ADHD) previously by a physician, psychologist, nurse-clinician, or other health care provider, or by StoP-AD staff ?", $this->yesNo); 
+		    $this->form->addElement("select", "11_memory_disorder", "Has the participant been diagnosed for memory disorder (including ADHD) previously by a physician, psychologist, nurse-clinician, or other health care provider, or by StoP-AD staff ?", $this->yesNo);
                 } else {
 		    $this->form->addElement("select", "11_memory_disorder", "11. Is the participant known to have or been diagnosed for memory disorder by a health care provider or PREVENT-AD staff?", $this->yesNo);
                 }
@@ -215,17 +215,18 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
                 $this->form->addElement("select", "heart_history", "Does the participant have history of heart disease, myocardial infarction or documented acute coronary syndrome, or arrhythmia (including atrial fibrillation)", $this->yesNo);
                 $this->form->addElement("select", "corrected_QT_interval", "Does the participant have corrected QT interval using Bazett's formula (QTcB) interval > 450 msec for males or 470 msec for females, as revealed by EKG and confirmed by reviewing cardiologies", $this->yesNo);
                 if ($visitLabel != 'POIEP00') {
-                     $this->XINRegisterRule("heart_history", "heart_history{@}=={@}NEVER_REQUIRED"));
-                     $this->XINRegisterRule("corrected_QT_interval", "corrected_QT_interval{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("heart_history", array("heart_history{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("corrected_QT_interval", array("corrected_QT_interval{@}=={@}NEVER_REQUIRED"));
                 } elseif ($visitLabel == 'POIEP00') {
-                     $this->XINRegisterRule("13_cognitive_enhansers", "13_cognitive_enhansers{@}=={@}NEVER_REQUIRED"));
-                     $this->XINRegisterRule("14_vitamin_e", "14_vitamin_e{@}=={@}NEVER_REQUIRED"));
-                     $this->XINRegisterRule("15_ulcer_complications", "15_ulcer_complications{@}=={@}NEVER_REQUIRED"));
-                     $this->XINRegisterRule("16_uncomplicated_ulcer", "16_uncomplicated_ulcer{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("13_cognitive_enhansers", array("13_cognitive_enhansers{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("14_vitamin_e", array("14_vitamin_e{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("15_ulcer_complications", array("15_ulcer_complications{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("16_uncomplicated_ulcer", array("16_uncomplicated_ulcer{@}=={@}NEVER_REQUIRED"));
                 }
-
 		$this->form->addElement("select", "17_clinically_significant_condition", "17. Does the participant have a clinically significant hypertension, anemia, liver disease, or kidney disease in opinion of a study physician?", $this->yesNo); 
-
+                if ($visitLabel == 'POIEP00') {
+                     $this->form->addElement("static", null, "[Probucol]Note: participants with treated hypertension who are normotensive as a result of an intervention may be enrolled");
+                }
 		$this->form->addElement("select", "18_corticosteroids", "18. Does the participant regularly use systemic or inhalation corticosteroids 4 or more times a week?", $this->yesNo); 
 		$this->form->addElement("select", "19_anticoagulant", "19. Does the participant use warfarine, ticlopidine, clopidrogel, or similar anticoagulant?", $this->yesNo); 
 		$this->form->addElement("select", "20_allergies", "20. Does the participant have any history of hypersensitivity or allergic response to sulphonamide antibiotics like Bactrim, Septra or to aspirin or other NSAIDs like ibuprofen, diclofenac, naproxen, celecoxib or to probucol, imipramine or trimipramine?", $this->yesNo); 
