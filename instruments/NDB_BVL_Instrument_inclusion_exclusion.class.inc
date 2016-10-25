@@ -225,7 +225,7 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
                 }
 		$this->form->addElement("select", "17_clinically_significant_condition", "17. Does the participant have a clinically significant hypertension, anemia, liver disease, or kidney disease in opinion of a study physician?", $this->yesNo); 
                 if ($visitLabel == 'POIEP00') {
-                     $this->form->addElement("static", null, "[Probucol]Note: participants with treated hypertension who are normotensive as a result of an intervention may be enrolled");
+                     $this->form->addElement("static", null, $this->indent . "[Probucol]Note: participants with treated hypertension who are normotensive as a result of an intervention may be enrolled");
                 }
 		$this->form->addElement("select", "18_corticosteroids", "18. Does the participant regularly use systemic or inhalation corticosteroids 4 or more times a week?", $this->yesNo); 
 		$this->form->addElement("select", "19_anticoagulant", "19. Does the participant use warfarine, ticlopidine, clopidrogel, or similar anticoagulant?", $this->yesNo); 
