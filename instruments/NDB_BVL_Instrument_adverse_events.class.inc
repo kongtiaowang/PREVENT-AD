@@ -117,7 +117,8 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
-        $this->addTextAreaElement('event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
         $this->form->addElement("static", null, "</br>");
 
 		for ($i = 1; $i<51; $i++)
@@ -199,6 +200,21 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
                 }
                 if (!empty($result)) {
                         $scores["event_comments"] .= $result . ";";
+                }
+
+        }
+
+        //concat to ae_no_end_date field
+        for ($i = 1; $i<51; $i++)
+        {
+                $query = "SELECT {$i}_end_date_date_status FROM $this->table WHERE CommentID = '$this->commentID'";
+                $result = array();
+                $result = $db->selectOne($query);
+                if (PEAR::isError($result)) {
+                        return PEAR::raiseError("Could not retrieve scores: " . $result->getMessage());
+                }
+                if ($result == 'not_answered') {
+                        $scores["ae_no_end_date"] .= "Adverse event {$i};";
                 }
 
         }
