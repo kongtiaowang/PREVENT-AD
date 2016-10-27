@@ -192,9 +192,9 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         //concat to event_comments field
         for ($i = 1; $i<51; $i++)
         {
-                $query = "SELECT {$i}_event FROM $this->table WHERE CommentID = '$this->commentID'";
+                $query = "SELECT {$i}_event FROM $this->table WHERE CommentID = :cid";
                 $result = array();
-                $result = $db->selectOne($query);
+                $result = $db->pselectOne($query, array("cid"=>$this->commentID));
                 if (PEAR::isError($result)) {
                         return PEAR::raiseError("Could not retrieve scores: " . $result->getMessage());
                 }
@@ -207,9 +207,9 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         //concat to ae_no_end_date field
         for ($i = 1; $i<51; $i++)
         {
-                $query = "SELECT {$i}_end_date_date_status FROM $this->table WHERE CommentID = '$this->commentID'";
+                $query = "SELECT {$i}_end_date_date_status FROM $this->table WHERE CommentID = :cid";
                 $result = array();
-                $result = $db->selectOne($query);
+                $result = $db->pselectOne($query, array("cid"=>$this->commentID));
                 if (PEAR::isError($result)) {
                         return PEAR::raiseError("Could not retrieve scores: " . $result->getMessage());
                 }
