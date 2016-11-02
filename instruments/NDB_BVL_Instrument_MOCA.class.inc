@@ -126,11 +126,13 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 
         function _page1(){
 
-            $this->form->addElement('header', 'instrument_title', "MOCA Language Selection");
+            $this->form->addElement('header', 'instrument_title', "MOCA Language/Version Selection");
             $this->form->addElement("static", null, "</br>");
 
             $languages = array(null=>"","English"=>"English","French"=>"French","not_answered"=>"Not Answered");
             $this->form->addElement("select", "language", "Language:", $languages);
+            $versions = array(null=>"","7.1"=>"7.1","7.2"=>"7.2","not_answered"=>"Not Answered");
+            $this->form->addElement("select", "version", "Version:", $versions);
 
         }
 
