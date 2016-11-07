@@ -9,6 +9,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
 
     var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
     var $yesNoNA = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_applicable"=>"Not Applicable", "not_answered"=>"Not Answered");
+    var $hereOther = array(null=>"", "here"=>"Here", "other"=>"Other", "not_answered"=>"Not Answered");
 
     /*
        INSERT INTO test_names VALUES ('', 'baseline', 'Baseline Visit', '0', '1', NULL);
@@ -134,6 +135,14 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
         $this->form->addElement("select", "2_new_symptoms", $this->indent . "a. Experienced new symptom(s)?", $this->yesNo); 
         $this->form->addElement("select", "2_new_conditions", $this->indent . "b. Been diagnosed with new disease(s)/condition(s)?", $this->yesNo);
         $this->form->addElement("select", "2_worsened_condition", $this->indent . "c. Had a pre-existing disease/condition worsened?", $this->yesNo);
+        $this->form->addElement("select", "2_undergone_procedure", $this->indent . "d. Undergone a medical procedure (diagnosis or treatment)?", $this->yesNo);
+
+        $db =& Database::singleton();
+        $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
+        if ($visitLabel != 'POIEP00') {
+            $this->XINRegisterRule("2_undergone_procedure", array("2_undergone_procedure{@}=={@}NEVER_REQUIRED"));
+        }
+
         $this->form->addElement("static", null, $this->indent . "<i>If yes, fill out AE and/or SAE form</i>");
         $this->form->addElement("static", null, "</br>");
 
@@ -342,19 +351,39 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
         $this->XINRegisterRule("5_protein", array("5_urinalysis_chemstrip{@}=={@}yes"), "Required if urinalysis done");
         $this->form->addElement("static", null, "</br>");
 
+        $db =& Database::singleton();
+        $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
+
         $this->form->addElement("select", "6_EKG", "6. Was resting EKG done at this visit? (Answer only if done)", $this->yesNo);
-        $this->XINRegisterRule("6_EKG", array("6_EKG{@}=={@}NEVER_REQUIRED"));
+        $this->form->addElement("select", "EKG_yes_location", "If Yes:", $this->hereOther);
+        $this->XINRegisterRule("EKG_yes_location", array("6_EKG{@}=={@}yes"), "Required if yes");
+        $this->addTextAreaElement("EKG_yes_location_specify", $this->indent . "Specify:", array("EKG_yes_location_specify{@}=={@}NEVER_REQUIRED"));
         $this->addTextAreaElement("6_EKG_no_reason", $this->indent . "If no, reason:", array("6_EKG{@}=={@}no"), "Required if you specified 'no'"); 
         $this->form->addElement("select", "6_EKG_result", $this->indent . "If yes, is resting EKG:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered")); 
         $this->XINRegisterRule("6_EKG_result", array("6_EKG{@}=={@}yes"), "Required if EKG done");
         $this->addTextAreaElement("6_EKG_abnormal", $this->indent . "If abnormal, interpretation:", array("6_EKG_result{@}=={@}abnormal"), "Required if abnormal result"); 
+
+        $this->form->addElement("static", null, "</br>");
+        $this->addTextElement("QTcB_interval", "QTcB interval*:");
+        $this->form->addElement("static", null, "Please enter this BL QTcB value in the Eligibility form to obtain the value of reference for the study.");
+        $this->form->addElement("static", null, "Abnormal if: Male > 450 msec, Female  470 msec");
+        $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement("static", null, "7. Blood pressure");
         $this->addTextElement("bp_systolic", $this->indent . "Systolic:");
         $this->addTextElement("bp_diastolic", $this->indent . "Diastolic:");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("select", "8_bp_normal", "8. Are the BP values recorded considred to be in the normal range?", $this->yesNo); 
-        $this->form->addElement("static", null, $this->indent . "<i>If no, report as an AE.</i>");
+        if ($visitLabel != 'POIEP00') {
+            $this->form->addElement("static", null, $this->indent . "<i>If no, report as an AE.</i>");
+        }
+        $this->form->addElement("static", null, "[Probucol]If out of range: Measure BP again after 5 minute rest.");
+        $this->addTextElement("bp_systolic_out_of_range", $this->indent . "Systolic:");
+        $this->addTextElement("bp_diastolic_out_of_range", $this->indent . "Diastolic:");
+        if ($visitLabel == 'POIEP00') {
+            $this->form->addElement("static", null, $this->indent . "<i>If, the two measures are both out of range, report as an AE.</i>");
+        }
+
         $this->form->addElement("static", null, "</br>");
         $this->addTextElement("9_pulse", "9. Pulse (?/min):"); 
         $this->form->addElement("select", "9_pulse_regularity", $this->indent . "Is pulse regular or irregular?", array(null=>"", "regular"=>"Regular", "irregular"=>"Irregular", "not_answered"=>"Not Answered"));
@@ -413,6 +442,26 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
         $this->addTextAreaElement("comments", "Comments:", array("comments{@}=={@}NEVER_REQUIRED"));
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
+
+        if ($visitLabel == 'POIEP00') {
+            $this->XINRegisterRule("4_a_blood_labs", array("4_a_blood_labs{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("4_b_blood_biosamples", array("4_b_blood_biosamples{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("5_a_urinalysis_chemstrip", array("5_a_urinalysis_chemstrip{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("5_b_urinalysis_biosamples", array("5_b_urinalysis_biosamples{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("11_neuroimaging_a", array("11_neuroimaging_a{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("11_neuroimaging_b", array("11_neuroimaging_b{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("11_neuroimaging_c", array("11_neuroimaging_c{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("11_neuroimaging_d", array("11_neuroimaging_d{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("13_olfaction_a", array("13_olfaction_a{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("14_LP_a", array("14_LP_a{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("14_LP_b", array("14_LP_b{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("15_naproxen_a", array("15_naproxen_a{@}=={@}NEVER_REQUIRED"));
+        } else {
+            $this->XINRegisterRule("6_EKG", array("6_EKG{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("QTcB_interval", array("QTcB_interval{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("bp_systolic_out_of_range", array("bp_systolic_out_of_range{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("bp_diastolic_out_of_range", array("bp_diastolic_out_of_range{@}=={@}NEVER_REQUIRED"));
+        }
 
         $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$sessionid."&commentID=".$commentid."&subtest=".$_REQUEST['subtest'];
         //	$this->form->addElement("link", null, "Next", $url, 'Click here to verify or enter this data in the TSI');
