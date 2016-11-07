@@ -1,6 +1,6 @@
-alter table general_medical_history add column planned_surgery enum('yes','no','not_answered');
-alter table general_medical_history add column planned_surgery_specify text;
-alter table general_medical_history add column planned_surgery_specify_status enum('not_answered');
+-- alter table general_medical_history add column planned_surgery enum('yes','no','not_answered');
+-- alter table general_medical_history add column planned_surgery_specify text;
+-- alter table general_medical_history add column planned_surgery_specify_status enum('not_answered');
 insert into test_battery values ('','general_medical_history',18000,33000,'Y','Visit',null,'EP',null,2);
 insert into test_battery values ('','general_physical',18000,33000,'Y','Visit',null,'EP',null,2);
 alter table general_physical add column blood_pressure_out_of_range text;
