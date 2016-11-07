@@ -373,7 +373,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
         $this->addTextElement("bp_systolic", $this->indent . "Systolic:");
         $this->addTextElement("bp_diastolic", $this->indent . "Diastolic:");
         $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("select", "8_bp_normal", "8. Are the BP values recorded considred to be in the normal range?", $this->yesNo); 
+        $this->form->addElement("select", "8_bp_normal", "8. Are the BP values recorded considered to be in the normal range?", $this->yesNo); 
         if ($visitLabel != 'POIEP00') {
             $this->form->addElement("static", null, $this->indent . "<i>If no, report as an AE.</i>");
         }
