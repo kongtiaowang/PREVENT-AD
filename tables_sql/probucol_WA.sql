@@ -1,0 +1,10 @@
+alter table baseline add column 2_undergone_procedure enum('yes','no','not_answered') after 2_worsened_condition;
+alter table baseline add column EKG_yes_location enum('','here','other','not_answered');
+alter table baseline add column EKG_yes_location_specify text;
+alter table baseline add column EKG_yes_location_specify_status enum('not_answered');
+alter table baseline add column QTcB_interval varchar(255);
+alter table baseline add column QTcB_interval_status enum('not_answered');
+insert into test_battery values ('','baseline',18000,33000,"Y","Visit",null,"WA",null,2);
+insert into test_battery values ('','mri_parameter_form',18000,33000,"Y","Visit",null,"WA",null,2);
+insert into test_battery values ('','AD8',18000,33000,"Y","Visit",null,"WA",null,2);
+insert into test_battery values ('','RBANS',18000,33000,"Y","Visit",null,"WA",null,2);
