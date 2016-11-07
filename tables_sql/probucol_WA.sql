@@ -8,3 +8,4 @@ insert into test_battery values ('','baseline',18000,33000,"Y","Visit",null,"WA"
 insert into test_battery values ('','mri_parameter_form',18000,33000,"Y","Visit",null,"WA",null,2);
 insert into test_battery values ('','AD8',18000,33000,"Y","Visit",null,"WA",null,2);
 insert into test_battery values ('','RBANS',18000,33000,"Y","Visit",null,"WA",null,2);
+insert into test_battery values ('','radiology_review',18000,33000,"Y","Visit",null,"WA",null,2);
