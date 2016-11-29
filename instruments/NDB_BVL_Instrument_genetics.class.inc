@@ -77,6 +77,7 @@ class NDB_BVL_Instrument_genetics extends NDB_BVL_Instrument
    
     function _page1(){
         
+        $this->form->addElement("static", "gDNA_ng_ul", "gDNA_ng_ul");
         $this->form->addElement("static", "ApoE", "ApoE");
         $this->form->addElement("static", "apoE_allele_no", "apoE_allele_no");
         $this->form->addElement("static", "E4_allele_Bin", "E4_allele_Bin");
