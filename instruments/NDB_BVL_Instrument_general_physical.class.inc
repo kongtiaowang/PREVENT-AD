@@ -142,7 +142,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		$this->form->addElement("select", "2_blood_pressure_range", "2. Are the values recorded for BP considered in the normal range?", $this->yesNo); 
 		$this->form->addElement("static", null, $this->indent . "<i>Out of range if: Systolic BP > 160mmHg, Diastolic BP > 100</i>");
 		$this->form->addElement("static", null, $this->indent . "<b>If no, not eligible at the moment. Stop.</b>");
-                $this->addTextAreaElement("blood_pressure_out_of_range", "If out of range: Measure BP again after 5 minute rest.");
+                $this->addTextAreaElement("blood_pressure_out_of_range", "If out of range: Measure BP again after 5 minute rest.", array("2_blood_pressure_range{@}!={@}yes"), "Required if wasn't normal");
                 $db =& Database::singleton();
                 $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
                 if ($visitLabel != 'POIEP00') {
