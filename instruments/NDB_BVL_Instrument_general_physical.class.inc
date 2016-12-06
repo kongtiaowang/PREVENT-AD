@@ -308,6 +308,9 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
 			$this->form->addElement("select", "10_$field", $this->indent . "$value:", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
 			$this->addTextAreaElement("10_{$field}_abnormal", $this->indent . $this->indent . "If abnormal, specify:", array("10_$field{@}=={@}abnormal"), "Required if specified 'abnormal'");
+                        if ("$field" != "general_appearance" && "$field" != "head_neck" && "$field" != "heart") {
+                            $this->XINRegisterRule("10_$field", array("10_$field{@}=={@}NEVER_REQUIRED"));
+                        }
 		}
 
 	
