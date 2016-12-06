@@ -316,13 +316,14 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 	
 		$this->form->addElement("select", "11_rectal_exam", "11. Was a rectal examination done at this visit?", $this->yesNo);
 		$this->form->addElement("select", "12_genital_exam", "12. Was a genital examination done at this visit?", $this->yesNo);
+		$this->form->addElement("select", "13_exclusionary_conditions", "13. At this point, does the participant have any condition (s) that makes it medically inappropriate to enrol in the PREVENT-AD program?", $this->yesNo);
                 $db =& Database::singleton();
                 $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
                 if ($visitLabel == 'POIEP00') {
                     $this->XINRegisterRule("11_rectal_exam", array("11_rectal_exam{@}=={@}NEVER_REQUIRED"));
                     $this->XINRegisterRule("12_genital_exam", array("12_genital_exam{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("13_exclusionary_conditions", array("13_exclusionary_conditions{@}=={@}NEVER_REQUIRED"));
                 }
-		$this->form->addElement("select", "13_exclusionary_conditions", "13. At this point, does the participant have any condition (s) that makes it medically inappropriate to enrol in the PREVENT-AD program?", $this->yesNo);
         	$this->form->addElement("static", null, "</br>");
 		$this->form->addElement("static", null, $this->indent . "<b>If yes, stop.</b>");
         	$this->form->addElement("static", null, "</br>");
