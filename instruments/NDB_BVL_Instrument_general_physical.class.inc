@@ -405,6 +405,11 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                         $this->form->addElement("select", "{$field}_normality", $this->indent . "$value:", $noAb);
 			$this->form->addElement("select", "$field", $this->indent . "$value:", $normAbnorm);
 			$this->addTextAreaElement("{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("{$field}_abnormalities{@}=={@}NEVER_REQUIRED"));
+                        $db =& Database::singleton();
+                        $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
+                        if ($visitLabel == 'POIEP00' && ("$field" == "plantar_response_left" || "$field" == "plantar_response_right")) {
+                            $this->XINRegisterRule("$field", array("$field{@}=={@}NEVER_REQUIRED"));
+                        }
 		}
 
         	$this->form->addElement("static", null, "</br>");
