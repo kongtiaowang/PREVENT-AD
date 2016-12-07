@@ -320,6 +320,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                 $db =& Database::singleton();
                 $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
                 if ($visitLabel == 'POIEP00') {
+                    $this->XINRegisterRule("10_yes_summary", array("10_yes_summary{@}=={@}NEVER_REQUIRED"));
                     $this->XINRegisterRule("11_rectal_exam", array("11_rectal_exam{@}=={@}NEVER_REQUIRED"));
                     $this->XINRegisterRule("12_genital_exam", array("12_genital_exam{@}=={@}NEVER_REQUIRED"));
                     $this->XINRegisterRule("13_exclusionary_conditions", array("13_exclusionary_conditions{@}=={@}NEVER_REQUIRED"));
