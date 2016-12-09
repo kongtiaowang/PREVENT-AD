@@ -218,18 +218,20 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		{
 			$this->form->addElement("select", "9_$field", $this->indent . "$value:", array(null=>"", "none"=>"None", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "not_answered"=>"Not Answered"));
 			$this->XINRegisterRule("9_$field", array("9_no_symptoms{@}=={@}|not_answered"), "Required");
-                        if ($visitLabel != 'POIEP00') {
-                            $this->XINRegisterRule("9_acid_reflux_heartburn", array("9_acid_reflux_heartburn{@}=={@}NEVER_REQUIRED"));
-                            $this->XINRegisterRule("9_heart_palpitations", array("9_heart_palpitations{@}=={@}NEVER_REQUIRED"));
-                            $this->XINRegisterRule("9_lightheadedness", array("9_heart_palpitations{@}=={@}NEVER_REQUIRED"));
-                            $this->XINRegisterRule("9_generalized_weakness", array("9_generalized_weakness{@}=={@}NEVER_REQUIRED"));
-                        }
 		//	elseif ($q9 == 'none')
 		//		$db->update($this->table, array("9_$field"=>'none'), array("CommentID"=>$this->commentID));	
-		
-
 
 		}
+
+                if ($visitLabel == 'POIEP00') {
+                    $this->XINRegisterRule("9_abdominal_pain", array("9_abdominal_pain{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("9_costovertebral_tenderness", array("9_costovertebral_tenderness{@}=={@}NEVER_REQUIRED"));
+                } else {
+                    $this->XINRegisterRule("9_acid_reflux_heartburn", array("9_acid_reflux_heartburn{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("9_heart_palpitations", array("9_heart_palpitations{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("9_lightheadedness", array("9_heart_palpitations{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("9_generalized_weakness", array("9_generalized_weakness{@}=={@}NEVER_REQUIRED"));
+                }
 
                 //'9_other_%' fields
                 $this->form->addElement("select", "9_other_1", $this->indent . "Other symptom #1", array(null=>"", "none"=>"None", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "not_answered"=>"Not Answered"));
