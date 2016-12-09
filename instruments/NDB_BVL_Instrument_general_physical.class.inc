@@ -403,8 +403,8 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
 		foreach($bodyPart as $field=>$value)
 		{
-                        $this->form->addElement("select", "{$field}_normality", $this->indent . "$value:" . "(1/2)", $noAb);
-			$this->form->addElement("select", "$field", $this->indent . "$value:" . "(0/1/2/3/4)", $normAbnorm);
+                        $this->form->addElement("select", "{$field}_normality", $this->indent . "$value:" . " (1/2)", $noAb);
+			$this->form->addElement("select", "$field", $this->indent . "$value:" . " (0/1/2/3/4)", $normAbnorm);
 			$this->addTextAreaElement("{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("{$field}_abnormalities{@}=={@}NEVER_REQUIRED"));
                         $db =& Database::singleton();
                         $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
