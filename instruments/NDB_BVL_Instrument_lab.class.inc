@@ -261,7 +261,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
         $visit_label = $db->pselectOne("select visit_label from session where ID =:sid", array("sid"=>$this->getSessionID()));
         foreach ($questions_lipid as $field=>$value)
         {
-            if ($visit_label != "PREEL00") {
+            if ($visit_label != "PREEL00" || $visit_label != "POIEP00") {
                 $this->XINRegisterRule("{$field}", array("{$field}{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result", array("{$field}_result{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
