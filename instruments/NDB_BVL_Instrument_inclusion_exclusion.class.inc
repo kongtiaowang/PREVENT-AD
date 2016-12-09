@@ -244,14 +244,6 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->form->addElement("select", "26_other_condition_drug", "26. Is there any other medical condition that, in the opinion of the study physician, makes it inadvisable for the participant to be assigned a regular dosage of probucol or another drug chosen to be administered as an apoE inducer?", $this->yesNo); 
 		$this->form->addElement("select", "27_other_condition_intra_nasal", "27. Is there any other medical condition, that in the opinion of the study physician, makes it inadvisable for the participant to be assigned regular insufflations of intra-nasal insulin?", $this->yesNo); 
 		$this->form->addElement("select", "28_other_condition", "28. Is there any other condition that, in the opinion of the study physician, makes it medically inappropriate for the participant to enrol in the program?", $this->yesNo);  
-                if ($visitLabel != 'POIEP00') {
-                     $this->XINRegisterRule("concurrent_med_prolong", array("concurrent_med_prolong{@}=={@}NEVER_REQUIRED"));
-                } elseif ($visitLabel == 'POIEP00') {
-                     $this->XINRegisterRule("20_allergies", array("20_allergies{@}=={@}NEVER_REQUIRED"));
-                     $this->XINRegisterRule("22_insulin", array("22_insulin{@}=={@}NEVER_REQUIRED"));
-                     $this->XINRegisterRule("26_other_condition_drug", array("26_other_condition_drug{@}=={@}NEVER_REQUIRED"));
-                     $this->XINRegisterRule("27_other_condition_intra_nasal", array("27_other_condition_intra_nasal{@}=={@}NEVER_REQUIRED"));
-                }
 
         	$this->form->addElement("static", null, "</br>");
 		$this->form->addElement("static", null, $this->indent . "<b>All exclusion criteria should be answered 'no'.");
@@ -273,6 +265,19 @@ class NDB_BVL_Instrument_inclusion_exclusion extends NDB_BVL_Instrument
 		$this->form->addElement("select", "enroll_agreement_probucol", $this->indent . $this->indent . "Does participant agree to enroll?", $this->yesNo);
 		$this->XINRegisterRule("enroll_agreement_probucol",  array("eligibility_probucol{@}=={@}yes"), "Required if specified 'yes'");
                 $this->form->addElement("select", "eligibility_probucol_postpone_final", "IF POSTPONE: FINAL DECISION IS:", $this->yesNo);
+                $this->XINRegisterRule("eligibility_probucol_postpone_final",  array("eligibility_probucol{@}=={@}decision_postpone"), "Required if specified 'Decision Postpone'"); 
+
+                if ($visitLabel != 'POIEP00') {
+                     $this->XINRegisterRule("concurrent_med_prolong", array("concurrent_med_prolong{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("eligibility_probucol", array("eligibility_probucol{@}=={@}NEVER_REQUIRED"));
+                } elseif ($visitLabel == 'POIEP00') {
+                     $this->XINRegisterRule("20_allergies", array("20_allergies{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("22_insulin", array("22_insulin{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("26_other_condition_drug", array("26_other_condition_drug{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("27_other_condition_intra_nasal", array("27_other_condition_intra_nasal{@}=={@}NEVER_REQUIRED"));
+                     $this->XINRegisterRule("29_eligibility", array("29_eligibility{@}=={@}NEVER_REQUIRED"));
+                }
+
 
                 $this->form->addElement("static", null, "</br>");
 		$this->form->addElement("static", null, "Please record DNA destruction data within the Participant Status module."); 
