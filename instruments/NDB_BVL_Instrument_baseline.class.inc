@@ -139,7 +139,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
 
         $db =& Database::singleton();
         $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
-        if ($visitLabel != 'POIEP00') {
+        if ($visitLabel != 'POIWA00') {
             $this->XINRegisterRule("2_undergone_procedure", array("2_undergone_procedure{@}=={@}NEVER_REQUIRED"));
         }
 
@@ -374,13 +374,13 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
         $this->addTextElement("bp_diastolic", $this->indent . "Diastolic:");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("select", "8_bp_normal", "8. Are the BP values recorded considered to be in the normal range?", $this->yesNo); 
-        if ($visitLabel != 'POIEP00') {
+        if ($visitLabel != 'POIWA00') {
             $this->form->addElement("static", null, $this->indent . "<i>If no, report as an AE.</i>");
         }
         $this->form->addElement("static", null, "[Probucol]If out of range: Measure BP again after 5 minute rest.");
         $this->addTextElement("bp_systolic_out_of_range", $this->indent . "Systolic:");
         $this->addTextElement("bp_diastolic_out_of_range", $this->indent . "Diastolic:");
-        if ($visitLabel == 'POIEP00') {
+        if ($visitLabel == 'POIWA00') {
             $this->form->addElement("static", null, $this->indent . "<i>If, the two measures are both out of range, report as an AE.</i>");
         }
 
@@ -443,7 +443,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
-        if ($visitLabel == 'POIEP00') {
+        if ($visitLabel == 'POIWA00') {
             $this->XINRegisterRule("4_a_blood_labs", array("4_a_blood_labs{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("4_b_blood_biosamples", array("4_b_blood_biosamples{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("5_a_urinalysis_chemstrip", array("5_a_urinalysis_chemstrip{@}=={@}NEVER_REQUIRED"));
