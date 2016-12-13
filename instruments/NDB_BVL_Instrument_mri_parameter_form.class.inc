@@ -448,6 +448,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Encoding_number_attempts", array("BOLD_Encoding_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_Scan_done", array("BOLD_Retrieval_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("FLAIR_Scan_done_50mm", array("FLAIR_Scan_done_50mm{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("FLAIR_number_attempts_50mm", array("FLAIR_number_attempts_50mm{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("GRE_T2_star_Scan_done", array("GRE_T2_star_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("GRE_T2_star_number_attempts", array("GRE_T2_star_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("GRE_T2_star_Scan_done_50mm", array("GRE_T2_star_Scan_done_50mm{@}=={@}NEVER_REQUIRED"));
