@@ -146,6 +146,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->form->addElement("static", null, "1. T1W ADNI</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. FLAIR</br>5. GRE T2</br>6. Fieldmap for DTI</br>7. 64 dir DTI</br>8. T1W ADNI</br>9. Calibrated fMRI</br>10. Calibrated fMRI fieldmaps</br></br>");
         } elseif (preg_match('/FU12/', $this->visitLabel) || preg_match('/BL/', $this->visitLabel)) {
             $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900) (if done)</br>9. High res. T1W (no TI) (if done)</br></br>");
+        } elseif (preg_match('/POIWA00/', $this->visitLabel)) {
+            $this->form->addElement("static", null, "1. T1 (ADNI)<br>2. 3D-FLAIR<br>3. msDWI b0 AP<br>4. msDWI b0 PA<br>5. msDWI b1000 AP<br>6. msDWI b1000 PA<br>7. msDWI b2000 AP<br>8. msDWI b2000 PA");
         } else {
             $this->form->addElement("static", null, "Invalid visit");
         }
@@ -423,6 +425,10 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         if (preg_match('/POIWA00/', $this->visitLabel)) {
             $this->XINRegisterRule("ASL_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("ASL_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("T1_2_Scan_done", array("T1_2_Scan_done{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("T1_2_number_attempts", array("T1_2_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("T1_Scan_done_50mm", array("T1_Scan_done_50mm{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("T1_number_attempts_50mm", array("T1_number_attempts_50mm{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("High_res_T1W_TI_Scan_done", array("High_res_T1W_TI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("High_res_T1W_TI_number_attempts", array("High_res_T1W_TI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("High_res_T1W_Scan_done", array("High_res_T1W_Scan_done{@}=={@}NEVER_REQUIRED"));
