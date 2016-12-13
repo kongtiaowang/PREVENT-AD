@@ -60,6 +60,6 @@ alter table inclusion_exclusion add column eligibility_probucol_postpone_final e
 insert into test_battery values ('','inclusion_exclusion',18000,33000,'Y','Visit',null,'EP',null,2);
 insert into test_battery values ('','MOCA',18000,33000,'Y','Visit',null,'EP',null,2);
 insert into test_battery values ('','lab',18000,33000,'Y','Visit',null,'EP',null,2);
-alter table MOCA add column version enum('7.1','7,2','not_answered');
+alter table MOCA add column version enum('7.1','7.2','not_answered');
 update MOCA set version='7.1',language='French';
 update instrument_subtests set Description='MOCA Language/Version Selection' where Subtest_name='MOCA_page1';
