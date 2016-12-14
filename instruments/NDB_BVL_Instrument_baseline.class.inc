@@ -378,8 +378,8 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
             $this->form->addElement("static", null, $this->indent . "<i>If no, report as an AE.</i>");
         }
         $this->form->addElement("static", null, "[Probucol]If out of range: Measure BP again after 5 minute rest.");
-        $this->addTextElement("bp_systolic_out_of_range", $this->indent . "Systolic:");
-        $this->addTextElement("bp_diastolic_out_of_range", $this->indent . "Diastolic:");
+        $this->addTextElement("bp_systolic_out_of_range", $this->indent . "Systolic:", array("8_bp_normal{@}=={@}no"), "Required if not in range");
+        $this->addTextElement("bp_diastolic_out_of_range", $this->indent . "Diastolic:", array("8_bp_normal{@}=={@}no"), "Required if not in range");
         if ($visitLabel == 'POIWA00') {
             $this->form->addElement("static", null, $this->indent . "<i>If, the two measures are both out of range, report as an AE.</i>");
         }
