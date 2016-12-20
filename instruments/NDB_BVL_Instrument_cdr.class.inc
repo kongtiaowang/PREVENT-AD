@@ -69,7 +69,7 @@ class NDB_BVL_Instrument_cdr extends NDB_BVL_Instrument
         	'language' => 'en',
         	'format'   => 'YMd',
         	'minYear'  => $config->getSetting('startYear') - 91,
-        	'maxYear'  => $config->getSetting('startYear') - 50,
+        	'maxYear'  => $config->getSetting('startYear') - 20,
         	'addEmptyOption' => true,
         	'emptyOptionValue' => null
 	    	);
