@@ -87,11 +87,6 @@ class Candidate
 
         // make a local reference to the Database object
         $db =& Database::singleton();
-        if (Utility::isErrorX($db)) {
-            return PEAR::raiseError(
-                "Could not connect to database: ".$db->getMessage()
-            );
-        }
 
         // get candidate data from database
         $query = "SELECT c.CenterID, c.CandID, c.PSCID, c.DoB, c.EDC, c.Gender,
@@ -104,12 +99,8 @@ class Candidate
 
         $row = $db->pselectRow($query, $CandArray);
 
-        if (Utility::isErrorX($row)) {
-            return PEAR::raiseError("DB Error: " . $row->getMessage());
-        }
-
         if (!is_array($row) || sizeof($row) == 0) {
-            return PEAR::raiseError(
+            throw new LorisException(
                 "Could not select Candidate data from the database (DCCID: $candID)",
                 CANDIDATE_INVALID
             );
@@ -167,7 +158,7 @@ class Candidate
                 trim($_REQUEST['PSCID'])
             ) != strtolower($this->getPSCID())
             ) {
-                return (PEAR::raiseError("IDs do not match"));
+                throw new LorisException("IDs do not match");
             }
         }
 
@@ -177,12 +168,6 @@ class Candidate
             WHERE s.CandID=:Candidate AND s.Active='Y'
             ORDER BY ID";
         $row   = $db->pselect($query, $CandArray);
-
-        if (Utility::isErrorX($row)) {
-            return PEAR::raiseError(
-                "Could not retrieve candidate/timepoint data from database"
-            );
-        }
 
         // store user data in object property
         foreach ($row AS $value) {
