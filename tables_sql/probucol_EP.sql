@@ -63,3 +63,6 @@ insert into test_battery values ('','lab',18000,33000,'Y','Visit',null,'EP',null
 alter table MOCA add column version enum('7.1','7.2','not_answered');
 update MOCA set version='7.1',language='French';
 update instrument_subtests set Description='MOCA Language/Version Selection' where Subtest_name='MOCA_page1';
+alter table general_physical drop column 9_acid_reflux_heartburn;
+alter table general_physical change column 9_acid_reflux 9_acid_reflux_heartburn enum('none','mild','moderate','severe','not_answered');
+alter table general_physical change column 9_lower_back_pain 9_backpain enum('none','mild','moderate','severe','not_answered');
