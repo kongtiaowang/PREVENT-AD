@@ -66,3 +66,4 @@ update instrument_subtests set Description='MOCA Language/Version Selection' whe
 alter table general_physical drop column 9_acid_reflux_heartburn;
 alter table general_physical change column 9_acid_reflux 9_acid_reflux_heartburn enum('none','mild','moderate','severe','not_answered');
 alter table general_physical change column 9_lower_back_pain 9_backpain enum('none','mild','moderate','severe','not_answered');
+alter table general_physical change column 9_backpain 9_back_pain enum('none','mild','moderate','severe','not_answered');
