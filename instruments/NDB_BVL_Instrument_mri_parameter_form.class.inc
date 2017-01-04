@@ -41,7 +41,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         //Any HTML_Quickform date elements must be listed here
         $this->dateTimeFields=array("Date_taken", "wait_time", "total_duration", "T1_Scan_done", "FLAIR_Scan_done", "Fieldmap_DTI_Scan_done", "DTI64_Scan_done", "Fieldmap_BOLD_Scan_done", "BOLD_Encoding_Enrollment_Scan_done", "BOLD_Retrieval_Enrollment_Scan_done", "BOLD_Resting_Scan_done", "BOLD_Encoding_Scan_done", "GRE_T2_star_Scan_done", "BOLD_Retrieval_Scan_done", "High_res_T1W_TI_Scan_done", "High_res_T1W_Scan_done", "ASL_Scan_done", "T1_Scan_done_50mm", "FLAIR_Scan_done_50mm", "GRE_T2_star_Scan_done_50mm", "GRE_T2_star_Scan_done_104mm", "GRE_T2_star_Scan_done_104mm_50mm", "DTI20_b0_Scan_done", "DTI20_b2000_Scan_done", "DTI20_b3000_Scan_done", "T1_2_Scan_done", "Calibrated_fMRI_Scan_done", "Fieldmap_Calibrated_fMRI_Scan_done");
 
-        $this->_requiredElements = array('Date_taken', 'Examiner', 'T1_Scan_done');
+        $this->_requiredElements = array('Date_taken', 'Examiner', 'T1_Scan_done', 'coil_selection');
 
         $config =& NDB_Config::singleton();
         $this->dateOptions = array(
