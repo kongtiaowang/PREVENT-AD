@@ -228,6 +228,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                     $this->XINRegisterRule("9_abdominal_pain", array("9_abdominal_pain{@}=={@}NEVER_REQUIRED"));
                     $this->XINRegisterRule("9_costovertebral_tenderness", array("9_costovertebral_tenderness{@}=={@}NEVER_REQUIRED"));
                     $this->XINRegisterRule("9_stomatitis_pharyngitis", array("9_stomatitis_pharyngitis{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("9_vomiting", array("9_vomiting{@}=={@}NEVER_REQUIRED"));
                 } else {
                     $this->XINRegisterRule("9_acid_reflux_heartburn", array("9_acid_reflux_heartburn{@}=={@}NEVER_REQUIRED"));
                     $this->XINRegisterRule("9_heart_palpitations", array("9_heart_palpitations{@}=={@}NEVER_REQUIRED"));
