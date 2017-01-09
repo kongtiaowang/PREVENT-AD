@@ -400,7 +400,11 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
         	$this->form->addElement("static", null, "</br>");
 
                 $noAb = array(null=>"", "1_normal"=>"1 Normal", "2_abnormal"=>"2 Abnormal", "not_answered"=>"Not Answered");
-		$normAbnorm = array(null=>"", "0_absent"=>"0 Absent", "1_decrease"=>"1 Decrease", "2_normal"=>"2 Normal", "3_increase"=>"3 Increase", "4_hyperactive"=>"4 Hyperactive", "not_answered"=>"Not Answered");
+                if ($visitLabel == 'POIEP00') {
+                        $normAbnorm = array(null=>"", "0"=>"0 Absent", "1"=>"1+ Low amplitude", "2"=>"2+ Normal", "3"=>"3+ Brisk", "4"=>"4+ Clonus", "not_answered"=>"Not Answered");
+                } else {
+                        $normAbnorm = array(null=>"", "0"=>"0 Absent", "1"=>"1 Decrease", "2"=>"2 Normal", "3"=>"3 Increase", "4"=>"4 Hyperactive", "not_answered"=>"Not Answered");
+		}
 	
 		$this->form->addElement("static", null, "<b>7.</b>");
 		
