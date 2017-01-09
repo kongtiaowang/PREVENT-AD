@@ -439,18 +439,12 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 	{
 
 	$db =& Database::singleton();
-        if(PEAR::isError($db)) {
-                        return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
 //        $this->_nullScores($this->scoreLabels);
 
         $query = "SELECT * FROM $this->table WHERE CommentID = '$this->commentID'";
         $record = array();
         $db->selectRow($query, $record);
-        if (PEAR::isError($record)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         if (!($record["4_weight_units"] === "not_answered" || $record["5_height_units"] === "not_answered")) {
                 $height_meters = $record["5_height"] / 100.0;
@@ -547,9 +541,6 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
         // save scores
         $result = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if($db->isError($result)) {
-                return PEAR::raiseError("Could not save total score: ". $result->getMessage());
-        }
 
 	}
 
