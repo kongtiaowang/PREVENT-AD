@@ -116,6 +116,13 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "<b>Inclusion/Exclusion Criteria for LP</b>");
 
         $incl_excl = array("platelets"=>"Are the subject's platelets at least 100,000?", "nicotine_drugs"=>"Has the subject used nicotine-containing products in the past 48 hours or recreational drugs within the past 2 weeks?", "new_medications_dosages"=>"Has the subject taken any new medications or changed the dosages of allowed medications since the screening visit? If so, are these medications exclusionary for LP?", "illnesses_surgeries_accidents"=>"Has the subject had any illnesses, surgeries, accidents, or change or medication since he/she was last seen? If so, is this exclusionary for the LP? Describe on next page.", "proceed"=>"Is it OK to proceed with the study?");
+        $db =& Database::singleton();
+        $visit_label = $db->pselectOne("select visit_label from session where ID =:sid", array("sid"=>$this->getSessionID()));
+        if (strpos($visit_label, 'POICA') !== false ) {
+            $incl_excl['platelets'] = "Are the subject's platelets at least 100 10^9/L?";
+            $incl_excl['new_medications_dosages'] = "Has the subject taken any new medications or changed the dosages of allow medications since the last (be sure to ask about cold, headache, and natural remedies)? If so, are these medications exclusionary for LP? List all meds on next page.";
+            $incl_excl['illnesses_surgeries_accidents'] = "Has the subject had any illnesses, surgeries, or accidents since the last visit?";
+        }
 
         foreach ($incl_excl as $field=>$value)
         {
@@ -130,7 +137,11 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "<b>LP CSF Collection</b>");
         $this->form->addElement("select", "position", "Patient position:", array(null=>'', 'sitting'=>'Sitting', 'lateral_decubitus'=>'Lateral decubitus', 'not_answered'=>'Not Answered')); 
-        $this->addHourMinElement('LP_start_time', 'LP Start Time (24hr):');
+        if (strpos($visit_label, 'POICA') !== false ) {
+            $this->addHourMinElement('LP_start_time', 'LP Start Time ____ H ____ (time of Xyloicain injection)');
+        } else {
+            $this->addHourMinElement('LP_start_time', 'LP Start Time (24hr):');
+        }
         $this->addTextElement('CSF_obtained', 'Total CSF obtained (mLs):');
         $this->addHourMinElement('CSF_time_frozen', 'Time CSF frozen (24hr):');
         $this->addTextElement('minutes_lying_post_LP', 'Minutes lying down post-LP:');
