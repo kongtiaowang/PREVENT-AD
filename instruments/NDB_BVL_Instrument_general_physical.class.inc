@@ -399,6 +399,8 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 		$this->addTextAreaElement("gait_rhomberg_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("gait_rhomberg{@}=={@}2_abnormal"), "Required if specified 'abnormal'");
         	$this->form->addElement("static", null, "</br>");
 
+                $db =& Database::singleton();
+                $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
                 $noAb = array(null=>"", "1_normal"=>"1 Normal", "2_abnormal"=>"2 Abnormal", "not_answered"=>"Not Answered");
                 if ($visitLabel == 'POIEP00') {
                         $normAbnorm = array(null=>"", "0"=>"0 Absent", "1"=>"1+ Low amplitude", "2"=>"2+ Normal", "3"=>"3+ Brisk", "4"=>"4+ Clonus", "not_answered"=>"Not Answered");
@@ -415,8 +417,6 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                         $this->form->addElement("select", "{$field}_normality", $this->indent . "$value:" . " (1/2)", $noAb);
 			$this->form->addElement("select", "$field", $this->indent . "$value:" . " (0/1/2/3/4)", $normAbnorm);
 			$this->addTextAreaElement("{$field}_abnormalities", $this->indent . $this->indent . "If abnormal, specify:", array("{$field}_abnormalities{@}=={@}NEVER_REQUIRED"));
-                        $db =& Database::singleton();
-                        $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
                         if ($visitLabel == 'POIEP00' && ("$field" == "plantar_response_left" || "$field" == "plantar_response_right")) {
                             $this->XINRegisterRule("$field", array("$field{@}=={@}NEVER_REQUIRED"));
                         }
