@@ -279,3 +279,5 @@ CREATE TABLE `probucol_monthly` (
 PRIMARY KEY  (`CommentID`)
 );
 REPLACE INTO test_names (Test_name, Full_name, Sub_group) VALUES ('probucol_monthly', 'Probucol Monthly', 1);
+alter table probucol_monthly add column lp_signed_consent_no_reason_status enum('not_answered') after weight_status; alter table probucol_monthly add column lp_signed_consent_no_reason text after weight_status; alter table probucol_monthly add column lp_signed_consent enum('yes','no','not_answered') after weight_status;
+
