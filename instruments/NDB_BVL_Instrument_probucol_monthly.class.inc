@@ -365,8 +365,7 @@ class NDB_BVL_Instrument_probucol_monthly extends NDB_BVL_Instrument
             $this->XINRegisterRule("plantar_response_right_normality", array("plantar_response_right_normality{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("plantar_response_left_normality", array("plantar_response_left_normality{@}=={@}NEVER_REQUIRED"));
         } elseif ($visitLabel == 'POIMA03') {
-
-
+            $this->XINRegisterRule("physical", array("physical{@}=={@}NEVER_REQUIRED"));
         }
 
     }
