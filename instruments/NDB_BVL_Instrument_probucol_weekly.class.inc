@@ -126,7 +126,7 @@ class NDB_BVL_Instrument_probucol_weekly extends NDB_BVL_Instrument
 	$symptoms = array("drug_allergy"=>"Drug allergic reaction/hypersensitivity", "sinusitis"=>"Sinusitis", "smell_loss"=>"Loss of sense of smell", "pruritis"=>"Pruritis", "urticaria"=>"Urticaria", "pigmentation_changes"=>"Pigmentation changes", "erythema_rash"=>"Erythema multiforme/rash/redness/itching", "bruising"=>"Bruising", "petechiae_purpura"=>"Petechiae/purpura", "epistaxis"=>"Epistaxis", "hemoptysis"=>"Hemoptysis", "hematemesis"=>"Hematemesis", "melena"=>"Melena", "rectal_bleeding"=>"Rectal bleeding", "hematochezia"=>"Hematochezia", "vaginal_bleeding"=>"Vaginal bleeding", "hematuria"=>"Hematuria", "anemia"=>"Anemia", "hemorrhage"=>"Hemorrhage", "urinary_reduction"=>"Sustained reduction in urinary output", "incontinence"=>"Incontinence", "shortness_of_breath"=>"Shortness of breath", "peripheral_oedema"=>"Peripheral oedema", "unexplained_weight_gain"=>"Unexplained weight gain", "unexplained_weight_loss"=>"Unexplained weight loss", "acid_reflux_heartburn"=>"Acid reflux / heartburn", "dysphagia"=>"Dysphagia", "dyspepsia"=>"Dyspepsia", "nausea"=>"Nausea", "diarrhea"=>"Diarrhea", "back_pain"=>"Back pain", "tinnitus"=>"Tinnitus", "dizziness_vertigo"=>"Dizziness/vertigo", "insomnia"=>"Insomnia", "headache"=>"Headache", "numbness_tingling"=>"Numbness/tingling", "tremor_shakiness"=>"Tremor/shakiness", "falls"=>"Falls", "heart_palpitations"=>"Heart palpitations", "fainting"=>"Fainting", "lightheadedness"=>"Lightheadedness", "generalized_weakness"=>"Generalized weakness", "other_symptom1"=>"Other symptom #1:", "other_symptom2"=>"Other symptom #2:", "other_symptom3"=>"Other symptom #3:", "other_symptom4"=>"Other symptom #4:", "other_symptom5"=>"Other symptom #5:");
 
 	foreach($symptoms as $s=>$t) {
-	    $this->form->addElement("select", $s, $this->indent. $this->indent . $t, array(null=>"", "none"=>"None", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "new_worsening"=>"New - Worsening if yes check Open AE", "not_answered"=>"Not Answered"));
+	    $this->form->addElement("select", $s, $this->indent. $this->indent . $t, array("none"=>"None", "mild"=>"Mild", "moderate"=>"Moderate", "severe"=>"Severe", "new_worsening"=>"New - Worsening if yes check Open AE", "not_answered"=>"Not Answered"));
 	    if ($s == "hemorrhage" || preg_match('/other_symptom/', $s))
 	        $this->addTextAreaElement("{$s}_specify", $this->indent . $this->indent . $this->indent . "Specify:", array("{$s}{@}!={@}none"), "Specify required");
 	}
@@ -178,6 +178,7 @@ class NDB_BVL_Instrument_probucol_weekly extends NDB_BVL_Instrument
 
         $this->addTextElement("pulse", "6. Pulse (____/min):");
         $this->form->addElement("select", "pulse_regularity", $this->indent . "Pulse regular / irregular", array(null=>"", "regular"=>"Regular", "irregular"=>"Irregular", "not_answered"=>"Not Answered"));
+
         $this->addTextElement("weight", "7. Weight (____/Kg):");
         $this->form->addElement("select", "medically_inappropriate", "8. At this point, does the participant have any condition (s) that makes it medically inappropriate to continue the Probucol trial?", $this->yesNo);
 
@@ -196,6 +197,15 @@ class NDB_BVL_Instrument_probucol_weekly extends NDB_BVL_Instrument
         $this->addTextElement("last_dose_time", "Time:");
 
         $this->form->addElement("static", null, "*Please mention that each time they come here fasted we will dose the probucol level in their blood and it's important to take the dose the day before and to note the time in the 'carnet de sante'.");
+
+        $db =& Database::singleton();
+        $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
+        if ($visitLabel != 'POIWA01') {
+            $this->XINRegisterRule("fasted_blood_routine", array("fasted_blood_routine{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("fasted_blood_research", array("fasted_blood_research{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("last_dose_day", array("last_dose_day{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("last_dose_time", array("last_dose_time{@}=={@}NEVER_REQUIRED"));
+        }
 
     }
 
