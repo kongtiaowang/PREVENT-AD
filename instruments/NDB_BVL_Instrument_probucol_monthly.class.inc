@@ -6,8 +6,7 @@ class NDB_BVL_Instrument_probucol_monthly extends NDB_BVL_Instrument
     var $ValidityRequired = false;
     var $sessionID;
     var $timepoint;
-    var $scoreLabels = array(
-           );
+    var $scoreLabels = array();
 
     var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
     var $hereOther = array(null=>"", "here"=>"Here", "other"=>"Other Clinic?", "not_answered"=>"Not Answered");
