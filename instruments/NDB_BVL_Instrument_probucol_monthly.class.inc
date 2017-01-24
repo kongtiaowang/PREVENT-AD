@@ -205,6 +205,11 @@ class NDB_BVL_Instrument_probucol_monthly extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "FILL UP STUDY DRUG Issue and Return");
 
+        $this->form->addElement("select", "lp_signed_consent", "17. A. Has the participant given signed consent and is willing to undergo a lumbar puncture this visit?", $this->yesNo);
+        $this->addTextAreaElement("lp_signed_consent_no_reason", $this->indent . "If NO: reason:", array("lp_signed_consent{@}=={@}no"), "Required if specified 'no'");
+
+        $this->form->addElement("static", null, "</br>");
+
         $this->form->addElement("select", "physical", "13. Was a physical examination completed at this visit?", $this->yesNo);
         $this->addTextAreaElement("physical_no_reason", $this->indent . "If no, reason:", array("physical{@}=={@}no"), "Required if specified 'no'");
         $this->form->addElement("static", null, $this->indent . "If yes, please check boxes that applies. If there are abnormalities during the physical examination, specify.:");
@@ -286,7 +291,9 @@ class NDB_BVL_Instrument_probucol_monthly extends NDB_BVL_Instrument
 
         $db =& Database::singleton();
         $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
-        if ($visitLabel == 'POIMA02') {
+        if ($visitLabel == 'POIMA01') {
+            $this->XINRegisterRule("lp_signed_consent", array("lp_signed_consent{@}=={@}NEVER_REQUIRED"));
+        } elseif ($visitLabel == 'POIMA02') {
             $this->XINRegisterRule("fasted_blood_routine", array("fasted_blood_routine{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("fasted_blood_research", array("fasted_blood_research{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("last_dose_day", array("last_dose_day{@}=={@}NEVER_REQUIRED"));
