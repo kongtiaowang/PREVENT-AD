@@ -309,6 +309,7 @@ class NDB_BVL_Instrument_probucol_monthly extends NDB_BVL_Instrument
             $this->XINRegisterRule("pulse", array("pulse{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("pulse_regularity", array("pulse_regularity{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("weight", array("weight{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("lp_signed_consent", array("lp_signed_consent{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("physical", array("physical{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("cranial_II", array("cranial_II{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("cranial_perral", array("cranial_perral{@}=={@}NEVER_REQUIRED"));
