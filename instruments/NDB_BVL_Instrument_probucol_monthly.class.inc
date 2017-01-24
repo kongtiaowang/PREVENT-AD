@@ -284,6 +284,84 @@ class NDB_BVL_Instrument_probucol_monthly extends NDB_BVL_Instrument
         $this->addTextAreaElement("comments", "Other comments:");
         $this->XINRegisterRule("comments", array("comments{@}=={@}NEVER_REQUIRED"));
 
+        $db =& Database::singleton();
+        $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
+        if ($visitLabel == 'POIMA02') {
+            $this->XINRegisterRule("fasted_blood_routine", array("fasted_blood_routine{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("fasted_blood_research", array("fasted_blood_research{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("last_dose_day", array("last_dose_day{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("last_dose_time", array("last_dose_time{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("urinalysis_chemstrip", array("urinalysis_chemstrip{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("urinalysis_research", array("urinalysis_research{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("resting_ekg", array("resting_ekg{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("resting_ekg_interpretation", array("resting_ekg_interpretation{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("qtcb_interval", array("qtcb_interval{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("bp_systolic", array("bp_systolic{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("bp_diastolic", array("bp_diastolic{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("bp_normal", array("bp_normal{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("pulse", array("pulse{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("pulse_regularity", array("pulse_regularity{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("weight", array("weight{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("physical", array("physical{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_II", array("cranial_II{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_perral", array("cranial_perral{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_visual_fields", array("cranial_visual_fields{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_III_IV_VI", array("cranial_III_IV_VI{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_EOM", array("cranial_EOM{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_nystagmus", array("cranial_nystagmus{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_V", array("cranial_V{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_VII", array("cranial_VII{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_VIII", array("cranial_VIII{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_IX_X", array("cranial_IX_X{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_XI", array("cranial_XI{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cranial_XII", array("cranial_XII{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("motor_arms_proximal", array("motor_arms_proximal{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("motor_arms_distal", array("motor_arms_distal{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("motor_legs_proximal", array("motor_legs_proximal{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("motor_legs_distal", array("motor_legs_distal{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("motor_tone", array("motor_tone{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("motor_bulk", array("motor_bulk{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("sensory_pinprick", array("sensory_pinprick{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("sensory_fine_touch", array("sensory_fine_touch{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("sensory_position", array("sensory_position{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("sensory_vibration", array("sensory_vibration{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cerebellar_finger_nose", array("cerebellar_finger_nose{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("cerebellar_heel_shin", array("cerebellar_heel_shin{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("frontal_lobe_suck", array("frontal_lobe_suck{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("frontal_lobe_snout", array("frontal_lobe_snout{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("frontal_lobe_grasp", array("frontal_lobe_grasp{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("frontal_lobe_palmo_mental", array("frontal_lobe_palmo_mental{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("frontal_lobe_glabellar", array("frontal_lobe_glabellar{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("gait_standard", array("gait_standard{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("gait_tandem", array("gait_tandem{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("gait_rhomberg", array("gait_rhomberg{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("biceps_right_normality", array("biceps_right_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("biceps_right", array("biceps_right{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("biceps_left_normality", array("biceps_left_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("biceps_left", array("biceps_left{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("triceps_right_normality", array("triceps_right_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("triceps_right", array("triceps_right{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("triiceps_left_normality", array("triiceps_left_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("triiceps_left", array("triiceps_left{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("brachioradialis_right_normality", array("brachioradialis_right_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("brachioradialis_right", array("brachioradialis_right{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("brachioradialis_left_normality", array("brachioradialis_left_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("brachioradialis_left", array("brachioradialis_left{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("knee_right_normality", array("knee_right_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("knee_right", array("knee_right{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("knee_left_normality", array("knee_left_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("knee_left", array("knee_left{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("ankle_right_normality", array("ankle_right_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("ankle_right", array("ankle_right{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("ankle_left_normality", array("ankle_left_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("ankle_left", array("ankle_left{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("plantar_response_right_normality", array("plantar_response_right_normality{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("plantar_response_left_normality", array("plantar_response_left_normality{@}=={@}NEVER_REQUIRED"));
+        } elseif ($visitLabel == 'POIMA03') {
+
+
+        }
+
     }
 
     function nextPage()
