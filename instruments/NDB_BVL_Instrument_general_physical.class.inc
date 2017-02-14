@@ -183,7 +183,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                 $this->addTextAreaElement("resting_ekg_no_location_reason", $this->indent . "If No: Reason", array("8_resting_ekg{@}=={@}no"), "Required if specified 'No'");
                 $this->form->addElement("select", "resting_ekg_interpretation", $this->indent . "Based on interpretation report, is resting EKG", array(null=>"", "normal"=>"Normal", "abnormal"=>"Abnormal", "not_answered"=>"Not Answered"));
                 $this->XINRegisterRule("resting_ekg_interpretation", array("8_resting_ekg{@}=={@}no"), "Required if no");
-                $this->addTextAreaElement("resting_ekg_interpretation_abnormal", $this->indent . "If abnormal, interpretation", array("{@}=={@}abnormal"), "Required if specified 'Abnormal'");
+                $this->addTextAreaElement("resting_ekg_interpretation_abnormal", $this->indent . "If abnormal, interpretation", array("resting_ekg_interpretation{@}=={@}abnormal"), "Required if specified 'Abnormal'");
                 if ($visitLabel != 'POIEP00') {
                     $this->XINRegisterRule("resting_ekg_yes_location", array("resting_ekg_yes_location{@}=={@}NEVER_REQUIRED"));
                     $this->XINRegisterRule("resting_ekg_interpretation", array("resting_ekg_interpretation{@}=={@}NEVER_REQUIRED"));
