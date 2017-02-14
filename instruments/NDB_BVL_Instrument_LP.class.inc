@@ -176,6 +176,10 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
                 unset($group);
                 $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}"), "Required", "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result", array("{$field}_done{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+                if (strpos($visit_label, 'POICA') !== false ) {
+                    $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("{$field}_result", array("{$field}_result{@}=={@}NEVER_REQUIRED"));
+                }
             }
 
             elseif ($field == "9_glucose" || $field == "10_micro_protein") {
@@ -188,6 +192,10 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
                 unset($group);
                 $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}"), "Required", "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result", array("{$field}_done{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+                if (strpos($visit_label, 'POICA') !== false ) {
+                    $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("{$field}_result", array("{$field}_result{@}=={@}NEVER_REQUIRED"));
+                }
             }
 
             elseif (preg_match("/\_other$/", $field)) {
@@ -222,6 +230,10 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
                 unset($group);
                 $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}"), "Required", "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result", array("{$field}_done{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
+                if (strpos($visit_label, 'POICA') !== false ) {
+                    $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("{$field}_result", array("{$field}_result{@}=={@}NEVER_REQUIRED"));
+                }
             }
         }
 
@@ -251,7 +263,10 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
                 unset($group);
                 $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}"), "Required", "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result", array("{$field}_done{@}=={@}yes"), "All fields are required if test was done", "{$field}_gr");
-
+                if (strpos($visit_label, 'POICA') !== false ) {
+                    $this->XINRegisterRule("{$field}_done", array("{$field}_done{@}=={@}NEVER_REQUIRED"));
+                    $this->XINRegisterRule("{$field}_result", array("{$field}_result{@}=={@}NEVER_REQUIRED"));
+                }
         }
 
         $this->form->addElement('static', null, '<b>Blood lab data</b>');
