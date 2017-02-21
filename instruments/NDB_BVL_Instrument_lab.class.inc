@@ -306,14 +306,8 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 
         //get the saved scores
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
-                        return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
         $source = $db->pselectOne("SELECT lab_source FROM $this->table WHERE CommentID = '$this->commentID'");
-        if (PEAR::isError($source)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $source->getMessage());
-        }
 
         if ($source == 'stopad') {
         //null scores
@@ -397,9 +391,6 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 
             // save scores
             $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-            if($db->isError($resultScores)) {
-                return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-            }
         }
 
        }
