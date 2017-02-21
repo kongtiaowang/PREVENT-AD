@@ -276,9 +276,6 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
         //get the saved scores
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
-            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
         $part1 = array('q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10');
         $part2 = array('q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20');
@@ -309,9 +306,6 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         foreach ($questions as $question)
         {
             $question_answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
-            if (PEAR::isError($question_answer)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $question_answer->getMessage());
-            }
 
             $correct_answer = $db->selectOne("SELECT Answer from smell_identification_lookup where Question = '$question'");
             if ($question_answer == $correct_answer) {
@@ -346,9 +340,6 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         foreach ($questions as $question)
         {
             $question_answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
-            if (PEAR::isError($question_answer)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $question_answer->getMessage());
-            }
 
             if ($question_answer == 'not_answered') {
                 $total_score = null;
@@ -432,9 +423,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if($db->isError($resultScores)) {
-                return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-                }
+
         }
 
 }
