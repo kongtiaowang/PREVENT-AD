@@ -1,7 +1,7 @@
 <?php
 
 require_once('RequiredIf.inc');
-
+require_once 'HTML/QuickForm.php';
 
 class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
 {
@@ -151,14 +151,8 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
 
         //get the saved scores
         $db =& Database::singleton();
-        if (Utility::isErrorX($db)) {
-            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
         $answers = $db->pselect("SELECT 1_judgment_problems, 2_less_interest, 3_repeat, 4_trouble_learning_tool, 5_forget_month_year, 6_trouble_financial_affairs, 7_trouble_appointments, 8_daily_memory_trouble from AD8 where CommentID=:cid", array("cid"=>$this->commentID));
-        if (Utility::isErrorX($answers)) {
-            return PEAR::raiseError ("Could not connect to database".$answers->getMessage());
-        }
 
         $scores['total_score'] = 0; 
         foreach ($answers as $ans_array) {
@@ -177,9 +171,6 @@ class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
         }
 
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if ($db->isError($resultScores)) {
-            return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-        }
 
     }
 
