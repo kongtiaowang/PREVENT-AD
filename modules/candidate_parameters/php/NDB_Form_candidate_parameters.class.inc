@@ -11,9 +11,6 @@ class NDB_Form_candidate_parameters extends NDB_Form
     {
         // create user object
         $user =& User::singleton();
-        if(PEAR::isError($user)) {
-            return PEAR::raiseError("User Error: ".$user->getMessage());
-        }
 
         // check that the $candID is passed b/c the profile needs to be opened
         if ($this->identifier != $_REQUEST['candID']) {
@@ -21,9 +18,6 @@ class NDB_Form_candidate_parameters extends NDB_Form
         }
 
         $candidate =& Candidate::singleton($this->identifier);
-        if (PEAR::isError($candidate)) {
-            return PEAR::raiseError("Candidate Error ($this->identifier): ".$candidate->getMessage());
-        }
 
         // check user permissions
         return ($user->getData('CenterID') == $candidate->getData('CenterID'));
@@ -114,16 +108,10 @@ class NDB_Form_candidate_parameters extends NDB_Form
 
         $ethnicityList = array(null=>'');
         $success = Utility::getEthnicityList();
-        if (PEAR::isError($success)) {
-            return PEAR::raiseError("Utility::getEthnicityList error: ".$success->getMessage());
-        }
         $ethnicityList = array_merge($ethnicityList,$success);
         unset($success);
 
         $candidate =& Candidate::singleton($this->identifier);
-        if (PEAR::isError($candidate)) {
-            return PEAR::raiseError("Candidate Error ($this->identifier): ".$candidate->getMessage());
-        }
 
         // candID
         $this->tpl_data['candID'] = $candidate->getData('CandID');
