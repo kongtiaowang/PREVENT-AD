@@ -1520,9 +1520,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         //get the saved scores
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
-            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
         $this->setupListRecognition();
 
@@ -1561,9 +1558,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $query_list_learning_trial1 = "SELECT list_learning1_trial1, list_learning2_trial1, list_learning3_trial1, list_learning4_trial1, list_learning5_trial1, list_learning6_trial1, list_learning7_trial1, list_learning8_trial1, list_learning9_trial1, list_learning10_trial1, list_learning11_trial1, list_learning12_trial1, list_learning13_trial1, list_learning14_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
         $list_learning_trial1_scores = array();
         $db->selectRow($query_list_learning_trial1, $list_learning_trial1_scores);
-        if (PEAR::isError($list_learning_trial1_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $submitted_answers = array();
 
@@ -1588,9 +1582,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial2_scores = array();
         $db->selectRow($query_list_learning_trial2, $list_learning_trial2_scores);
-        if (PEAR::isError($list_learning_trial2_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $submitted_answers = array();
 
@@ -1615,9 +1606,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial3_scores = array();
         $db->selectRow($query_list_learning_trial3, $list_learning_trial3_scores);
-        if (PEAR::isError($list_learning_trial3_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $submitted_answers = array();
 
@@ -1642,9 +1630,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $list_learning_trial4_scores = array();
         $db->selectRow($query_list_learning_trial4, $list_learning_trial4_scores);
-        if (PEAR::isError($list_learning_trial4_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $submitted_answers = array();
 
@@ -1825,9 +1810,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $query_line_orientation = "SELECT line_orientation1, line_orientation2, line_orientation3, line_orientation4, line_orientation5, line_orientation6, line_orientation7, line_orientation8, line_orientation9, line_orientation10 FROM $this->table WHERE CommentID = '$this->commentID'";
         $line_orientation_scores = array();
         $db->selectRow($query_line_orientation, $line_orientation_scores);
-        if (PEAR::isError($line_orientation_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
         $line_orientation_score = 0;
 
         foreach ($line_orientation_scores as $item_score) {
@@ -1840,9 +1822,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $query_picture_naming = "SELECT picture_naming1, picture_naming2, picture_naming3, picture_naming4, picture_naming5, picture_naming6, picture_naming7, picture_naming8, picture_naming9, picture_naming10 FROM $this->table WHERE CommentID = '$this->commentID'";
         $picture_naming_scores = array();
         $db->selectRow($query_picture_naming, $picture_naming_scores);
-        if (PEAR::isError($picture_naming_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
         $picture_naming_score = 0;
 
         foreach ($picture_naming_scores as $item_score) {
@@ -1897,9 +1876,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $query_list_recall = "SELECT list_recall1, list_recall2, list_recall3, list_recall4, list_recall5, list_recall6, list_recall7, list_recall8, list_recall9, list_recall10, list_recall11, list_recall12, list_recall13 FROM $this->table WHERE CommentID = '$this->commentID'";
         $list_recall_scores = array();
         $db->selectRow($query_list_recall, $list_recall_scores);
-        if (PEAR::isError($list_recall_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $list_recall = 0;
         $list_recall_other = 0;
@@ -1946,33 +1922,21 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $query_list_learning_trial1 = "SELECT list_learning1_trial1, list_learning2_trial1, list_learning3_trial1, list_learning4_trial1, list_learning5_trial1, list_learning6_trial1, list_learning7_trial1, list_learning8_trial1, list_learning9_trial1, list_learning10_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
         $list_learning_trial1_scores = array();
         $db->selectRow($query_list_learning_trial1, $list_learning_trial1_scores);
-        if (PEAR::isError($list_learning_trial1_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_list_learning_trial2 = "SELECT list_learning1_trial2, list_learning2_trial2, list_learning3_trial2, list_learning4_trial2, list_learning5_trial2, list_learning6_trial2, list_learning7_trial2, list_learning8_trial2, list_learning9_trial2, list_learning10_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
 
         $list_learning_trial2_scores = array();
         $db->selectRow($query_list_learning_trial2, $list_learning_trial2_scores);
-        if (PEAR::isError($list_learning_trial2_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_list_learning_trial3 = "SELECT list_learning1_trial3, list_learning2_trial3, list_learning3_trial3, list_learning4_trial3, list_learning5_trial3, list_learning6_trial3, list_learning7_trial3, list_learning8_trial3, list_learning9_trial3, list_learning10_trial3 FROM $this->table WHERE CommentID = '$this->commentID'";
 
         $list_learning_trial3_scores = array();
         $db->selectRow($query_list_learning_trial3, $list_learning_trial3_scores);
-        if (PEAR::isError($list_learning_trial3_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_list_learning_trial4 = "SELECT list_learning1_trial4, list_learning2_trial4, list_learning3_trial4, list_learning4_trial4, list_learning5_trial4, list_learning6_trial4, list_learning7_trial4, list_learning8_trial4, list_learning9_trial4, list_learning10_trial4 FROM $this->table WHERE CommentID = '$this->commentID'";
 
         $list_learning_trial4_scores = array();
         $db->selectRow($query_list_learning_trial4, $list_learning_trial4_scores);
-        if (PEAR::isError($list_learning_trial4_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $list_learning_trial1_unique_scores = array_unique($list_learning_trial1_scores);
         $list_learning_trial2_unique_scores = array_unique($list_learning_trial2_scores);
@@ -1998,9 +1962,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $query_list_recall = "SELECT list_recall1, list_recall2, list_recall3, list_recall4, list_recall5, list_recall6, list_recall7, list_recall8, list_recall9, list_recall10 FROM $this->table WHERE CommentID = '$this->commentID'";
         $list_recall_scores = array();
         $db->selectRow($query_list_recall, $list_recall_scores);
-        if (PEAR::isError($list_recall_scores)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
 	$scores["list_recall_failure_4"] = 0;
 	$scores["list_recall_failure_3"] = 0;
@@ -2403,9 +2364,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if($db->isError($resultScores)) {
-            return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-        }
+
     }
 
 
