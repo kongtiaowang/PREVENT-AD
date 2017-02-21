@@ -276,79 +276,46 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 
         //get the saved scores
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
-                        return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
         $query_visuospatial = "SELECT 1_trace, 2_cube, 3_clock_contour, 3_clock_numbers, 3_clock_hands FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_visuospatial = array();
         $db->selectRow($query_visuospatial, $record_visuospatial);
-        if (PEAR::isError($record_visuospatial)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_naming = "SELECT 4_lion, 5_rhino, 6_camel FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_naming = array();
         $db->selectRow($query_naming, $record_naming);
-        if (PEAR::isError($record_naming)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_attention_numbers = "SELECT 8_numbers_forward, 9_numbers_backward FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_attention_numbers = array();
         $db->selectRow($query_attention_numbers, $record_attention_numbers);
-        if (PEAR::isError($record_attention_numbers)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_attention_letters = "SELECT 10_letters FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_attention_letters = array();
         $db->selectRow($query_attention_letters, $record_attention_letters);
-        if (PEAR::isError($record_attention_letters)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_subtractions = "SELECT 11_subtraction_93, 11_subtraction_86, 11_subtraction_79, 11_subtraction_72, 11_subtraction_65 FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_subtractions = array();
         $db->selectRow($query_subtractions, $record_subtractions);
-        if (PEAR::isError($record_subtractions)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_language_repeat = "SELECT 12_repeat_1, 12_repeat_2 FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_language_repeat = array();
         $db->selectRow($query_language_repeat, $record_language_repeat);
-        if (PEAR::isError($record_language_repeat)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_language_fluency = "SELECT 13_fluency FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_language_fluency = array();
         $db->selectRow($query_language_fluency, $record_language_fluency);
-        if (PEAR::isError($record_language_fluency)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_abstraction = "SELECT 14_similarity_train_bicycle, 14_similarity_watch_ruler FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_abstraction = array();
         $db->selectRow($query_abstraction, $record_abstraction);
-        if (PEAR::isError($record_abstraction)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_delayed_recall = "SELECT 15_face, 15_velvet, 15_church, 15_daisy, 15_red FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_delayed_recall = array();
         $db->selectRow($query_delayed_recall, $record_delayed_recall);
-        if (PEAR::isError($record_delayed_recall)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
         $query_orientation = "SELECT 16_date, 16_month, 16_year, 16_day, 16_place, 16_city FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_orientation = array();
         $db->selectRow($query_orientation, $record_orientation);
-        if (PEAR::isError($record_orientation)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $record->getMessage());
-        }
 
 //$education is no longer asked, it is now retrieved from General Information(see code above)
 	//$education = $db->selectOne("SELECT education from MOCA where CommentID = '$this->commentID'");
@@ -373,9 +340,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if($db->isError($resultScores)) {
-                return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-                }
+
         }
 
 }
