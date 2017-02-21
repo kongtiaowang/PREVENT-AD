@@ -296,9 +296,6 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
 
         //get the saved scores
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
-            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
 
         $memory_questions_count = 8;
@@ -407,9 +404,7 @@ class NDB_BVL_Instrument_ecog extends NDB_BVL_Instrument
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if($db->isError($resultScores)) {
-            return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-        }
+
     }
 
 
