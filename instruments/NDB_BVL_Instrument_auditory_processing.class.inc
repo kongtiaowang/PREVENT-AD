@@ -186,9 +186,6 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
 
         //get the saved scores
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
-            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
         $result = $db->pselectRow("SELECT ssiicm_0db_r, ssiicm_0db_l, ssiicm_minus10db_r, ssiicm_minus10db_l, dsi_r, dsi_l FROM $this->table where CommentID=:cid", array('cid'=>$this->getCommentID()));
 
@@ -209,9 +206,6 @@ class NDB_BVL_Instrument_auditory_processing extends NDB_BVL_Instrument
         // save scores
         if (isset($scores)) {
          $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-         if($db->isError($resultScores)) {
-            return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-         }
         }
 
     }
