@@ -22,7 +22,7 @@
         </div>
     {/if}
         <div class="form-group col-sm-12">
-                <div class="col-sm-2 col-sm-offset-2"><input class="btn btn-primary col-sm-12" onclick="location.href='main.php?test_name=timepoint_list&candID={$candID}'" value="Return to profile" type="button" /></div>
+                <div class="col-sm-2 col-sm-offset-2"><input class="btn btn-primary col-sm-12" onclick="location.href='{$baseurl}/timepoint_list/?candID={$candID}'" value="Return to profile" type="button" /></div>
         </div>
 {$form.hidden}
 </form>
