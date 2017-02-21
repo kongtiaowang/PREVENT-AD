@@ -185,9 +185,6 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 
         //get the saved scores
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
-                        return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
         //concat to event_comments field
         for ($i = 1; $i<51; $i++)
@@ -195,9 +192,6 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
                 $query = "SELECT {$i}_event FROM $this->table WHERE CommentID = :cid";
                 $result = array();
                 $result = $db->pselectOne($query, array("cid"=>$this->commentID));
-                if (PEAR::isError($result)) {
-                        return PEAR::raiseError("Could not retrieve scores: " . $result->getMessage());
-                }
                 if (!empty($result)) {
                         $scores["event_comments"] .= $result . ";";
                 }
@@ -210,9 +204,6 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
                 $query = "SELECT {$i}_end_date_date_status FROM $this->table WHERE CommentID = :cid";
                 $result = array();
                 $result = $db->pselectOne($query, array("cid"=>$this->commentID));
-                if (PEAR::isError($result)) {
-                        return PEAR::raiseError("Could not retrieve scores: " . $result->getMessage());
-                }
                 if ($result == 'not_answered') {
                         $scores["ae_no_end_date"] .= "Adverse event {$i};";
                 }
@@ -223,9 +214,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-        if($db->isError($resultScores)) {
-                return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-                }
+
         }
 
 
