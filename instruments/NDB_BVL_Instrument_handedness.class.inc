@@ -167,9 +167,6 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
 
         //get the saved scores
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
-            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
         $scores['cumulative_total'] = 0;
         $left = 0;
@@ -179,9 +176,6 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
 
         foreach ($questions as $question) {
             $answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
-            if (PEAR::isError($answer)) {
-                return PEAR::raiseError("Could not retrieve scores: " . $answer->getMessage());
-            }
 
             if ($answer == "L") {
                 $left += 1;
@@ -206,10 +200,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
             }
         }
 
-        /* $total = $db->selectOne("SELECT total FROM $this->table WHERE CommentID = '$this->commentID'");
-         if (PEAR::isError($question_answer)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $total->getMessage());   
-         }*/
+        /* $total = $db->selectOne("SELECT total FROM $this->table WHERE CommentID = '$this->commentID'"); */
 
          if ($left === 0) {
             $scores['left_total'] = null;
@@ -241,9 +232,6 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
 
          // save scores
          $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
-         if($db->isError($resultScores)) {
-            return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-         }
 
     }
 
