@@ -3,7 +3,7 @@ alter table adverse_events add column 51_date_reported_date date after 50_date_r
 alter table adverse_events add column 51_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 51_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 51_action text after 50_date_reported_date_status;
-alter table adverse_events add column 51_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 51_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 51_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 51_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 51_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -20,7 +20,7 @@ alter table adverse_events add column 52_date_reported_date date after 50_date_r
 alter table adverse_events add column 52_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 52_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 52_action text after 50_date_reported_date_status;
-alter table adverse_events add column 52_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 52_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 52_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 52_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 52_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -37,7 +37,7 @@ alter table adverse_events add column 53_date_reported_date date after 50_date_r
 alter table adverse_events add column 53_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 53_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 53_action text after 50_date_reported_date_status;
-alter table adverse_events add column 53_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 53_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 53_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 53_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 53_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -54,7 +54,7 @@ alter table adverse_events add column 54_date_reported_date date after 50_date_r
 alter table adverse_events add column 54_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 54_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 54_action text after 50_date_reported_date_status;
-alter table adverse_events add column 54_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 54_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 54_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 54_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 54_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -71,7 +71,7 @@ alter table adverse_events add column 55_date_reported_date date after 50_date_r
 alter table adverse_events add column 55_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 55_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 55_action text after 50_date_reported_date_status;
-alter table adverse_events add column 55_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 55_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 55_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 55_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 55_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -88,7 +88,7 @@ alter table adverse_events add column 56_date_reported_date date after 50_date_r
 alter table adverse_events add column 56_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 56_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 56_action text after 50_date_reported_date_status;
-alter table adverse_events add column 56_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 56_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 56_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 56_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 56_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -105,7 +105,7 @@ alter table adverse_events add column 57_date_reported_date date after 50_date_r
 alter table adverse_events add column 57_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 57_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 57_action text after 50_date_reported_date_status;
-alter table adverse_events add column 57_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 57_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 57_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 57_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 57_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -122,7 +122,7 @@ alter table adverse_events add column 58_date_reported_date date after 50_date_r
 alter table adverse_events add column 58_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 58_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 58_action text after 50_date_reported_date_status;
-alter table adverse_events add column 58_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 58_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 58_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 58_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 58_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -139,7 +139,7 @@ alter table adverse_events add column 59_date_reported_date date after 50_date_r
 alter table adverse_events add column 59_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 59_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 59_action text after 50_date_reported_date_status;
-alter table adverse_events add column 59_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 59_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 59_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 59_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 59_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -156,7 +156,7 @@ alter table adverse_events add column 60_date_reported_date date after 50_date_r
 alter table adverse_events add column 60_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 60_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 60_action text after 50_date_reported_date_status;
-alter table adverse_events add column 60_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 60_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 60_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 60_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 60_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -173,7 +173,7 @@ alter table adverse_events add column 61_date_reported_date date after 50_date_r
 alter table adverse_events add column 61_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 61_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 61_action text after 50_date_reported_date_status;
-alter table adverse_events add column 61_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 61_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 61_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 61_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 61_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -190,7 +190,7 @@ alter table adverse_events add column 62_date_reported_date date after 50_date_r
 alter table adverse_events add column 62_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 62_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 62_action text after 50_date_reported_date_status;
-alter table adverse_events add column 62_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 62_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 62_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 62_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 62_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -207,7 +207,7 @@ alter table adverse_events add column 63_date_reported_date date after 50_date_r
 alter table adverse_events add column 63_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 63_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 63_action text after 50_date_reported_date_status;
-alter table adverse_events add column 63_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 63_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 63_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 63_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 63_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -224,7 +224,7 @@ alter table adverse_events add column 64_date_reported_date date after 50_date_r
 alter table adverse_events add column 64_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 64_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 64_action text after 50_date_reported_date_status;
-alter table adverse_events add column 64_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 64_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 64_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 64_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 64_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -241,7 +241,7 @@ alter table adverse_events add column 65_date_reported_date date after 50_date_r
 alter table adverse_events add column 65_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 65_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 65_action text after 50_date_reported_date_status;
-alter table adverse_events add column 65_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 65_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 65_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 65_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 65_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -258,7 +258,7 @@ alter table adverse_events add column 66_date_reported_date date after 50_date_r
 alter table adverse_events add column 66_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 66_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 66_action text after 50_date_reported_date_status;
-alter table adverse_events add column 66_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 66_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 66_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 66_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 66_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -275,7 +275,7 @@ alter table adverse_events add column 67_date_reported_date date after 50_date_r
 alter table adverse_events add column 67_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 67_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 67_action text after 50_date_reported_date_status;
-alter table adverse_events add column 67_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 67_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 67_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 67_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 67_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -292,7 +292,7 @@ alter table adverse_events add column 68_date_reported_date date after 50_date_r
 alter table adverse_events add column 68_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 68_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 68_action text after 50_date_reported_date_status;
-alter table adverse_events add column 68_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 68_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 68_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 68_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 68_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -309,7 +309,7 @@ alter table adverse_events add column 69_date_reported_date date after 50_date_r
 alter table adverse_events add column 69_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 69_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 69_action text after 50_date_reported_date_status;
-alter table adverse_events add column 69_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 69_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 69_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 69_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 69_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -326,7 +326,7 @@ alter table adverse_events add column 70_date_reported_date date after 50_date_r
 alter table adverse_events add column 70_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 70_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 70_action text after 50_date_reported_date_status;
-alter table adverse_events add column 70_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 70_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 70_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 70_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 70_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -343,7 +343,7 @@ alter table adverse_events add column 71_date_reported_date date after 50_date_r
 alter table adverse_events add column 71_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 71_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 71_action text after 50_date_reported_date_status;
-alter table adverse_events add column 71_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 71_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 71_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 71_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 71_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -360,7 +360,7 @@ alter table adverse_events add column 72_date_reported_date date after 50_date_r
 alter table adverse_events add column 72_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 72_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 72_action text after 50_date_reported_date_status;
-alter table adverse_events add column 72_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 72_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 72_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 72_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 72_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -377,7 +377,7 @@ alter table adverse_events add column 73_date_reported_date date after 50_date_r
 alter table adverse_events add column 73_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 73_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 73_action text after 50_date_reported_date_status;
-alter table adverse_events add column 73_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 73_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 73_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 73_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 73_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -394,7 +394,7 @@ alter table adverse_events add column 74_date_reported_date date after 50_date_r
 alter table adverse_events add column 74_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 74_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 74_action text after 50_date_reported_date_status;
-alter table adverse_events add column 74_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 74_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 74_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 74_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 74_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -411,7 +411,7 @@ alter table adverse_events add column 75_date_reported_date date after 50_date_r
 alter table adverse_events add column 75_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 75_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 75_action text after 50_date_reported_date_status;
-alter table adverse_events add column 75_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 75_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 75_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 75_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 75_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -428,7 +428,7 @@ alter table adverse_events add column 76_date_reported_date date after 50_date_r
 alter table adverse_events add column 76_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 76_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 76_action text after 50_date_reported_date_status;
-alter table adverse_events add column 76_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 76_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 76_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 76_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 76_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -445,7 +445,7 @@ alter table adverse_events add column 77_date_reported_date date after 50_date_r
 alter table adverse_events add column 77_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 77_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 77_action text after 50_date_reported_date_status;
-alter table adverse_events add column 77_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 77_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 77_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 77_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 77_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -462,7 +462,7 @@ alter table adverse_events add column 78_date_reported_date date after 50_date_r
 alter table adverse_events add column 78_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 78_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 78_action text after 50_date_reported_date_status;
-alter table adverse_events add column 78_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 78_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 78_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 78_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 78_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -479,7 +479,7 @@ alter table adverse_events add column 79_date_reported_date date after 50_date_r
 alter table adverse_events add column 79_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 79_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 79_action text after 50_date_reported_date_status;
-alter table adverse_events add column 79_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 79_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 79_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 79_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 79_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -496,7 +496,7 @@ alter table adverse_events add column 80_date_reported_date date after 50_date_r
 alter table adverse_events add column 80_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 80_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 80_action text after 50_date_reported_date_status;
-alter table adverse_events add column 80_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 80_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 80_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 80_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 80_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -513,7 +513,7 @@ alter table adverse_events add column 81_date_reported_date date after 50_date_r
 alter table adverse_events add column 81_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 81_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 81_action text after 50_date_reported_date_status;
-alter table adverse_events add column 81_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 81_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 81_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 81_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 81_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -530,7 +530,7 @@ alter table adverse_events add column 82_date_reported_date date after 50_date_r
 alter table adverse_events add column 82_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 82_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 82_action text after 50_date_reported_date_status;
-alter table adverse_events add column 82_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 82_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 82_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 82_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 82_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -547,7 +547,7 @@ alter table adverse_events add column 83_date_reported_date date after 50_date_r
 alter table adverse_events add column 83_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 83_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 83_action text after 50_date_reported_date_status;
-alter table adverse_events add column 83_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 83_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 83_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 83_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 83_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -564,7 +564,7 @@ alter table adverse_events add column 84_date_reported_date date after 50_date_r
 alter table adverse_events add column 84_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 84_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 84_action text after 50_date_reported_date_status;
-alter table adverse_events add column 84_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 84_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 84_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 84_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 84_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -581,7 +581,7 @@ alter table adverse_events add column 85_date_reported_date date after 50_date_r
 alter table adverse_events add column 85_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 85_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 85_action text after 50_date_reported_date_status;
-alter table adverse_events add column 85_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 85_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 85_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 85_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 85_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -598,7 +598,7 @@ alter table adverse_events add column 86_date_reported_date date after 50_date_r
 alter table adverse_events add column 86_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 86_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 86_action text after 50_date_reported_date_status;
-alter table adverse_events add column 86_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 86_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 86_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 86_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 86_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -615,7 +615,7 @@ alter table adverse_events add column 87_date_reported_date date after 50_date_r
 alter table adverse_events add column 87_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 87_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 87_action text after 50_date_reported_date_status;
-alter table adverse_events add column 87_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 87_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 87_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 87_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 87_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -632,7 +632,7 @@ alter table adverse_events add column 88_date_reported_date date after 50_date_r
 alter table adverse_events add column 88_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 88_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 88_action text after 50_date_reported_date_status;
-alter table adverse_events add column 88_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 88_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 88_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 88_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 88_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -649,7 +649,7 @@ alter table adverse_events add column 89_date_reported_date date after 50_date_r
 alter table adverse_events add column 89_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 89_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 89_action text after 50_date_reported_date_status;
-alter table adverse_events add column 89_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 89_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 89_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 89_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 89_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -666,7 +666,7 @@ alter table adverse_events add column 90_date_reported_date date after 50_date_r
 alter table adverse_events add column 90_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 90_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 90_action text after 50_date_reported_date_status;
-alter table adverse_events add column 90_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 90_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 90_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 90_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 90_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -683,7 +683,7 @@ alter table adverse_events add column 91_date_reported_date date after 50_date_r
 alter table adverse_events add column 91_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 91_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 91_action text after 50_date_reported_date_status;
-alter table adverse_events add column 91_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 91_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 91_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 91_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 91_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -700,7 +700,7 @@ alter table adverse_events add column 92_date_reported_date date after 50_date_r
 alter table adverse_events add column 92_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 92_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 92_action text after 50_date_reported_date_status;
-alter table adverse_events add column 92_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 92_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 92_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 92_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 92_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -717,7 +717,7 @@ alter table adverse_events add column 93_date_reported_date date after 50_date_r
 alter table adverse_events add column 93_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 93_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 93_action text after 50_date_reported_date_status;
-alter table adverse_events add column 93_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 93_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 93_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 93_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 93_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -734,7 +734,7 @@ alter table adverse_events add column 94_date_reported_date date after 50_date_r
 alter table adverse_events add column 94_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 94_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 94_action text after 50_date_reported_date_status;
-alter table adverse_events add column 94_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 94_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 94_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 94_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 94_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -751,7 +751,7 @@ alter table adverse_events add column 95_date_reported_date date after 50_date_r
 alter table adverse_events add column 95_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 95_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 95_action text after 50_date_reported_date_status;
-alter table adverse_events add column 95_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 95_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 95_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 95_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 95_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -768,7 +768,7 @@ alter table adverse_events add column 96_date_reported_date date after 50_date_r
 alter table adverse_events add column 96_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 96_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 96_action text after 50_date_reported_date_status;
-alter table adverse_events add column 96_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 96_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 96_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 96_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 96_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -785,7 +785,7 @@ alter table adverse_events add column 97_date_reported_date date after 50_date_r
 alter table adverse_events add column 97_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 97_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 97_action text after 50_date_reported_date_status;
-alter table adverse_events add column 97_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 97_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 97_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 97_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 97_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -802,7 +802,7 @@ alter table adverse_events add column 98_date_reported_date date after 50_date_r
 alter table adverse_events add column 98_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 98_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 98_action text after 50_date_reported_date_status;
-alter table adverse_events add column 98_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 98_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 98_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 98_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 98_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -819,7 +819,7 @@ alter table adverse_events add column 99_date_reported_date date after 50_date_r
 alter table adverse_events add column 99_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 99_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 99_action text after 50_date_reported_date_status;
-alter table adverse_events add column 99_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 99_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 99_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 99_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 99_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
@@ -836,7 +836,7 @@ alter table adverse_events add column 100_date_reported_date date after 50_date_
 alter table adverse_events add column 100_reported enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 100_action_status enum('not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 100_action text after 50_date_reported_date_status;
-alter table adverse_events add column 100_relationship| enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
+alter table adverse_events add column 100_relationship enum('1_not_relate','2_unlikely','4_possibly_related','5_related','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 100_SAE enum('yes','no','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 100_severity enum('1_mild','2_moderate','3_severe','not_answered') after 50_date_reported_date_status;
 alter table adverse_events add column 100_end_date_accuracy enum('','actual','guess') after 50_date_reported_date_status;
