@@ -121,7 +121,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
         $this->form->addElement("static", null, "</br>");
 
-		for ($i = 1; $i<51; $i++)
+		for ($i = 1; $i<101; $i++)
 		{
 			$this->form->addElement("header",null, "Adverse Event $i");
 			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
@@ -187,7 +187,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         $db =& Database::singleton();
 
         //concat to event_comments field
-        for ($i = 1; $i<51; $i++)
+        for ($i = 1; $i<101; $i++)
         {
                 $query = "SELECT {$i}_event FROM $this->table WHERE CommentID = :cid";
                 $result = array();
@@ -199,7 +199,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         }
 
         //concat to ae_no_end_date field
-        for ($i = 1; $i<51; $i++)
+        for ($i = 1; $i<101; $i++)
         {
                 $query = "SELECT {$i}_end_date_date_status FROM $this->table WHERE CommentID = :cid";
                 $result = array();
