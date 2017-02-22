@@ -45,10 +45,6 @@ class NDB_Menu_Filter_final_radiological_review extends NDB_Menu_Filter
     function _hasAccess()
     {
         $user =& User::singleton();
-        if (PEAR::isError($user)) {
-            return PEAR::raiseError("User Error: " .$user->getMessage());
-        }
-        return $user->hasPermission('view_final_radiological_review');
     }
 
     function _setupVariables()
