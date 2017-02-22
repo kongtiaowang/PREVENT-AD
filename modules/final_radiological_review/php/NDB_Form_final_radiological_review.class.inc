@@ -29,9 +29,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
     function _has_perm($perm)
     {
         $user =& User::singleton();
-        if (PEAR::isError($user)) {
-            return PEAR::raiseError("User Error: " .$user->getMessage());
-        }
         return $user->hasPermission($perm);
     }
     function final_radiological_review()
@@ -416,9 +413,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
 
         //get the saved scores
         $db =& Database::singleton();
-        if(PEAR::isError($db)) {
-            return PEAR::raiseError ("Could not connect to database".$db->getMessage());
-        }
 
 
         $scores = array();
@@ -426,25 +420,16 @@ class NDB_Form_final_radiological_review extends NDB_Form
         //subcortical left
         //small
         $subcortical_small_left = $db->pselectRow("SELECT frontal_white_left_lt3, parietal_white_left_lt3, occipital_white_left_lt3, temporal_white_left_lt3 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
-        if (PEAR::isError($subcortical_small_left)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_small_left->getMessage());
-        }
 
         $scores['total_subcortical_small_lesions_left'] = $subcortical_small_left['frontal_white_left_lt3'] + $subcortical_small_left['parietal_white_left_lt3'] + $subcortical_small_left['occipital_white_left_lt3'] + $subcortical_small_left['temporal_white_left_lt3'];
 
         //medium
         $subcortical_medium_left = $db->pselectRow("SELECT frontal_white_left_3_10, parietal_white_left_3_10, occipital_white_left_3_10, temporal_white_left_3_10 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
-        if (PEAR::isError($subcortical_medium_left)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_medium_left->getMessage());
-        }
 
         $scores['total_subcortical_medium_lesions_left'] = $subcortical_medium_left['frontal_white_left_3_10'] + $subcortical_medium_left['parietal_white_left_3_10'] + $subcortical_medium_left['occipital_white_left_3_10'] + $subcortical_medium_left['temporal_white_left_3_10'];
 
         //large
         $subcortical_large_left = $db->pselectRow("SELECT frontal_white_left_gt10, parietal_white_left_gt10, occipital_white_left_gt10, temporal_white_left_gt10 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
-        if (PEAR::isError($subcortical_large_left)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_large_left->getMessage());
-        }
 
         $scores['total_subcortical_large_lesions_left'] = $subcortical_large_left['frontal_white_left_gt10'] + $subcortical_large_left['parietal_white_left_gt10'] + $subcortical_large_left['occipital_white_left_gt10'] + $subcortical_large_left['temporal_white_left_gt10'];
 
@@ -452,26 +437,17 @@ class NDB_Form_final_radiological_review extends NDB_Form
         //subcortical right
         //small
         $subcortical_small_right = $db->pselectRow("SELECT frontal_white_right_lt3, parietal_white_right_lt3, occipital_white_right_lt3, temporal_white_right_lt3 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
-        if (PEAR::isError($subcortical_small_right)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_small_right->getMessage());
-        }
 
         $scores['total_subcortical_small_lesions_right'] = $subcortical_small_right['frontal_white_right_lt3'] + $subcortical_small_right['parietal_white_right_lt3'] + $subcortical_small_right['occipital_white_right_lt3'] + $subcortical_small_right['temporal_white_right_lt3'];
 
 
         //medium
         $subcortical_medium_right = $db->pselectRow("SELECT frontal_white_right_3_10, parietal_white_right_3_10, occipital_white_right_3_10, temporal_white_right_3_10 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
-        if (PEAR::isError($subcortical_medium_right)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_medium_right->getMessage());
-        }
 
         $scores['total_subcortical_medium_lesions_right'] = $subcortical_medium_right['frontal_white_right_3_10'] + $subcortical_medium_right['parietal_white_right_3_10'] + $subcortical_medium_right['occipital_white_right_3_10'] + $subcortical_medium_right['temporal_white_right_3_10'];
 
         //large
         $subcortical_large_right = $db->pselectRow("SELECT frontal_white_right_gt10, parietal_white_right_gt10, occipital_white_right_gt10, temporal_white_right_gt10 from $this->__table where CommentID=:cid", array("cid"=>$this->identifier)); 
-        if (PEAR::isError($subcortical_large_right)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $subcortical_large_right->getMessage());
-        }
 
         $scores['total_subcortical_large_lesions_right'] = $subcortical_large_right['frontal_white_right_gt10'] + $subcortical_large_right['parietal_white_right_gt10'] + $subcortical_large_right['occipital_white_right_gt10'] + $subcortical_large_right['temporal_white_right_gt10'];
 
@@ -486,16 +462,10 @@ class NDB_Form_final_radiological_review extends NDB_Form
 
         //periventricular lesions
         $periventricular_left = $db->pselectRow("SELECT periventricular_frontal_capping_left, periventricular_bands_left, periventricular_occipital_capping_left from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
-        if (PEAR::isError($periventricular_left)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $periventricular_left->getMessage());
-        }
 
         $scores['total_periventricular_lesions_left'] = $periventricular_left['periventricular_frontal_capping_left'] + $periventricular_left['periventricular_bands_left'] + $periventricular_left['periventricular_occipital_capping_left'];
 
         $periventricular_right = $db->pselectRow("SELECT periventricular_frontal_capping_right, periventricular_bands_right, periventricular_occipital_capping_right from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
-        if (PEAR::isError($periventricular_right)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $periventricular_right->getMessage());
-        }
 
         $scores['total_periventricular_lesions_right'] = $periventricular_right['periventricular_frontal_capping_right'] + $periventricular_right['periventricular_bands_right'] + $periventricular_right['periventricular_occipital_capping_right'];
         $scores['total_periventricular_lesions_whole_brain'] = $scores['total_periventricular_lesions_left'] + $scores['total_periventricular_lesions_right'];
@@ -510,9 +480,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
                                         thalamus_right_lt5_certain, thalamus_right_5_10_certain, 
                                         brainstem_right_lt5_certain, brainstem_right_5_10_certain, 
                                         cerebellum_right_lt5_certain, cerebellum_right_5_10_certain from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
-        if (PEAR::isError($right_certain)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $right_certain->getMessage());
-        }
 
         $scores['total_microbleeds_right_certain'] = 0;
         foreach ($right_certain as $field=>$value) {
@@ -527,9 +494,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
                                         thalamus_right_lt5_uncertain, thalamus_right_5_10_uncertain, 
                                         brainstem_right_lt5_uncertain, brainstem_right_5_10_uncertain, 
                                         cerebellum_right_lt5_uncertain, cerebellum_right_5_10_uncertain from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
-        if (PEAR::isError($right_uncertain)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $right_uncertain->getMessage());
-        }
 
         $scores['total_microbleeds_right_uncertain'] = 0;
         foreach ($right_uncertain as $field=>$value) {
@@ -544,9 +508,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
                                         thalamus_left_lt5_certain, thalamus_left_5_10_certain, 
                                         brainstem_left_lt5_certain, brainstem_left_5_10_certain, 
                                         cerebellum_left_lt5_certain, cerebellum_left_5_10_certain from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
-        if (PEAR::isError($left_certain)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $left_certain->getMessage());
-        }
 
         $scores['total_microbleeds_left_certain'] = 0;
         foreach ($left_certain as $field=>$value) {
@@ -561,9 +522,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
                                         thalamus_left_lt5_uncertain, thalamus_left_5_10_uncertain, 
                                         brainstem_left_lt5_uncertain, brainstem_left_5_10_uncertain, 
                                         cerebellum_left_lt5_uncertain, cerebellum_left_5_10_uncertain from $this->__table where CommentID=:cid", array("cid"=>$this->identifier));
-        if (PEAR::isError($left_uncertain)) {
-            return PEAR::raiseError("Could not retrieve scores: " . $left_uncertain->getMessage());
-        }
     
         $scores['total_microbleeds_left_uncertain'] = 0;
         foreach ($left_uncertain as $field=>$value) {
@@ -575,9 +533,6 @@ class NDB_Form_final_radiological_review extends NDB_Form
 
         // save scores
         $resultScores = $db->update($this->__table, $scores, array("CommentID"=>$this->identifier));
-        if($db->isError($resultScores)) {
-            return PEAR::raiseError("Could not save total score: ". $resultScores->getMessage());
-        }
         return $scores;
     }
 
@@ -611,8 +566,8 @@ class NDB_Form_final_radiological_review extends NDB_Form
 
         }
         return true;
-    }
 
+    }
 
 }
 ?>
