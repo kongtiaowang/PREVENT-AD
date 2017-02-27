@@ -1194,6 +1194,21 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $values['msDWI_b2000_PA_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
         }
 
+        if(isset($values['MP2RAGE_Scan_done_date'])) {
+            $date = $values['MP2RAGE_Scan_done_date'];
+            $values['MP2RAGE_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['High_res_T2_Scan_done_date'])) {
+            $date = $values['High_res_T2_Scan_done_date'];
+            $values['High_res_T2_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
+        if(isset($values['Multi_echo_T2_Scan_done_date'])) {
+            $date = $values['Multi_echo_T2_Scan_done_date'];
+            $values['Multi_echo_T2_Scan_done_date'] = sprintf("%04d-%02d-%02d", $date['Y'], $date['M'], $date['d']);
+        }
+
         if(isset($values['wait_time'])) {
             $time = $values['wait_time'];
             $values['wait_time'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
