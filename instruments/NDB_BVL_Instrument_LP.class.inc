@@ -372,7 +372,7 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 
         // setup the form
-        $procedures = array('a'=>'a.', 'b'=>'b.', 'c'=>'c.', 'd'=>'d.', 'e'=>'e.', 'f'=>'f.', 'g'=>'g.', 'h'=>'h.', 'i'=>'i.', 'j'=>'j.');
+        $procedures = array('a'=>'a.', 'b'=>'b.', 'c'=>'c.', 'd'=>'d.', 'e'=>'e.', 'f'=>'f.', 'g'=>'g.', 'h'=>'h.', 'i'=>'i.', 'j'=>'j.', 'k'=>'k.', 'l'=>'l.', 'm'=>'m.', 'n'=>'n.', 'o'=>'o.', 'p'=>'p.');
 
         foreach ($procedures as $p=>$q)
         {
