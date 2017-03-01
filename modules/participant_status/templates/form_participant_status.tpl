@@ -280,6 +280,8 @@
                     <td><b>NAP Eligibility</b></td>
                     <td><b>NAP Excluded Reason</b></td>
                     <td><b>NAP Status</b></td>
+                    <td><b>NAP ITT</b></td>
+                    <td><b>NAP mITT</b></td>
                     <td><b>PRO Eligibility</b></td>
                     <td><b>PRO Excluded Reason</b></td>
                     <td><b>PRO Status</b></td>
