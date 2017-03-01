@@ -381,13 +381,13 @@ class NDB_Form_participant_status extends NDB_Form
 
         $this->addSelect(
             'naproxen_ITT',
-            "ITT",
+            "Whether candidate is part of the Intent To Treat pool",
             $eligibilityYesNo
         );
 
         $this->addSelect(
             'naproxen_mITT',
-            "mITT",
+            "Whether candidate is part of the Modified Intent To Treat pool",
             $eligibilityYesNo
         );
 
