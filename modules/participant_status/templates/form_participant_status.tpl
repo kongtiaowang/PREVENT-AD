@@ -92,6 +92,16 @@
                         {/if}
                 </div>
         </div>
+        <br>
+        <div class="row">
+                <label class="col-sm-2">{$form.visit_label.label}</label>
+                <div class="col-sm-8">
+                    {$form.visit_label.html}
+                        {if $form.errors.visit_label}
+                            <span class='error'>{$form.errors.visit_label}</span>
+                        {/if}
+                </div>
+        </div>
     </div>
     <div class="panel-heading">
         Naproxen Participant Status
