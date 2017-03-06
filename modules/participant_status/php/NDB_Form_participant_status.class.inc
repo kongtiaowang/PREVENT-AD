@@ -479,7 +479,7 @@ class NDB_Form_participant_status extends NDB_Form
 
         $this->tpl_data['pscid'] = $pscid;
 
-        $result = $DB->pselect("SELECT po.Description,
+        $result = $DB->pselect("SELECT po.Description, MCI_converter, MCI_converter_confirmed_onset
                   naproxen_eligibility,naproxen_excluded_reason_specify,naproxen_eligibility_status,
                   naproxen_ITT, naproxen_mITT,
                   probucol_eligibility,probucol_excluded_reason_specify,probucol_eligibility_status,
