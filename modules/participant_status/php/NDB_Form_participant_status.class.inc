@@ -443,6 +443,12 @@ class NDB_Form_participant_status extends NDB_Form
         );
         unset($group);
 
+        $this->addSelect(
+            'MCI_converter',
+            "Whether candidate has become MCI during the course of his/her participation",
+            $eligibilityYesNo
+        );
+
         $visit_labels = array(null=>null,'not_applicable'=>"Not Applicable");
         $sessionVisits = $DB->pselect(
                 'SELECT DISTINCT visit_label FROM session WHERE visit_label NOT LIKE "%phantom%"',
@@ -453,7 +459,7 @@ class NDB_Form_participant_status extends NDB_Form
         $visit_labels = array_merge($visit_labels, $sessionVisits);
         $visit_labels = array_merge($visit_labels, array('not_answered'=>"Not Answered"));
         $this->addSelect(
-            'visit_label',
+            'MCI_converter_confirmed_onset',
             "At which visit the participant started to show signs of MCI",
             $visit_labels
         );
