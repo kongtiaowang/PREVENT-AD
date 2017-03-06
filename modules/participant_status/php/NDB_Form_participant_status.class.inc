@@ -637,6 +637,11 @@ class NDB_Form_participant_status extends NDB_Form
             $errors['dna_destroy_date_group'] = "Required";
         }
 
+        // if MCI converter == 'yes', visit should be selected
+        if ($fields['MCI_converter'] == 'yes' && ($fields['MCI_converter_confirmed_onset'] == null || $fields['MCI_converter_confirmed_onset'] == '')) {
+            $errors['MCI_converter_confirmed_onset'] = 'Please select a visit label';
+        }
+
 	// date of status change required, unless only modifying DNA data
 	if (($fields['data_changed_date']['Y'] == "" || $fields['data_changed_date']['M'] == "" || $fields['data_changed_date']['d'] == "") && $fields['only_DNA'] != 'yes') {
             $errors['data_changed_date'] = 'Required';
