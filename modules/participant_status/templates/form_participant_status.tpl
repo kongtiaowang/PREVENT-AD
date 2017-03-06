@@ -297,6 +297,8 @@
             <thead>
                 <tr>
                     <td><b>Global</b></td>
+                    <td><b>MCI Converter</b></td>
+                    <td><b>MCI Converter Onset</b></td>
                     <td><b>NAP Eligibility</b></td>
                     <td><b>NAP Excluded Reason</b></td>
                     <td><b>NAP Status</b></td>
