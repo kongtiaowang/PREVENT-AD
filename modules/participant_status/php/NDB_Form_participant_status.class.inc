@@ -443,6 +443,20 @@ class NDB_Form_participant_status extends NDB_Form
         );
         unset($group);
 
+        $visit_labels = array(null=>null,'not_applicable'=>"Not Applicable");
+        $sessionVisits = $DB->pselect(
+                'SELECT DISTINCT visit_label FROM session WHERE visit_label NOT LIKE "%phantom%"',
+                array()
+                );
+        $sessionVisits = array_map(function($a) {  return array_pop($a); }, $sessionVisits);
+        $sessionVisits = array_combine($sessionVisits, $sessionVisits);
+        $visit_labels = array_merge($visit_labels, $sessionVisits);
+        $visit_labels = array_merge($visit_labels, array('not_answered'=>"Not Answered"));
+        $this->addSelect(
+            'visit_label',
+            "At which visit the participant started to show signs of MCI",
+            $visit_labels
+        );
 
         $this->form->addFormRule(array(&$this,'_validate'));
     }
