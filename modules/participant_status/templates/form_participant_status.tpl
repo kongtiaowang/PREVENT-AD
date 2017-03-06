@@ -94,11 +94,21 @@
         </div>
         <br>
         <div class="row">
-                <label class="col-sm-2">{$form.visit_label.label}</label>
+                <label class="col-sm-2">{$form.MCI_converter.label}</label>
                 <div class="col-sm-8">
-                    {$form.visit_label.html}
-                        {if $form.errors.visit_label}
-                            <span class='error'>{$form.errors.visit_label}</span>
+                    {$form.MCI_converter.html}
+                        {if $form.errors.MCI_converter}
+                            <span class='error'>{$form.errors.MCI_converter}</span>
+                        {/if}
+                </div>
+        </div>
+        <br>
+        <div class="row">
+                <label class="col-sm-2">{$form.MCI_converter_confirmed_onset.label}</label>
+                <div class="col-sm-8">
+                    {$form.MCI_converter_confirmed_onset.html}
+                        {if $form.errors.MCI_converter_confirmed_onset}
+                            <span class='error'>{$form.errors.MCI_converter_confirmed_onset}</span>
                         {/if}
                 </div>
         </div>
