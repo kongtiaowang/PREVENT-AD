@@ -47,7 +47,4 @@ foreach ($mapped_candidates as $pscid => $candid) {
     }
 }
 
-
-
-
 ?>
