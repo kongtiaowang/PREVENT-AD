@@ -5,8 +5,6 @@ require_once '../../tools/generic_includes.php';
 $DB = Database::singleton();
 
 $candidates_candids = $DB->pselect("SELECT DISTINCT candid FROM participant_status_history WHERE naproxen_ITT='yes' AND candid!=702711", array());
-$candidates_pscids = $DB->pselect("SELECT DISTINCT pscid FROM candidate WHERE candid IN (SELECT DISTINCT candid FROM participant_status_history WHERE naproxen_ITT='yes') AND pscid!='MTL0000' ORDER BY pscid", array());
-$mapped_candidates = array_combine(array_map(function($a) {  return array_pop($a); }, $candidates_pscids), array_map(function($a) {  return array_pop($a); }, $candidates_candids));
 
 $count = 0;
 foreach ($candidates_candids as $candid) {
@@ -18,8 +16,11 @@ foreach ($candidates_candids as $candid) {
         $count = $count + 1;
         $candidates_NAPFU24[$candid['candid']] = "";
     }
+    $pscid = $DB->pselectOne("SELECT pscid FROM candidate WHERE candid={$candid['candid']}",array());
+    $mapped_candidates[$pscid] = $candid['candid'];
 }
 
+ksort($mapped_candidates);
 foreach ($mapped_candidates as $pscid => $candid) {
     $RA[$pscid] = $candidates_NAPFU24[$candid];
 }
