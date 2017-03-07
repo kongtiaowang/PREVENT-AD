@@ -45,7 +45,6 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 			if ($key == 'SOC_ID') {
 				$counter ++;
 				$SOC_ID = $thisField[$key];
-                                }
 				echo "-------count: " . $counter ."\n";
 				echo "-------SOC_ID: " . $SOC_ID . "\n";
 			}
