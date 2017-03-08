@@ -1,7 +1,7 @@
 <?php 
 require_once "../../tools/generic_includes.php";
 
-$fixedLines = file("/tmp/pt.csv");
+$fixedLines = file("/tmp/pt.txt");
 $thisField = array();
 $table = 'meddra_pt';
 
@@ -11,7 +11,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 {
 	if ($i == 0)
 	{
-		$key = explode(",", $fixedLines[$i]);
+		$key = explode("\t", $fixedLines[$i]);
 
 		for ($j = 0; $j < sizeof($key); $j++)
 		{
@@ -23,19 +23,11 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 	else
 	{
 		$fieldNum = 0;
-		$data = explode(",", $fixedLines[$i]);
+		$data = explode("\t", $fixedLines[$i]);
 
 
 		foreach ($thisField as $key=>$value)
 		{
-			if (preg_match("/^\"/", $data[$fieldNum]) && preg_match("/\"$/", $data[$fieldNum])) {
-				$data[$fieldNum] = preg_replace("/\"/", "", $data[$fieldNum]);
-			}
-
-			if (preg_match("/'/", $data[$fieldNum])) {
-				$data[$fieldNum] = preg_replace("/'/", "\'", $data[$fieldNum]);
-			}
-
 			$thisField[$key] = $data[$fieldNum];
 			$fieldNum++;
 		}
