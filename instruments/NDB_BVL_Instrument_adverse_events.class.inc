@@ -55,9 +55,9 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_event');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
-		
-	     $this->localDefaults = array_merge($this->localDefaults, array());
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate');
+
+		$this->localDefaults = array_merge($this->localDefaults, array());
 
 		$config =& NDB_Config::singleton();
 	        $this->dateOptions = array(
@@ -81,11 +81,6 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
                     $this->soc[$value['SOC_ID']] = $value['SOC_DESCRIPTION'];
                 }
                 $this->soc = array_merge(array(null=>""), $this->soc);
-/*
-                foreach ($pt as $key => $value) {
-                    $meddra_pt = $meddra_pt . "<option value='{$value}'>";
-                }
-*/
 
 		// setup the form
 		$this->_setupForm();
