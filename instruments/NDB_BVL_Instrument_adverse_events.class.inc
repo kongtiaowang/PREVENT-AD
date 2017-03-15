@@ -69,6 +69,24 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         	'emptyOptionValue' => null
 	    	);
 
+                $db =& Database::singleton();
+                $result_pt = $db->pselect("SELECT PT_ID, PT_DESCRIPTION FROM meddra_pt", array());
+                foreach ($result_pt as $key => $value) {
+                    $this->pt[$value['PT_ID']] = $value['PT_DESCRIPTION'];
+                }
+                $this->pt = array_merge(array(null=>""), $this->pt);
+
+                $result_soc = $db->pselect("SELECT SOC_ID, SOC_DESCRIPTION FROM meddra_soc", array());
+                foreach ($result_soc as $key => $value) {
+                    $this->soc[$value['SOC_ID']] = $value['SOC_DESCRIPTION'];
+                }
+                $this->soc = array_merge(array(null=>""), $this->soc);
+/*
+                foreach ($pt as $key => $value) {
+                    $meddra_pt = $meddra_pt . "<option value='{$value}'>";
+                }
+*/
+
 		// setup the form
 		$this->_setupForm();
 
@@ -121,7 +139,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
         $this->form->addElement("static", null, "</br>");
 
-		for ($i = 1; $i<101; $i++)
+		for ($i = 1; $i<11; $i++)
 		{
 			$this->form->addElement("header",null, "Adverse Event $i");
 			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
@@ -137,7 +155,470 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
         		$this->form->addElement("static", null, "</br>");
 				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
-		
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
+
+			if ($i > 1)
+			{
+				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
+				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+                                $this->XINRegisterRule("{$i}_start_date_accuracy", array("{$i}_start_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+                                $this->XINRegisterRule("{$i}_end_date_accuracy", array("{$i}_end_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
+				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
+				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
+				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+//				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+			}
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page2(){
+
+
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static",'event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
+        $this->form->addElement("static", null, "</br>");
+
+		for ($i = 11; $i<21; $i++)
+		{
+			$this->form->addElement("header",null, "Adverse Event $i");
+			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_start_date_accuracy", $this->indent . "Start Date Accuracy", $this->dateAccuracy);
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_end_date_accuracy", $this->indent . "End Date Accuracy", $this->dateAccuracy);
+			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
+			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
+			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
+			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
+        		$this->form->addElement("static", null, "</br>");
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
+
+			if ($i > 1)
+			{
+				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
+				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+                                $this->XINRegisterRule("{$i}_start_date_accuracy", array("{$i}_start_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+                                $this->XINRegisterRule("{$i}_end_date_accuracy", array("{$i}_end_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
+				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
+				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
+				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+//				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+			}
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page3(){
+
+
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static",'event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
+        $this->form->addElement("static", null, "</br>");
+
+		for ($i = 21; $i<31; $i++)
+		{
+			$this->form->addElement("header",null, "Adverse Event $i");
+			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_start_date_accuracy", $this->indent . "Start Date Accuracy", $this->dateAccuracy);
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_end_date_accuracy", $this->indent . "End Date Accuracy", $this->dateAccuracy);
+			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
+			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
+			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
+			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
+        		$this->form->addElement("static", null, "</br>");
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
+
+			if ($i > 1)
+			{
+				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
+				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+                                $this->XINRegisterRule("{$i}_start_date_accuracy", array("{$i}_start_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+                                $this->XINRegisterRule("{$i}_end_date_accuracy", array("{$i}_end_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
+				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
+				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
+				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+//				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+			}
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page4(){
+
+
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static",'event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
+        $this->form->addElement("static", null, "</br>");
+
+		for ($i = 31; $i<41; $i++)
+		{
+			$this->form->addElement("header",null, "Adverse Event $i");
+			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_start_date_accuracy", $this->indent . "Start Date Accuracy", $this->dateAccuracy);
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_end_date_accuracy", $this->indent . "End Date Accuracy", $this->dateAccuracy);
+			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
+			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
+			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
+			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
+        		$this->form->addElement("static", null, "</br>");
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
+
+			if ($i > 1)
+			{
+				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
+				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+                                $this->XINRegisterRule("{$i}_start_date_accuracy", array("{$i}_start_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+                                $this->XINRegisterRule("{$i}_end_date_accuracy", array("{$i}_end_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
+				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
+				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
+				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+//				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+			}
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page5(){
+
+
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static",'event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
+        $this->form->addElement("static", null, "</br>");
+
+		for ($i = 41; $i<51; $i++)
+		{
+			$this->form->addElement("header",null, "Adverse Event $i");
+			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_start_date_accuracy", $this->indent . "Start Date Accuracy", $this->dateAccuracy);
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_end_date_accuracy", $this->indent . "End Date Accuracy", $this->dateAccuracy);
+			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
+			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
+			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
+			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
+        		$this->form->addElement("static", null, "</br>");
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
+
+			if ($i > 1)
+			{
+				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
+				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+                                $this->XINRegisterRule("{$i}_start_date_accuracy", array("{$i}_start_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+                                $this->XINRegisterRule("{$i}_end_date_accuracy", array("{$i}_end_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
+				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
+				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
+				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+//				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+			}
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page6(){
+
+
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static",'event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
+        $this->form->addElement("static", null, "</br>");
+
+		for ($i = 51; $i<61; $i++)
+		{
+			$this->form->addElement("header",null, "Adverse Event $i");
+			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_start_date_accuracy", $this->indent . "Start Date Accuracy", $this->dateAccuracy);
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_end_date_accuracy", $this->indent . "End Date Accuracy", $this->dateAccuracy);
+			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
+			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
+			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
+			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
+        		$this->form->addElement("static", null, "</br>");
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
+
+			if ($i > 1)
+			{
+				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
+				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+                                $this->XINRegisterRule("{$i}_start_date_accuracy", array("{$i}_start_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+                                $this->XINRegisterRule("{$i}_end_date_accuracy", array("{$i}_end_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
+				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
+				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
+				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+//				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+			}
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page7(){
+
+
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static",'event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
+        $this->form->addElement("static", null, "</br>");
+
+		for ($i = 61; $i<71; $i++)
+		{
+			$this->form->addElement("header",null, "Adverse Event $i");
+			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_start_date_accuracy", $this->indent . "Start Date Accuracy", $this->dateAccuracy);
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_end_date_accuracy", $this->indent . "End Date Accuracy", $this->dateAccuracy);
+			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
+			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
+			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
+			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
+        		$this->form->addElement("static", null, "</br>");
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
+
+			if ($i > 1)
+			{
+				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
+				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+                                $this->XINRegisterRule("{$i}_start_date_accuracy", array("{$i}_start_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+                                $this->XINRegisterRule("{$i}_end_date_accuracy", array("{$i}_end_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
+				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
+				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
+				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+//				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+			}
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page8(){
+
+
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static",'event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
+        $this->form->addElement("static", null, "</br>");
+
+		for ($i = 71; $i<81; $i++)
+		{
+			$this->form->addElement("header",null, "Adverse Event $i");
+			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_start_date_accuracy", $this->indent . "Start Date Accuracy", $this->dateAccuracy);
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_end_date_accuracy", $this->indent . "End Date Accuracy", $this->dateAccuracy);
+			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
+			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
+			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
+			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
+        		$this->form->addElement("static", null, "</br>");
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
+
+			if ($i > 1)
+			{
+				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
+				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+                                $this->XINRegisterRule("{$i}_start_date_accuracy", array("{$i}_start_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+                                $this->XINRegisterRule("{$i}_end_date_accuracy", array("{$i}_end_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
+				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
+				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
+				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+//				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+			}
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page9(){
+
+
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static",'event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
+        $this->form->addElement("static", null, "</br>");
+
+		for ($i = 81; $i<91; $i++)
+		{
+			$this->form->addElement("header",null, "Adverse Event $i");
+			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_start_date_accuracy", $this->indent . "Start Date Accuracy", $this->dateAccuracy);
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_end_date_accuracy", $this->indent . "End Date Accuracy", $this->dateAccuracy);
+			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
+			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
+			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
+			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
+        		$this->form->addElement("static", null, "</br>");
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
+
+			if ($i > 1)
+			{
+				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
+				$this->XINRegisterRule("{$i}_start_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_start_date_date_group");	
+                                $this->XINRegisterRule("{$i}_start_date_accuracy", array("{$i}_start_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_end_date_date", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_end_date_date_group");	
+                                $this->XINRegisterRule("{$i}_end_date_accuracy", array("{$i}_end_date_accuracy{@}!={@}"), "Required if specified adverse event");   
+				$this->XINRegisterRule("{$i}_severity", array("{$i}_event{@}!={@}"), "Required if specified adverse event");
+				$this->XINRegisterRule("{$i}_SAE", array("{$i}_SAE{@}!={@}"), "Required if specified adverse event"); 	
+				$this->XINRegisterRule("{$i}_relationship", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+				$this->XINRegisterRule("{$i}_action", array("{$i}_event{@}!={@}"), "Required if specified adverse event", "{$i}_action_group");	
+				$this->XINRegisterRule("{$i}_reported", array("{$i}_event{@}!={@}"), "Required if specified adverse event");	
+//				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+			}
+		}
+
+        	$this->form->addElement("static", null, "</br>");
+
+	}
+
+	function _page10(){
+
+
+		$this->form->addElement('header', 'instrument_title', "Adverse Event Tracking Log/Unscheduled visit info");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("static",'event_comments', "Please use this space to describe the nature of the AE(s) and/or the reason for the unscheduled visit");
+        $this->form->addElement("static",'ae_no_end_date', "Adverse events without an end date");
+        $this->form->addElement("static", null, "</br>");
+
+		for ($i = 91; $i<101; $i++)
+		{
+			$this->form->addElement("header",null, "Adverse Event $i");
+			$this->addTextAreaElement("{$i}_event", "$i. Adverse Event");
+			$this->addDateElement("{$i}_start_date", $this->indent . "Start Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_start_date_accuracy", $this->indent . "Start Date Accuracy", $this->dateAccuracy);
+			$this->addDateElement("{$i}_end_date", $this->indent . "End Date", $this->dateOptions);
+                        $this->form->addElement("select", "{$i}_end_date_accuracy", $this->indent . "End Date Accuracy", $this->dateAccuracy);
+			$this->form->addElement("select", "{$i}_severity", $this->indent . "Severity", array(null=>"", "1_mild"=>"1 Mild", "2_moderate"=>"2 Moderate", "3_severe"=>"3 Severe", "not_answered"=>"Not Answered"));
+			$this->form->addElement("select", "{$i}_SAE", $this->indent . "SAE?", $this->yesNo);
+			$this->form->addElement("select", "{$i}_relationship", $this->indent . "Relationship", array(null=>"", "1_not_relate"=>"1 Not Related", "2_unlikely"=>"2 Unlikely", "4_possibly_related"=>"4 Possibly Related", "5_related"=>"5 Related", "not_answered"=>"Not Answered"));
+			$this->addTextAreaElement("{$i}_action", $this->indent . "Action Taken");
+			$this->form->addElement("select", "{$i}_reported", $this->indent . "Reported IRB?", $this->yesNo);
+			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
+        		$this->form->addElement("static", null, "</br>");
+				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");	
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
+
 			if ($i > 1)
 			{
 				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));	
@@ -216,6 +697,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
 
         }
+
 
 
 }
