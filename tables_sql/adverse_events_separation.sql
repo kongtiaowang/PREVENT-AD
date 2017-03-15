@@ -1,0 +1,9 @@
+insert into instrument_subtests values ('','adverse_events','adverse_events_page2','Adverse Events 2',2);
+insert into instrument_subtests values ('','adverse_events','adverse_events_page3','Adverse Events 3',3);
+insert into instrument_subtests values ('','adverse_events','adverse_events_page4','Adverse Events 4',4);
+insert into instrument_subtests values ('','adverse_events','adverse_events_page5','Adverse Events 5',5);
+insert into instrument_subtests values ('','adverse_events','adverse_events_page6','Adverse Events 6',6);
+insert into instrument_subtests values ('','adverse_events','adverse_events_page7','Adverse Events 7',7);
+insert into instrument_subtests values ('','adverse_events','adverse_events_page8','Adverse Events 8',8);
+insert into instrument_subtests values ('','adverse_events','adverse_events_page9','Adverse Events 9',9);
+insert into instrument_subtests values ('','adverse_events','adverse_events_page10','Adverse Events 10',10);
