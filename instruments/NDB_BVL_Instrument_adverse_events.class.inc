@@ -135,21 +135,6 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 
                 $end = $pageNumber * 10 + 1;
                 $start = $end - 10;
-//$j = json_encode($this->pt);
-                $this->form->addElement("static", null, "<script>
-$(document).ready(function(){
-
-        $( \"[name='91_MEDDRA_PT_ID']\" ).autocomplete({
-            source: loris.BaseURL + \"/adverse.php\",
-            minLength: 1,
-        });
-
-//$.each(" . $j . ", function(key, value) {
-//    console.log('stuff : ' + key + ', ' + value);
-//});
-})
-</script>");
-
 
 		for ($i = $start; $i<$end; $i++)
 		{
@@ -167,12 +152,10 @@ $(document).ready(function(){
 			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
         		$this->form->addElement("static", null, "</br>");
 				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");
-//                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", array(null=>""));//$this->pt);
-                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", array(null=>""));//$this->soc);
+                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
                         $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
                         $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
-
-                        $this->form->addElement("static", null, "<input name='{$i}_MEDDRA_PT_ID'>");
 
 			if ($i > 1)
 			{
