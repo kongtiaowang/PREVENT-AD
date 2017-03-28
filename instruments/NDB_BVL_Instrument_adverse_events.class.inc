@@ -161,7 +161,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         		$this->form->addElement("static", null, "</br>");
 				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");
 //                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
-//                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
                         $this->form->addElement("static", null, "<label for='{$i}_MEDDRA_PT_ID'>MEDDRA Preferred Term:&nbsp;</label>" . "<input name='{$i}_MEDDRA_PT_ID'>");
                         $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
                         $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
