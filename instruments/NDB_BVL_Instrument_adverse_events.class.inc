@@ -84,6 +84,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 //echo json_encode($this->pt);
                 $result_soc = $db->pselect("SELECT SOC_ID, SOC_DESCRIPTION FROM meddra_soc", array());
                 foreach ($result_soc as $key => $value) {
+// these keys are still numeric...need to fix!
                     $this->soc[$value['SOC_ID']] = $value['SOC_DESCRIPTION'];
                 }
                 $this->soc = array_merge(array(null=>""), $this->soc);
