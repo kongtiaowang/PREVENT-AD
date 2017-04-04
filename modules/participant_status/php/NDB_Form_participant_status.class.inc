@@ -469,7 +469,7 @@ class NDB_Form_participant_status extends NDB_Form
 
 
     function participant_status_history() {
-        
+
         $this->tpl_data['candID'] = $_REQUEST['candID'];
         $DB =& Database::singleton();
         $pscid = $DB->pselectone(
@@ -479,7 +479,7 @@ class NDB_Form_participant_status extends NDB_Form
 
         $this->tpl_data['pscid'] = $pscid;
 
-        $result = $DB->pselect("SELECT po.Description, MCI_converter, MCI_converter_confirmed_onset
+        $result = $DB->pselect("SELECT po.Description, MCI_converter, MCI_converter_confirmed_onset,
                   naproxen_eligibility,naproxen_excluded_reason_specify,naproxen_eligibility_status,
                   naproxen_ITT, naproxen_mITT,
                   probucol_eligibility,probucol_excluded_reason_specify,probucol_eligibility_status,
@@ -490,10 +490,12 @@ class NDB_Form_participant_status extends NDB_Form
             if($result[$i]['Description']=='Active' && empty($result[$i]['entry_staff']))
             {
                 $result[$i]['entry_staff'] = 'Enrollment';
-            }    
-            
-        }  
+            }
+
+        }
+
         $this->tpl_data['history_list'] = $result;
+
     }
 
     /** 
