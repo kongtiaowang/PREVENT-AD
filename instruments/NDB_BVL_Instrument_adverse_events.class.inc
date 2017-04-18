@@ -70,7 +70,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 	    	);
 
                 $db =& Database::singleton();
-                $result_pt = $db->pselect("SELECT PT_ID, PT_DESCRIPTION FROM meddra_pt", array());
+/*                $result_pt = $db->pselect("SELECT PT_ID, PT_DESCRIPTION FROM meddra_pt", array());
                 foreach ($result_pt as $key => $value) {
 //                    $string = "".$value['PT_ID']."";
 //$a["label"] = $value['PT_DESCRIPTION'];
@@ -88,7 +88,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
                     $this->soc[$value['SOC_ID']] = $value['SOC_DESCRIPTION'];
                 }
                 $this->soc = array_merge(array(null=>""), $this->soc);
-
+*/
 		// setup the form
 		$this->_setupForm();
 
@@ -107,8 +107,8 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 			$this->_main();
 		}
 
-                $this->form->addElement("static", null, "<script src='/AE.js'></script>");
-
+/*                $this->form->addElement("static", null, "<script src='/AE.js'></script>");
+*/
 		//Defines the call back function for HTML Quickform to use when validating the form.
 		$this->form->addFormRule(array(&$this,'XINValidate'));
 	}
@@ -162,11 +162,11 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         		$this->form->addElement("static", null, "</br>");
 				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");
 //                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
-                        $this->form->addElement("static", null, "<label for='{$i}_MEDDRA_PT_ID'>MEDDRA Preferred Term:&nbsp;</label>" . "<input name='{$i}_MEDDRA_PT_ID'>");
+/*                        $this->form->addElement("static", null, "<label for='{$i}_MEDDRA_PT_ID'>MEDDRA Preferred Term:&nbsp;</label>" . "<input name='{$i}_MEDDRA_PT_ID'>");
                         $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
                         $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
                         $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
-
+*/
 			if ($i > 1)
 			{
 				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));
