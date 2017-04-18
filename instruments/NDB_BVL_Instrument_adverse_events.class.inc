@@ -223,10 +223,6 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
             $this->generateDisplayFields(substr($this->page, -1));
 	}
 
-	function _page10(){
-            $this->generateDisplayFields(substr($this->page, -2));
-	}
-
         function nextPage()
         {
                 $db =& Database::singleton();
@@ -256,7 +252,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         $db =& Database::singleton();
 
         //concat to event_comments field
-        for ($i = 1; $i<101; $i++)
+        for ($i = 1; $i<91; $i++)
         {
                 $query = "SELECT {$i}_event FROM $this->table WHERE CommentID = :cid";
                 $result = array();
@@ -268,7 +264,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         }
 
         //concat to ae_no_end_date field
-        for ($i = 1; $i<101; $i++)
+        for ($i = 1; $i<91; $i++)
         {
                 $query = "SELECT {$i}_end_date_date_status FROM $this->table WHERE CommentID = :cid";
                 $result = array();
