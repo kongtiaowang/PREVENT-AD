@@ -62,9 +62,10 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 		$config =& NDB_Config::singleton();
 		$db =& Database::singleton();
 
-
-                $insertData = array('SOC_ID'=>$SOC_ID, 'SOC_DESCRIPTION'=>$SOC_DESCRIPTION, 'SOC_ABBREVIATION'=>$SOC_ABBREVIATION);
-                $success = $db->insert($table, $insertData);
+                $event_num = explode("_", $event);
+                $updateData = array("{$event_num}_meddra_pt"=>$pt, "{$event_num}_meddra_soc"=>$soc);
+                $where = array("CommentID"=>$CommentID, "$event"=>$event));
+                $success = $db->insert($table, $updateData, $where);
                 echo "Updated!\n";
 	}
 }
