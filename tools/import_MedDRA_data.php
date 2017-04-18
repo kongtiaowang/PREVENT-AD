@@ -1,7 +1,7 @@
 <?php 
 require_once "../../tools/generic_includes.php";
 
-$fixedLines = file("/tmp/meddra.txt");
+$fixedLines = file("/tmp/meddra.tsv");
 $thisField = array();
 $table = 'adverse_events';
 
@@ -62,9 +62,12 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 		$config =& NDB_Config::singleton();
 		$db =& Database::singleton();
 
+                $pt = $db->pselectOne("SELECT PT_ID FROM meddra_pt", array("PT_DESCRIPTION"=>$pt));
+                $soc = $db->pselectOne("SELECT SOC_ID FROM meddra_pt", array("PT_DESCRIPTION"=>$pt));
+
                 $event_num = explode("_", $event);
                 $updateData = array("{$event_num}_meddra_pt"=>$pt, "{$event_num}_meddra_soc"=>$soc);
-                $where = array("CommentID"=>$CommentID, "$event"=>$event));
+                $where = array("CommentID"=>$CommentID, "$event"=>$event);
                 $success = $db->insert($table, $updateData, $where);
                 echo "Updated!\n";
 	}
