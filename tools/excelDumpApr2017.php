@@ -101,8 +101,6 @@ function MapSubprojectID(&$results) {
 $query = "select * from candidate where candid in (select candid from participant_status where naproxen_ITT='yes')";
 $results = $DB->pselect($query, array());
 
-print_r($results);
-
 /*
 * Then find NAPFU24 date
 */
