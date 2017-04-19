@@ -13,9 +13,9 @@
 // The SQL to pull the instrument data rely on some nasty text matching (ie. where c.PSCID not like '1%').  Ideally, this junk could be purged directly from the DB, and the SQL made more plain.
 
 require_once __DIR__ . "/../../vendor/autoload.php";
-require_once "../../tools/generic_includes.php";
+require_once __DIR__ . "/../../tools/generic_includes.php";
 require_once "Archive/Tar.php";
-require_once "../../tools/CouchDB_MRI_Importer.php";
+require_once __DIR__ . "/../../tools/CouchDB_MRI_Importer.php";
 
 //Default values
 $limit_date_instruments = "";
@@ -113,7 +113,6 @@ foreach ($results as $result) {
  $NAPFU24Date["$pscid"] = $DB->pselectOne($query, array());
  if (empty($NAPFU24Date["$pscid"])) {
   echo "Cannot get NAPFU24Date for $pscid\n";
-//  die();
  }
 }
 
@@ -127,7 +126,6 @@ foreach ($NAPFU24Date as $key => $value) {
  $count++;
 }
 $w = $w . ")";
-echo $w;
 
 /*
 * Start with all the instrument tables
