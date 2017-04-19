@@ -290,6 +290,14 @@ if (PEAR::isError($treatmentduration)) {
 writeExcel($Test_name, $treatmentduration, $dataDir);
 
 /*
+* MedDRA PT
+*/
+$Test_name = "MedDRAPT";
+$query = "select * from meddra_pt order by PT_ID";
+$DB->select($query, $meddrapt);
+writeExcel($Test_name, $meddrapt, $dataDir);
+
+/*
 * MRI feedbacks
 */
 //List of all scan types we want MRI feedbacks for
