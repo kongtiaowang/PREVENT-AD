@@ -298,6 +298,14 @@ $DB->select($query, $meddrapt);
 writeExcel($Test_name, $meddrapt, $dataDir);
 
 /*
+* MedDRA SOC
+*/
+$Test_name = "MedDRASOC";
+$query = "select * from meddra_soc order by SOC_ID";
+$DB->select($query, $meddrasoc);
+writeExcel($Test_name, $meddrasoc, $dataDir);
+
+/*
 * MRI feedbacks
 */
 //List of all scan types we want MRI feedbacks for
