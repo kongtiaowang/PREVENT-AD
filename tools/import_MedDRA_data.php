@@ -62,14 +62,18 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 		$config =& NDB_Config::singleton();
 		$db =& Database::singleton();
 
-                $pt = $db->pselectOne("SELECT PT_ID FROM meddra_pt", array("PT_DESCRIPTION"=>$pt));
-                $soc = $db->pselectOne("SELECT SOC_ID FROM meddra_pt", array("PT_DESCRIPTION"=>$pt));
+                $pt = $db->pselectOne("SELECT PT_ID FROM meddra_pt WHERE PT_DESCRIPTION=:ptd", array("ptd"=>$pt));
+                $soc = $db->pselectOne("SELECT SOC_ID FROM meddra_soc WHERE SOC_DESCRIPTION=:socd", array("socd"=>$soc));
 
                 $event_num = explode("_", $event);
                 $updateData = array("{$event_num}_meddra_pt"=>$pt, "{$event_num}_meddra_soc"=>$soc);
                 $where = array("CommentID"=>$CommentID, "$event"=>$event);
-                $success = $db->update($table, $updateData, $where);
-                echo "Updated!\n";
+                if (!empty($pt) && !empty($soc)) {
+                    $success = $db->update($table, $updateData, $where);
+                    echo "Updated!\n";
+                } else {
+                    echo "Failed to update $CommentID!\n";
+                }
 	}
 }
 
