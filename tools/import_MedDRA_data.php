@@ -68,7 +68,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                 $event_num = explode("_", $event);
                 $updateData = array("{$event_num}_meddra_pt"=>$pt, "{$event_num}_meddra_soc"=>$soc);
                 $where = array("CommentID"=>$CommentID, "$event"=>$event);
-                $success = $db->insert($table, $updateData, $where);
+                $success = $db->update($table, $updateData, $where);
                 echo "Updated!\n";
 	}
 }
