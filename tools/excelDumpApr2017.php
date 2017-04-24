@@ -140,15 +140,20 @@ foreach ($instruments as $instrument) {
         //Query to pull the data from the DB
         $Test_name = $instrument['Test_name'];
  $count = 0;
- foreach ($NAPFU24Date as $key => $value) { if (is_array($value)) continue; //fix this
-  $nofail = " and c.PSCID = '$key' and i.Date_taken<='$value' ";
+ foreach ($NAPFU24Date as $key => $value) {
+  $nofail = " and c.PSCID = '$key' ";
+  if ($NAPFU24Date == 'MTL0330') {
+   $nofail = $nofail . $visit_list_330;
+  } else {
+   $nofail = $nofail . $visit_list;
+  }
   $wherenofail = " where PSCID = '$key' ";
         if ($Test_name == 'prefrontal_task') {
 	    $query = "select c.PSCID, c.CandID, s.SubprojectID, s.Visit_label, s.Submitted, s.Current_stage, s.Visit, f.Administration, e.full_name as Examiner_name, f.Data_entry, 'See validity_of_data field' as Validity, i.* from candidate c, session s, flag f, $Test_name i left outer join examiners e on i.Examiner = e.examinerID where c.PSCID not like 'dcc%' and c.PSCID not like '0%' and c.PSCID not like '1%' and c.PSCID not like '2%' and c.PSCID != 'scanner' and i.CommentID not like 'DDE%' and c.CandID = s.CandID and s.ID = f.sessionID and f.CommentID = i.CommentID AND c.Active='Y' AND s.Active='Y' AND c.PSCID not like 'MTL0000' AND c.PSCID not like 'MTL999%' " . $limit_date_instruments . $nofail ;//. " order by s.Visit_label, c.PSCID";
         } else if ($Test_name == 'radiology_review') {
             $query = "select c.PSCID, c.CandID, s.SubprojectID, s.Visit_label, s.Submitted, s.Current_stage, s.Visit, f.Administration, e.full_name as Examiner_name, f.Data_entry, f.Validity, 'Site review:', i.*, 'Final Review:', COALESCE(fr.Review_Done, 0) as Review_Done, fr.Final_Review_Results, fr.Final_Exclusionary, fr.Final_Incidental_Findings, fre.full_name as Final_Examiner_Name, fr.Final_Review_Results2, fre2.full_name as Final_Examiner2_Name, fr.Final_Exclusionary2, COALESCE(fr.Review_Done2, 0) as Review_Done2, fr.Final_Incidental_Findings2, fr.Finalized from candidate c, session s, flag f, $Test_name i left join final_radiological_review fr ON (fr.CommentID=i.CommentID) left outer join examiners e on (i.Examiner = e.examinerID) left join examiners fre ON (fr.Final_Examiner=fre.examinerID) left join examiners fre2 ON (fre2.examinerID=fr.Final_Examiner2) where c.PSCID not like 'dcc%' and c.PSCID not like '0%' and c.PSCID not like '1%' and c.PSCID not like '2%' and c.PSCID != 'scanner' and i.CommentID not like 'DDE%' and c.CandID = s.CandID and s.ID = f.sessionID and f.CommentID = i.CommentID AND c.Active='Y' AND s.Active='Y' AND c.PSCID not like 'MTL0000' AND c.PSCID not like 'MTL999%' AND Scan_done='Y' " . $limit_date_instruments . $nofail ;//. " order by s.Visit_label, c.PSCID";
         } else if ($Test_name == 'genetics') {
-            $query = "select candidate.CandID, g.* from genetics g JOIN candidate USING (PSCID) " . $wherenofail; //everything but of course the list of people
+            $query = "select candidate.CandID, g.* from genetics g JOIN candidate USING (PSCID) " . $wherenofail;
         } else {
             if (is_file("../project/instruments/NDB_BVL_Instrument_$Test_name.class.inc")) {
 //                $instrument =& NDB_BVL_Instrument::factory($Test_name, '', false);
@@ -170,8 +175,8 @@ foreach ($instruments as $instrument) {
  }
  if ($Test_name == 'genetics') {
   $queryAll = $queryAll . " order by PSCID";
- } else if ($Test_name == 'navigational_task_session_1' || $Test_name == 'navigational_task_session_2') { //dont want NS
-  $queryAll = $queryAll;// . " order by candidate.PSCID";
+ } else if ($Test_name == 'navigational_task_session_1' || $Test_name == 'navigational_task_session_2') {
+  continue;
  } else {
   $queryAll = $queryAll . " order by Visit_label, PSCID";
  }
@@ -201,7 +206,7 @@ $query = "select Name, Type, Description, SourceField, SourceFrom from parameter
 $DB->select($query, $dictionary);
 writeExcel($Test_name, $dictionary, $dataDir);
 
-$wherenofailnowhere = " AND candidate.PSCID in (select pscid from candidate where pscid in ('MTL0000', 'MTL0001', 'MTL0003', 'MTL0002', 'MTL0004', 'MTL0005'))"; //exclude PROBUCOL columns
+$wherenofailnowhere = " AND candidate.CandID in (select candid from participant_status where naproxen_ITT='yes')";
 /*
 * Participant Status
 */
@@ -225,7 +230,6 @@ if (PEAR::isError($participantstatus)) {
 }
 writeExcel($Test_name, $participantstatus, $dataDir);
 
-$wherenofailnowhere = " AND candidate.CandID in (select candid from participant_status where naproxen_ITT='yes')";
 /*
 * Family History AD Other
 */
@@ -268,7 +272,7 @@ if (PEAR::isError($familyinformation)) {
 }
 writeExcel($Test_name, $familyinformation, $dataDir);
 
-$noPOI = " AND visit_label not like '%POI%' ";
+$noPOI = " and Visit_label not like '%POI%' ";
 /*
 * Drug Compliance
 */
