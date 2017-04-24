@@ -67,8 +67,10 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 
                 $event_num = explode("_", $event);
                 $updateData = array("{$event_num[0]}_meddra_pt"=>$pt, "{$event_num[0]}_meddra_soc"=>$soc);
-                $where = array("CommentID"=>$CommentID, "$event"=>$event);
+                $where = array("CommentID"=>$CommentID);
                 if (!empty($pt) && !empty($soc)) {
+                    $success = $db->update($table, $updateData, $where);
+                    $where = array("CommentID"=>"DDE_" . $CommentID);
                     $success = $db->update($table, $updateData, $where);
                     echo "Updated!\n";
                 } else {
