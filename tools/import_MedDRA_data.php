@@ -66,7 +66,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                 $soc = $db->pselectOne("SELECT SOC_ID FROM meddra_soc WHERE SOC_DESCRIPTION=:socd", array("socd"=>$soc));
 
                 $event_num = explode("_", $event);
-                $updateData = array("{$event_num}_meddra_pt"=>$pt, "{$event_num}_meddra_soc"=>$soc);
+                $updateData = array("{$event_num[0]}_meddra_pt"=>$pt, "{$event_num[0]}_meddra_soc"=>$soc);
                 $where = array("CommentID"=>$CommentID, "$event"=>$event);
                 if (!empty($pt) && !empty($soc)) {
                     $success = $db->update($table, $updateData, $where);
