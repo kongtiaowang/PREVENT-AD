@@ -38,7 +38,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 				$counter ++;
 				$PSCID = $thisField[$key];
 				echo "-------count: " . $counter ."\n";
-				echo "-------SPSCID: " . $PSCID . "\n";
+				echo "-------PSCID: " . $PSCID . "\n";
 			}
 
 			if ($key == 'CommentID') {
