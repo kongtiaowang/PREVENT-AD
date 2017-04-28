@@ -17,9 +17,6 @@ $client->initialize("/var/www/neurodb/project/config.xml");
 
 // create DB object
 $DB =& Database::singleton();
-if(PEAR::isError($DB)) {
-    return PEAR::raiseError("Could not connect to database: ".$DB->getMessage());
-}
 
 
 print "----------------------------------------------------\r\n";
