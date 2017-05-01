@@ -316,7 +316,6 @@ writeExcel($Test_name, $meddrasoc, $dataDir);
 * MRI feedbacks
 */
 //List of all scan types we want MRI feedbacks for
-/*
 $query = "select * from mri_scan_type order by Scan_type";
 //$query = "select * from test_names where Test_name like 'a%' order by Test_name";  //for rapid testing
 $DB->select($query, $scan_types);
@@ -356,7 +355,6 @@ foreach ($scan_types as $scan_type) {
     MapSubprojectID($scan_type_table);
     writeExcel("mri_feedbacks_$Test_name", $scan_type_table, $dataDir);
 }
-*/
 /*
 //MRI data construction
 //Using CouchDBMRIImporter since same data is imported to DQT.
