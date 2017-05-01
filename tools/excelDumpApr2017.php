@@ -142,7 +142,7 @@ foreach ($instruments as $instrument) {
  $count = 0;
  foreach ($NAPFU24Date as $key => $value) {
   $nofail = " and c.PSCID = '$key' ";
-  if ($NAPFU24Date == 'MTL0330') {
+  if ($key == 'MTL0330') {
    $nofail = $nofail . $visit_list_330;
   } else {
    $nofail = $nofail . $visit_list;
