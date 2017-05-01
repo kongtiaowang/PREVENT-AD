@@ -323,7 +323,7 @@ if (PEAR::isError($scan_types)) {
         PEAR::raiseError("Couldn't get scan types. " . $scan_types->getMessage());
 }
 //loop through all scan types
-$limit_date = " AND c.CandID in (select candid from participant_status where naproxen_ITT='yes') " . $visit_list_330;
+$limit_date = " AND ((c.CandID in (select candid from participant_status where naproxen_ITT='yes') " . $visit_list . ") OR (c.PSCID='MTL0330' AND " . $visit_list_330 . ")) ";
 foreach ($scan_types as $scan_type) {
     //Query to pull the data from the DB
     $Test_name = $scan_type['Scan_type']; # general query
