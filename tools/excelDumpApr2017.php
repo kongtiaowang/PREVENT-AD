@@ -98,7 +98,7 @@ function MapSubprojectID(&$results) {
 /*
 * Start with the list of participants
 */
-$query = "select * from candidate where candid in (select candid from participant_status where naproxen_ITT='yes')";
+$query = "select * from candidate where candid in (select candid from participant_status where naproxen_mITT='yes')";
 $results = $DB->pselect($query, array());
 $visit_list = " and s.Visit_label in ('NAPAE00','NAPAP00','NAPAP01','NAPAP02','NAPBL00','NAPBL12','NAPEC00','NAPEN00','NAPFU03','NAPFU06','NAPFU12','NAPFU18','NAPFU24','NAPLA01','NAPLA03','NAPLA06','NAPLP00','NAPLP03','NAPLP12','NAPLP24','NAPTI00','NAPTL01','NAPTL09','NAPTL15','NAPTL21','PREEL00') ";
 $visit_list_330 = " and s.Visit_label in ('NAPAE00','NAPAP00','NAPAP01','NAPAP02','NAPBL00','NAPBL12','NAPEC00','NAPEN00','NAPFU03','NAPFU06','NAPFU12','NAPFU18','NAPFU24','NAPLA01','NAPLA03','NAPLA06','NAPLP00','NAPLP03','NAPLP12','NAPLP24','NAPTI00','NAPTL01','NAPTL09','NAPTL15','NAPTL21','PREEL00', 'PREEN00') ";
@@ -186,7 +186,7 @@ foreach ($instruments as $instrument) {
 
 } //end foreach instrument
 
-$nofail = " AND c.CandID in (select candid from participant_status where naproxen_ITT='yes')";
+$nofail = " AND c.CandID in (select candid from participant_status where naproxen_mITT='yes')";
 /*
 * Candidate Information query
 */
@@ -206,7 +206,7 @@ $query = "select Name, Type, Description, SourceField, SourceFrom from parameter
 $DB->select($query, $dictionary);
 writeExcel($Test_name, $dictionary, $dataDir);
 
-$wherenofailnowhere = " AND candidate.CandID in (select candid from participant_status where naproxen_ITT='yes')";
+$wherenofailnowhere = " AND candidate.CandID in (select candid from participant_status where naproxen_mITT='yes')";
 /*
 * Participant Status
 */
@@ -323,7 +323,7 @@ if (PEAR::isError($scan_types)) {
         PEAR::raiseError("Couldn't get scan types. " . $scan_types->getMessage());
 }
 //loop through all scan types
-$limit_date = " AND ((c.CandID in (select candid from participant_status where naproxen_ITT='yes') " . $visit_list . ") OR (c.PSCID='MTL0330' " . $visit_list_330 . ")) ";
+$limit_date = " AND ((c.CandID in (select candid from participant_status where naproxen_mITT='yes') " . $visit_list . ") OR (c.PSCID='MTL0330' " . $visit_list_330 . ")) ";
 foreach ($scan_types as $scan_type) {
     //Query to pull the data from the DB
     $Test_name = $scan_type['Scan_type']; # general query
