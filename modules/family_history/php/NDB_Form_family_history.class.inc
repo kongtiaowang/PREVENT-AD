@@ -98,7 +98,7 @@ class NDB_Form_family_history extends NDB_Form
         $DB =& Database::singleton();
 
         $this->tpl_data['CandID'] = $this->identifier;
-        $this->tpl_data['PSCID'] = $DB->pselect(
+        $this->tpl_data['PSCID'] = $DB->pselectOne(
             "SELECT PSCID FROM candidate WHERE CandID = :cid",
             array('cid'=>$this->identifier)
         );
