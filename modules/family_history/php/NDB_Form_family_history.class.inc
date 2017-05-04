@@ -94,9 +94,14 @@ class NDB_Form_family_history extends NDB_Form
     function family_history()
     {
 
-        $this->tpl_data['CandID'] = $this->identifier;
         $config =& NDB_Config::singleton();
         $DB =& Database::singleton();
+
+        $this->tpl_data['CandID'] = $this->identifier;
+        $this->tpl_data['PSCID'] = $DB->pselect(
+            "SELECT PSCID FROM candidate WHERE CandID = :cid",
+            array('cid'=>$this->identifier)
+        );
 
         $this->tpl_data['family_history_first_degree_details'] = $DB->pselect(
             "SELECT * FROM family_history_first_degree WHERE CandID = :cid",
