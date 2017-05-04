@@ -1,3 +1,8 @@
+<input class="btn btn-primary" onclick="location.href='{$baseurl}/timepoint_list/?candID={$CandID}'" value="Return to profile" type="button" />
+You are currently editing: <b>{$PSCID}</b>
+
+<br><br>
+
 <button type="button" name = "firstdegree" class = "btn btn-sm btn-primary" data-toggle="modal" data-target="#FirstDegreeModal">First Degree</button>
 
 <div class="modal fade" id="FirstDegreeModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
