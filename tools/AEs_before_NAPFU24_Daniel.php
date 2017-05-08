@@ -31,7 +31,7 @@ echo "Total " . count($candidates_candids) . " candidates, $count missing NAPFU2
 echo "\nGenerating results...\n";
 echo "Alloc\tAEDESC\tDateOnset\tDateEnd\tDuration\tSeverity\tSerious\tRelationship\tActionTaken\n";
 foreach ($mapped_candidates as $pscid => $candid) {
-    for ($i=1; $i<101; $i++) {
+    for ($i=1; $i<91; $i++) {
         if (!empty($candidates_NAPFU24[$candid])) {
             $result = $DB->pselect("SELECT substring(adverse_events.commentid,7,7) as pscid,{$i}_event,IFNULL(UCASE(DATE_FORMAT({$i}_start_date_date, '%d%b%Y')),''),IFNULL(UCASE(DATE_FORMAT({$i}_end_date_date, '%d%b%Y')),''),IFNULL(DATEDIFF({$i}_end_date_date,{$i}_start_date_date)+1,''),{$i}_severity,{$i}_SAE,{$i}_relationship,{$i}_action, PT_DESCRIPTION as PTDESCRIPTION, SOC_DESCRIPTION as SOCDESCRIPTION from adverse_events join meddra_pt on (adverse_events.{$i}_meddra_pt=meddra_pt.PT_ID) join meddra_soc on (adverse_events.{$i}_meddra_soc=meddra_soc.SOC_ID) join flag using (commentid) join session on (session.id=flag.sessionid) where adverse_events.commentid not like 'DDE%' and {$i}_start_date_date!='0000-00-00' and {$i}_start_date_date<='{$candidates_NAPFU24[$candid]}' having pscid='{$pscid}'", array());
             foreach($result as $key=>$value) {
