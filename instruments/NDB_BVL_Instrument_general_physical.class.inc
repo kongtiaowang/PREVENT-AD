@@ -420,6 +420,9 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                         if ($visitLabel == 'POIEP00' && ("$field" == "plantar_response_left" || "$field" == "plantar_response_right")) {
                             $this->XINRegisterRule("$field", array("$field{@}=={@}NEVER_REQUIRED"));
                         }
+                        if ($visitLabel == 'PREEL00') {
+                            $this->XINRegisterRule("$field_normality", array("$field_normality{@}=={@}NEVER_REQUIRED"));
+                        }
 		}
 
         	$this->form->addElement("static", null, "</br>");
