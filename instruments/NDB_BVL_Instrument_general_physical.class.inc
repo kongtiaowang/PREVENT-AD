@@ -421,7 +421,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
                             $this->XINRegisterRule("$field", array("$field{@}=={@}NEVER_REQUIRED"));
                         }
                         if ($visitLabel == 'PREEL00') {
-                            $this->XINRegisterRule("$field_normality", array("$field_normality{@}=={@}NEVER_REQUIRED"));
+                            $this->XINRegisterRule("{$field}_normality", array("{$field}_normality{@}=={@}NEVER_REQUIRED"));
                         }
 		}
 
