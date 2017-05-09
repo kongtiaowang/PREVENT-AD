@@ -359,40 +359,9 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $this->form->addElement("static", null, $this->indent . "<i>If yes, fill out AE and/or SAE form</i>");
         $this->form->addElement("static", null, "</br>");
 
-        $age = array_combine(range(30, 110), range(30, 110));
-        $age = array(null=>'', 'not_applicable'=>'N/A') + $age + array("not_answered"=>"Not Answered");
-
         $this->form->addElement("static", null, "5. Updates on family history:");
         $this->form->addElement("select", "family_update", "Updates on Family History of first degree relative(s) with Alzheimer-like dementia since Eligibility visit?", $this->yesNo);
         $this->form->addElement("static", null, "<b>(only complete related questions below if there has been a change since eligibility visit)</b>");
-
-        $group[] =&$this->form->createElement("static", "age_onset_header", null);
-        $group[] =&$this->form->createElement("static", "age_death_header", null);
-        $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
-        unset($group);
-
-        $group[] = &$this->form->createElement("select", "family_mother_onset_update", "", $age);
-        $group[] = &$this->form->createElement("select", "family_mother_death_update", "", $age);
-        $this->form->addGroup($group, "family_mother_onset_update", $this->indent . "Mother", $this->_GUIDelimiter, false);
-        unset($group);
-        $this->XINRegisterRule("family_mother_onset_update", array("family_mother_onset_update{@}=={@}NEVER_REQUIRED"), "family_mother_onset_update");
-        $this->XINRegisterRule("family_mother_death_update", array("family_mother_death_update{@}=={@}NEVER_REQUIRED"), "family_mother_death_update");
-
-        $group[] = &$this->form->createElement("select", "family_father_onset_update", "", $age);
-        $group[] = &$this->form->createElement("select", "family_father_death_update", "", $age);
-        $this->form->addGroup($group, "family_father_onset_update", $this->indent . "Father", $this->_GUIDelimiter, false);
-        unset($group);
-        $this->XINRegisterRule("family_father_onset_update", array("family_father_onset_update{@}=={@}NEVER_REQUIRED"), "family_father_onset_update");
-        $this->XINRegisterRule("family_father_death_update", array("family_father_death_update{@}=={@}NEVER_REQUIRED"), "family_father_death_update");
-
-        for ($i = 1; $i <= 6; $i++) { 
-            $group[] = &$this->form->createElement("select", "family_sibling_{$i}_onset_update", "", $age);
-            $group[] = &$this->form->createElement("select", "family_sibling_{$i}_death_update", "", $age);
-            $this->form->addGroup($group, "family_sibling_{$i}_onset_update", $this->indent . "Sibling", $this->_GUIDelimiter, false);
-            unset($group);
-            $this->XINRegisterRule("family_sibling_{$i}_onset_update", array("family_sibling_{$i}_onset_update{@}=={@}NEVER_REQUIRED"), "family_sibling_{$i}_onset_update");
-            $this->XINRegisterRule("family_sibling_{$i}_death_update", array("family_sibling_{$i}_death_update{@}=={@}NEVER_REQUIRED"), "family_sibling_{$i}_death_update");
-        }
 
         $this->form->addElement("static", null, "</br>");
 
