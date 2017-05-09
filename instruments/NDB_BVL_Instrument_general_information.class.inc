@@ -62,7 +62,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
         //$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', "ethnicity_other", "5_work", "6_retired", "residence_other", "family_member_death_cause_1", "family_member_death_cause_2", "family_member_death_cause_3", "family_member_death_cause_4", "family_member_death_cause_5", "other_family", "other_preventad_family_specify", "abnormal_appetite", "abnormal_sleeping", "cigarette_stopped", "cigarette_yes", "cigar_stopped", "cigar_yes", "pipe_stopped", "pipe_yes", "drug_stopped", "drug_yes", "alcohol_stopped", "alcohol_yes", "21_hobbies", "22_activity_1", "22_activity_2", "22_activity_3", "22_activity_4", "22_activity_5", "22_activity_6", "23_memory_test_reason", "23_memory_test_results", "24_brain_scan_reason", "24_brain_scan_results", "allergies_1");  
 
-        $this->localDefaults = array_merge($this->localDefaults, array("family_member_header"=>"Family member:", "age_death_header"=>"Age at death:", "age_onset_header"=>"Age of onset (appr. if known):"));
+        $this->localDefaults = array_merge($this->localDefaults, array());
 
         // setup the form
         $this->_setupForm();
