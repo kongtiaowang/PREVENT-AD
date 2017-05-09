@@ -159,44 +159,6 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
         $this->form->addElement("static", null, $this->indent . "<b>If no, not eligible. Stop.");
         $this->form->addElement("static", null, "</br>");
 
-        $agesNA = array_combine(range(30, 110), range(30, 110));
-        $agesNA = array(null=>"", "not_applicable"=>"N/A") + $agesNA + array("not_answered"=>"Not Answered");
-
-        for ($i = 1; $i<8; $i++)
-        {
-            /*			$this->form->addElement("select", "family_member_{$i}", $this->indent . "Family member $i:", array(NULL=>"", "mother"=>"Mother", "father"=>"Father", "sibling"=>"Sibling", "not_answered"=>"Not Answered"));
-                        if ($i == 1)
-                        $this->XINRegisterRule("family_member_{$i}", array("10_family_history_alzheimer{@}=={@}yes"), "Required if specified 'yes'");
-                        else	
-                        $this->XINRegisterRule("family_member_{$i}", array("family_member_{$i}{@}=={@}NEVER_REQUIRED"));
-             */		$group[] =&$this->form->createElement("static", "family_member_header", null);
-            $group[] =&$this->form->createElement("static", "age_death_header", null);
-            $group[] =&$this->form->createElement("static", "age_onset_header", null);
-            $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-
-            $group[] = &$this->form->createElement("select", "family_member_{$i}", null, array(NULL=>"", "mother"=>"Mother", "father"=>"Father", "sibling"=>"Sibling", "not_answered"=>"Not Answered"));
-            $group[] = &$this->form->createElement("select", "family_member_death_age_{$i}", null, $agesNA);
-            $group[] = &$this->form->createElement('select', "family_member_age_onset_{$i}", null, $agesNA);
-            $this->form->addGroup($group, "family_member_death_{$i}", null, $this->_GUIDelimiter, false);
-            unset($group);
-
-            if ($i == 1)
-                $this->XINRegisterRule("family_member_{$i}", array("10_family_history_alzheimer{@}=={@}yes"), "Required if specified 'yes'", "family_member_{$i}");
-            else
-                $this->XINRegisterRule("family_member_{$i}", array("family_member_{$i}{@}=={@}NEVER_REQUIRED"), "family_member_{$i}");
-            $this->XINRegisterRule("family_member_death_age_{$i}", array("family_member_{$i}{@}!={@}"), "Age required if you specified a family member", "family_member_death_{$i}");
-            $this->XINRegisterRule("family_member_age_onset_{$i}", array("family_member_{$i}{@}!={@}"), "Age required if you specified a family member", "family_member_death_{$i}");
-
-            $this->XINRegisterRule("family_member_death_age_{$i}", array("family_member_{$i}{@}!={@}"), "Age required if you specified a family member", "family_member_death_{$i}");
-            $this->XINRegisterRule("family_member_age_onset_{$i}", array("family_member_{$i}{@}!={@}"), "Age required if you specified a family member", "family_member_death_{$i}");
-
-            $this->form->addElement("static", null, "</br>");
-            $this->form->addElement("static", null, "</br>");
-        }
-
         $this->form->addElement("select", "10a_number_siblings", "10a. Number of siblings including participant:", array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3", "4"=>"4", "5"=>"5", "6"=>"6", "7"=>"7", "8"=>"8", "9", "9", "10"=>"10", "11"=>"11", "12"=>"12", "13"=>"13", "14"=>"14", "15"=>"15", "not_answered"=>"Not Answered"));
         $this->form->addElement("select", "10b_other_family_dementia_history", "10b. Do any other family members have a history of memory problems? Select all that apply:", array(null=>"", "no"=>"No", "aunt"=>"Aunt", "uncle"=>"Uncle", "grandparents"=>"Grandparents", "cousin"=>"Cousin", "other"=>"Other", "not_answered"=>"Not Answered"), "multiple size = '5'");
         $this->XINRegisterRule("10b_other_family_dementia_history", array("10_family_history_alzheimer{@}!={@}no"), "Required if had family history of Alzheimer-like dementia");
