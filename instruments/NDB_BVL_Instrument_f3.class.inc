@@ -364,7 +364,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement("select", "family_memory", "Have any other family members developed memory problems since Eligibility visit?", $this->yesNo);
-        $this->addTextAreaElement("static", null, $this->indent . "If yes, please update the family history module");
+        $this->form->addElement("static", null, $this->indent . "If yes, please update the family history module");
 
         $this->form->addElement("static", null, "</br>");
 
