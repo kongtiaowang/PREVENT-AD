@@ -359,12 +359,12 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "5. Updates on family history:");
         $this->form->addElement("select", "family_update", "Updates on Family History of first degree relative(s) with Alzheimer-like dementia since Eligibility visit?", $this->yesNo);
-        $this->form->addElement("static", null, "<b>(only complete related questions below if there has been a change since eligibility visit)</b>");
+        $this->form->addElement("static", null, "<b>If yes, please update the family history module</b>");
 
         $this->form->addElement("static", null, "</br>");
 
         $this->form->addElement("select", "family_memory", "Have any other family members developed memory problems since Eligibility visit?", $this->yesNo);
-        $this->addTextAreaElement("family_memory_specify", $this->indent . "If yes, specify:", array("family_memory{@}=={@}yes"), "Required if developed memory problems");
+        $this->addTextAreaElement("static", null, $this->indent . "If yes, please update the family history module");
 
         $this->form->addElement("static", null, "</br>");
 
