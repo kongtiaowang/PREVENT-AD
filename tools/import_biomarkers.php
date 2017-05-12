@@ -335,10 +335,10 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 			//populate DDE fields in LP form
 			if (!empty($sessionID) && !empty($DDE_commentID)) {
 				$success2 = $DB->update($table, $insertData, $where2);
-				echo "DDE Updated!\n";
+				echo "DDE updated!\n";
 			}
 			else {
-				echo "DDE Does not exist\n";
+				echo "DDE does not exist\n";
 			}
 
 
