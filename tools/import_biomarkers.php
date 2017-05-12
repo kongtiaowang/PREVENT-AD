@@ -303,10 +303,6 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 
 			$config =& NDB_Config::singleton();
 			$db =& Database::singleton();
-			if(Utility::isErrorX($db)) {
-				fwrite(STDERR, "Could not connect to database: ".$db->getMessage());
-				return false;
-			}
 
 			$candID = $db->pselectOne("SELECT CandID from candidate where PSCID =:pid", array("pid"=>$PSCID)); 
 			$sessionID = $db->pselectOne("SELECT ID from session where CandID =:cid and Visit_label =:visit", array('cid'=>$candID, 'visit'=>$visit));
@@ -330,10 +326,6 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 			//populate fields in LP form
 			if (!empty($sessionID) && !empty($commentID)) {
 				$success = $DB->update($table, $insertData, $where);
-				if (Utility::isErrorX($success)) {
-					fwrite(STDERR, "Failed to update LP table, DB Error: " . $success->getMessage()."\n");
-					return false;
-				}
 				echo "Updated!\n";
 			}
 			else {
@@ -344,10 +336,6 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 			//populate DDE fields in LP form
 			if (!empty($sessionID) && !empty($DDE_commentID)) {
 				$success2 = $DB->update($table, $insertData, $where2);
-				if (Utility::isErrorX($success2)) {
-					fwrite(STDERR, "Failed to update LP table, DB Error: " . $success2->getMessage()."\n");
-					return false;
-				}
 				echo "DDE Updated!\n";
 			}
 			else {
