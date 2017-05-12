@@ -60,7 +60,6 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 			if ($key == 'SubjectID') {
 				$counter ++;
 				$PSCID = $thisField[$key];
-				echo "-------count: " . $counter ."\n";
 				echo "-------PSCID: " . $PSCID . "\n";
 			}
 
@@ -79,7 +78,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                                 elseif($thisField[$key] == 'F48')
                                         $visit = 'NAPLP48';
 
-				echo "Visit: " . $visit . "\n";
+				echo "Visit: " . $thisField[$key] . "\n";
 			}
 
 			if ($key == 'total_TAU') {
