@@ -60,6 +60,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 			if ($key == 'SubjectID') {
 				$counter ++;
 				$PSCID = $thisField[$key];
+				echo "-------count: " . $counter ."\n";
 				echo "-------PSCID: " . $PSCID . "\n";
 			}
 
