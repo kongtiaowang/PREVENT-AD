@@ -312,7 +312,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                         }
 
 			if (empty($sessionID)) {
-				echo "Error: Failed to update for CandID " . $candID . " for Visit " . $visit . "\n";
+				echo "Error: Failed to update for PSCID " . $PSCID . " for Visit " . $visit . "\n";
 			}
 			$commentID = $db->pselectOne("SELECT CommentID from flag where sessionID=:sid and test_name = 'LP' and CommentID not like 'DDE%'", array('sid'=>$sessionID));
 			$DDE_commentID = $db->pselectOne("SELECT CommentID from flag where sessionID=:sid and test_name = 'LP' and CommentID like 'DDE%'", array('sid'=>$sessionID));
