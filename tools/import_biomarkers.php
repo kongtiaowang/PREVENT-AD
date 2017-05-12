@@ -1,13 +1,10 @@
-<?php 
-require_once "generic_includes.php";
-require_once "PEAR.php";
+<?php
+require_once "../../tools/generic_includes.php";
 
-
-//exec("perl cleanup.pl EARLI-DATA-AOSI-1328311043.csv >/tmp/cleanup_xyz");
 $fixedLines = file("/tmp/csf.csv");
 $fields = array();
 $thisField = array();
-$table = 'LP'; //$argv[1];
+$table = 'LP';
 
 $mappings = array(
 		"Tau"=>"tau",
@@ -343,7 +340,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 				echo "Does not exist\n";
 
 			}
-			
+
 			//populate DDE fields in LP form
 			if (!empty($sessionID) && !empty($DDE_commentID)) {
 				$success2 = $DB->update($table, $insertData, $where2);
