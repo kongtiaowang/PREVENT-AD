@@ -310,6 +310,10 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                                 $visit = str_replace("NAP", "PRE", $visit);
                                 $sessionID = $db->pselectOne("SELECT ID from session where CandID =:cid and Visit_label =:visit", array('cid'=>$candID, 'visit'=>$visit));
                         }
+                        if (empty($sessionID)) {
+                                $visit = str_replace("PRE", "POI", $visit);
+                                $sessionID = $db->pselectOne("SELECT ID from session where CandID =:cid and Visit_label =:visit", array('cid'=>$candID, 'visit'=>$visit));
+                        }
 
 			if (empty($sessionID)) {
 				echo "Error: Failed to update for PSCID " . $PSCID . " for Visit " . $visit . "\n";
