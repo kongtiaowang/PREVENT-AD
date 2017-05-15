@@ -311,7 +311,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                                 $sessionID = $db->pselectOne("SELECT ID from session where CandID =:cid and Visit_label =:visit", array('cid'=>$candID, 'visit'=>$visit));
                         }
                         if (empty($sessionID)) {
-                                $visit = str_replace("PRE", "POI", $visit);
+                                $visit = str_replace("PRELP", "POICA", $visit);
                                 $sessionID = $db->pselectOne("SELECT ID from session where CandID =:cid and Visit_label =:visit", array('cid'=>$candID, 'visit'=>$visit));
                         }
 
