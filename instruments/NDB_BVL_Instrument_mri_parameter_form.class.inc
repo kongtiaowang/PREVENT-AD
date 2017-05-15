@@ -304,7 +304,6 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
                 $this->XINRegisterRule("BOLD_Retrieval_Scan_done", array("BOLD_Retrieval_Scan_done{@}=={@}NEVER_REQUIRED"));
                 $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
             }
-            if 
         }
 
         // FU24 || FU48
