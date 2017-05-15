@@ -62,9 +62,12 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 		$config =& NDB_Config::singleton();
 		$db =& Database::singleton();
 
-                if ($pt != null && $soc != null) {
+                if ($pt != "NULL" && $soc != "NULL") {
                     $pt = $db->pselectOne("SELECT PT_ID FROM meddra_pt WHERE PT_DESCRIPTION=:ptd", array("ptd"=>$pt));
                     $soc = $db->pselectOne("SELECT SOC_ID FROM meddra_soc WHERE SOC_DESCRIPTION=:socd", array("socd"=>$soc));
+                } else {
+                    $pt = null;
+                    $soc = null;
                 }
 
                 $event_num = explode("_", $event);
