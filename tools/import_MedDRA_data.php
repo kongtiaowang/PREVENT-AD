@@ -49,11 +49,11 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                                 $event = $thisField[$key];
                         }
 
-                        if ($key == 'Preferred_Term') {
+                        if ($key == 'PT_DESCRIPTION') {
                                 $pt = $thisField[$key];
                         }
 
-                        if ($key == 'SOC') {
+                        if ($key == 'SOC_DESCRIPTION') {
                                 $soc = $thisField[$key];
                         }
 
