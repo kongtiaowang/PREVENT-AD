@@ -81,7 +81,7 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
      */
     function _setupForm(){
         if(ereg("enrollment(_page[0-9]+)",$this->page,$matches)){
-            call_user_method($matches[1], &$this);
+            call_user_func(array($this, $matches[1]));
         } else {
             $this->_main();
         }
