@@ -102,7 +102,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
     */
 	function _setupForm(){
 		if(ereg("adverse_events(_page[0-9]+)",$this->page,$matches)){
-			call_user_method($matches[1], &$this);
+			call_user_func(array($this, $matches[1]));
 		} else {
 			$this->_main();
 		}
