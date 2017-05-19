@@ -1,7 +1,6 @@
 <?php
 
 require_once('RequiredIf.inc');
-require_once 'HTML/QuickForm.php';
 
 class NDB_BVL_Instrument_AD8 extends NDB_BVL_Instrument
 {
