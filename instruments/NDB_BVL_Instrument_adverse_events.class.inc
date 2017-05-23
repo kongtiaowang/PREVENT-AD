@@ -34,7 +34,7 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 
 	function setup($commentID, $page){
 		$this->formType="XIN";
-		$this->form = new HTML_Quickform('test_form');
+		$this->form = new LorisForm('test_form');
 		$this->page = $page;            // page label (number or
 		// string - used by
 		// user-defined child classes)
