@@ -1,8 +1,5 @@
 <?php
 
-require_once "PEAR.php";
-require_once "HTML/QuickForm.php";
-
 /**
 * class for managing file uploads
 *
@@ -10,7 +7,7 @@ require_once "HTML/QuickForm.php";
 * @package behavioural
 * @access public
 */
-class File_Upload extends PEAR {
+class File_Upload {
     
     function File_Upload(){
         //Set Defaults
