@@ -145,7 +145,7 @@ class File_Upload {
         //Call the method
         $func = array($class, $method);
         $args = array(&$this, $args);
-        $output=call_user_func_array(&$func,&$args);
+        $output=call_user_func_array($func,$args);
         return $output;
     }
     
