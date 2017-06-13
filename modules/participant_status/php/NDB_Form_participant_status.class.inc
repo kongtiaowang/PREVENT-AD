@@ -145,9 +145,7 @@ class NDB_Form_participant_status extends NDB_Form
 //don't want to allow for non-null dates....	
 //        if ($values['data_changed_date']['Y'] == "" && $values['data_changed_date']['M'] == "" && $values['data_changed_date']['d'] == "") {
 //                $values['data_changed_date'] = NULL;
-//        } else {
-                $values['data_changed_date'] = sprintf("%04d-%02d-%02d", $values['data_changed_date']['Y'], $values['data_changed_date']['M'], $values['data_changed_date']['d']);
-//        }
+
 	if ($values['naproxen_eligibility_status'] == 'death' || $values['probucol_eligibility_status'] == 'death') {
 		$values['participant_status'] = 6;
 	}
