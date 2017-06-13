@@ -206,11 +206,6 @@ class NDB_Form_file_edit extends NDB_Form
        */
       function _saveFile($values)
       {
-          if(isset($values['Date_taken'])) {
-              $Date_taken = $values['Date_taken'];
-              $values['Date_taken'] = sprintf("%04d-%02d-%02d", $Date_taken['Y'], $Date_taken['M'], $Date_taken['d']);
-          }
-          
           if(!empty($this->identifier)){
             $db=& Database::singleton();
             $result = $db->update('videos', $values, array('record_id'=>$this->identifier));
