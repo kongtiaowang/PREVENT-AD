@@ -1238,7 +1238,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
                 $file->registerForm($this->form);
 
                 //Tell File_Upload what file handlers to use.
-                $file->setFileHandler($v, &$this);
+                $file->setFileHandler($v, $this);
 
                 $file->setFieldName($v);
 
