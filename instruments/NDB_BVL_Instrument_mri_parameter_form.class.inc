@@ -1045,16 +1045,6 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->_saveCandidateAge($values);
         }
 
-        if(isset($values['wait_time'])) {
-            $time = $values['wait_time'];
-            $values['wait_time'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
-        }
-
-        if(isset($values['total_duration'])) {
-            $time = $values['total_duration'];
-            $values['total_duration'] = sprintf("%02d:%02d:00", $time['H'], $time['i']);
-        }
-
         $uploadFiles = array('1'=>'BOLD_Encoding_Enrollment_physiological_data1', '2'=>'BOLD_Encoding_Enrollment_physiological_data2', '3'=>'BOLD_Encoding_Enrollment_task1', '4'=>"BOLD_Encoding_Enrollment_task2", '5'=>'BOLD_Retrieval_Enrollment_physiological_data1', '6'=>'BOLD_Retrieval_Enrollment_physiological_data2', '7'=>'BOLD_Retrieval_Enrollment_task1', '8'=>"BOLD_Retrieval_Enrollment_task2", '9'=>'BOLD_Resting_physiological_data1', '10'=>'BOLD_Resting_physiological_data2', '11'=>'BOLD_Resting_physiological_data3', '12'=>"BOLD_Resting_physiological_data4", '13'=>'BOLD_Encoding_physiological_data1', '14'=>'BOLD_Encoding_physiological_data2', '15'=>'BOLD_Encoding_task1', '16'=>"BOLD_Encoding_task2", '17'=>'BOLD_Retrieval_physiological_data1', '18'=>'BOLD_Retrieval_physiological_data2', '19'=>'BOLD_Retrieval_task1', '20'=>"BOLD_Retrieval_task2", '21'=>'ASL_physiological_data1', '22'=>'Calibrated_fMRI_physiological_data1', '23'=>'Calibrated_fMRI_physiological_data2', '24'=>'msDWI_b0_AP_physiological_data1', '25'=>'msDWI_b0_PA_physiological_data1', '26'=>'msDWI_b1000_AP_physiological_data1', '27'=>'msDWI_b1000_PA_physiological_data1', '28'=>'msDWI_b2000_AP_physiological_data1', '29'=>'msDWI_b2000_PA_physiological_data1');
         foreach ($uploadFiles as $f=>$v) {
             if(isset($values["{$v}"]) && !empty($values["{$v}"]['name'])) {
