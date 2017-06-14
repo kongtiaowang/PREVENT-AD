@@ -79,7 +79,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
     * @access private
     */
 	function _setupForm(){
-		if(ereg("handedness(_page[0-9]+)",$this->page,$matches)){
+		if(preg_match("/handedness(_page[0-9]+)/",$this->page,$matches)){
 			call_user_func(array($this, $matches[1]));
 		} else {
 			$this->_main();
