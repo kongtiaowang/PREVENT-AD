@@ -74,11 +74,12 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                 }
 
                 $candid = $db->pselectOne("SELECT CandID FROM candidate WHERE pscid=:pid", array("pid"=>$pscid));
-                $sid = $db->pselectOne("SELECT ID FROM session WHERE CandID=:cid AND vlabel=:$visit", array("cid"=>$candid, "vlabel"=>$visit));
+                $sid = $db->pselectOne("SELECT ID FROM session WHERE CandID=:cid AND Visit_label:vlabel", array("cid"=>$candid, "vlabel"=>$visit));
 
                 if (!empty($sid) && !empty($APSwithcsf)) {
                     $insertData = array('SessionID'=>$sid, 'Main_APS_with_CSF'=>$APSwithcsf);
-                    $success = $db->insert($table, $insertData);
+print_r($insertData);
+//                    $success = $db->insert($table, $insertData);
                     echo "Updated!\n";
                 } else {
                     echo "Failed for $pscid!";
