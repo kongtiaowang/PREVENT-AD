@@ -74,7 +74,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
     * @access private
     */
 	function _setupForm(){
-		if(ereg("current_med_use(_page[0-9]+)",$this->page,$matches)){
+		if(preg_match("/current_med_use(_page[0-9]+)/",$this->page,$matches)){
 			call_user_func(array($this, $matches[1]));
 		} else {
 			$this->_main();
