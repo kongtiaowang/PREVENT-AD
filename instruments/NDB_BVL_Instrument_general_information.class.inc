@@ -76,7 +76,7 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
      * @access private
      */
     function _setupForm(){
-        if(ereg("general_information(_page[0-9]+)",$this->page,$matches)){
+        if(preg_match("/general_information(_page[0-9]+)/",$this->page,$matches)){
             call_user_func(array($this, $matches[1]));
         } else {
             $this->_main();
