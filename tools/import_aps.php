@@ -78,8 +78,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 
                 if (!empty($sid) && !empty($APSwithcsf)) {
                     $insertData = array('SessionID'=>$sid, 'Main_APS_with_CSF'=>$APSwithcsf);
-print_r($insertData);
-//                    $success = $db->insert($table, $insertData);
+                    $success = $db->insert($table, $insertData);
                     echo "Updated!\n";
                 } else {
                     echo "Failed for $pscid!";
