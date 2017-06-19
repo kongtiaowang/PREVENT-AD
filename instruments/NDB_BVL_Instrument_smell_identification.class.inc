@@ -1,6 +1,4 @@
 <?php
-require_once('RequiredIf.inc');
-
 
 class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 {
