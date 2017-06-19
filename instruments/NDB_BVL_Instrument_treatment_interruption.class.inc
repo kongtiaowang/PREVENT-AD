@@ -1,5 +1,4 @@
 <?php
-require_once('RequiredIf.inc');
 require_once (__DIR__ . '/../../modules/drug_compliance/php/NDB_Form_drug_compliance.class.inc');
 
 class NDB_BVL_Instrument_treatment_interruption extends NDB_BVL_Instrument
