@@ -1,5 +1,4 @@
 <?php
-require_once('RequiredIf.inc');
 
 class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 {
