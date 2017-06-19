@@ -1,8 +1,5 @@
 <?php
 
-require_once('RequiredIf.inc');
-
-
 class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 {
     var $ValidityEnabled = false;
