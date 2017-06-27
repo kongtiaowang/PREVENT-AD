@@ -54,7 +54,9 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $this->_selectMultipleElements = array("2_a_pain_relievers_su", "2_a_pain_relievers_prn", "2_a_pain_relievers_discontinued", "2_b_histamine_su", "2_b_histamine_prn", "2_b_histamine_discontinued", "2_c_anticoagulant_su", "2_c_anticoagulant_prn", "2_c_anticoagulant_discontinued", "2_d_corticosteroids_su", "2_d_corticosteroids_prn", "2_d_corticosteroids_discontinued", "2_e_reductase_inhibitors_su", "2_e_reductase_inhibitors_prn", "2_e_reductase_inhibitors_discontinued", "2_f_cardiovascular_su", "2_f_cardiovascular_prn", "2_f_cardiovascular_discontinued", "2_g_hormone_replacement_su", "2_g_hormone_replacement_prn", "2_g_hormone_replacement_discontinued", "2_h_vitamins_su", "2_h_vitamins_prn", "2_h_vitamins_discontinued", "2_i_supplements_su", "2_i_supplements_prn", "2_i_supplements_discontinued", "2_j_osteoporosis_su", "2_j_osteoporosis_prn", "2_j_osteoporosis_discontinued", "2_k_thyroid_su", "2_k_thyroid_prn", "2_k_thyroid_discontinued", "2_l_allergy_su", "2_l_allergy_prn", "2_l_allergy_discontinued", "2_m_diabetes_su", "2_m_diabetes_prn", "2_m_diabetes_discontinued", "2_n_corticosteroids_inhalator_su", "2_n_corticosteroids_inhalator_prn", "2_n_corticosteroids_inhalator_discontinued", "2_o_anxiolytics_benzodiazepines_su", "2_o_anxiolytics_benzodiazepines_prn", "2_o_anxiolytics_benzodiazepines_discontinued", "2_p_antidepressants_su", "2_p_antidepressants_prn", "2_p_antidepressants_discontinued", "2_q_alpha_a1_su", "2_q_alpha_a1_prn", "2_q_alpha_a1_discontinued");
 
         $db =& Database::singleton();
-        $this->sessionID = $_REQUEST['sessionID'];
+        if (isset($_REQUEST['sessionID'])) {
+            $this->sessionID = $_REQUEST['sessionID'];
+        }
 
         // required fields for data entry completion status
 
@@ -74,7 +76,9 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
                 'emptyOptionValue' => null
                 );
 
-        $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
+        if(isset($this->sessionID)) {
+            $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
+        }
         $this->timepoint = substr($visit_label, 5, 2);
 
         // setup the form
