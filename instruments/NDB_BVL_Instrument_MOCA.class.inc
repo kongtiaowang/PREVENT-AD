@@ -97,10 +97,14 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 
 	function pre_populate_education_years() {
 		$db =& Database::singleton();
-		$candid = $_REQUEST['candID'];
-		$sessionID = $db->pselectOne("SELECT ID FROM session WHERE CandID=:cid AND visit_label='PREEL00'",array('cid'=>$candid));
-	 	$general_information_commentID = $db->pselectOne("SELECT CommentID from flag where test_name = 'general_information' and sessionID=:sid and commentid not like 'DDE%'",array('sid'=>$sessionID));
-		$this->education = $db->pselectOne("SELECT 4_education from general_information where CommentID =:cid",array("cid"=>$general_information_commentID));
+		if (isset($_REQUEST['candID'])) {
+			$candid = $_REQUEST['candID'];
+			$sessionID = $db->pselectOne("SELECT ID FROM session WHERE CandID=:cid AND visit_label='PREEL00'",array('cid'=>$candid));
+	 		$general_information_commentID = $db->pselectOne("SELECT CommentID from flag where test_name = 'general_information' and sessionID=:sid and commentid not like 'DDE%'",array('sid'=>$sessionID));
+			$this->education = $db->pselectOne("SELECT 4_education from general_information where CommentID =:cid",array("cid"=>$general_information_commentID));
+		} else {
+			$this->education = false;
+		}
                 return is_numeric($this->education);
 	}
 
