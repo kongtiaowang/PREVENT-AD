@@ -60,7 +60,9 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $range = array_combine(range(0, 10), range(0, 10));
         $this->oneToTen = array(null=>"") + ($range) + array("not_answered" => "Not Answered");
 
-        $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
+        if (isset($_REQUEST['sessionID'])) {
+            $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
+        }
         // necessary for DQT purposes...to catch all fields on form
         if (empty($_REQUEST['sessionID'])) {
             $this->dqt = true;
