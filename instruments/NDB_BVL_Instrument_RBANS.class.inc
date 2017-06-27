@@ -496,14 +496,14 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             unset($group);
 
 
-            $group[] =&$this->form->createElement('static', "", "");
-            $group[] =&$this->form->createElement("static", "", "");
+            $group[] =&$this->form->createElement('static', "", "", null);
+            $group[] =&$this->form->createElement("static", "", "", null);
             $this->form->addGroup($group, null, "</br>", $this->_GUIDelimiter, false);
             unset($group);
 
 
-            $group[] =&$this->form->createElement('static', "", "");
-            $group[] =&$this->form->createElement("static", "", "");
+            $group[] =&$this->form->createElement('static', "", "", null);
+            $group[] =&$this->form->createElement("static", "", "", null);
             $this->form->addGroup($group, null, "<b>2. Story Memory Scores</b>", $this->_GUIDelimiter, false);
             unset($group);
 
