@@ -31,7 +31,7 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
      * @access public
      */
 
-    function setup($commentID, $page){
+    function setup($commentID = NULL, $page = NULL){
         $this->formType="XIN";
         $this->form = new LorisForm('test_form');
         $this->page = $page;            // page label (number or
