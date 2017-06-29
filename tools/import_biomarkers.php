@@ -315,8 +315,23 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                                 $sessionID = $db->pselectOne("SELECT ID from session where CandID =:cid and Visit_label =:visit", array('cid'=>$candID, 'visit'=>$visit));
                         }
 
+                        if (empty($sessionID)) {
+                                $visit = str_replace("POICA", "YNGLP", $visit);
+                                $sessionID = $db->pselectOne("SELECT ID from session where CandID =:cid and Visit_label =:visit", array('cid'=>$candID, 'visit'=>$visit));
+                        }
+
+                        if (empty($sessionID)) {
+                                $visit = str_replace("YNGLP", "MCILP", $visit);
+                                $sessionID = $db->pselectOne("SELECT ID from session where CandID =:cid and Visit_label =:visit", array('cid'=>$candID, 'visit'=>$visit));
+                        }
+
+                        if (empty($sessionID)) {
+                                $visit = str_replace("MCILP", "CTLLP", $visit);
+                                $sessionID = $db->pselectOne("SELECT ID from session where CandID =:cid and Visit_label =:visit", array('cid'=>$candID, 'visit'=>$visit));
+                        }
+
 			if (empty($sessionID)) {
-				echo "Error: Failed to update for PSCID " . $PSCID . " for Visit " . $visit . "\n";
+				echo "Error: Failed to update for PSCID " . $PSCID . " for Visit " . $visit . "\n";die();
 			}
 			$commentID = $db->pselectOne("SELECT CommentID from flag where sessionID=:sid and test_name = 'LP' and CommentID not like 'DDE%'", array('sid'=>$sessionID));
 			$DDE_commentID = $db->pselectOne("SELECT CommentID from flag where sessionID=:sid and test_name = 'LP' and CommentID like 'DDE%'", array('sid'=>$sessionID));
