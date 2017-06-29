@@ -272,7 +272,7 @@ class NDB_BVL_Instrument_lab extends NDB_BVL_Instrument
 
         foreach ($questions_lipid as $field=>$value)
         {
-            if ($visit_label != "PREEL00" && $visit_label != "POIEP00" && $visit_label != "POICA00") {
+            if ($visit_label != "PREEL00" && $visit_label != "POIEP00" && $visit_label != "POICA00" && $field != "lipid_cholesterol") {
                 $this->XINRegisterRule("{$field}", array("{$field}{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result", array("{$field}_result{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
                 $this->XINRegisterRule("{$field}_result_units", array("{$field}_result_units{@}=={@}NEVER_REQUIRED"), "{$field}_gr");
