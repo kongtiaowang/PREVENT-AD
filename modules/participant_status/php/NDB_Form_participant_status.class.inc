@@ -462,6 +462,8 @@ class NDB_Form_participant_status extends NDB_Form
             $visit_labels
         );
 
+        $this->addScoreColumn('naproxen_treatment_assignment', 'Naproxen Treatment Allocation:');
+
         $this->form->addFormRule(array(&$this,'_validate'));
     }
 
