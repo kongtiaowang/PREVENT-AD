@@ -32,7 +32,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
 	 * @access public
 	 */
 
-	function setup($commentID, $page){
+	function setup($commentID = NULL, $page = NULL){
 		$this->formType="XIN";
 		$this->form = new LorisForm('test_form');
 		$this->page = $page;            // page label (number or
