@@ -44,7 +44,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 	 * @access public
 	 */
 
-	function setup($commentID, $page){
+	function setup($commentID = NULL, $page = NULL){
 
 		$this->formType="XIN";
 		$this->form = new LorisForm('test_form');
