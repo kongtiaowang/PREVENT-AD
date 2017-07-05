@@ -69,7 +69,7 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
                 );
 
         $db =& Database::singleton();
-        if (isset($_REQUEST['sessionID']) {
+        if (isset($_REQUEST['sessionID'])) {
             $this->sessionID = $_REQUEST['sessionID'];
             $this->subprojectID = $db->pselectOne("SELECT SubprojectID from session where ID=:sid", array("sid"=>$_REQUEST['sessionID']));
         } else {
