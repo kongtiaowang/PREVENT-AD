@@ -19,10 +19,10 @@ function firstdegreevalidate() {
     if ($("#ad_dementia").val() === "") {
         $('label[for="ad_dementia"]').html($('label[for="ad_dementia"]').html() + " - required!").css('color', 'red');
         valid = false;
-    } else if ($("#ad_dementia").val() !== "" && $("#ad_dementia_age").val() === "") {
+    } else if ($("#ad_dementia").val() === "Y" && $("#ad_dementia_age").val() === "") {
         $('label[for="ad_dementia_age"]').html($('label[for="ad_dementia_age"]').html() + " - required!").css('color', 'red');
         valid = false;
-    } else if ($("#ad_dementia").val() !== "" && $("#diagnosis_history").val() === "" && $("#diagnosis_history_status").val() === "") {
+    } else if ($("#ad_dementia").val() === "Y" && $("#diagnosis_history").val() === "" && $("#diagnosis_history_status").val() === "") {
         $('label[for="diagnosis_history"]').html($('label[for="diagnosis_history"]').html() + " - required!").css('color', 'red');
         valid = false;
     }
