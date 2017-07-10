@@ -5,11 +5,9 @@ function firstdegreevalidate() {
     if ($("#family_member").val() === "") {
         $('label[for="family_member"]').html($('label[for="family_member"]').html() + " - required!").css('color', 'red');
         valid = false;
-    } else if ($("#living_age").val() === "") {
-        $('label[for="living_age"]').html($('label[for="living_age"]').html() + " - required!").css('color', 'red');
-        valid = false;
-    } else if ($("#death_age").val() === "") {
-        $('label[for="death_age"]').html($('label[for="death_age"]').html() + " - required!").css('color', 'red');
+    } else if ($("#living_age").val() === "" && $("#death_age").val() === "") {
+        $('label[for="living_age"]').html($('label[for="living_age"]').html() + " - at least one required!").css('color', 'red');
+        $('label[for="death_age"]').html($('label[for="death_age"]').html() + " - at least one required!").css('color', 'red');
         valid = false;
     } else if ($("#death_age").val() !== "" && $("#death_age").val().length <= 3 ) {
         if ($("#death_cause").val() === "" && $("#death_cause_status").val() === "") {
