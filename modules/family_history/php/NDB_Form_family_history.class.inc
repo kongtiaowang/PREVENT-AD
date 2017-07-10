@@ -67,6 +67,7 @@ class NDB_Form_family_history extends NDB_Form
         $DB =& Database::singleton();
 
         unset($values['action']);
+        $values['CandID'] = $this->identifier;
 
         if ($_POST['action'] == 'firstdegree') {
             $success = $DB->insert("family_history_first_degree", $values);
