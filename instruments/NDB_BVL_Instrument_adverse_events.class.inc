@@ -105,8 +105,9 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 			$this->_main();
 		}
 
-/*                $this->form->addElement("static", null, "<script src='/AE.js'></script>");
-*/
+                $this->form->addElement("static", null, "<script src='/AE.js'></script>");
+                $this->form->addElement("static", null, "<link rel='stylesheet' href='/AE.css'>");
+
 		//Defines the call back function for HTML Quickform to use when validating the form.
 		$this->form->addFormRule(array(&$this,'XINValidate'));
 	}
@@ -160,11 +161,12 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         		$this->form->addElement("static", null, "</br>");
 				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");
 //                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
-/*                        $this->form->addElement("static", null, "<label for='{$i}_MEDDRA_PT_ID'>MEDDRA Preferred Term:&nbsp;</label>" . "<input name='{$i}_MEDDRA_PT_ID'>");
-                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
-                        $this->XINRegisterRule("{$i}_MEDDRA_PT_ID", array("{$i}_MEDDRA_PT_ID{@}=={@}NEVER_REQUIRED"));
-                        $this->XINRegisterRule("{$i}_MEDDRA_SOC_ID", array("{$i}_MEDDRA_SOC_ID{@}=={@}NEVER_REQUIRED"));
-*/
+                        $this->form->addElement("static", null, "<label for='{$i}_meddra_pt'>MEDDRA Preferred Term:&nbsp;</label>" . "<input name='{$i}_meddra_pt'>");
+                        $this->form->addElement("static", null, "<label for='{$i}_meddra_soc'>MEDDRA System Organ Class:&nbsp;</label>" . "<input name='{$i}_meddra_soc'>");
+/*                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
+*/                        $this->XINRegisterRule("{$i}_meddra_pt", array("{$i}_meddra_pt{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_meddra_soc", array("{$i}_meddra_soc{@}=={@}NEVER_REQUIRED"));
+
 			if ($i > 1)
 			{
 				$this->XINRegisterRule("{$i}_event", array("{$i}_event{@}=={@}NEVER_REQUIRED"));
