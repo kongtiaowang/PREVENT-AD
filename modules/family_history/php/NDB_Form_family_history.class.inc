@@ -139,5 +139,16 @@ class NDB_Form_family_history extends NDB_Form
 
     }
 
+    function getJSDependencies() {
+        $depends = parent::getJSDependencies();
+        $factory = NDB_Factory::singleton();
+        $baseurl = $factory->settings()->getBaseURL();
+        $depends = array_merge($depends,
+            array(
+                $baseurl . "/family_history/js/rules.js",
+            ));
+        return $depends;
+    }
+
 }
 ?>
