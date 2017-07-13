@@ -12,7 +12,7 @@ You are currently editing: <b>{$PSCID}</b>
                 <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
                 <h3 class="modal-title" id="myModalLabel">First Degree</h3>
             </div>
-            <form name = "FirstDegreeForm" id = "FirstDegreeForm" method = "POST" enctype="multipart/form-data" action="">
+            <form name = "FirstDegreeForm" onsubmit="return firstdegreevalidate()" id = "FirstDegreeForm" method = "POST" enctype="multipart/form-data" action="">
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-xs-12 form-group">
@@ -138,7 +138,7 @@ You are currently editing: <b>{$PSCID}</b>
                 <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
                 <h3 class="modal-title" id="myModalLabel">AD Other</h3>
             </div>
-            <form name = "ADOtherForm" id = "ADOtherForm" method = "POST" enctype="multipart/form-data" action="">
+            <form name = "ADOtherForm" onsubmit="return adothervalidate()" id = "ADOtherForm" method = "POST" enctype="multipart/form-data" action="">
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-xs-12 form-group">
@@ -244,7 +244,7 @@ You are currently editing: <b>{$PSCID}</b>
                 <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
                 <h3 class="modal-title" id="myModalLabel">Memory Problem Others</h3>
             </div>
-            <form name = "MemoryProblemOthersForm" id = "MemoryProblemOthersForm" method = "POST" enctype="multipart/form-data" action="">
+            <form name = "MemoryProblemOthersForm" onsubmit="return memoryproblemothersvalidate()" id = "MemoryProblemOthersForm" method = "POST" enctype="multipart/form-data" action="">
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-xs-12 form-group">
