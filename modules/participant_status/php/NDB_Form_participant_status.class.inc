@@ -696,5 +696,17 @@ class NDB_Form_participant_status extends NDB_Form
         }
         return $option_array;
     }
+
+    function getJSDependencies() {
+        $depends = parent::getJSDependencies();
+        $factory = NDB_Factory::singleton();
+        $baseurl = $factory->settings()->getBaseURL();
+        $depends = array_merge($depends,
+            array(
+                $baseurl . "/participant_status/js/participant_status.js",
+            ));
+        return $depends;
+    }
+
 }
 ?>
