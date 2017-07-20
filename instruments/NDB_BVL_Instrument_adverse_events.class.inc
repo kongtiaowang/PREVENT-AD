@@ -242,6 +242,27 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
                 }
         }	
 
+        function _saveValues($values) {
+            $timepoint =& TimePoint::singleton($this->getSessionID());
+            $candidate =& Candidate::singleton($timepoint->getCandID());
+            $this->_nullStatus($values);
+
+            if(isset($values['Date_taken'])) {
+                $this->_saveCandidateAge($values);
+            }
+            unset($values['candID'], $values['sessionID'], $values['commentID'], $values['test_name'], $values['page'], $values['fire_away'], $values['subtest'], $values['MAX_FILE_SIZE']);
+
+            for ($i = 1; $i<91; $i++) {
+                if ($values["{$i}_meddra_pt"] == "") {
+                    unset($values["{$i}_meddra_pt"]);
+                }
+                if ($values["{$i}_meddra_soc"] == "") {
+                    unset($values["{$i}_meddra_soc"]);
+                }
+            }
+            $this->_save($values);
+        }
+
         function score()
         {
 
