@@ -64,7 +64,6 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                 if ($exists == "X" && $exists_history == "X") {
                     $updateData = array('naproxen_treatment_assignment'=>$allocation);
                     $where = array("CandID"=>$candid);
-//print_r($updateData);print_r($where);
                     $success = $db->update($table, $updateData, $where);
                     $success = $db->update($table_history, $updateData, $where);
                     echo "Updated!\n";
