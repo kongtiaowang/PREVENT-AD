@@ -76,13 +76,13 @@ class NDB_Form_family_history extends NDB_Form
         } elseif ($_POST['action'] == 'memoryproblemothers') {
             $success = $DB->insert("family_history_memory_problem_other", $values);
         } elseif ($_POST['action'] == 'delete') {
-            if (!empty($this->identifier)) {
+            if (!empty($this->identifier) && !empty($values['delete_entry_ID'])) {
                 if ($values['delete_table'] === 'family_history_first_degree' || $values['delete_table'] === 'family_history_ad_other' || $values['delete_table'] === 'family_history_memory_problem_other') {
                     $success = $DB->delete($values['delete_table'], array('CandID'=>$this->identifier,'ID'=>$values['delete_entry_ID']));
                 }
             }
         } elseif ($_POST['action'] == 'modify') {
-            if (!empty($this->identifier)) {
+            if (!empty($this->identifier) && !empty($values['modify_entry_ID'])) {
                 if ($values['modify_table'] == 'family_history_first_degree') {
                     if ($values['modify_field'] == 'death_age' || $values['modify_field'] == 'death_cause' || $values['modify_field'] == 'ad_dementia_age' || $values['modify_field'] == 'diagnosis_history') {
                         $success = $DB->update($values['modify_table'], array($values['modify_field']=>$values['modify_value']), array('CandID'=>$this->identifier,'ID'=>$values['modify_entry_ID']));
