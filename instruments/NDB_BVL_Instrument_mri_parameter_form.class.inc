@@ -209,6 +209,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_asleep", array("Calibrated_fMRI_asleep{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
@@ -276,6 +277,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Retrieval_Enrollment_number_attempts", array("BOLD_Retrieval_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_asleep", array("Calibrated_fMRI_asleep{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("msDWI_b0_AP_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
@@ -335,6 +337,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Retrieval_Enrollment_number_attempts", array("BOLD_Retrieval_Enrollment_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_asleep", array("Calibrated_fMRI_asleep{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
@@ -415,6 +418,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("msDWI_b2000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
+
         // POIWA00
         if (preg_match('/POIWA00/', $this->visitLabel)) {
             $this->XINRegisterRule("ASL_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
@@ -465,6 +469,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("DTI20_b3000_number_attempts", array("DTI20_b3000_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_asleep", array("Calibrated_fMRI_asleep{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
@@ -508,6 +513,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_asleep", array("Calibrated_fMRI_asleep{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
@@ -568,6 +574,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("BOLD_Retrieval_number_attempts", array("BOLD_Retrieval_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_Scan_done", array("Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Calibrated_fMRI_number_attempts", array("Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("Calibrated_fMRI_asleep", array("Calibrated_fMRI_asleep{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_Scan_done", array("Fieldmap_Calibrated_fMRI_Scan_done{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("Fieldmap_Calibrated_fMRI_number_attempts", array("Fieldmap_Calibrated_fMRI_number_attempts{@}=={@}NEVER_REQUIRED"));
             $this->XINRegisterRule("MP2RAGE_Scan_done", array("ASL_Scan_done{@}=={@}NEVER_REQUIRED"));
@@ -983,6 +990,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
     //Calibrated
     function _page8(){
 
+        $asleep = array(null=>"","not_at_all"=>"Not at all","dozed_off"=>"Dozed off","yes"=>"Yes","not_answered"=>"Not Answered");
         $this->form->addElement('header', null, 'Calibrated fMRI');
         $this->form->addElement('static', null, 'USER: ep2d_DE_pcasl_phcorr_mosaic');
         $this->form->addElement('select', 'Calibrated_fMRI_Scan_done', 'Was this sequence acquired?', $this->yes_no_partial);
@@ -991,6 +999,12 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $this->XINRegisterRule('Calibrated_fMRI_Scan_done_status', array('Calibrated_fMRI_Scan_done{@}=={@}Complete|Partial', 'Calibrated_fMRI_Scan_done_date{@}=={@}'), 'Required if sequence was acquired', 'Calibrated_fMRI_Scan_done_date_group');
         $this->form->addElement('select', "Calibrated_fMRI_number_attempts", "Number of scan attempts", $this->oneToTen);
         $this->addTextAreaElement('Calibrated_fMRI_Comments', 'Comments', array('Calibrated_fMRI_Comments{@}=={@}NEVER_REQUIRED'));
+        $this->form->addElement('select', "Calibrated_fMRI_asleep", "Was participant asleep during acquisition?", $asleep);
+        $this->addTextAreaElement('Calibrated_fMRI_sample_line', 'Sample line', array('Calibrated_fMRI_sample_line{@}=={@}NEVER_REQUIRED'));
+        $this->addTextAreaElement('Calibrated_fMRI_mask', 'Mask', array('Calibrated_fMRI_mask{@}=={@}NEVER_REQUIRED'));
+        $this->addTextAreaElement('Calibrated_fMRI_medical_air', 'Medical air', array('Calibrated_fMRI_medical_air{@}=={@}NEVER_REQUIRED'));
+        $this->addTextAreaElement('Calibrated_fMRI_50_O2', '50% O2', array('Calibrated_fMRI_50_O2{@}=={@}NEVER_REQUIRED'));
+        $this->addTextAreaElement('Calibrated_fMRI_5_CO2', '5% CO2', array('Calibrated_fMRI_5_C02{@}=={@}NEVER_REQUIRED'));
         $this->form->addElement('file', 'Calibrated_fMRI_physiological_data1', 'Upload the physiological data file 1 (.acq file) (optional)');
         $this->form->addElement('static', 'Calibrated_fMRI_physiological_data1_file_name', $this->indent . '<span style="color:green; font-weight:bold">File uploaded: </span>');
         $this->form->addElement('file', 'Calibrated_fMRI_physiological_data2', 'Upload the physiological data file 2 (.txt file) (optional)');
