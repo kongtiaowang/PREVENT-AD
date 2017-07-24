@@ -67,26 +67,6 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
         	'emptyOptionValue' => null
 	    	);
 
-                $db =& Database::singleton();
-/*                $result_pt = $db->pselect("SELECT PT_ID, PT_DESCRIPTION FROM meddra_pt", array());
-                foreach ($result_pt as $key => $value) {
-//                    $string = "".$value['PT_ID']."";
-//$a["label"] = $value['PT_DESCRIPTION'];
-//$a["value"] = $value['PT_ID'];
-//echo json_encode($a);
-//$this->pt[] = $a;
-//                    $this->pt[$value['PT_ID']] = $value['PT_DESCRIPTION'];
-                }
-                $this->pt = array_merge(array(null=>""), $this->pt);
-//print_r($this->pt);
-//echo json_encode($this->pt);
-                $result_soc = $db->pselect("SELECT SOC_ID, SOC_DESCRIPTION FROM meddra_soc", array());
-                foreach ($result_soc as $key => $value) {
-// these keys are still numeric...need to fix!
-                    $this->soc[$value['SOC_ID']] = $value['SOC_DESCRIPTION'];
-                }
-                $this->soc = array_merge(array(null=>""), $this->soc);
-*/
 		// setup the form
 		$this->_setupForm();
 
@@ -160,15 +140,12 @@ class NDB_BVL_Instrument_adverse_events extends NDB_BVL_Instrument
 			$this->addDateElement("{$i}_date_reported", $this->indent . "Date reported if applicable", $this->dateOptions);
         		$this->form->addElement("static", null, "</br>");
 				$this->XINRegisterRule("{$i}_date_reported_date", array("{$i}_reported{@}=={@}yes"), "Required if reported", "{$i}_date_reported_date_group");
-//                        $this->form->addElement("select", "{$i}_MEDDRA_PT_ID", $this->indent . "MEDDRA Preferred Term", $this->pt);
-//TOODO:
                         $db =& Database::singleton();
                         $meddra_pt = $db->pselectOne("SELECT {$i}_meddra_pt from adverse_events where commentid=:cid", array("cid"=>$this->commentID));
                         $meddra_soc = $db->pselectOne("SELECT {$i}_meddra_soc from adverse_events where commentid=:cid", array("cid"=>$this->commentID));
                         $this->form->addElement("static", null, "<label for='{$i}_meddra_pt'>MEDDRA Preferred Term:&nbsp;</label>" . "<input name='{$i}_meddra_pt'>" . $meddra_pt);
                         $this->form->addElement("static", null, "<label for='{$i}_meddra_soc'>MEDDRA System Organ Class:&nbsp;</label>" . "<input name='{$i}_meddra_soc'>" . $meddra_soc);
-/*                        $this->form->addElement("select", "{$i}_MEDDRA_SOC_ID", $this->indent . "MEDDRA System Organ Class", $this->soc);
-*/                        $this->XINRegisterRule("{$i}_meddra_pt", array("{$i}_meddra_pt{@}=={@}NEVER_REQUIRED"));
+                        $this->XINRegisterRule("{$i}_meddra_pt", array("{$i}_meddra_pt{@}=={@}NEVER_REQUIRED"));
                         $this->XINRegisterRule("{$i}_meddra_soc", array("{$i}_meddra_soc{@}=={@}NEVER_REQUIRED"));
 
 			if ($i > 1)
