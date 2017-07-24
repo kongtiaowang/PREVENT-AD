@@ -77,8 +77,8 @@ class NDB_Form_family_history extends NDB_Form
             $success = $DB->insert("family_history_memory_problem_other", $values);
         } elseif ($_POST['action'] == 'delete') {
             if (!empty($this->identifier)) {
-                if ($values['table'] === 'family_history_first_degree' || $values['table'] === 'family_history_ad_other' || $values['table'] === 'family_history_memory_problem_other') {
-                    $success = $DB->delete($values['table'], array('CandID'=>$this->identifier,'ID'=>$values['entry_ID']));
+                if ($values['delete_table'] === 'family_history_first_degree' || $values['delete_table'] === 'family_history_ad_other' || $values['delete_table'] === 'family_history_memory_problem_other') {
+                    $success = $DB->delete($values['delete_table'], array('CandID'=>$this->identifier,'ID'=>$values['delete_entry_ID']));
                 }
             }
         } elseif ($_POST['action'] == 'modify') {
