@@ -313,6 +313,8 @@ class NDB_BVL_Instrument_LP extends NDB_BVL_Instrument
         $this->form->addElement('static', null, '<b>CSF Biomarkers (please skip data entry for this section)</b>');
         $this->form->addElement("static", "ELISA_tau", "ELISA tau");
         $this->form->addElement("static", "ELISA_b_amyloid", "ELISA b amyloid");
+        $this->form->addElement("static", "ELISA_final_b_amyloid1_42", "ELISA final b amyloid1-42");
+        $this->form->addElement("static", "ELISA_amyloid_final_date", "ELISA amyloid final date");
         $this->form->addElement("static", "ELISA_ptau", "ELISA ptau");
         $this->form->addElement("static", "ELISA_date", "ELISA date");
         $this->form->addElement("static", "ELISA_NFL", "ELISA NFL");
