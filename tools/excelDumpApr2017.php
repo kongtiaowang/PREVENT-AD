@@ -28,16 +28,17 @@ $wherenofailnowhere = "";
 //Handling arguments passed in
 if (!empty($argv)) {
     foreach ($argv as $arg) {
-        list($y, $m, $d) = explode("-", $arg);
+//        list($y, $m, $d) = explode("-", $arg);
         if ($arg == 'nofail') {
+            $apsnofail = " WHERE session.Visit!='Failure' ";
             $nofail = " AND s.Visit!='Failure' ";
             $wherenofail = " WHERE candidate.CandID NOT IN (SELECT CandID FROM session JOIN candidate USING (CandID) WHERE session.Visit='Failure' AND session.Visit_label LIKE '%EL00%') ";
             $wherenofailnowhere = " AND candidate.CandID NOT IN (SELECT CandID FROM session JOIN candidate USING (CandID) WHERE session.Visit='Failure' AND session.Visit_label LIKE '%EL00%') ";
-        } elseif (checkdate($m, $d, $y)) {
+/*        } elseif (checkdate($m, $d, $y)) {
             $limit_date_instruments = " AND i.Date_taken <= '{$arg}' ";
             $limit_date = " AND mad.AcquisitionDate <= '{$arg}' ";
             $limit_date_candidates = " AND s.Date_visit <= '{$arg}' ";
-        }
+*/        }
     }
 }
 
@@ -136,18 +137,21 @@ $query = "select * from test_names where Test_name!='tsi' order by Test_name";
 //$query = "select * from test_names where Test_name like 'a%' order by Test_name";  //for rapid testing
 $DB->select($query, $instruments);
 
+$tmpnofail = $nofail;
+$tmpwherenofailnowhere = $wherenofailnowhere;
+
 foreach ($instruments as $instrument) {
         //Query to pull the data from the DB
         $Test_name = $instrument['Test_name'];
  $count = 0;
  foreach ($NAPFU24Date as $key => $value) {
-  $nofail = " and c.PSCID = '$key' ";
+  $nofail = " and c.PSCID = '$key' " . $tmpnofail;
   if ($key == 'MTL0330') {
    $nofail = $nofail . $visit_list_330;
   } else {
    $nofail = $nofail . $visit_list;
   }
-  $wherenofail = " where PSCID = '$key' ";
+  $wherenofail = " where PSCID = '$key' " . $tmpwherenofailnowhere;
         if ($Test_name == 'prefrontal_task') {
 	    $query = "select c.PSCID, c.CandID, s.SubprojectID, s.Visit_label, s.Submitted, s.Current_stage, s.Visit, f.Administration, e.full_name as Examiner_name, f.Data_entry, 'See validity_of_data field' as Validity, i.* from candidate c, session s, flag f, $Test_name i left outer join examiners e on i.Examiner = e.examinerID where c.PSCID not like 'dcc%' and c.PSCID not like '0%' and c.PSCID not like '1%' and c.PSCID not like '2%' and c.PSCID != 'scanner' and i.CommentID not like 'DDE%' and c.CandID = s.CandID and s.ID = f.sessionID and f.CommentID = i.CommentID AND c.Active='Y' AND s.Active='Y' AND c.PSCID not like 'MTL0000' AND c.PSCID not like 'MTL999%' " . $limit_date_instruments . $nofail ;//. " order by s.Visit_label, c.PSCID";
         } else if ($Test_name == 'radiology_review') {
@@ -156,11 +160,22 @@ foreach ($instruments as $instrument) {
             $query = "select candidate.CandID, g.* from genetics g JOIN candidate USING (PSCID) " . $wherenofail;
         } else {
             if (is_file("../instruments/NDB_BVL_Instrument_$Test_name.class.inc")) {
+                if ($Test_name == 'adverse_events') {
+	            $query = "select c.PSCID, c.CandID, s.SubprojectID, s.Visit_label, s.Submitted, s.Current_stage, s.Visit, f.Administration, e.full_name as Examiner_name, f.Data_entry, ";
+                    $query .= " i.CommentID, i.UserID, i.Examiner, i.Testdate, i.Data_entry_completion_status, i.Date_taken, i.Candidate_Age, i.Window_Difference, i.event_comments, ";
+                    for ($i = 1; $i < 91; $i++) {
+                        $query .= " {$i}_event, {$i}_event_status, {$i}_start_date_date, {$i}_start_date_date_status, {$i}_start_date_accuracy, {$i}_end_date_date, {$i}_end_date_date_status, {$i}_end_date_accuracy, {$i}_severity, {$i}_SAE, {$i}_relationship, {$i}_action, {$i}_action_status, {$i}_reported, {$i}_date_reported_date, {$i}_date_reported_date_status, (select PT_DESCRIPTION from meddra_pt where PT_ID={$i}_meddra_pt), (select SOC_DESCRIPTION from meddra_soc where SOC_ID={$i}_meddra_soc), ";
+                    }
+                    $query .= " i.ae_no_end_date from candidate c, session s, flag f, $Test_name i left outer join examiners e on i.Examiner = e.examinerID where c.PSCID not like 'dcc%' and c.PSCID not like '0%' and c.PSCID not like " . 
+                    " '1%' and c.PSCID not like '2%' and c.PSCID != 'scanner' and i.CommentID not like 'DDE%' and c.CandID = s.CandID and s.ID = f.sessionID and f.CommentID = i.CommentID AND c.Active='Y' AND s.Active='Y' " . 
+                    " AND c.PSCID not like 'MTL0000' AND c.PSCID not like 'MTL999%' " . $limit_date_instruments . $nofail ;//. " order by s.Visit_label, c.PSCID";
+                } else {
 //                $instrument =& NDB_BVL_Instrument::factory($Test_name, '', false);
 //                if ($instrument->ValidityEnabled == true) {
 //	            $query = "select c.PSCID, c.CandID, s.SubprojectID, s.Visit_label, s.Submitted, s.Current_stage, s.Visit, f.Administration, e.full_name as Examiner_name, f.Data_entry, f.Validity, i.* from candidate c, session s, flag f, $Test_name i left outer join examiners e on i.Examiner = e.examinerID where c.PSCID not like 'dcc%' and c.PSCID not like '0%' and c.PSCID not like '1%' and c.PSCID not like '2%' and c.PSCID != 'scanner' and i.CommentID not like 'DDE%' and c.CandID = s.CandID and s.ID = f.sessionID and f.CommentID = i.CommentID AND c.Active='Y' AND s.Active='Y' AND c.PSCID not like 'MTL0000' AND c.PSCID not like 'MTL999%' " . $limit_date_instruments . $nofail ;//. " order by s.Visit_label, c.PSCID";
 //                } else {
 	            $query = "select c.PSCID, c.CandID, s.SubprojectID, s.Visit_label, s.Submitted, s.Current_stage, s.Visit, f.Administration, e.full_name as Examiner_name, f.Data_entry, i.* from candidate c, session s, flag f, $Test_name i left outer join examiners e on i.Examiner = e.examinerID where c.PSCID not like 'dcc%' and c.PSCID not like '0%' and c.PSCID not like '1%' and c.PSCID not like '2%' and c.PSCID != 'scanner' and i.CommentID not like 'DDE%' and c.CandID = s.CandID and s.ID = f.sessionID and f.CommentID = i.CommentID AND c.Active='Y' AND s.Active='Y' AND c.PSCID not like 'MTL0000' AND c.PSCID not like 'MTL999%' " . $limit_date_instruments . $nofail ;//. " order by s.Visit_label, c.PSCID";
+                }
 //                }
             } else {
 	        $query = "select c.PSCID, c.CandID, s.SubprojectID, s.Visit_label, s.Submitted, s.Current_stage, s.Visit, f.Administration, e.full_name as Examiner_name, f.Data_entry, f.Validity, i.* from candidate c, session s, flag f, $Test_name i left outer join examiners e on i.Examiner = e.examinerID where c.PSCID not like 'dcc%' and c.PSCID not like '0%' and c.PSCID not like '1%' and c.PSCID not like '2%' and c.PSCID != 'scanner' and i.CommentID not like 'DDE%' and c.CandID = s.CandID and s.ID = f.sessionID and f.CommentID = i.CommentID AND c.Active='Y' AND s.Active='Y' AND c.PSCID not like 'MTL0000' AND c.PSCID not like 'MTL999%' " . $limit_date_instruments . $nofail ;//. " order by s.Visit_label, c.PSCID";
@@ -187,12 +202,13 @@ foreach ($instruments as $instrument) {
 } //end foreach instrument
 
 $nofail = " AND c.CandID in (select candid from participant_status where naproxen_mITT='yes')";
+$wherenofailnowhere = " AND candidate.CandID in (select candid from participant_status where naproxen_mITT='yes') " . $wherenofailnowhere;
 /*
 * Candidate Information query
 */
 $Test_name = "candidate_info";
 //this query is a but clunky, but it gets rid of all the crap that would otherwise appear.
-$query = "select distinct c.PSCID, c.CandID, c.Gender, c.Mother_tongue, s.SubprojectID from candidate c, session s where s.CenterID <> 1 and s.CenterID in (select CenterID from psc where Study_site='Y') and c.CandID = s.CandID and c.Active='Y' AND c.PSCID not like 'MTL0000' AND c.PSCID not like 'MTL999%' " . $limit_date_candidates . $nofail . " order by c.PSCID";
+$query = "select distinct c.PSCID, c.CandID, c.Gender, c.Mother_tongue, s.SubprojectID from candidate c, session s where s.CenterID <> 1 and s.CenterID in (select CenterID from psc where Study_site='Y') and c.CandID = s.CandID and c.Active='Y' AND c.PSCID not like 'MTL0000' AND c.PSCID not like 'MTL999%' " . $limit_date_candidates . $nofail . " AND c.CandID NOT IN (SELECT CandID FROM session JOIN candidate USING (CandID) WHERE session.Visit='Failure' AND session.Visit_label LIKE '%EL00%') order by c.PSCID";
 $DB->select($query, $results);
 MapSubprojectID($results);
 writeExcel($Test_name, $results, $dataDir);
@@ -206,7 +222,7 @@ $query = "select Name, Type, Description, SourceField, SourceFrom from parameter
 $DB->select($query, $dictionary);
 writeExcel($Test_name, $dictionary, $dataDir);
 
-$wherenofailnowhere = " AND candidate.CandID in (select candid from participant_status where naproxen_mITT='yes')";
+//$wherenofailnowhere = " AND candidate.CandID in (select candid from participant_status where naproxen_mITT='yes') " . $wherenofailnowhere;
 /*
 * Participant Status
 */
@@ -313,6 +329,14 @@ $DB->select($query, $meddrasoc);
 writeExcel($Test_name, $meddrasoc, $dataDir);
 
 /*
+* APS
+*/
+$Test_name = "APS";
+$query = "select PSCID, CandID, Visit_label, Main_APS_with_CSF from APS join session on (APS.SessionID=session.ID) join candidate using (CandID) " . $apsnofail . " order by PSCID";
+$DB->select($query, $aps);
+writeExcel($Test_name, $aps, $dataDir);
+
+/*
 * MRI feedbacks
 */
 //List of all scan types we want MRI feedbacks for
@@ -339,13 +363,13 @@ foreach ($scan_types as $scan_type) {
         continue;
     } elseif (preg_match("/noRegQCedDTI/i", $Test_name)) {
         $query = file_get_contents("MRI_feedbacks_FinalQCedDWI_query.sql");
-        $query .= ' WHERE f.File LIKE "%\_' . $Test_name . '\_%" ' . $limit_date . ' GROUP BY f.File';
+        $query .= ' WHERE f.File LIKE "%\_' . $Test_name . '\_%" ' . $limit_date . $tmpnofail . ' GROUP BY f.File';
     } elseif (($Test_name == 'Encoding') or ($Test_name == 'Retrieval')) {
         $query = file_get_contents("MRI_feedbacks_query.sql");
-        $query .= ' WHERE f.File LIKE "%\_' . $Test_name . '\_%" ' . $limit_date . ' AND Visit_label NOT LIKE "%EN00%" GROUP BY f.File';
+        $query .= ' WHERE f.File LIKE "%\_' . $Test_name . '\_%" ' . $limit_date . $tmpnofail . ' AND Visit_label NOT LIKE "%EN00%" GROUP BY f.File';
     } else {
         $query = file_get_contents("MRI_feedbacks_query.sql");
-        $query .= ' WHERE f.File LIKE "%\_' . $Test_name . '\_%" ' . $limit_date . ' GROUP BY f.File';
+        $query .= ' WHERE f.File LIKE "%\_' . $Test_name . '\_%" ' . $limit_date . $tmpnofail . ' GROUP BY f.File';
     }
 
     $DB->select($query, $scan_type_table);
@@ -359,6 +383,7 @@ foreach ($scan_types as $scan_type) {
 
 //MRI data construction
 //Using CouchDBMRIImporter since same data is imported to DQT.
+/*
 $Test_name = "MRI_Data";
 $mriData = new CouchDBMRIImporter();
 $scanTypes = $mriData->getScanTypes();
@@ -376,7 +401,7 @@ foreach($mriDataDictionary as $dicKey=>$dicVal)
 }
 
 writeExcel($Test_name, $candidateData, $dataDir);
-
+*/
 // disabling .tgz compression format
 /*// Clean up
 // tar and gzip the product
@@ -518,3 +543,4 @@ function delTree($dir) {
 }
 
 ?>
+
