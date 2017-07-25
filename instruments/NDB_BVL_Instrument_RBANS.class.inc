@@ -411,7 +411,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $this->_main();
         }
 
-                $this->form->addElement("static", null, "<script src='/RBANS.js'></script>");
+                $this->form->addElement("static", null, "<script src='/RBANS_digit_span.js'></script>");
 
         //Defines the call back function for HTML Quickform to use when validating the form.
         $this->form->addFormRule(array(&$this,'XINValidate'));
