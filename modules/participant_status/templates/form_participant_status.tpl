@@ -112,13 +112,6 @@
                         {/if}
                 </div>
         </div>
-        <br>
-        <div class="row">
-                <label class="col-sm-2">{$form.naproxen_treatment_assignment.label}</label>
-                <div class="col-sm-8">
-                    {$form.naproxen_treatment_assignment.html}
-                </div>
-        </div>
     </div>
     <div class="panel-heading">
         Naproxen Participant Status
@@ -200,7 +193,13 @@
                         {/if}
                 </div>
         </div>
-
+        <br>
+        <div class="row">
+                <label class="col-sm-2">{$form.naproxen_treatment_assignment.label}</label>
+                <div class="col-sm-8">
+                    {$form.naproxen_treatment_assignment.html}
+                </div>
+        </div>
     </div>
     <div class="panel-heading">
         Probucol Participant Status
