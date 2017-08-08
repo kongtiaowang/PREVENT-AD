@@ -37,13 +37,13 @@
         <div class="col-xs-12">
             <label class="col-xs-6">Go to:</label>
             <div class="col-xs-6">
-                <a href="main.php?test_name=imaging_browser&subtest=viewSession&sessionID={$form.SessionID.html}" target="_blank">Imaging Browser</a>
+                <a href="{$baseurl}/imaging_browser/viewSession/?sessionID={$form.SessionID.html}" target="_blank">Imaging Browser</a>
             </div>
             <div class="col-xs-6 col-xs-offset-6">
-                <a href="main.php?test_name=mri_parameter_form&candID={$form.CandID.html}&sessionID={$form.SessionID.html}&commentID={$mri_comment_id}" target="_blank">MRI Parameter Form</a></br>
+                <a href="{$baseurl}/{$form.CandID.html}/{$form.SessionID.html}/mri_parameter_form/?commentID={$form.CommentID.html}" target="_blank">MRI Parameter Form</a></br>
             </div>
             <div class="col-xs-6 col-xs-offset-6">
-                <a href="main.php?test_name=general_medical_history&candID={$form.CandID.html}&sessionID={$form.SessionID.html}&commentID={$gen_med_comment_id}" target="_blank">General Medical History</a></td>
+                <a href="{$baseurl}/{$form.CandID.html}/{$form.SessionID.html}/general_medical_history/?commentID={$form.CommentID.html}" target="_blank">General Medical History</a></td>
             </div>
         </div>
     </div>
