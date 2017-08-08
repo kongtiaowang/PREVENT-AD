@@ -50,7 +50,7 @@ class NDB_Form_final_radiological_review extends NDB_Form
                             '4' => 'Marked');
 
         $DB =& Database::singleton();
-        $DB->select("SELECT * FROM examiners WHERE radiologist=True", &$radiologists_q);
+        $radiologists_q = $DB->pselect("SELECT * FROM examiners WHERE radiologist=True", array());
 
         $radiologists[''] = '';
         foreach($radiologists_q as &$row)
