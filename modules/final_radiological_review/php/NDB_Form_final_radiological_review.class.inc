@@ -372,9 +372,9 @@ class NDB_Form_final_radiological_review extends NDB_Form
         {
             $DB =& Database::singleton();
             // Get the basics for the final radiological review
-            $DB->selectRow("SELECT * FROM $this->__table WHERE CommentID=" . $DB->quote($this->identifier), &$final_review);
+            $final_review = $DB->pselectRow("SELECT * FROM $this->__table WHERE CommentID=" . $DB->quote($this->identifier), array());
 
-            $DB->selectRow("SELECT r.findings_exclusionary as Original_Review_Results, e.full_name as Original_Examiner, c.PSCID as PSCID, c.Gender as Gender, c.CandID as CandID, s.Visit_Label as Visit_label, substring_index(t.sourcelocation, '/', -1) as DICOM_Folder_Name, f.SessionID as SessionID, f.CommentID as CommentID FROM radiology_review r LEFT JOIN examiners e on (e.ExaminerID=r.Examiner) LEFT JOIN flag f ON (f.CommentID=r.CommentID) LEFT JOIN session s ON (s.ID=f.SessionID) LEFT JOIN candidate c ON (c.CandID=s.CandID) LEFT JOIN tarchive t ON (upper(t.PatientName) LIKE CONCAT(upper(c.PSCID), '_', upper(s.CandID), '_', upper(s.visit_label), '%')) WHERE r.CommentID=" . $DB->quote($this->identifier) . " GROUP by CandID, PSCID, Visit_label, SessionID, CommentID", &$original_review);
+            $original_review = $DB->pselectRow("SELECT r.findings_exclusionary as Original_Review_Results, e.full_name as Original_Examiner, c.PSCID as PSCID, c.Gender as Gender, c.CandID as CandID, s.Visit_Label as Visit_label, substring_index(t.sourcelocation, '/', -1) as DICOM_Folder_Name, f.SessionID as SessionID, f.CommentID as CommentID FROM radiology_review r LEFT JOIN examiners e on (e.ExaminerID=r.Examiner) LEFT JOIN flag f ON (f.CommentID=r.CommentID) LEFT JOIN session s ON (s.ID=f.SessionID) LEFT JOIN candidate c ON (c.CandID=s.CandID) LEFT JOIN tarchive t ON (upper(t.PatientName) LIKE CONCAT(upper(c.PSCID), '_', upper(s.CandID), '_', upper(s.visit_label), '%')) WHERE r.CommentID=" . $DB->quote($this->identifier) . " GROUP by CandID, PSCID, Visit_label, SessionID, CommentID", array());
          //   $DB->selectRow("SELECT r.Scan_done as Original_Scan_Done, r.review_results as Original_Review_Results, r.exclusionary as Original_Exclusionary, r.Incidental_findings as Original_Incidental_Findings, e.full_name as Original_Examiner, c.PSCID as PSCID, c.CandID as CandID, s.Visit_Label as Visit_label, GROUP_CONCAT(substring_index(t.sourcelocation, '/', -1)) as DICOM_Folder_Name, f.SessionID as SessionID, f.CommentID as CommentID FROM radiology_review r LEFT JOIN examiners e on (e.ExaminerID=r.Examiner) LEFT JOIN flag f ON (f.CommentID=r.CommentID) LEFT JOIN session s ON (s.ID=f.SessionID) LEFT JOIN candidate c ON (c.CandID=s.CandID) LEFT JOIN tarchive t ON (upper(t.PatientName) LIKE CONCAT(upper(c.PSCID), '_', upper(s.CandID), '_', upper(s.visit_label), '%')) WHERE r.CommentID=" . $DB->quote($this->identifier) . " GROUP by CandID, PSCID, Visit_label, SessionID, CommentID", &$original_review);
             $this->sessionID = $original_review['SessionID'];
 
@@ -388,7 +388,7 @@ class NDB_Form_final_radiological_review extends NDB_Form
             $original_review['Age'] = floor($candage/12);
 
 
-            $DB->select('SELECT userID, changeDate, col, old, new FROM history WHERE tbl=\'' . $this->__table . '\' AND primaryVals=' . $DB->quote($this->identifier) . ' AND old IS NOT NULL AND old !=\'\' ORDER BY changeDate DESC', &$history );
+            $history = $DB->select('SELECT userID, changeDate, col, old, new FROM history WHERE tbl=\'' . $this->__table . '\' AND primaryVals=' . $DB->quote($this->identifier) . ' AND old IS NOT NULL AND old !=\'\' ORDER BY changeDate DESC', array());
 
             foreach($history as &$history_item)
             {
@@ -546,7 +546,7 @@ class NDB_Form_final_radiological_review extends NDB_Form
         $DB =& Database::singleton();
         if(isset($this->identifier))
         {
-            $DB->selectRow("SELECT 'x' FROM " . $this->__table . " WHERE CommentID=" . $DB->quote($this->identifier), &$exists);
+            $exists = $DB->pselectRow("SELECT 'x' FROM " . $this->__table . " WHERE CommentID=" . $DB->quote($this->identifier), array());
             
             if($exists == array()) 
             {
