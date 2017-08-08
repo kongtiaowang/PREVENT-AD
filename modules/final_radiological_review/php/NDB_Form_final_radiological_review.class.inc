@@ -388,7 +388,7 @@ class NDB_Form_final_radiological_review extends NDB_Form
             $original_review['Age'] = floor($candage/12);
 
 
-            $history = $DB->select('SELECT userID, changeDate, col, old, new FROM history WHERE tbl=\'' . $this->__table . '\' AND primaryVals=' . $DB->quote($this->identifier) . ' AND old IS NOT NULL AND old !=\'\' ORDER BY changeDate DESC', array());
+            $history = $DB->pselect('SELECT userID, changeDate, col, old, new FROM history WHERE tbl=\'' . $this->__table . '\' AND primaryVals=' . $DB->quote($this->identifier) . ' AND old IS NOT NULL AND old !=\'\' ORDER BY changeDate DESC', array());
 
             foreach($history as &$history_item)
             {
