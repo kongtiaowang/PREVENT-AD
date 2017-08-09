@@ -83,7 +83,7 @@ class NDB_Form_family_history extends NDB_Form
             }
         } elseif ($_POST['action'] == 'modify') {
             if (!empty($this->identifier) && !empty($values['modify_entry_ID'])) {
-                if ($values['modify_table'] == 'family_history_first_degree') {
+                if ($values['modify_table'] == 'family_history_first_degree' || ($values['modify_table'] == 'family_history_ad_other' && $values['modify_field'] != 'diagnosis_history')) {
                     if ($values['modify_field'] == 'death_age' || $values['modify_field'] == 'death_cause' || $values['modify_field'] == 'ad_dementia_age' || $values['modify_field'] == 'diagnosis_history') {
                         $success = $DB->update($values['modify_table'], array($values['modify_field']=>$values['modify_value']), array('CandID'=>$this->identifier,'ID'=>$values['modify_entry_ID']));
                     }
