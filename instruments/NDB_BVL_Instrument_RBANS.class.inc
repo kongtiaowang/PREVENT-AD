@@ -743,14 +743,11 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
         if ($this->candidate_age >= 50 && $this->candidate_age <= 59) {
             $age_range = "50_59";
-        }
-        elseif($this->candidate_age >= 60 && $this->candidate_age <= 69) {
+        } elseif($this->candidate_age >= 60 && $this->candidate_age <= 69) {
             $age_range = "60_69";
-        }
-        elseif($this->candidate_age >= 70 && $this->candidate_age <= 79) {
+        } elseif($this->candidate_age >= 70 && $this->candidate_age <= 79) {
             $age_range = "70_79";
-        }
-        elseif($this->candidate_age >=80 && $this->candidate_age <= 89) {
+        } elseif($this->candidate_age >=80 && $this->candidate_age <= 89) {
             $age_range = "80_89";
         } else {
             $age_range = "60_69";
@@ -2052,6 +2049,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         if(!empty($scores["attention_index_score_60_69"]) && !empty($scores["language_index_score_60_69"])) {
             $scores["Attention_Lang_difference_60_69"] = $scores["attention_index_score_60_69"] - $scores["language_index_score_60_69"];
+        }
         if(!empty($scores["attention_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"])) {
             $scores["Attention_DelayedMem_difference_60_69"] = $scores["attention_index_score_60_69"] - $scores["delayed_memory_index_score_60_69"];
         }
