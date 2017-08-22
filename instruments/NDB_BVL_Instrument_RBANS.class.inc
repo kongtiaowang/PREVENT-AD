@@ -881,11 +881,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement('header', 'instrument_title', "RBANS");
         $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "<i>Answer the following 2 questions and click save to populate subsequent questions with the appropriate options</i>");
-        $this->form->addElement("select", "test_version", "Which version of this test was administered?", array(null=>"", "A"=>"A", "B"=>"B", "C"=>"C", "D"=>"D")); 
-        $this->form->addElement("select", "test_language", "Which language was this test administered in?", array(null=>"", "English"=>"English", "French"=>"French")); 
+        $this->form->addElement("static", null, "</br>");
+        $this->form->addElement("select", "test_version", "Which version of this test was administered?", array(null=>"", "A"=>"A", "B"=>"B", "C"=>"C", "D"=>"D"));
+        $this->form->addElement("select", "test_language", "Which language was this test administered in?", array(null=>"", "English"=>"English", "French"=>"French"));
         $this->form->addElement('static', null, "</br>");
+
     }
 
 
