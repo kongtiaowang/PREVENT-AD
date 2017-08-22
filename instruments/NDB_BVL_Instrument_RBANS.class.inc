@@ -1254,14 +1254,14 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
     }
 
-    function score()
-    {
+    function score() {
 
-        if($this->_determineDataEntryCompletionStatus() == "Incomplete") 
-		return;
+        if($this->_determineDataEntryCompletionStatus() == "Incomplete") {
+            return;
+        }
 
         //null scores
-                $this->_nullScores($this->scoreLabels);
+        $this->_nullScores($this->scoreLabels);
 
         //get the saved scores
         $db =& Database::singleton();
@@ -1291,9 +1291,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $list_learning_trial2_other = 0;
         $list_learning_trial3_other = 0;
         $list_learning_trial4_other = 0;
-        $repetitions_trial1 = 0; 
+        $repetitions_trial1 = 0;
         $repetitions_trial2 = 0;
-        $repetitions_trial3 = 0;  
+        $repetitions_trial3 = 0;
         $repetitions_trial4 = 0;
 	$list_learning_trial1_not_answered = 0;
 	$list_learning_trial2_not_answered = 0;
@@ -1305,104 +1305,102 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $db->selectRow($query_list_learning_trial1, $list_learning_trial1_scores);
 
         $submitted_answers = array();
-
         $list_learning_trial1_unique_scores = array_unique($list_learning_trial1_scores);
         foreach ($list_learning_trial1_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered')  
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') {
                 $list_learning_trial1++;
+            }
             array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial1_scores as $answer) {
-            if ($answer == 'other')
+            if ($answer == 'other') {
                 $list_learning_trial1_other++;
-        }        
-        foreach ($list_learning_trial1_scores as $answer) {
-            if ($answer == 'not_answered')
-                $list_learning_trial1_not_answered++;
+            }
         }
-        $repetitions_trial1 = 14 - $list_learning_trial1 - $list_learning_trial1_other - $list_learning_trial1_not_answered; 
-        unset($submitted_answers);
+        foreach ($list_learning_trial1_scores as $answer) {
+            if ($answer == 'not_answered') {
+                $list_learning_trial1_not_answered++;
+            }
+        }
+        $repetitions_trial1 = 14 - $list_learning_trial1 - $list_learning_trial1_other - $list_learning_trial1_not_answered;
 
         $query_list_learning_trial2 = "SELECT list_learning1_trial2, list_learning2_trial2, list_learning3_trial2, list_learning4_trial2, list_learning5_trial2, list_learning6_trial2, list_learning7_trial2, list_learning8_trial2, list_learning9_trial2, list_learning10_trial2, list_learning11_trial2, list_learning12_trial2, list_learning13_trial2, list_learning14_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
-
         $list_learning_trial2_scores = array();
         $db->selectRow($query_list_learning_trial2, $list_learning_trial2_scores);
 
         $submitted_answers = array();
-
         $list_learning_trial2_unique_scores = array_unique($list_learning_trial2_scores);
         foreach ($list_learning_trial2_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') {
                 $list_learning_trial2++;
+            }
             array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial2_scores as $answer) {
-            if ($answer == 'other')
+            if ($answer == 'other') {
                 $list_learning_trial2_other++;
-        }        
-        foreach ($list_learning_trial2_scores as $answer) {
-            if ($answer == 'not_answered')
-                $list_learning_trial2_not_answered++;
+            }
         }
-        $repetitions_trial2 = 14 - $list_learning_trial2 - $list_learning_trial2_other - $list_learning_trial2_not_answered; 
-        unset($submitted_answers);
+        foreach ($list_learning_trial2_scores as $answer) {
+            if ($answer == 'not_answered') {
+                $list_learning_trial2_not_answered++;
+            }
+        }
+        $repetitions_trial2 = 14 - $list_learning_trial2 - $list_learning_trial2_other - $list_learning_trial2_not_answered;
 
         $query_list_learning_trial3 = "SELECT list_learning1_trial3, list_learning2_trial3, list_learning3_trial3, list_learning4_trial3, list_learning5_trial3, list_learning6_trial3, list_learning7_trial3, list_learning8_trial3, list_learning9_trial3, list_learning10_trial3, list_learning11_trial3, list_learning12_trial3, list_learning13_trial3, list_learning14_trial3 FROM $this->table WHERE CommentID = '$this->commentID'";
-
         $list_learning_trial3_scores = array();
         $db->selectRow($query_list_learning_trial3, $list_learning_trial3_scores);
 
         $submitted_answers = array();
-
         $list_learning_trial3_unique_scores = array_unique($list_learning_trial3_scores);
         foreach ($list_learning_trial3_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') {
                 $list_learning_trial3++;
+            }
             array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial3_scores as $answer) {
-            if ($answer == 'other')
+            if ($answer == 'other') {
                 $list_learning_trial3_other++;
-        }        
-        foreach ($list_learning_trial3_scores as $answer) {
-            if ($answer == 'not_answered')
-                $list_learning_trial3_not_answered++;
+            }
         }
-        $repetitions_trial3 = 14 - $list_learning_trial3 - $list_learning_trial3_other - $list_learning_trial3_not_answered; 
-        unset($submitted_answers);
+        foreach ($list_learning_trial3_scores as $answer) {
+            if ($answer == 'not_answered') {
+                $list_learning_trial3_not_answered++;
+            }
+        }
+        $repetitions_trial3 = 14 - $list_learning_trial3 - $list_learning_trial3_other - $list_learning_trial3_not_answered;
 
         $query_list_learning_trial4 = "SELECT list_learning1_trial4, list_learning2_trial4, list_learning3_trial4, list_learning4_trial4, list_learning5_trial4, list_learning6_trial4, list_learning7_trial4, list_learning8_trial4, list_learning9_trial4, list_learning10_trial4, list_learning11_trial4, list_learning12_trial4, list_learning13_trial4, list_learning14_trial4 FROM $this->table WHERE CommentID = '$this->commentID'";
-
         $list_learning_trial4_scores = array();
         $db->selectRow($query_list_learning_trial4, $list_learning_trial4_scores);
 
         $submitted_answers = array();
-
         $list_learning_trial4_unique_scores = array_unique($list_learning_trial4_scores);
         foreach ($list_learning_trial4_unique_scores as $answer) {
-            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') 
+            if (array_key_exists($answer, $this->new_list) && (!in_array($answer, $submitted_answers)) && $answer != 'other' && $answer != 'not_answered') {
                 $list_learning_trial4++;
+            }
             array_push($submitted_answers, $answer);
         }
         foreach ($list_learning_trial4_scores as $answer) {
-            if ($answer == 'other')
+            if ($answer == 'other') {
                 $list_learning_trial4_other++;
-        }   
-        foreach ($list_learning_trial4_scores as $answer) {
-            if ($answer == 'not_answered')
-                $list_learning_trial4_not_answered++;
+            }
         }
-        $repetitions_trial4 = 14 - $list_learning_trial4 - $list_learning_trial4_other - $list_learning_trial4_not_answered; 
-        unset($submitted_answers);
-
+        foreach ($list_learning_trial4_scores as $answer) {
+            if ($answer == 'not_answered') {
+                $list_learning_trial4_not_answered++;
+            }
+        }
+        $repetitions_trial4 = 14 - $list_learning_trial4 - $list_learning_trial4_other - $list_learning_trial4_not_answered;
 
         $scores["list_learning_trial1_score"] = $list_learning_trial1;
         $scores["list_learning_trial2_score"] = $list_learning_trial2;
         $scores["list_learning_trial3_score"] = $list_learning_trial3;
         $scores["list_learning_trial4_score"] = $list_learning_trial4;
         $scores["list_learning_score"] = $list_learning_trial1 + $list_learning_trial2 + $list_learning_trial3 + $list_learning_trial4;
-//        $scores["list_learning_repetitions"] = $repetitions_trial1 + $repetitions_trial2 + $repetitions_trial3 + $repetitions_trial4;
-//        $scores["list_learning_intrusions"] = $list_learning_trial1_other + $list_learning_trial2_other + $list_learning_trial3_other + $list_learning_trial4_other;
 
         $list_learning_primacy1 = 0;
         $list_learning_mid1 = 0;
@@ -1492,7 +1490,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $query_story_memory_recency = "SELECT story_memory10_trial1, story_memory10_trial2, story_memory11_trial1, story_memory11_trial2, story_memory12_trial1, story_memory12_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
         $story_memory_r = $db->pselectRow($query_story_memory_recency,null);
 
-    
         //check primacy/mid/recency answers for trial 1
         foreach ($story_memory_p1 as $field=>$score){
             $story_memory_primacy1 += $score;
@@ -1508,8 +1505,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $story_memory_recency1 += $score;
         }
         $story_memory_recency1 = round($story_memory_recency1/(3) * 100,0);
-
-
 
         //check primacy/mid/recency answers total
         foreach ($story_memory_p as $field=>$score){
@@ -1534,7 +1529,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["story_memory_mid"] = $story_memory_mid;
         $scores["story_memory_recency"] = $story_memory_recency;
 
-
         //3. Figure Copy
         for ($i=1; $i<11; $i++) {
             $query_figure_copy_drawing = "SELECT figure_copy_drawing$i FROM $this->table WHERE CommentID = '$this->commentID'";
@@ -1545,7 +1539,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $scores['figure_copy_placement_score'] += $figure_copy_placement;
             $scores["figure_copy_score$i"] = $figure_copy_drawing + $figure_copy_placement;
         }
-
 
         for ($i=1; $i<11; $i++) {
             $scores['figure_copy_score'] += $scores["figure_copy_score$i"];
@@ -1560,7 +1553,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         foreach ($line_orientation_scores as $item_score) {
             $line_orientation_score += $item_score;
         }
-
         $scores["line_orientation_score"] = $line_orientation_score;
 
         //5. Picture Naming
@@ -1572,7 +1564,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         foreach ($picture_naming_scores as $item_score) {
             $picture_naming_score += $item_score;
         }
-
         $scores["picture_naming_score"] = $picture_naming_score;
 
         //7. Digit Span
@@ -1582,24 +1573,14 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $digit_span1 = $db->pselectOne($query_digit_span1,null);
             $query_digit_span2 = "SELECT digit_span{$i}_string2 FROM $this->table WHERE CommentID = '$this->commentID'";
             $digit_span2 = $db->pselectOne($query_digit_span2,null);
-            if ($digit_span1 == '2')
+            if ($digit_span1 == '2') {
                 $scores["digit_span{$i}_item_score"] = $digit_span1;
-            else 
+            } else {
                 $scores["digit_span{$i}_item_score"] = $digit_span2;
+            }
             $scores["digit_span_score"] += $scores["digit_span{$i}_item_score"];
 	}
 
-	//old digit span algorithm
-        //    if ($i > 1) {
-        //        $j = $i-1;
-        //        $prev_score = $db->pselectOne("SELECT digit_span{$j}_string1 FROM $this->table WHERE CommentID = '$this->commentID'",null);
-        //    } else {
-        //        $prev_score = $digit_span1;
-        //    }
-        //    if ($digit_span1 == 0 && $prev_score == 2) {
-        //        $scores["digit_span"] = $i-1;
-        //    }
-           
 	//updated digit span algorithm
         for ($i=1; $i<=8; $i++) {
             $query_digit_span1 = "SELECT digit_span{$i}_string1 FROM $this->table WHERE CommentID = '$this->commentID'";
@@ -1615,8 +1596,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             }
 	}
 
-
-
         //9. List Recall
         $query_list_recall = "SELECT list_recall1, list_recall2, list_recall3, list_recall4, list_recall5, list_recall6, list_recall7, list_recall8, list_recall9, list_recall10, list_recall11, list_recall12, list_recall13 FROM $this->table WHERE CommentID = '$this->commentID'";
         $list_recall_scores = array();
@@ -1630,31 +1609,36 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $list_recall_mid = 0;
         $list_recall_recency = 0;
 
-
         $list_recall_unique_scores = array_unique($list_recall_scores);
         foreach ($list_recall_unique_scores as $answer) {
             //check if answer is one of the options
-            if (array_key_exists($answer, $this->new_list) && $answer != 'other' && $answer != 'not_answered')
+            if (array_key_exists($answer, $this->new_list) && $answer != 'other' && $answer != 'not_answered') {
                 $list_recall++;
+            }
             //check primacy/mid/recency answers
-            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered')
+            if (array_key_exists($answer, $this->primacy_array)  && $answer != 'other' && $answer != 'not_answered') {
                 $list_recall_primacy++;
-            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered')
+            }
+            if (array_key_exists($answer, $this->mid_array)  && $answer != 'other' && $answer != 'not_answered') {
                 $list_recall_mid++;
-            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered')
+            }
+            if (array_key_exists($answer, $this->recency_array)  && $answer != 'other' && $answer != 'not_answered') {
                 $list_recall_recency++;
+            }
         }
         foreach ($list_recall_scores as $answer) {
-            if ($answer == 'other')
+            if ($answer == 'other') {
                 $list_recall_other++;
+            }
         }
 
         foreach ($list_recall_scores as $answer) {
-            if ($answer == 'not_answered')
+            if ($answer == 'not_answered') {
                 $list_recall_not_answered++;
+            }
         }
 
-        $list_recall_repetitions = 13 - $list_recall - $list_recall_other - $list_recall_not_answered; 
+        $list_recall_repetitions = 13 - $list_recall - $list_recall_other - $list_recall_not_answered;
         $scores["list_recall_score"] = $list_recall;
         $scores["list_recall_repetitions"] = $list_recall_repetitions;
         $scores["list_recall_intrusions"] = $list_recall_other;
@@ -1662,24 +1646,20 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["list_recall_mid"] = round($list_recall_mid/4 * 100,0);
         $scores["list_recall_recency"] = round($list_recall_recency/3 * 100,0);
 
-
         //failure to recall
         $query_list_learning_trial1 = "SELECT list_learning1_trial1, list_learning2_trial1, list_learning3_trial1, list_learning4_trial1, list_learning5_trial1, list_learning6_trial1, list_learning7_trial1, list_learning8_trial1, list_learning9_trial1, list_learning10_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
         $list_learning_trial1_scores = array();
         $db->selectRow($query_list_learning_trial1, $list_learning_trial1_scores);
 
         $query_list_learning_trial2 = "SELECT list_learning1_trial2, list_learning2_trial2, list_learning3_trial2, list_learning4_trial2, list_learning5_trial2, list_learning6_trial2, list_learning7_trial2, list_learning8_trial2, list_learning9_trial2, list_learning10_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
-
         $list_learning_trial2_scores = array();
         $db->selectRow($query_list_learning_trial2, $list_learning_trial2_scores);
 
         $query_list_learning_trial3 = "SELECT list_learning1_trial3, list_learning2_trial3, list_learning3_trial3, list_learning4_trial3, list_learning5_trial3, list_learning6_trial3, list_learning7_trial3, list_learning8_trial3, list_learning9_trial3, list_learning10_trial3 FROM $this->table WHERE CommentID = '$this->commentID'";
-
         $list_learning_trial3_scores = array();
         $db->selectRow($query_list_learning_trial3, $list_learning_trial3_scores);
 
         $query_list_learning_trial4 = "SELECT list_learning1_trial4, list_learning2_trial4, list_learning3_trial4, list_learning4_trial4, list_learning5_trial4, list_learning6_trial4, list_learning7_trial4, list_learning8_trial4, list_learning9_trial4, list_learning10_trial4 FROM $this->table WHERE CommentID = '$this->commentID'";
-
         $list_learning_trial4_scores = array();
         $db->selectRow($query_list_learning_trial4, $list_learning_trial4_scores);
 
@@ -1688,21 +1668,23 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $list_learning_trial3_unique_scores = array_unique($list_learning_trial3_scores);
         $list_learning_trial4_unique_scores = array_unique($list_learning_trial4_scores);
 
-
         $this->subtest_1_word_repetitions = array_fill_keys(array_slice($this->new_list, 1, -1), 0);
 
         foreach ($this->subtest_1_word_repetitions as $key => &$value) {
-            if (in_array(strtolower($key),$list_learning_trial1_unique_scores))
+            if (in_array(strtolower($key),$list_learning_trial1_unique_scores)) {
                 $value += 1;
-            if (in_array(strtolower($key),$list_learning_trial2_unique_scores))
+            }
+            if (in_array(strtolower($key),$list_learning_trial2_unique_scores)) {
                 $value += 1;
-            if (in_array(strtolower($key),$list_learning_trial3_unique_scores))
+            }
+            if (in_array(strtolower($key),$list_learning_trial3_unique_scores)) {
                 $value += 1;
-            if (in_array(strtolower($key),$list_learning_trial4_unique_scores))
+            }
+            if (in_array(strtolower($key),$list_learning_trial4_unique_scores)) {
                 $value += 1;
+            }
             unset($value);
         }
-
 
         $query_list_recall = "SELECT list_recall1, list_recall2, list_recall3, list_recall4, list_recall5, list_recall6, list_recall7, list_recall8, list_recall9, list_recall10 FROM $this->table WHERE CommentID = '$this->commentID'";
         $list_recall_scores = array();
@@ -1713,20 +1695,25 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	$scores["list_recall_failure_2"] = 0;
 
         foreach ($this->subtest_1_word_repetitions as $key => $value) {
-            if ($value == 4)
-                if (!in_array(strtolower($key),$list_recall_scores))
+            if ($value == 4) {
+                if (!in_array(strtolower($key),$list_recall_scores)) {
                     $scores["list_recall_failure_4"] += 1;
-            if ($value == 3)
-                if (!in_array(strtolower($key),$list_recall_scores))
+                }
+            }
+            if ($value == 3) {
+                if (!in_array(strtolower($key),$list_recall_scores)) {
                     $scores["list_recall_failure_3"] += 1;
-            if ($value == 2)
-                if (!in_array(strtolower($key),$list_recall_scores))
+                }
+            }
+            if ($value == 2) {
+                if (!in_array(strtolower($key),$list_recall_scores)) {
                     $scores["list_recall_failure_2"] += 1;
+                }
+            }
         }
 
         $scores["list_recall_failure_3"] += $scores["list_recall_failure_4"];
         $scores["list_recall_failure_2"] += $scores["list_recall_failure_3"];
-
 
         //10. List Recognition
         $this->keys = array_keys($this->list_recognition_words);
@@ -1739,29 +1726,31 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $query_list_recognition = "SELECT list_recognition$i FROM $this->table WHERE CommentID = '$this->commentID'";
             $list_recognition = $db->pselectOne($query_list_recognition,null);
             if ($list_recognition == $this->list_recognition_answer_key[$i-1]) {
-                $scores['list_recognition_score'] += 1; 
+                $scores['list_recognition_score'] += 1;
             }
             if (in_array($i,$this->targets)) {
                 if ($list_recognition == 'yes') {
-                    $scores['list_recognition_targets_score'] += 1; 
+                    $scores['list_recognition_targets_score'] += 1;
                 } elseif ($list_recognition == 'no') {
-                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$this->keys[$i-1]]] == 4)
+                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$this->keys[$i-1]]] == 4) {
                         $scores["list_recognition_failure_4"] += 1;
-                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$this->keys[$i-1]]] == 3)
+                    }
+                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$this->keys[$i-1]]] == 3) {
                         $scores["list_recognition_failure_3"] += 1;
-                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$this->keys[$i-1]]] == 2)
-                        $scores["list_recognition_failure_2"] += 1;			
+                    }
+                    if ($this->subtest_1_word_repetitions[$this->list_recognition_words[$this->keys[$i-1]]] == 2) {
+                        $scores["list_recognition_failure_2"] += 1;
+                    }
                 }
             } else {
                 if ($list_recognition == 'no') {
-                    $scores['list_recognition_distractors_score'] += 1; 
+                    $scores['list_recognition_distractors_score'] += 1;
                 }
             }
         }
 
         $scores["list_recognition_failure_3"] += $scores["list_recognition_failure_4"];
         $scores["list_recognition_failure_2"] += $scores["list_recognition_failure_3"];
-
 
         //11. Story Recall
         for ($i=1; $i<13; $i++) {
@@ -1819,7 +1808,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             }
         }
 
-
         //12. Figure Recall
         for ($i=1; $i<11; $i++) {
             $query_figure_recall_drawing = "SELECT figure_recall_drawing$i FROM $this->table WHERE CommentID = '$this->commentID'";
@@ -1837,7 +1825,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         //Index Scores
         $this->candidate_age = floor(($db->pselectOne("select Candidate_Age from RBANS where CommentId=:cid", array('cid'=>$this->commentID)))/12);
-        $age_range = "60_69";
         if ($this->candidate_age >= 50 && $this->candidate_age <= 59) {
             $age_range = "50_59";
         }
@@ -1849,10 +1836,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
         elseif($this->candidate_age >=80 && $this->candidate_age <= 89) {
             $age_range = "80_89";
+        } else {
+            $age_range = "60_69";
         }
 
-
-//        $digit_span_score = $db->pselectOne("SELECT digit_span_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
         $coding_score = $db->pselectOne("SELECT coding_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
         $semantic_fluency_score = $db->pselectOne("SELECT semantic_fluency_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
         $list_story_figure = $scores['list_recall_score'] + $scores['story_recall_score'] + $scores['figure_recall_score'];
@@ -1884,30 +1871,39 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["Language_TotalScale_stat_sig"] = $db->pselectOne("SELECT lan_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
         $scores["DelayedMem_TotalScale_stat_sig"] = $db->pselectOne("SELECT del_mem_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
 
-
-        if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]))
+        if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"])) {
             $scores["ImmMem_VisuospConstr_difference"] = $scores["immediate_memory_index_score"]- $scores["visuospatial_constructional_index_score"];
-        if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["attention_index_score"]))
+        }
+        if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["attention_index_score"])) {
             $scores["ImmMem_Attention_difference"] = $scores["immediate_memory_index_score"] - $scores["attention_index_score"];
-        if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["language_index_score"]))
+        }
+        if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["language_index_score"])) {
             $scores["ImmMem_Language_difference"] = $scores["immediate_memory_index_score"] - $scores["language_index_score"];
-        if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["delayed_memory_index_score"]))
+        }
+        if(!empty($scores["immediate_memory_index_score"]) && !empty($scores["delayed_memory_index_score"])) {
             $scores["ImmMem_DelayedMem_difference"] = $scores["immediate_memory_index_score"] - $scores["delayed_memory_index_score"];
+        }
 
-        if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"]))
+        if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"])) {
             $scores["VisuospConstr_Attention_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["attention_index_score"];
-        if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["language_index_score"]))
+        }
+        if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["language_index_score"])) {
             $scores["VisuospConstr_Language_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["language_index_score"];
-        if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["delayed_memory_index_score"]))
+        }
+        if(!empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["delayed_memory_index_score"])) {
             $scores["VisuospConstr_DelayedMem_difference"] = $scores["visuospatial_constructional_index_score"] - $scores["delayed_memory_index_score"];
+        }
 
-        if(!empty($scores["attention_index_score"]) && !empty($scores["language_index_score"]))
+        if(!empty($scores["attention_index_score"]) && !empty($scores["language_index_score"])) {
             $scores["Attention_Lang_difference"] = $scores["attention_index_score"] - $scores["language_index_score"];
-        if(!empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"]))
+        }
+        if(!empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"])) {
             $scores["Attention_DelayedMem_difference"] = $scores["attention_index_score"] - $scores["delayed_memory_index_score"];
+        }
 
-        if(!empty($scores["language_index_score"]) && !empty($scores["delayed_memory_index_score"]))
+        if(!empty($scores["language_index_score"]) && !empty($scores["delayed_memory_index_score"])) {
             $scores["Language_DelayedMem_difference"] = $scores["language_index_score"] - $scores["delayed_memory_index_score"];
+        }
 
         //Total scale scores
         if(!empty($scores["language_index_score"]) && !empty($scores["immediate_memory_index_score"]) && !empty($scores["visuospatial_constructional_index_score"]) && !empty($scores["attention_index_score"]) && !empty($scores["delayed_memory_index_score"])) {
@@ -1924,35 +1920,35 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $scores["total_scale_index_score"] = $total_scale;
         }
 
-
         //Total scale differences
-        if(!empty($scores["immediate_memory_index_score"]))
-            $scores["ImmMem_TotalScale_difference"] = $scores["immediate_memory_index_score"]- $total_scale;
-        if(!empty($scores["visuospatial_constructional_index_score"]))
+        if(!empty($scores["immediate_memory_index_score"])) {
+            $scores["ImmMem_TotalScale_difference"] = $scores["immediate_memory_index_score"] - $total_scale;
+        }
+        if(!empty($scores["visuospatial_constructional_index_score"])) {
             $scores["VisuospConstr_TotalScale_difference"] = $scores["visuospatial_constructional_index_score"] - $total_scale;
-        if(!empty($scores["attention_index_score"]))
+        }
+        if(!empty($scores["attention_index_score"])) {
             $scores["Attention_TotalScale_difference"] = $scores["attention_index_score"] - $total_scale;
-        if(!empty($scores["language_index_score"]))
+        }
+        if(!empty($scores["language_index_score"])) {
             $scores["Language_TotalScale_difference"] = $scores["language_index_score"] - $total_scale;
-        if(!empty($scores["delayed_memory_index_score"]))
+        }
+        if(!empty($scores["delayed_memory_index_score"])) {
             $scores["DelayedMem_TotalScale_difference"] = $scores["delayed_memory_index_score"] - $total_scale;
-
+        }
 
         //Freq difference standardization sample
         $freq_diff_scores = array("ImmMem_VisuospConstr", "ImmMem_Attention", "ImmMem_Language" , "ImmMem_DelayedMem", "ImmMem_TotalScale", "VisuospConstr_Attention", "VisuospConstr_Language", "VisuospConstr_DelayedMem", "VisuospConstr_TotalScale", "Attention_Lang", "Attention_DelayedMem", "Attention_TotalScale", "Language_DelayedMem", "Language_TotalScale", "DelayedMem_TotalScale"); 
         $stand_sample_scores = array("imm_vs_vis_con", "imm_vs_attn", "imm_vs_lang", "imm_vs_del_mem", "imm_vs_total_score", "vis_con_vs_attn", "vis_con_vs_lang", "vis_con_vs_del_mem", "vis_con_vs_total_score", "att_vs_lang", "att_vs_del_mem", "att_vs_total_score", "lan_vs_del_mem", "lan_vs_total_score", "del_mem_vs_total_score");
 
-	//'$index' to include double array'd foreach loop 
+	//'$index' to include double array'd foreach loop
         foreach($freq_diff_scores as $index=>$freq_diff_score) {
             $discrepancy = abs($scores[$freq_diff_score."_difference"]);
-            //foreach($stand_sample_scores as $stand_sample_score) {
-                if ($discrepancy <= '40') {
-                    $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_scores[$index] from freq_diff_standardization_sample where discrepancy =:disc", array(':disc'=>$discrepancy));
-                } else {
-                    $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_scores[$index] from freq_diff_standardization_sample where discrepancy =40",null);
-                }
-            //}
-
+            if ($discrepancy <= '40') {
+                $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_scores[$index] from freq_diff_standardization_sample where discrepancy =:disc", array(':disc'=>$discrepancy));
+            } else {
+                $scores[$freq_diff_score."_freq_diff_stand_sample"] = $db->pselectOne("SELECT $stand_sample_scores[$index] from freq_diff_standardization_sample where discrepancy =40",null);
+            }
         }
 
 	//initializing scores to 0
@@ -1967,11 +1963,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 	//Total from verbal memory subtests (1, 2, 9, 11) Intrusions and Repetitions
 	//list_learning_intrusions score is now being entered instead of calculated
-	//$list_learning_intrusions_score = $scores["list_learning_intrusions"];
 	$list_learning_intrusions_score = $db->pselectOne("select list_learning_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 	$story_memory_intrusions_score = $db->pselectOne("select story_memory_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 	//$list_recall_intrusions is a calculated score
-	//$list_recall_intrusions_score = $db->pselectOne("select list_recall_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 	$list_recall_intrusions_score = $scores["list_recall_intrusions"];
 	$story_recall_intrusions_score = $db->pselectOne("select story_recall_intrusions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 
@@ -1979,17 +1973,14 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 	$list_learning_repetitions_score = $db->pselectOne("select list_learning_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 	$story_memory_repetitions_score = $db->pselectOne("select story_memory_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-	//list_recall_repetitions is being calculated not entered 
-	//$list_recall_repetitions_score = $db->pselectOne("select list_recall_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+	//list_recall_repetitions is being calculated not entered
 	$list_recall_repetitions_score = $scores["list_recall_repetitions"];
 	$story_recall_repetitions_score = $db->pselectOne("select story_recall_repetitions from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 
 	$scores["verbal_memory_total_repetitions"] = $list_learning_repetitions_score + $story_memory_repetitions_score + $list_recall_repetitions_score + $story_recall_repetitions_score;
 
-	
-	//	Non-Age adjusted scorings (assume 60-69 years old)
+	//Non-Age adjusted scorings (assume 60-69 years old)
 	$age_range = "60_69";
-	
 	$scores["immediate_memory_index_score_60_69"] = $db->pselectOne("SELECT score FROM immediate_memory_index_scores_$age_range where list_learning_ts ='" . $scores['list_learning_score'] . "' AND story_memory_ts ='". $scores['story_memory_score'] . "'",null);
 	$scores["visuospatial_constructional_index_score_60_69"] =  $db->pselectOne("SELECT score FROM visuospatial_constructional_index_scores_$age_range where figure_copy_ts ='" . $scores['figure_copy_score'] . "' AND line_orientation_ts ='". $scores['line_orientation_score'] . "'",null);
 	$scores["language_index_score_60_69"]  = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $scores['picture_naming_score'] . "' AND semantic_fluency_ts ='". $semantic_fluency_score . "'",null);
@@ -2035,77 +2026,85 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	$scores["Language_DelayedMem_stat_sig_60_69"] = $db->pselectOne("SELECT lan_del_mem from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
 	$scores["Language_TotalScale_stat_sig_60_69"] = $db->pselectOne("SELECT lan_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
 	$scores["DelayedMem_TotalScale_stat_sig_60_69"] = $db->pselectOne("SELECT del_mem_total_scale from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
-	
-	if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["visuospatial_constructional_index_score_60_69"]))
-		$scores["ImmMem_VisuospConstr_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $scores["visuospatial_constructional_index_score_60_69"];
-	if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["attention_index_score_60_69"]))
-		$scores["ImmMem_Attention_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $scores["attention_index_score_60_69"];
-	if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["language_index_score_60_69"]))
-		$scores["ImmMem_Language_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $scores["language_index_score_60_69"];
-	if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"]))
-		$scores["ImmMem_DelayedMem_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $scores["delayed_memory_index_score_60_69"];
-	
-	if(!empty($scores["visuospatial_constructional_index_score_60_69"]) && !empty($scores["attention_index_score_60_69"]))
-		$scores["VisuospConstr_Attention_difference_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] - $scores["attention_index_score_60_69"];
-	if(!empty($scores["visuospatial_constructional_index_score_60_69"]) && !empty($scores["language_index_score_60_69"]))
-		$scores["VisuospConstr_Language_difference_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] - $scores["language_index_score_60_69"];
-	if(!empty($scores["visuospatial_constructional_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"]))
-		$scores["VisuospConstr_DelayedMem_difference_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] - $scores["delayed_memory_index_score_60_69"];
-	
-	if(!empty($scores["attention_index_score_60_69"]) && !empty($scores["language_index_score_60_69"]))
-		$scores["Attention_Lang_difference_60_69"] = $scores["attention_index_score_60_69"] - $scores["language_index_score_60_69"];
-	if(!empty($scores["attention_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"]))
-		$scores["Attention_DelayedMem_difference_60_69"] = $scores["attention_index_score_60_69"] - $scores["delayed_memory_index_score_60_69"];
-	
-	if(!empty($scores["language_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"]))
-		$scores["Language_DelayedMem_difference_60_69"] = $scores["language_index_score_60_69"] - $scores["delayed_memory_index_score_60_69"];
-	
-	//Total scale scores
-	if(!empty($scores["language_index_score_60_69"]) && !empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["visuospatial_constructional_index_score_60_69"]) && !empty($scores["attention_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"])) {
-		$sum_index_scores = round($scores["immediate_memory_index_score_60_69"] + $scores["visuospatial_constructional_index_score_60_69"] + $scores["attention_index_score_60_69"] + $scores["language_index_score_60_69"] + $scores["delayed_memory_index_score_60_69"]);
-	
-		$sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
-	
-		for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
-			if ($sum_index_scores >= $sum_index_scores_ranges[$i]) {
-				$total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i],null);
-				break;
-			}
-		}
-		$scores["total_scale_index_score_60_69"] = $total_scale;
-	}
-	
-	
-	//Total scale differences
-	if(!empty($scores["immediate_memory_index_score_60_69"]))
-		$scores["ImmMem_TotalScale_difference_60_69"] = $scores["immediate_memory_index_score_60_69"]- $total_scale;
-	if(!empty($scores["visuospatial_constructional_index_score_60_69"]))
-		$scores["VisuospConstr_TotalScale_difference_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] - $total_scale;
-	if(!empty($scores["attention_index_score_60_69"]))
-		$scores["Attention_TotalScale_difference_60_69"] = $scores["attention_index_score_60_69"] - $total_scale;
-	if(!empty($scores["language_index_score_60_69"]))
-		$scores["Language_TotalScale_difference_60_69"] = $scores["language_index_score_60_69"] - $total_scale;
-	if(!empty($scores["delayed_memory_index_score_60_69"]))
-		$scores["DelayedMem_TotalScale_difference_60_69"] = $scores["delayed_memory_index_score_60_69"] - $total_scale;
-	
-	
-	//Freq difference standardization sample
-	$freq_diff_scores = array("ImmMem_VisuospConstr", "ImmMem_Attention", "ImmMem_Language" , "ImmMem_DelayedMem", "ImmMem_TotalScale", "VisuospConstr_Attention", "VisuospConstr_Language", "VisuospConstr_DelayedMem", "VisuospConstr_TotalScale", "Attention_Lang", "Attention_DelayedMem", "Attention_TotalScale", "Language_DelayedMem", "Language_TotalScale", "DelayedMem_TotalScale");
-	$stand_sample_scores = array("imm_vs_vis_con", "imm_vs_attn", "imm_vs_lang", "imm_vs_del_mem", "imm_vs_total_score", "vis_con_vs_attn", "vis_con_vs_lang", "vis_con_vs_del_mem", "vis_con_vs_total_score", "att_vs_lang", "att_vs_del_mem", "att_vs_total_score", "lan_vs_del_mem", "lan_vs_total_score", "del_mem_vs_total_score");
-	
-	//'$index' to include double array'd foreach loop
-	foreach($freq_diff_scores as $index=>$freq_diff_score) {
-		$discrepancy = abs($scores[$freq_diff_score."_difference"."_60_69"]);
-		//foreach($stand_sample_scores as $stand_sample_score) {
-		if ($discrepancy <= '40') {
-			$scores[$freq_diff_score."_freq_diff_stand_sample"."_60_69"] = $db->pselectOne("SELECT $stand_sample_scores[$index] from freq_diff_standardization_sample where discrepancy =:disc", array(':disc'=>$discrepancy));
-		} else {
-			$scores[$freq_diff_score."_freq_diff_stand_sample"."_60_69"] = $db->pselectOne("SELECT $stand_sample_scores[$index] from freq_diff_standardization_sample where discrepancy =40",null);
-		}
-		//}
-	
-	}
 
+        if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["visuospatial_constructional_index_score_60_69"])) {
+            $scores["ImmMem_VisuospConstr_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $scores["visuospatial_constructional_index_score_60_69"];
+        }
+        if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["attention_index_score_60_69"])) {
+            $scores["ImmMem_Attention_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $scores["attention_index_score_60_69"];
+        }
+        if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["language_index_score_60_69"])) {
+            $scores["ImmMem_Language_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $scores["language_index_score_60_69"];
+        }
+        if(!empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"])) {
+            $scores["ImmMem_DelayedMem_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $scores["delayed_memory_index_score_60_69"];
+        }
+
+        if(!empty($scores["visuospatial_constructional_index_score_60_69"]) && !empty($scores["attention_index_score_60_69"])) {
+            $scores["VisuospConstr_Attention_difference_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] - $scores["attention_index_score_60_69"];
+        }
+        if(!empty($scores["visuospatial_constructional_index_score_60_69"]) && !empty($scores["language_index_score_60_69"])) {
+            $scores["VisuospConstr_Language_difference_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] - $scores["language_index_score_60_69"];
+        }
+        if(!empty($scores["visuospatial_constructional_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"])) {
+            $scores["VisuospConstr_DelayedMem_difference_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] - $scores["delayed_memory_index_score_60_69"];
+        }
+
+        if(!empty($scores["attention_index_score_60_69"]) && !empty($scores["language_index_score_60_69"])) {
+            $scores["Attention_Lang_difference_60_69"] = $scores["attention_index_score_60_69"] - $scores["language_index_score_60_69"];
+        if(!empty($scores["attention_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"])) {
+            $scores["Attention_DelayedMem_difference_60_69"] = $scores["attention_index_score_60_69"] - $scores["delayed_memory_index_score_60_69"];
+        }
+
+        if(!empty($scores["language_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"])) {
+            $scores["Language_DelayedMem_difference_60_69"] = $scores["language_index_score_60_69"] - $scores["delayed_memory_index_score_60_69"];
+        }
+
+        //Total scale scores
+        if(!empty($scores["language_index_score_60_69"]) && !empty($scores["immediate_memory_index_score_60_69"]) && !empty($scores["visuospatial_constructional_index_score_60_69"]) && !empty($scores["attention_index_score_60_69"]) && !empty($scores["delayed_memory_index_score_60_69"])) {
+            $sum_index_scores = round($scores["immediate_memory_index_score_60_69"] + $scores["visuospatial_constructional_index_score_60_69"] + $scores["attention_index_score_60_69"] + $scores["language_index_score_60_69"] + $scores["delayed_memory_index_score_60_69"]);
+
+            $sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
+
+            for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
+                if ($sum_index_scores >= $sum_index_scores_ranges[$i]) {
+                    $total_scale = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i],null);
+                    break;
+                }
+            }
+            $scores["total_scale_index_score_60_69"] = $total_scale;
+        }
+
+        //Total scale differences
+        if(!empty($scores["immediate_memory_index_score_60_69"])) {
+            $scores["ImmMem_TotalScale_difference_60_69"] = $scores["immediate_memory_index_score_60_69"] - $total_scale;
+        }
+        if(!empty($scores["visuospatial_constructional_index_score_60_69"])) {
+            $scores["VisuospConstr_TotalScale_difference_60_69"] = $scores["visuospatial_constructional_index_score_60_69"] - $total_scale;
+        }
+        if(!empty($scores["attention_index_score_60_69"])) {
+            $scores["Attention_TotalScale_difference_60_69"] = $scores["attention_index_score_60_69"] - $total_scale;
+        }
+        if(!empty($scores["language_index_score_60_69"])) {
+            $scores["Language_TotalScale_difference_60_69"] = $scores["language_index_score_60_69"] - $total_scale;
+        }
+        if(!empty($scores["delayed_memory_index_score_60_69"])) {
+            $scores["DelayedMem_TotalScale_difference_60_69"] = $scores["delayed_memory_index_score_60_69"] - $total_scale;
+        }
+
+        //Freq difference standardization sample
+        $freq_diff_scores = array("ImmMem_VisuospConstr", "ImmMem_Attention", "ImmMem_Language" , "ImmMem_DelayedMem", "ImmMem_TotalScale", "VisuospConstr_Attention", "VisuospConstr_Language", "VisuospConstr_DelayedMem", "VisuospConstr_TotalScale", "Attention_Lang", "Attention_DelayedMem", "Attention_TotalScale", "Language_DelayedMem", "Language_TotalScale", "DelayedMem_TotalScale");
+        $stand_sample_scores = array("imm_vs_vis_con", "imm_vs_attn", "imm_vs_lang", "imm_vs_del_mem", "imm_vs_total_score", "vis_con_vs_attn", "vis_con_vs_lang", "vis_con_vs_del_mem", "vis_con_vs_total_score", "att_vs_lang", "att_vs_del_mem", "att_vs_total_score", "lan_vs_del_mem", "lan_vs_total_score", "del_mem_vs_total_score");
+
+        //'$index' to include double array'd foreach loop
+        foreach($freq_diff_scores as $index=>$freq_diff_score) {
+            $discrepancy = abs($scores[$freq_diff_score."_difference"."_60_69"]);
+            if ($discrepancy <= '40') {
+                $scores[$freq_diff_score."_freq_diff_stand_sample"."_60_69"] = $db->pselectOne("SELECT $stand_sample_scores[$index] from freq_diff_standardization_sample where discrepancy =:disc", array(':disc'=>$discrepancy));
+            } else {
+                $scores[$freq_diff_score."_freq_diff_stand_sample"."_60_69"] = $db->pselectOne("SELECT $stand_sample_scores[$index] from freq_diff_standardization_sample where discrepancy =40",null);
+            }
+        }
 
         // save scores
         $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
