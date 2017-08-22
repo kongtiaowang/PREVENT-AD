@@ -896,22 +896,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>1. List Learning</b>");
 
-//        $this->wordlist = array("market"=>"Market", "package"=>"Package", "elbow"=>"Elbow", "apple"=>"Apple", "story"=>"Story", "carpet"=>"Carpet", "bubble"=>"Bubble", "highway"=>"Highway", "saddle"=>"Saddle", "powder"=>"Powder", /*b*/ "candle"=>"Candle", "sugar"=>"Sugar", "wagon"=>"Wagon", "hotel"=>"Hotel", "farmer"=>"Farmer", "village"=>"Village", "sandwich"=>"Sandwich", "feather"=>"Feather", "artist"=>"Artist", "paper"=>"Paper", /*c*/ "sunset"=>"Sunset", "baby"=>"Baby", "perfume"=>"Perfume", "chimney"=>"Chimney", "iron"=>"Iron", "puzzle"=>"Puzzle", "shelter"=>"Shelter", "monkey"=>"Monkey", "football"=>"Football", "penny"=>"Penny", /*d*/ "coffee"=>"Coffee", "jacket"=>"Jacket", "table"=>"Table", "pigeon"=>"Pigeon", "hammer"=>"Hammer", "slipper"=>"Slipper", "barrel"=>"Barrel", "garden"=>"Garden", "wedding"=>"Wedding", "rabbit"=>"Rabbit", /*a french*/ 'mouton'=>'Mouton', 'paquet'=>'Paquet', 'orteil'=>'Orteil', 'melon'=>'Melon', 'recit'=>'Recit', 'tapis'=>'Tapis', 'velo'=>'Velo', 'cadeau'=>'Cadeau', 'cahier'=>'Cahier', 'cousin'=>'Cousin', /*b french*/ 'bougie'=>'Bougie', 'gateau'=>'Gateau', 'wagon2'=>'Wagon', 'maison'=>'Maison', 'tracteur'=>'Tracteur', 'soleil'=>'Soleil', 'sandwich2'=>'Sandwich', 'oiseau'=>'Oiseau', 'acteur'=>'Acteur', 'raisin'=>'Raisin', /*c french*/ 'soiree'=>'Soiree', 'bebe'=>'Bebe', 'parfum'=>'Parfum', 'requin'=>'Requin', 'couteau'=>'Couteau', 'poupee'=>'Poupee', 'abri'=>'Abri', 'renard'=>'Renard', 'hockey'=>'Hockey', 'cheveux'=>'Cheveux', /*d french*/ 'bleuet'=>'Bleuet', 'manteau'=>'Manteau', 'poteau'=>'Poteau', 'pigeon2'=>'Pigeon', 'marteau'=>'Marteau', 'trottoir'=>'Trottoir', 'taxi'=>'Taxi', 'jardin'=>'Jardin', 'noel'=>'Noel', 'lapin'=>'Lapin');
-
-        $db =& Database::singleton();
-//	$query_candidate_age = $db->pselectOne("select Candidate_Age from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-//	if (!empty($query_candidate_age))
-//        	$this->candidate_age = floor(($query_candidate_age)/12);
-//        $this->test_version = $db->pselectOne("SELECT test_version from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
-//        $this->test_language = $db->pselectOne("SELECT test_language from RBANS where CommentID=:cid", array('cid'=>$this->commentID)); //'A';
-
         $group[] =&$this->form->createElement("static", "trial_1_header", null);
         $group[] =&$this->form->createElement("static", "trial_2_header", null);
         $group[] =&$this->form->createElement("static", "trial_3_header", null);
         $group[] =&$this->form->createElement("static", "trial_4_header", null);
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
-
 
         //depending on test version, select the appropriate words that make up that list
         for ($i=1; $i<=10; $i++) {
@@ -958,16 +948,15 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
             //null commentID therefore no test_version nor test_language [purpose for ip_output.txt to not break]
             if (empty($this->test_version) && empty($this->test_language)) {
-                    $this->new_list = array(null=>"") + $this->wordlist + array("other"=>"Other", "not_answered"=>"Not Answered");
+                $this->new_list = array(null=>"") + $this->wordlist + array("other"=>"Other", "not_answered"=>"Not Answered");
             }
-
 
             //get numeric keys of the list
             $this->keys = array_keys($this->wordlist);
             $word = $this->wordlist[$this->keys[$this->j-1]];
 
             for ($trial=1; $trial<=4; $trial++) {
-                    $group[] =&$this->form->createElement("select", "list_learning{$i}_trial$trial", "", $this->new_list);
+                $group[] =&$this->form->createElement("select", "list_learning{$i}_trial$trial", "", $this->new_list);
             }
 
             //naming group and making the fields in each group(row) required and to show the warning message
@@ -978,16 +967,15 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
             unset($group);
 
-
             //extra 3 fields
             if($i==10) {
-		for($iextra=11;$iextra<=14;$iextra++) {
+                for($iextra=11;$iextra<=14;$iextra++) {
+                    for ($trialextra=1; $trialextra<=4; $trialextra++) {
+                        $group[] = $this->form->createElement("select", "list_learning{$iextra}_trial{$trialextra}", "", $this->new_list);
+                    }
+                    $this->form->addGroup($group, "list_learning{$iextra}", "", $this->_GUIDelimiter, false);
 		    for ($trialextra=1; $trialextra<=4; $trialextra++) {
-			    $group[] =&$this->form->createElement("select", "list_learning{$iextra}_trial$trialextra", "", $this->new_list);
-		    }
-		    $this->form->addGroup($group, "list_learning{$iextra}", "", $this->_GUIDelimiter, false);
-		    for ($trialextra=1; $trialextra<=4; $trialextra++) {
-			    $this->XINRegisterRule("list_learning{$iextra}_trial$trialextra", array("list_learning{$iextra}_trial$trialextra{@}=={@}"),"All fields in this row are required","list_learning{$iextra}");
+                        $this->XINRegisterRule("list_learning{$iextra}_trial{$trialextra}", array("list_learning{$iextra}_trial{$trialextra}{@}=={@}"),"All fields in this row are required","list_learning{$iextra}");
 		    }
 		    unset($group);
 		}
@@ -996,7 +984,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
 
         $this->index = $this->j-10;
-        if ($this->index<0) { $this->index =0; }
+        if ($this->index < 0) {
+            $this->index = 0;
+        }
         $this->primacy_array = array_slice($this->wordlist, $this->index, 3);
         $this->mid_array = array_slice($this->wordlist, $this->index+3, 4);
         $this->recency_array = array_slice($this->wordlist, $this->index+7, 3);
@@ -1020,7 +1010,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency Total</b>");
         $this->form->addElement('select', "list_learning_intrusions", $this->indent . "<b>Intrusions</b>",$totwenty);
         $this->form->addElement('select', "list_learning_repetitions", $this->indent . "<b>Repetitions</b>",$totwenty);
-
 
         $this->form->addElement('static', null, "</br>");
         $this->form->addElement('static', null, "<b>2. Story Memory</b>");
@@ -1062,16 +1051,15 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         for ($i=1; $i<=10; $i++) {
             $group[] =&$this->form->createElement("select", "figure_copy_drawing{$i}", "", $this->zeroToOne);
             $group[] =&$this->form->createElement("select", "figure_copy_placement{$i}", "", $this->zeroToOne);
-            $group[] =&$this->form->createElement("static", "figure_copy_score{$i}", ""); 
+            $group[] =&$this->form->createElement("static", "figure_copy_score{$i}", "");
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
         }
 
-//        $this->form->addElement('static', null, "</br>");
+        $group[] =&$this->form->createElement("static", "figure_copy_drawing_score", "");
+        $group[] =&$this->form->createElement("static", "figure_copy_placement_score", "");
 
-        $group[] =&$this->form->createElement("static", "figure_copy_drawing_score", ""); //, $zeroToOne);
-        $group[] =&$this->form->createElement("static", "figure_copy_placement_score", ""); //, "", $zeroToOne);
-//this is only for styling purposes, to lessen the gap within each row item
+        //this is only for styling purposes, to lessen the gap within each row item
         for ($i=0; $i<=35; $i++) {
             $group[] =&$this->form->createElement("static", "", "");
         }
