@@ -706,7 +706,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
         $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
         $this->form->addGroup($group, null, $this->indent."<b>Index Scores</b>", $this->_GUIDelimiter, false);
-        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
         unset($group);
 
         $group[] = $this->form->createElement('static', "immediate_memory_index_score", "", null);
@@ -870,7 +869,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
         $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
         $this->form->addGroup($group, null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>", $this->_GUIDelimiter, false);
-        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
         unset($group);
 
         $group[] = $this->form->createElement('static', "verbal_memory_total_intrusions", "", null);
