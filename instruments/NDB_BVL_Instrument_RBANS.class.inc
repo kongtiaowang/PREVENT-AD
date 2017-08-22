@@ -1177,7 +1177,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
     }
 
-	function _page5(){
+    function _page5(){
         //10. List Recognition
         $this->form->addElement('static', null, "<b>10. List Recognition</b>");
         $this->form->addElement('static', null, "</br>");
@@ -1187,7 +1187,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->keys = array_keys($this->list_recognition_words);
         for ($i=1; $i<21; $i++) {
             $label = $this->list_recognition_words[$this->keys[$i-1]];
-            $this->form->addElement("select", "list_recognition$i", $this->indent . $label, $this->yesNo);
+            $this->form->addElement("select", "list_recognition{$i}", $this->indent . $label, $this->yesNo);
             $this->form->addElement('static', null, "<hr>");
         }
 
@@ -1202,8 +1202,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         //11. Story Recall
         $this->form->addElement('static', null, "<b>11. Story Recall</b>");
         for ($i=1; $i<13; $i++) {
-            $this->form->addElement("select", "story_recall$i", $this->indent . $i, $this->zeroToOne);
-
+            $this->form->addElement("select", "story_recall{$i}", $this->indent . $i, $this->zeroToOne);
             $this->form->addElement('static', null, "<hr>");
         }
 
@@ -1225,19 +1224,18 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
 
-
         for ($i=1; $i<=10; $i++) {
             $group[] =&$this->form->createElement("select", "figure_recall_drawing{$i}", "", $this->zeroToOne);
             $group[] =&$this->form->createElement("select", "figure_recall_placement{$i}", "", $this->zeroToOne);
-            $group[] =&$this->form->createElement("static", "figure_recall_score{$i}"); 
+            $group[] =&$this->form->createElement("static", "figure_recall_score{$i}");
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
-
         }
 
-        $group[] =&$this->form->createElement("static", "figure_recall_drawing_score", ""); //, $zeroToOne);
-        $group[] =&$this->form->createElement("static", "figure_recall_placement_score", ""); //, "", $zeroToOne);
-//this is only for styling purposes, to lessen the gap within each row item
+        $group[] =&$this->form->createElement("static", "figure_recall_drawing_score", "");
+        $group[] =&$this->form->createElement("static", "figure_recall_placement_score", "");
+
+        //this is only for styling purposes, to lessen the gap within each row item
         for ($i=0; $i<=35; $i++) {
             $group[] =&$this->form->createElement("static", "", "");
         }
@@ -1251,11 +1249,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "Candidate age: $this->candidate_age");
 
         $this->form->addElement('static', null, "</br>");
-
         $this->addTextAreaElement("observations", "<b>Observations:</b>", array("observations{@}=={@}NEVER_REQUIRED"));
-
-
         $this->form->addElement("static", null, "</br>");
+
     }
 
     function score()
