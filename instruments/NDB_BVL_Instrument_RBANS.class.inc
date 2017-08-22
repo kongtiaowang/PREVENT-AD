@@ -1071,14 +1071,13 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
 	}
 
-	function _page3(){
+    function _page3(){
         //4. Line Orientation
         $this->form->addElement('static', null, "<b>4. Line Orientation</b>");
         $this->form->addElement('static', null, "</br>");
 
         for ($i=1; $i<=10; $i++) {
-            $this->form->addElement('select', "line_orientation$i", $this->indent . "$i", $this->zeroToTwo);
-
+            $this->form->addElement('select', "line_orientation{$i}", $this->indent . "$i", $this->zeroToTwo);
             $this->form->addElement('static', null, "<hr>");
         }
 
@@ -1090,8 +1089,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "</br>");
 
         for ($i=1; $i<=10; $i++) {
-            $this->form->addElement('select', "picture_naming$i", $this->indent . "$i", $this->zeroToOne);
-
+            $this->form->addElement('select', "picture_naming{$i}", $this->indent . "$i", $this->zeroToOne);
             $this->form->addElement('static', null, "<hr>");
         }
 
@@ -1112,7 +1110,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("select", "semantic_fluency_repetitions", $this->indent . "<b>Repetitions</b>", $this->toTen);
         $this->form->addElement('static', null, "</br>");
 
-	}
+    }
 
 	function _page4(){
         //7. Digit Span
