@@ -434,8 +434,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "</br>");
 
-        //$this->form->addElement('header', 'null', "Scores");
-
         $this->form->addElement('static', null, "</br>");
         $group[] = $this->form->createElement("static", "current_scores_header", "");
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
@@ -446,457 +444,296 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addGroup($group, null, "<b>1. List Learning Scores</b>", $this->_GUIDelimiter, false);
         unset($group);
 
-//        $this->form->addElement('static', "list_learning_score", $this->indent . "<b>Total Score (0-40)</b>");
-            $group[] = $this->form->createElement('static', "list_learning_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-40)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "list_learning_primacy_trial1", $this->indent . "<b>Primacy Trial 1</b>");
-            $group[] = $this->form->createElement('static', "list_learning_primacy_trial1", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Primacy Trial 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "list_learning_mid_trial1", $this->indent . "<b>Middle Trial 1</b>");
-            $group[] = $this->form->createElement('static', "list_learning_mid_trial1", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Middle Trial 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "list_learning_recency_trial1", $this->indent . "<b>Recency Trial 1</b>");
-            $group[] = $this->form->createElement('static', "list_learning_recency_trial1", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Recency Trial 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "list_learning_primacy", $this->indent . "<b>Primacy Total</b>");
-            $group[] =$this->form->createElement('static', "list_learning_primacy", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Primacy Total</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "list_learning_mid", $this->indent . "<b>Middle Total</b>");
-            $group[] = $this->form->createElement('static', "list_learning_mid", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Middle Total</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "list_learning_recency", $this->indent . "<b>Recency Total</b>");
-            $group[] = $this->form->createElement('static', "list_learning_recency", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Recency Total</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "list_learning_intrusions", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Intrusions</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "list_learning_repetitions", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Repetitions</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "</br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>2. Story Memory Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "story_memory_score", $this->indent . "<b>Total Score (0-24)</b>");
-            $group[] = $this->form->createElement('static', "story_memory_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-24)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "story_memory_primacy_trial1", $this->indent . "<b>Primacy Trial 1</b>");
-            $group[] = $this->form->createElement('static', "story_memory_primacy_trial1", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Primacy Trial 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "story_memory_mid_trial1", $this->indent . "<b>Middle Trial 1</b>");
-            $group[] = $this->form->createElement('static', "story_memory_mid_trial1", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Middle Trial 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "story_memory_recency_trial1", $this->indent . "<b>Recency Trial 1</b>");
-            $group[] = $this->form->createElement('static', "story_memory_recency_trial1", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Recency Trial 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "story_memory_primacy", $this->indent . "<b>Primacy Total</b>");
-            $group[] = $this->form->createElement('static', "story_memory_primacy", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Primacy Total</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "story_memory_mid", $this->indent . "<b>Middle Total</b>");
-            $group[] = $this->form->createElement('static', "story_memory_mid", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Middle Total</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "story_memory_recency", $this->indent . "<b>Recency Total</b>");
-            $group[] = $this->form->createElement('static', "story_memory_recency", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Recency Total</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "story_memory_intrusions", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Intrusions</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "story_memory_repetitions", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Repetitions</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>3. Figure Copy Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-//        $this->form->addElement('static', "figure_copy_score", $this->indent . "<b>Total Score (0-20)</b>");
-            $group[] = $this->form->createElement('static', "figure_copy_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-20)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>4. Line Orientation Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-//        $this->form->addElement('static', "line_orientation_score", $this->indent . "<b>Total Score (0-20)</b>");
-            $group[] = $this->form->createElement('static', "line_orientation_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-20)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>5. Picture Naming Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "picture_naming_score", $this->indent . "<b>Total Score (0-10)</b>");
-            $group[] = $this->form->createElement('static', "picture_naming_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-10)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>6. Semantic Fluency Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "semantic_fluency_score", $this->indent . "<b>Total Score (0-40)</b>");
-            $group[] = $this->form->createElement('static', "semantic_fluency_score_raw", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-40) raw</b>", $this->_GUIDelimiter, false);
-            unset($group);
-            $group[] = $this->form->createElement('static', "semantic_fluency_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-44) adjusted</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement("static", "semantic_fluency_intrusions", $this->indent . "<b>Intrusions:</b>");
-            $group[] = $this->form->createElement('static', "semantic_fluency_intrusions", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Intrusions:</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement("static", "semantic_fluency_repetitions", $this->indent . "<b>Repetitions:</b>");
-            $group[] = $this->form->createElement('static', "semantic_fluency_repetitions", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Repetitions:</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>7. Digit Span Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "digit_span_score", $this->indent . "<b>Total Score (0-16)</b>");
-            $group[] = $this->form->createElement('static', "digit_span_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-16)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "digit_span", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent .  "<b>Digit Span</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>8. Coding Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "coding_score", $this->indent . "<b>Total Score (0-89)</b>");
-            $group[] = $this->form->createElement('static', "coding_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-89)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>9. List Recall Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement("static", "list_recall_score", $this->indent . "<b>Total Score (0-10)</b>");
-            $group[] = $this->form->createElement('static', "list_recall_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-10)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "list_recall_intrusions", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Intrusions</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "list_recall_repetitions", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Repetitions</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement("static", "list_recall_primacy", $this->indent . "<b>Primacy</b>");
-            $group[] = $this->form->createElement('static', "list_recall_primacy", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Primacy</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement("static", "list_recall_mid", $this->indent . "<b>Middle</b>");
-            $group[] = $this->form->createElement('static', "list_recall_mid", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Middle</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement("static", "list_recall_recency", $this->indent . "<b>Recency</b>");
-            $group[] = $this->form->createElement('static', "list_recall_recency", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Recency</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement("static", "list_recall_failure_2", $this->indent . "<b>Failure to recall words said at least 2 times in subtest 1</b>");
-            $group[] = $this->form->createElement('static', "list_recall_failure_2", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Failure to recall words said at least 2 times in subtest 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "list_recall_failure_3", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Failure to recall words said at least 3 times in subtest 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "list_recall_failure_4", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Failure to recall words said at least 4 times in subtest 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>10. List Recognition Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-//        $this->form->addElement('static', "list_recognition_score", $this->indent . "<b>Total Score</b>");
-            $group[] = $this->form->createElement('static', "list_recognition_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "list_recognition_targets_score", $this->indent . "<b>Targets</b>");
-            $group[] = $this->form->createElement('static', "list_recognition_targets_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Targets</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "list_recognition_distractors_score", $this->indent . "<b>Distractors</b>");
-            $group[] = $this->form->createElement('static', "list_recognition_distractors_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Distractors</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "list_recognition_failure_2", $this->indent . "<b>Failure to recognize words said at least 2 times in subtest 1</b>");
-            $group[] = $this->form->createElement('static', "list_recognition_failure_2", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Failure to recognize words said at least 2 times in subtest 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "list_recognition_failure_3", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Failure to recognize words said at least 3 times in subtest 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "list_recognition_failure_4", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Failure to recognize words said at least 4 times in subtest 1</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>11. Story Recall Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-//        $this->form->addElement('static', "story_recall_score", $this->indent."<b>Total Score (0-12)</b>");
-            $group[] = $this->form->createElement('static', "story_recall_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-12)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "story_recall_primacy", $this->indent."<b>Primacy</b>");
-            $group[] = $this->form->createElement('static', "story_recall_primacy", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Primacy</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "story_recall_mid", $this->indent."<b>Middle</b>");
-            $group[] = $this->form->createElement('static', "story_recall_mid", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Middle</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "story_recall_recency", $this->indent."<b>Recency</b>");
-            $group[] = $this->form->createElement('static', "story_recall_recency", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Recency</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "story_recall_intrusions", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Intrusions</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "story_recall_repetitions", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Repetitions</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-//        $this->form->addElement('static', "story_recall_failure_2", $this->indent."<b>Failure to recall words said at least 2 times in subtest 2</b>");
-            $group[] = $this->form->createElement('static', "story_recall_failure_2", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Failure to recall words said at least 2 times in subtest 2</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>12. Figure Recall Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-//        $this->form->addElement('static', "figure_recall_score", $this->indent."<b>Total Score (0-20)</b>");
-            $group[] = $this->form->createElement('static', "figure_recall_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-20)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent."<b>Index Scores</b>", $this->_GUIDelimiter, false);
-            unset($group);
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-//        $this->form->addElement('static', "immediate_memory_index_score", "1. Immediate Memory");
-            $group[] = $this->form->createElement('static', "immediate_memory_index_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "1. Immediate Memory", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "visuospatial_constructional_index_score", "2. Visuospatial/Constructional");
-            $group[] = $this->form->createElement('static', "visuospatial_constructional_index_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "2. Visuospatial/Constructional", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "language_index_score", "3. Language");
-            $group[] = $this->form->createElement('static', "language_index_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "3. Language", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "attention_index_score", "4. Attention");
-            $group[] = $this->form->createElement('static', "attention_index_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "4. Attention", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement('static', "delayed_memory_index_score", "5. Delayed Memory");
-            $group[] = $this->form->createElement('static', "delayed_memory_index_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "5. Delayed Memory", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-//        $this->form->addElement('static', "total_scale_index_score", "Total Scale Score:");
-            $group[] = $this->form->createElement('static', "total_scale_index_score", "", null);
-            $this->form->addGroup($group, null, $this->indent . "Total Scale Score:", $this->_GUIDelimiter, false);
-            unset($group);
+        $group[] = $this->form->createElement('static', "list_learning_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-40)</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_learning_primacy_trial1", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Primacy Trial 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_learning_mid_trial1", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Middle Trial 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_learning_recency_trial1", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Recency Trial 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_learning_primacy", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Primacy Total</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_learning_mid", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Middle Total</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_learning_recency", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Recency Total</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_learning_intrusions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Intrusions</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_learning_repetitions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Repetitions</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "</br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>2. Story Memory Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_memory_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-24)</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_memory_primacy_trial1", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Primacy Trial 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_memory_mid_trial1", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Middle Trial 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_memory_recency_trial1", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Recency Trial 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_memory_primacy", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Primacy Total</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_memory_mid", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Middle Total</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_memory_recency", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Recency Total</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_memory_intrusions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Intrusions</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_memory_repetitions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Repetitions</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>3. Figure Copy Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "figure_copy_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-20)</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>4. Line Orientation Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "line_orientation_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-20)</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>5. Picture Naming Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "picture_naming_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-10)</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>6. Semantic Fluency Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "semantic_fluency_score_raw", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-40) raw</b>", $this->_GUIDelimiter, false);
+        unset($group);
+        $group[] = $this->form->createElement('static', "semantic_fluency_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-44) adjusted</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "semantic_fluency_intrusions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Intrusions:</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "semantic_fluency_repetitions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Repetitions:</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>7. Digit Span Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "digit_span_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-16)</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "digit_span", "", null);
+        $this->form->addGroup($group, null, $this->indent .  "<b>Digit Span</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>8. Coding Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "coding_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-89)</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>9. List Recall Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recall_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-10)</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recall_intrusions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Intrusions</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recall_repetitions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Repetitions</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recall_primacy", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Primacy</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recall_mid", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Middle</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recall_recency", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Recency</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recall_failure_2", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Failure to recall words said at least 2 times in subtest 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recall_failure_3", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Failure to recall words said at least 3 times in subtest 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recall_failure_4", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Failure to recall words said at least 4 times in subtest 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>10. List Recognition Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recognition_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recognition_targets_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Targets</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recognition_distractors_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Distractors</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recognition_failure_2", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Failure to recognize words said at least 2 times in subtest 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recognition_failure_3", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Failure to recognize words said at least 3 times in subtest 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "list_recognition_failure_4", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Failure to recognize words said at least 4 times in subtest 1</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>11. Story Recall Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_recall_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-12)</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_recall_primacy", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Primacy</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_recall_mid", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Middle</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_recall_recency", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Recency</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_recall_intrusions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Intrusions</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_recall_repetitions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Repetitions</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "story_recall_failure_2", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Failure to recall words said at least 2 times in subtest 2</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>12. Figure Recall Scores</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "figure_recall_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "<b>Total Score (0-20)</b>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, $this->indent."<b>Index Scores</b>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "immediate_memory_index_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "1. Immediate Memory", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "visuospatial_constructional_index_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "2. Visuospatial/Constructional", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "language_index_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "3. Language", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "attention_index_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "4. Attention", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group[] = $this->form->createElement('static', "delayed_memory_index_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "5. Delayed Memory", $this->_GUIDelimiter, false);
+        unset($group);
+
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $group[] = $this->form->createElement('static', "total_scale_index_score", "", null);
+        $this->form->addGroup($group, null, $this->indent . "Total Scale Score:", $this->_GUIDelimiter, false);
+        unset($group);
 
         $db =& Database::singleton();
         $picture_naming_score = $db->pselectOne("SELECT picture_naming_score FROM RBANS WHERE CommentID = '$this->commentID'",null);
@@ -906,9 +743,9 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
 
         $query_candidate_age = $db->pselectOne("select Candidate_Age from RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-        if (!empty($query_candidate_age))
+        if (!empty($query_candidate_age)) {
             $this->candidate_age = floor(($query_candidate_age)/12);
-        $age_range = "60_69";
+        }
         if ($this->candidate_age >= 50 && $this->candidate_age <= 59) {
             $age_range = "50_59";
         }
@@ -920,50 +757,43 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
         elseif($this->candidate_age >=80 && $this->candidate_age <= 89) {
             $age_range = "80_89";
+        } else {
+            $age_range = "60_69";
         }
 
-        if ($age_range != "") {
-            $language_index_score_raw_semantic = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $picture_naming_score . "' AND semantic_fluency_ts ='". $semantic_fluency_score_raw . "'",null);
-            $immediate_memory_index_score = $db->pselectOne("SELECT immediate_memory_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-            $visuospatial_constructional_index_score = $db->pselectOne("SELECT visuospatial_constructional_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-            $attention_index_score = $db->pselectOne("SELECT attention_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
-            $delayed_memory_index_score = $db->pselectOne("SELECT delayed_memory_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+        $language_index_score_raw_semantic = $db->pselectOne("SELECT score FROM language_index_scores_$age_range where picture_naming_ts ='" . $picture_naming_score . "' AND semantic_fluency_ts ='". $semantic_fluency_score_raw . "'",null);
+        $immediate_memory_index_score = $db->pselectOne("SELECT immediate_memory_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+        $visuospatial_constructional_index_score = $db->pselectOne("SELECT visuospatial_constructional_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+        $attention_index_score = $db->pselectOne("SELECT attention_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
+        $delayed_memory_index_score = $db->pselectOne("SELECT delayed_memory_index_score FROM RBANS where CommentId=:cid", array('cid'=>$this->commentID));
 
-            if(!empty($language_index_score_raw_semantic) && !empty($immediate_memory_index_score) && !empty($visuospatial_constructional_index_score) && !empty($attention_index_score) && !empty($delayed_memory_index_score)) {
-                $sum_index_scores_raw_semantic = $immediate_memory_index_score + $visuospatial_constructional_index_score + $attention_index_score + $language_index_score_raw_semantic + $delayed_memory_index_score;
+        if(!empty($language_index_score_raw_semantic) && !empty($immediate_memory_index_score) && !empty($visuospatial_constructional_index_score) && !empty($attention_index_score) && !empty($delayed_memory_index_score)) {
+            $sum_index_scores_raw_semantic = $immediate_memory_index_score + $visuospatial_constructional_index_score + $attention_index_score + $language_index_score_raw_semantic + $delayed_memory_index_score;
 
-                $sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
+            $sum_index_scores_ranges = array(788,775,762,749,736,724,712,700,688,676,664,652,640,637,633,629,625,622,620,618,616,614,613,611,609,607,605,603,601,599,597,594,592,589,587,584,581,577,574,571,567,563,560,557,555,552,549,546,543,540,537,534,531,528,524,521,517,514,510,506,500,497,494,491,488,484,480,476,472,469,465,462,459,455,450,445,441,436,431,427,420,415,410,406,403,399,395,392,388,385,381,377,373,368,364,360,356,352,348,344,340,337,334,331,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,);
 
-                for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
-                    if ($sum_index_scores_raw_semantic >= $sum_index_scores_ranges[$i]) {
-                        $total_scale_raw_semantic = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i],null);
-                        break;
-                    }
+            for ($i=0; $i<sizeof($sum_index_scores_ranges); $i++) {
+                if ($sum_index_scores_raw_semantic >= $sum_index_scores_ranges[$i]) {
+                    $total_scale_raw_semantic = $db->pselectOne("SELECT total_scale_of_index_scores from total_scale_index_score_equivalents where sum_of_index_scores=".$sum_index_scores_ranges[$i],null);
+                    break;
                 }
-                $total_scale_index_score_raw_semantic = $total_scale_raw_semantic;
             }
+            $total_scale_index_score_raw_semantic = $total_scale_raw_semantic;
         }
-            $group[] = $this->form->createElement('static', "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "Language Index Score with raw semantic: " . $language_index_score_raw_semantic, $this->_GUIDelimiter, false);
-            unset($group);
-            $group[] = $this->form->createElement('static', "", "", null);
-            $this->form->addGroup($group, null, $this->indent . "Total Scale Score with raw semantic: " . $total_scale_index_score_raw_semantic, $this->_GUIDelimiter, false);
-            unset($group);
 
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
+        $group = array();
+        $this->form->addGroup($group, null, $this->indent . "Language Index Score with raw semantic: " . $language_index_score_raw_semantic, $this->_GUIDelimiter, false);
+        unset($group);
 
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent."<b>Index Differences</b>", $this->_GUIDelimiter, false);
-            unset($group);
+        $group = array();
+        $this->form->addGroup($group, null, $this->indent . "Total Scale Score with raw semantic: " . $total_scale_index_score_raw_semantic, $this->_GUIDelimiter, false);
+        unset($group);
 
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, $this->indent."<b>Index Differences</b>", $this->_GUIDelimiter, false);
+        unset($group);
 
         $group[] = $this->form->createElement("static", "difference_header", "", null);
         $group[] = $this->form->createElement("static", "stat_sig_header", "", null);
@@ -973,135 +803,83 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         $index_diff_items = array("ImmMem_VisuospConstr"=>"Immediate Memory - Visuospatial/Constructional", "ImmMem_Attention"=>"Immediate Memory - Attention", "ImmMem_Language"=>"Immediate Memory - Language", "ImmMem_DelayedMem"=>"Immediate Memory - Delayed Memory", "ImmMem_TotalScale"=>"Immediate Memory - Total Scale", "VisuospConstr_Attention"=>"Visuospatial/Constructional - Attention", "VisuospConstr_Language"=>"Visuospatial/constructional - Language", "VisuospConstr_DelayedMem"=>"Visuospatial/Constructional - Delayed Memory", "VisuospConstr_TotalScale"=>"Visuospatial/Constructional - Total Scale", "Attention_Lang"=>"Attention - Language", "Attention_DelayedMem"=>"Attention - Delayed Memory", "Attention_TotalScale"=>"Attention - Total Scale", "Language_DelayedMem"=>"Language - Delayed Memory", "Language_TotalScale"=>"Language - Total Scale", "DelayedMem_TotalScale"=>"Delayed Memory - Total Scale");
 
-
         foreach ($index_diff_items as $field=>$value) {
-//            $this->form->addElement("static", null, $this->indent."$value");
             $group[] = $this->form->createElement("static", "{$field}_difference", "", null);
             $group[] = $this->form->createElement("static", "{$field}_stat_sig", "", null);
             $group[] = $this->form->createElement("static", "{$field}_freq_diff_stand_sample", "", null);
             $this->form->addGroup($group, null, "$value", $this->_GUIDelimiter, false);
             unset($group);
         }
-        
-        
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
 
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent."<b>Index Scores Non-Age Adjusted (<font color='red'>60-69</font>)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-        
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, $this->indent."<b>Index Scores Non-Age Adjusted (<font color='red'>60-69</font>)</b>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        unset($group);
 
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-        
         $group[] = $this->form->createElement('static', "immediate_memory_index_score_60_69", "", null);
         $this->form->addGroup($group, null, $this->indent . "1. Immediate Memory", $this->_GUIDelimiter, false);
         unset($group);
-        
+
         $group[] = $this->form->createElement('static', "visuospatial_constructional_index_score_60_69", "", null);
         $this->form->addGroup($group, null, $this->indent . "2. Visuospatial/Constructional", $this->_GUIDelimiter, false);
         unset($group);
-        
+
         $group[] = $this->form->createElement('static', "language_index_score_60_69", "", null);
         $this->form->addGroup($group, null, $this->indent . "3. Language", $this->_GUIDelimiter, false);
         unset($group);
-        
+
         $group[] = $this->form->createElement('static', "attention_index_score_60_69", "", null);
         $this->form->addGroup($group, null, $this->indent . "4. Attention", $this->_GUIDelimiter, false);
         unset($group);
-        
+
         $group[] = $this->form->createElement('static', "delayed_memory_index_score_60_69", "", null);
         $this->form->addGroup($group, null, $this->indent . "5. Delayed Memory", $this->_GUIDelimiter, false);
         unset($group);
 
-
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-
-        
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
         $group[] = $this->form->createElement('static', "total_scale_index_score_60_69", "", null);
-        $group[] = $this->form->createElement('static', "", "", null);
         $this->form->addGroup($group, null, $this->indent . "Total Scale Score:", $this->_GUIDelimiter, false);
         unset($group);
-        
 
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, $this->indent."<b>Index Differences Non-Age Adjusted (<font color='red'>60-69</font>)</b>", $this->_GUIDelimiter, false);
+        unset($group);
 
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, $this->indent."<b>Index Differences Non-Age Adjusted (<font color='red'>60-69</font>)</b>", $this->_GUIDelimiter, false);
-            unset($group);
-        
-        
         $group[] = $this->form->createElement("static", "difference_header", "", null);
         $group[] = $this->form->createElement("static", "stat_sig_header", "", null);
         $group[] = $this->form->createElement("static", "freq_diff_stand_header", "", null);
         $this->form->addGroup($group, null, "", $this->_GUIDelimiter, false);
         unset($group);
-        
+
         $index_diff_items = array("ImmMem_VisuospConstr"=>"Immediate Memory - Visuospatial/Constructional", "ImmMem_Attention"=>"Immediate Memory - Attention", "ImmMem_Language"=>"Immediate Memory - Language", "ImmMem_DelayedMem"=>"Immediate Memory - Delayed Memory", "ImmMem_TotalScale"=>"Immediate Memory - Total Scale", "VisuospConstr_Attention"=>"Visuospatial/Constructional - Attention", "VisuospConstr_Language"=>"Visuospatial/constructional - Language", "VisuospConstr_DelayedMem"=>"Visuospatial/Constructional - Delayed Memory", "VisuospConstr_TotalScale"=>"Visuospatial/Constructional - Total Scale", "Attention_Lang"=>"Attention - Language", "Attention_DelayedMem"=>"Attention - Delayed Memory", "Attention_TotalScale"=>"Attention - Total Scale", "Language_DelayedMem"=>"Language - Delayed Memory", "Language_TotalScale"=>"Language - Total Scale", "DelayedMem_TotalScale"=>"Delayed Memory - Total Scale");
-        
-        
+
         foreach ($index_diff_items as $field=>$value) {
-        	$group[] = $this->form->createElement("static", "{$field}_difference_60_69", "", null);
-        	$group[] = $this->form->createElement("static", "{$field}_stat_sig_60_69", "", null);
-        	$group[] = $this->form->createElement("static", "{$field}_freq_diff_stand_sample_60_69", "", null);
-        	$this->form->addGroup($group, null, "$value", $this->_GUIDelimiter, false);
-        	unset($group);
+            $group[] = $this->form->createElement("static", "{$field}_difference_60_69", "", null);
+            $group[] = $this->form->createElement("static", "{$field}_stat_sig_60_69", "", null);
+            $group[] = $this->form->createElement("static", "{$field}_freq_diff_stand_sample_60_69", "", null);
+            $this->form->addGroup($group, null, "$value", $this->_GUIDelimiter, false);
+            unset($group);
         }
-        
-        
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
 
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>", $this->_GUIDelimiter, false);
-            unset($group);
-            $group[] = $this->form->createElement('static', "", "", null);
-            $group[] = $this->form->createElement("static", "", "", null);
-            $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
-            unset($group);
+        $group = array();
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<b>Total from verbal memory subtests (1, 2, 9, 11) Intrusions & Repetitions</b>", $this->_GUIDelimiter, false);
+        $this->form->addGroup($group, null, "<br>", $this->_GUIDelimiter, false);
+        unset($group);
 
+        $group[] = $this->form->createElement('static', "verbal_memory_total_intrusions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "Total verbal # intrusions:", $this->_GUIDelimiter, false);
+        unset($group);
 
-//        $this->form->addElement("static", "verbal_memory_total_intrusions", $this->indent . "Total verbal # intrusions:");
-            $group[] = $this->form->createElement('static', "verbal_memory_total_intrusions", "", null);
-            $this->form->addGroup($group, null, $this->indent . "Total verbal # intrusions:", $this->_GUIDelimiter, false);
-            unset($group);
-
-//        $this->form->addElement("static", "verbal_memory_total_repetitions", $this->indent . "Total verbal # repetitions:");
-            $group[] = $this->form->createElement('static', "verbal_memory_total_repetitions", "", null);
-            $this->form->addGroup($group, null, $this->indent . "Total verbal # repetitions:", $this->_GUIDelimiter, false);
-            unset($group);
-
-
-
+        $group[] = $this->form->createElement('static', "verbal_memory_total_repetitions", "", null);
+        $this->form->addGroup($group, null, $this->indent . "Total verbal # repetitions:", $this->_GUIDelimiter, false);
+        unset($group);
 
     }
 
