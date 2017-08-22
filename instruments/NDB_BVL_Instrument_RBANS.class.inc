@@ -1112,7 +1112,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
     }
 
-	function _page4(){
+    function _page4(){
         //7. Digit Span
         $this->form->addElement('static', null, "<b>7. Digit Span</b>");
 
@@ -1130,7 +1130,6 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $group[] =&$this->form->createElement('static', "digit_span{$i}_item_score", "");
             $this->form->addGroup($group, null, "$i", $this->_GUIDelimiter, false);
             unset($group);
-
         }
 
         $this->form->addElement('static', "digit_span_score", $this->indent . "<b>Total Score (0-16)</b>");
@@ -1150,15 +1149,12 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement('static', null, "<b>9. List Recall</b>");
         $this->form->addElement('static', null, "</br>");
 
-
         //get numeric keys of the list
         $k = $this->j-10;
         for ($i=1; $i<=10; $i++) {
             $word = $this->wordlist[$this->keys[$k]];
             $this->form->addElement("select", "list_recall{$i}", $this->indent . "$word", $this->new_list);
-//            $this->XINRegisterRule("list_recall{$i}", array("list_recall{$i}{@}=={@}NEVER_REQUIRED"));
             $k++;
-
             $this->form->addElement('static', null, "<hr>");
         }
 
@@ -1179,7 +1175,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->form->addElement("static", "list_recall_failure_4", $this->indent . "<b>Failure to recall words said at least 4 times in subtest 1</b>");
         $this->form->addElement('static', null, "</br>");
 
-	}
+    }
 
 	function _page5(){
         //10. List Recognition
