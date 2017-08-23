@@ -1298,8 +1298,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 	$list_learning_trial4_not_answered = 0;
 
         $query_list_learning_trial1 = "SELECT list_learning1_trial1, list_learning2_trial1, list_learning3_trial1, list_learning4_trial1, list_learning5_trial1, list_learning6_trial1, list_learning7_trial1, list_learning8_trial1, list_learning9_trial1, list_learning10_trial1, list_learning11_trial1, list_learning12_trial1, list_learning13_trial1, list_learning14_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $list_learning_trial1_scores = array();
-        $db->selectRow($query_list_learning_trial1, $list_learning_trial1_scores);
+        $list_learning_trial1_scores = $db->pselectRow($query_list_learning_trial1, array());
 
         $submitted_answers = array();
         $list_learning_trial1_unique_scores = array_unique($list_learning_trial1_scores);
@@ -1322,8 +1321,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $repetitions_trial1 = 14 - $list_learning_trial1 - $list_learning_trial1_other - $list_learning_trial1_not_answered;
 
         $query_list_learning_trial2 = "SELECT list_learning1_trial2, list_learning2_trial2, list_learning3_trial2, list_learning4_trial2, list_learning5_trial2, list_learning6_trial2, list_learning7_trial2, list_learning8_trial2, list_learning9_trial2, list_learning10_trial2, list_learning11_trial2, list_learning12_trial2, list_learning13_trial2, list_learning14_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $list_learning_trial2_scores = array();
-        $db->selectRow($query_list_learning_trial2, $list_learning_trial2_scores);
+        $list_learning_trial2_scores = $db->pselectRow($query_list_learning_trial2, array());
 
         $submitted_answers = array();
         $list_learning_trial2_unique_scores = array_unique($list_learning_trial2_scores);
@@ -1346,8 +1344,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $repetitions_trial2 = 14 - $list_learning_trial2 - $list_learning_trial2_other - $list_learning_trial2_not_answered;
 
         $query_list_learning_trial3 = "SELECT list_learning1_trial3, list_learning2_trial3, list_learning3_trial3, list_learning4_trial3, list_learning5_trial3, list_learning6_trial3, list_learning7_trial3, list_learning8_trial3, list_learning9_trial3, list_learning10_trial3, list_learning11_trial3, list_learning12_trial3, list_learning13_trial3, list_learning14_trial3 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $list_learning_trial3_scores = array();
-        $db->selectRow($query_list_learning_trial3, $list_learning_trial3_scores);
+        $list_learning_trial3_scores = $db->pselectRow($query_list_learning_trial3, array());
 
         $submitted_answers = array();
         $list_learning_trial3_unique_scores = array_unique($list_learning_trial3_scores);
@@ -1370,8 +1367,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $repetitions_trial3 = 14 - $list_learning_trial3 - $list_learning_trial3_other - $list_learning_trial3_not_answered;
 
         $query_list_learning_trial4 = "SELECT list_learning1_trial4, list_learning2_trial4, list_learning3_trial4, list_learning4_trial4, list_learning5_trial4, list_learning6_trial4, list_learning7_trial4, list_learning8_trial4, list_learning9_trial4, list_learning10_trial4, list_learning11_trial4, list_learning12_trial4, list_learning13_trial4, list_learning14_trial4 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $list_learning_trial4_scores = array();
-        $db->selectRow($query_list_learning_trial4, $list_learning_trial4_scores);
+        $list_learning_trial4_scores = $db->pselectRow($query_list_learning_trial4, array());
 
         $submitted_answers = array();
         $list_learning_trial4_unique_scores = array_unique($list_learning_trial4_scores);
@@ -1543,8 +1539,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         //4. Line Orientation
         $query_line_orientation = "SELECT line_orientation1, line_orientation2, line_orientation3, line_orientation4, line_orientation5, line_orientation6, line_orientation7, line_orientation8, line_orientation9, line_orientation10 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $line_orientation_scores = array();
-        $db->selectRow($query_line_orientation, $line_orientation_scores);
+        $line_orientation_scores = $db->pselectRow($query_line_orientation, array());
         $line_orientation_score = 0;
 
         foreach ($line_orientation_scores as $item_score) {
@@ -1554,8 +1549,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         //5. Picture Naming
         $query_picture_naming = "SELECT picture_naming1, picture_naming2, picture_naming3, picture_naming4, picture_naming5, picture_naming6, picture_naming7, picture_naming8, picture_naming9, picture_naming10 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $picture_naming_scores = array();
-        $db->selectRow($query_picture_naming, $picture_naming_scores);
+        $picture_naming_scores = $db->pselectRow($query_picture_naming, array());
         $picture_naming_score = 0;
 
         foreach ($picture_naming_scores as $item_score) {
@@ -1595,8 +1589,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         //9. List Recall
         $query_list_recall = "SELECT list_recall1, list_recall2, list_recall3, list_recall4, list_recall5, list_recall6, list_recall7, list_recall8, list_recall9, list_recall10, list_recall11, list_recall12, list_recall13 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $list_recall_scores = array();
-        $db->selectRow($query_list_recall, $list_recall_scores);
+        $list_recall_scores = $db->pselectRow($query_list_recall, array());
 
         $list_recall = 0;
         $list_recall_other = 0;
@@ -1645,20 +1638,16 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
 
         //failure to recall
         $query_list_learning_trial1 = "SELECT list_learning1_trial1, list_learning2_trial1, list_learning3_trial1, list_learning4_trial1, list_learning5_trial1, list_learning6_trial1, list_learning7_trial1, list_learning8_trial1, list_learning9_trial1, list_learning10_trial1 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $list_learning_trial1_scores = array();
-        $db->selectRow($query_list_learning_trial1, $list_learning_trial1_scores);
+        $list_learning_trial1_scores = $db->pselectRow($query_list_learning_trial1, array());
 
         $query_list_learning_trial2 = "SELECT list_learning1_trial2, list_learning2_trial2, list_learning3_trial2, list_learning4_trial2, list_learning5_trial2, list_learning6_trial2, list_learning7_trial2, list_learning8_trial2, list_learning9_trial2, list_learning10_trial2 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $list_learning_trial2_scores = array();
-        $db->selectRow($query_list_learning_trial2, $list_learning_trial2_scores);
+        $list_learning_trial2_scores = $db->pselectRow($query_list_learning_trial2, array());
 
         $query_list_learning_trial3 = "SELECT list_learning1_trial3, list_learning2_trial3, list_learning3_trial3, list_learning4_trial3, list_learning5_trial3, list_learning6_trial3, list_learning7_trial3, list_learning8_trial3, list_learning9_trial3, list_learning10_trial3 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $list_learning_trial3_scores = array();
-        $db->selectRow($query_list_learning_trial3, $list_learning_trial3_scores);
+        $list_learning_trial3_scores = $db->pselectRow($query_list_learning_trial3, array());
 
         $query_list_learning_trial4 = "SELECT list_learning1_trial4, list_learning2_trial4, list_learning3_trial4, list_learning4_trial4, list_learning5_trial4, list_learning6_trial4, list_learning7_trial4, list_learning8_trial4, list_learning9_trial4, list_learning10_trial4 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $list_learning_trial4_scores = array();
-        $db->selectRow($query_list_learning_trial4, $list_learning_trial4_scores);
+        $list_learning_trial4_scores = $db->pselectRow($query_list_learning_trial4, array());
 
         $list_learning_trial1_unique_scores = array_unique($list_learning_trial1_scores);
         $list_learning_trial2_unique_scores = array_unique($list_learning_trial2_scores);
@@ -1684,8 +1673,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         }
 
         $query_list_recall = "SELECT list_recall1, list_recall2, list_recall3, list_recall4, list_recall5, list_recall6, list_recall7, list_recall8, list_recall9, list_recall10 FROM $this->table WHERE CommentID = '$this->commentID'";
-        $list_recall_scores = array();
-        $db->selectRow($query_list_recall, $list_recall_scores);
+        $list_recall_scores = $db->pselectRow($query_list_recall, array());
 
 	$scores["list_recall_failure_4"] = 0;
 	$scores["list_recall_failure_3"] = 0;
