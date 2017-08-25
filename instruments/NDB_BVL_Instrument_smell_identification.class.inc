@@ -7,19 +7,18 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
     var $scoreOptions = array(null=>"", "0"=>"0", "1"=>"1", "not_answered"=>"Not Answered");
 
     var $scoreLabels = array(
-        "part1_score", 
-        "part2_score", 
-        "part3_score", 
-        "part4_score", 
-        "ccsit_bsit", 
+        "part1_score",
+        "part2_score",
+        "part3_score",
+        "part4_score",
+        "ccsit_bsit",
         "bsit_a",
-        "bsit_a_new", 
+        "bsit_a_new",
         "bsit_b",
         "total_score",
         "diagnosis"
     );
-    
-    
+
 	/*
 	insert into test_names values('', 'smell_identification', 'Smell Identificaion', '0', '1', NULL);
 
@@ -64,14 +63,14 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'test_done');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'comments', 'part1_score', 'part2_score', 'part3_score', 'part4_score', 'ccsit_bsit', 'bsit_a', 'bsit_a_new', 'bsit_b', 'total_score','diagnosis'); 
-		
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'comments', 'part1_score', 'part2_score', 'part3_score', 'part4_score', 'ccsit_bsit', 'bsit_a', 'bsit_a_new', 'bsit_b', 'total_score','diagnosis');
+
 		// setup the form
 		$this->_setupForm();
 
 	}
 
-	/**
+    /**
     * method to build the HTML_Quickform object into a paged form
     *
     * @return void
@@ -88,7 +87,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 		$this->form->addFormRule(array(&$this,'XINValidate'));
 	}
 
-	/**
+    /**
     * generates the main page of the form.
     *
     * @return void
@@ -99,22 +98,20 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 		// display test name
 		$this->form->addElement('header', 'instrument_title', "The Smell Identification Test");
 
-        $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("static", null, "</br>");
+		$this->form->addElement("static", null, "</br>");
+		$this->form->addElement("static", null, "</br>");
 		// automatically adds examiner & date of administration
 		$this->_addMetadataFields();
-		
-        $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("static", null, "</br>");
+
 	}
 
 
 	function _page1(){
-		
-		$this->form->addElement('header', 'instrument_title', "The Smell Identification Test");
+
+        $this->form->addElement('header', 'instrument_title', "The Smell Identification Test");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("select", "test_done", "Was this test done at this visit?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered")); 
+        $this->form->addElement("select", "test_done", "Was this test done at this visit?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
         $this->addTextAreaElement("test_done_no_reason", $this->indent . "If no, specify reason:", array("test_done{@}=={@}no"), "Required if test not done");
         $this->form->addElement("select", "test_language", "Was this test done in English or French?", array(null=>"", "english"=>"English", "french"=>"French", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule("test_language", array("test_done{@}!={@}no"), "Required if test was done");
@@ -155,79 +152,78 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->addTextAreaElement("smoke_smell_ability_how", $this->indent . "If yes, how?", array("smoke_smell_ability{@}=={@}yes"), "Required if smell ability changed");
 
         $question = "This odor smells most like: ";
-		$this->form->addElement('header', null, "Part 1");
+        $this->form->addElement('header', null, "Part 1");
         $this->form->addElement("static", null, "</br>");
 
-		$this->form->addElement("select", "q1", "1. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q2", "2. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q3", "3. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q4", "4. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q5", "5. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q6", "6. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q7", "7. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q8", "8. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q9", "9. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q10", "10. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("static", "part1_score", "<b>Part 1 Total Score: </b>");
+	$this->form->addElement("select", "q1", "1. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q2", "2. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q3", "3. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q4", "4. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q5", "5. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q6", "6. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q7", "7. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q8", "8. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q9", "9. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q10", "10. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("static", "part1_score", "<b>Part 1 Total Score: </b>");
 
         $this->form->addElement("static", null, "</br>");
-		$this->form->addElement('header', null, "Part 2");
+        $this->form->addElement('header', null, "Part 2");
         $this->form->addElement("static", null, "</br>");
 
-		$this->form->addElement("select", "q11", "11. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q12", "12. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q13", "13. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q14", "14. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q15", "15. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q16", "16. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q17", "17. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-        $this->form->addElement("select", "q18", "18. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q19", "19. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q20", "20. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("static", "part2_score", "<b>Part 2 Total Score: </b>");
+	$this->form->addElement("select", "q11", "11. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q12", "12. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q13", "13. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q14", "14. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q15", "15. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q16", "16. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q17", "17. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q18", "18. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q19", "19. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q20", "20. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("static", "part2_score", "<b>Part 2 Total Score: </b>");
 
         $this->form->addElement("static", null, "</br>");
-		$this->form->addElement('header', null, "Part 3");
+        $this->form->addElement('header', null, "Part 3");
         $this->form->addElement("static", null, "</br>");
 
-		$this->form->addElement("select", "q21", "21. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q22", "22. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q23", "23. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q24", "24. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q25", "25. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q26", "26. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q27", "27. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-        $this->form->addElement("select", "q28", "28. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q29", "29. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q30", "30. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("static", "part3_score", "<b>Part 3 Total Score: </b>");
+	$this->form->addElement("select", "q21", "21. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q22", "22. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q23", "23. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q24", "24. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q25", "25. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q26", "26. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q27", "27. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q28", "28. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q29", "29. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q30", "30. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("static", "part3_score", "<b>Part 3 Total Score: </b>");
 
         $this->form->addElement("static", null, "</br>");
-		$this->form->addElement('header', null, "Part 4");
+        $this->form->addElement('header', null, "Part 4");
         $this->form->addElement("static", null, "</br>");
 
-		$this->form->addElement("select", "q31", "31. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q32", "32. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q33", "33. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q34", "34. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q35", "35. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q36", "36. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q37", "37. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-        $this->form->addElement("select", "q38", "38. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q39", "39. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("select", "q40", "40. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
-		$this->form->addElement("static", "part4_score", "<b>Part 4 Total Score: </b>");
+	$this->form->addElement("select", "q31", "31. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q32", "32. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q33", "33. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q34", "34. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q35", "35. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q36", "36. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q37", "37. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q38", "38. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q39", "39. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("select", "q40", "40. $question", array(null=>"", "a"=>"a", "b"=>"b", "c"=>"c", "d"=>"d", "not_answered"=>"Not Answered"));
+	$this->form->addElement("static", "part4_score", "<b>Part 4 Total Score: </b>");
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
         $questions = array();
-        for ($i=1; $i<41; $i++)
-        {
+        for ($i=1; $i<41; $i++) {
             array_push($questions, "q$i");
         }
 
         foreach ($questions as $q) {
-            $this->XINRegisterRule($q, array("test_done{@}!={@}no"), "Required if test was done"); 
+            $this->XINRegisterRule($q, array("test_done{@}!={@}no"), "Required if test was done");
         }
 
         $this->addTextAreaElement("comments", "Comments:");
@@ -235,14 +231,14 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->addTextAreaElement("question_order", "Question order:", array("test_done{@}!={@}no"), "Required if test was done");
         $this->form->addElement("static", null, "</br>");
 
-		$this->form->addElement("static", "ccsit_bsit", "<b>CCSIT/BSIT score:</b>");
-		$this->form->addElement("static", "bsit_a", "<b>BSIT version A score:</b>");
-                $this->form->addElement("static", "bsit_a_new", "<b>BSIT version A new score:</b>");
-		$this->form->addElement("static", "bsit_b", "<b>BSIT version B score:</b>");
-		$this->form->addElement("static", "total_score", "<b>Total score:</b>");
-		$this->form->addElement("static", "diagnosis", "<b>Olfactory diagnosis:</b>"); 
-        $this->form->addElement("static", null, "</br>");
-        $this->form->addElement("static", null, "</br>");
+	$this->form->addElement("static", "ccsit_bsit", "<b>CCSIT/BSIT score:</b>");
+	$this->form->addElement("static", "bsit_a", "<b>BSIT version A score:</b>");
+	$this->form->addElement("static", "bsit_a_new", "<b>BSIT version A new score:</b>");
+	$this->form->addElement("static", "bsit_b", "<b>BSIT version B score:</b>");
+	$this->form->addElement("static", "total_score", "<b>Total score:</b>");
+	$this->form->addElement("static", "diagnosis", "<b>Olfactory diagnosis:</b>");
+	$this->form->addElement("static", null, "</br>");
+	$this->form->addElement("static", null, "</br>");
 
 	}
 
@@ -265,9 +261,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         function score()
         {
 
-//       if($this->_determineDataEntryCompletionStatus() == "Incomplete") 
-  //              return;
-
+//       if($this->_determineDataEntryCompletionStatus() == "Incomplete")
+//              return;
 
         //null scores
         $this->_nullScores($this->scoreLabels);
@@ -280,16 +275,15 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $part3 = array('q21', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30');
         $part4 = array('q31', 'q32', 'q33', 'q34', 'q35', 'q36', 'q37', 'q38', 'q39', 'q40');
 
-        $ccsit_bsit = array('q7', 'q19', 'q15', 'q16', 'q36', 'q11', 'q31', 'q26', 'q39', 'q37', 'q33', 'q22'); 
-        $bsit_a = array('q8', 'q9', 'q36', 'q21', 'q3', 'q38', 'q26', 'q33', 'q37', 'q17'); 
+        $ccsit_bsit = array('q7', 'q19', 'q15', 'q16', 'q36', 'q11', 'q31', 'q26', 'q39', 'q37', 'q33', 'q22');
+        $bsit_a = array('q8', 'q9', 'q36', 'q21', 'q3', 'q38', 'q26', 'q33', 'q37', 'q17');
         $bsit_a_new = array('q4', 'q39', 'q8', 'q9', 'q36', 'q21', 'q3', 'q38', 'q26', 'q33', 'q37', 'q17');
-        $bsit_b = array('q17', 'q13', 'q36', 'q32', 'q10', 'q39', 'q31', 'q7', 'q1', 'q8', 'q29', 'q27'); 
+        $bsit_b = array('q17', 'q13', 'q36', 'q32', 'q10', 'q39', 'q31', 'q7', 'q1', 'q8', 'q29', 'q27');
 
         $questions = array();
-        for ($i=1; $i<41; $i++)
-        {
+        for ($i=1; $i<41; $i++) {
             array_push($questions, "q$i");
-        }        
+        }
 
         $scores['part1_score'] = 0;
         $scores['part2_score'] = 0;
@@ -301,8 +295,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $scores['bsit_b'] = 0;
         $total_score = 0;
 
-        foreach ($questions as $question)
-        {
+        foreach ($questions as $question) {
             $question_answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
 
             $correct_answer = $db->selectOne("SELECT Answer from smell_identification_lookup where Question = '$question'");
@@ -335,8 +328,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             }
         }
 
-        foreach ($questions as $question)
-        {
+        foreach ($questions as $question) {
             $question_answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
 
             if ($question_answer == 'not_answered') {
@@ -386,7 +378,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 	    //get candidate gender
         $timepoint =& TimePoint::singleton($this->getSessionID());
         $candidate =& Candidate::singleton($timepoint->getCandID());
-  	    $candID=$candidate->getCandID();
+        $candID = $candidate->getCandID();
         $gender = $db->pselectOne("SELECT gender from candidate where CandID=:cid", array("cid"=>$candID));
 
         if ($total_score != null) {
