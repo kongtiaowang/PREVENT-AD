@@ -83,7 +83,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 			$this->_main();
 		}
 
-		$this->form->addElement("static", null, "<script src='/smell_identification_smoke_indoor.js'></script>");
+		$this->form->addElement("static", null, "<script src='/smell_identification_helper.js'></script>");
 
 		//Defines the call back function for HTML Quickform to use when validating the form.
 		$this->form->addFormRule(array(&$this,'XINValidate'));
