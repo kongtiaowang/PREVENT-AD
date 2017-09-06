@@ -166,6 +166,21 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "</br>");
 
+        $this->form->addElement("static", null, "Air quality survey: There are certain environmental factors that affect the quality of air you breathe negatively. Here is a list of such factors: smoke from tabacco or fireplaces or stoves, mould, volatile organic compounds from paints or varnishes or chipboard or plywood, carbon monoxide from applicances or combustion, radon, asbestos, lack of ventilation, pet dander, dust, odours, vapors and fumes.");
+
+        $air_quality = array(null=>"", "poor"=>"Poor", "acceptable"=>"Acceptable", "good"=>"Good", "not_answered"=>"Not Answered");
+        $this->form->addElement("select", "rate_indoor_quality_childhood", "How would you rate your indoor air quality exposure during your childhood?", $air_quality);
+        $this->form->addElement("select", "rate_indoor_quality_20s", "How would you rate your indoor air quality exposure in your 20s?", $air_quality);
+        $this->form->addElement("select", "rate_indoor_quality_40s", "How would you rate the indoor air quality exposure in your 40s?", $air_quality);
+        $this->form->addElement("select", "rate_indoor_quality_now", "How would you rate your indoor air quality exposure now?", $air_quality);
+
+
+
+
+
+
+        $this->form->addElement("static", null, "</br>");
+
         $question = "This odor smells most like: ";
         $this->form->addElement('header', null, "Part 1");
         $this->form->addElement("static", null, "</br>");
