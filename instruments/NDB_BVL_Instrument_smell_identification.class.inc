@@ -83,6 +83,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 			$this->_main();
 		}
 
+		$this->form->addElement("static", null, "<script src='/smell_identification_smoke_indoor.js'></script>");
+
 		//Defines the call back function for HTML Quickform to use when validating the form.
 		$this->form->addFormRule(array(&$this,'XINValidate'));
 	}
@@ -154,6 +156,15 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->form->addElement("select", "smoke_smell_ability", "Did your smell ability change after stopping?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
         $this->XINRegisterRule('smoke_smell_ability', array("smoke_ever{@}=={@}yes"), "Required if smoked");
         $this->addTextAreaElement("smoke_smell_ability_how", $this->indent . "If yes, how?", array("smoke_smell_ability{@}=={@}yes"), "Required if smell ability changed");
+
+        $this->form->addElement("static", null, "</br>");
+
+        $this->form->addElement("select", "smoke_indoors_someone", "Have you lived with someone who smokes indoors?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
+        $this->form->addElement("select", "smoke_indoors_past", "If you are a past smoker, have you smoked indoors?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
+        $this->form->addElement("select", "smoke_indoors_work", "Were you exposed to indoor smoking at work (restaurant, bar...)?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
+        $this->addTextElement("smoke_indoors_years", $this->indent . "If yes for 2, 3 or 4, how long have been exposed to indoor smoking in years?", array("smoke_indoors_someone{@}=={@}yes"), "Required if yes");
+
+        $this->form->addElement("static", null, "</br>");
 
         $question = "This odor smells most like: ";
         $this->form->addElement('header', null, "Part 1");
