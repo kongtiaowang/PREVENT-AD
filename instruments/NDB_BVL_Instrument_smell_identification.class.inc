@@ -174,10 +174,17 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->form->addElement("select", "rate_indoor_quality_40s", "How would you rate the indoor air quality exposure in your 40s?", $air_quality);
         $this->form->addElement("select", "rate_indoor_quality_now", "How would you rate your indoor air quality exposure now?", $air_quality);
 
+        $this->form->addElement("static", null, "</br>");
 
+        $this->form->addElement("static", null, "We would like to evaluate your accumulated air quality exposure. Today, we are asking you for your previous and current postal codes.");
 
-
-
+        $accuracy = array(null=>"", "actual"=>"Actual", "guess"=>"Guess");
+        for ($i = 1; $i < 8; $i++) {
+            $this->addTextElement("exposure_year_{$i}", "Year {$i}: ");
+            $this->addTextElement("exposure_postal_{$i}", "Postal code {$i}: ");
+            $this->addTextElement("exposure_place_{$i}", "Place {$i}: ");
+            $this->form->addElement("select", "exposure_accuracy_{$i}", "Accuracy {$i}: ", $accuracy);
+        }
 
         $this->form->addElement("static", null, "</br>");
 
