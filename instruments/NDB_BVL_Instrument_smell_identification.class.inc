@@ -184,6 +184,10 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             $this->addTextElement("exposure_postal_{$i}", "Postal code {$i}: ");
             $this->addTextElement("exposure_place_{$i}", "Place {$i}: ");
             $this->form->addElement("select", "exposure_accuracy_{$i}", "Accuracy {$i}: ", $accuracy);
+            $this->XINRegisterRule("exposure_year_{$i}", array("exposure_year_{$i}{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("exposure_postal_{$i}", array("exposure_postal_{$i}{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("exposure_place_{$i}", array("exposure_place_{$i}{@}=={@}NEVER_REQUIRED"));
+            $this->XINRegisterRule("exposure_accuracy_{$i}", array("exposure_accuracy_{$i}{@}=={@}NEVER_REQUIRED"));
         }
 
         $this->form->addElement("static", null, "</br>");
