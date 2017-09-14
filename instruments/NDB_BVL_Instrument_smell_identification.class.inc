@@ -124,6 +124,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->form->addElement("select", "perceive_weak_normal", "According to you, how is your ability to perceive weak odors compared to normal?", array(null=>"", "no_ability"=>"no ability", "worse_than_normal"=>"worse than normal", "normal"=>"normal", "better_than_normal"=>"better than normal", "not_answered"=>"Not Answered"));
         $this->form->addElement("select", "perceive_weak_2yrs_ago", "According to you, how is your ability to perceive weak odors comparatively to two years ago (start of study)?", array(null=>"", "much_better_now"=>"much better now", "better_now"=>"better now", "about_the_same"=>"about the same", "worse_now"=>"worse now", "much_more_worse"=>"much more worse", "not_answered"=>"Not Answered"));
         $this->form->addElement("select", "perceive_weak_beginning", "According to you, how is your ability to perceive weak odors comparatively to the beginning of the study (N/A at baseline)?", array(null=>"", "much_better_now"=>"much better now", "better_now"=>"better now", "about_the_same"=>"about the same", "worse_now"=>"worse now", "much_more_worse"=>"much more worse", "not_answered"=>"Not Answered"));
+        $this->XINRegisterRule("perceive_weak_beginning", array('perceive_weak_beginning{@}=={@}NEVER_REQUIRED'));
+
         $db =& Database::singleton();
         $this->sessionID = $_REQUEST['sessionID'];
         if (!empty($this->sessionID)) {
@@ -131,7 +133,6 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             if (!($visit_label == 'PREFU24' || $visit_label == 'NAPFU24' || $visit_label == 'PREFU36' || $visit_label == 'NAPFU36' ||$visit_label == 'PREFU48' || $visit_label == 'NAPFU48')) {
                 $this->XINRegisterRule("perceive_weak_normal", array('perceive_weak_normal{@}=={@}NEVER_REQUIRED'));
                 $this->XINRegisterRule("perceive_weak_2yrs_ago", array('perceive_weak_2yrs_ago{@}=={@}NEVER_REQUIRED'));
-                $this->XINRegisterRule("perceive_weak_beginning", array('perceive_weak_beginning{@}=={@}NEVER_REQUIRED'));
             }
         }
 
@@ -162,7 +163,11 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->form->addElement("select", "smoke_indoors_someone", "Have you lived with someone who smokes indoors?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
         $this->form->addElement("select", "smoke_indoors_past", "If you are a past smoker, have you smoked indoors?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
         $this->form->addElement("select", "smoke_indoors_work", "Were you exposed to indoor smoking at work (restaurant, bar...)?", array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered"));
-        $this->addTextElement("smoke_indoors_years", $this->indent . "If yes for 2, 3 or 4, how long have been exposed to indoor smoking in years?", array("smoke_indoors_someone{@}=={@}yes"), "Required if yes");
+        $this->addTextElement("smoke_indoors_years", $this->indent . "If yes for 2, 3 or 4, how long have been exposed to indoor smoking in years?");
+        $this->XINRegisterRule("smoke_indoors_someone", array('smoke_indoors_someone{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule("smoke_indoors_past", array('smoke_indoors_past{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule("smoke_indoors_work", array('smoke_indoors_work{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule("smoke_indoors_years", array('smoke_indoors_years{@}=={@}NEVER_REQUIRED'));
 
         $this->form->addElement("static", null, "</br>");
 
@@ -173,6 +178,10 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->form->addElement("select", "rate_indoor_quality_20s", "How would you rate your indoor air quality exposure in your 20s?", $air_quality);
         $this->form->addElement("select", "rate_indoor_quality_40s", "How would you rate the indoor air quality exposure in your 40s?", $air_quality);
         $this->form->addElement("select", "rate_indoor_quality_now", "How would you rate your indoor air quality exposure now?", $air_quality);
+        $this->XINRegisterRule("rate_indoor_quality_childhood", array('rate_indoor_quality_childhood{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule("rate_indoor_quality_20s", array('rate_indoor_quality_20s{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule("rate_indoor_quality_40s", array('rate_indoor_quality_40s{@}=={@}NEVER_REQUIRED'));
+        $this->XINRegisterRule("rate_indoor_quality_now", array('rate_indoor_quality_now{@}=={@}NEVER_REQUIRED'));
 
         $this->form->addElement("static", null, "</br>");
 
