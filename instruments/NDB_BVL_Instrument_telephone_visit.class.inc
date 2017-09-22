@@ -345,7 +345,7 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
                 $this->XINRegisterRule("5_ongoing_ae", array("5_ongoing_ae{@}=={@}NEVER_REQUIRED"));
             }
 
-            if ($visit_label == "NAPTL25" || $visit_label == "NAPTL30" || $visit_label == "NAPTL42") {
+            if ($visit_label == "NAPTL25" || $visit_label == "NAPTL30" || $visit_label == "NAPTL42" || $visit_label == "NAPTL54") {
                 $this->form->addElement("select", "5_continue_cohort", "5. At this point, does the participant have any condition(s) that make it medically inappropriate to continue in the cohort?", $this->yesNo);
             } else {
                 $this->form->addElement("select", "5_continue_trial", "5. At this point, does the participant have any condition(s) that makes it medically inappropriate to continue the Naproxen trial?", $this->yesNo);
@@ -359,7 +359,7 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
             }
 
             //rules for NAPTL30 / NAPTL42 because they are no longer taking study medication
-            if ($visit_label == "NAPTL30" || $visit_label == "NAPTL42") {
+            if ($visit_label == "NAPTL30" || $visit_label == "NAPTL42" || $visit_label == "NAPTL54") {
                 $this->XINRegisterRule("3_medical_questionnaire_a", array("3_medical_questionnaire_a{@}=={@}NEVER_REQUIRED"));
                 $this->XINRegisterRule("3_medical_questionnaire_b", array("3_medical_questionnaire_a{@}=={@}NEVER_REQUIRED"));
                 $this->XINRegisterRule("3_medical_questionnaire_c", array("3_medical_questionnaire_a{@}=={@}NEVER_REQUIRED"));
