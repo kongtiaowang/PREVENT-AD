@@ -33,13 +33,6 @@ class NDB_Form_participant_status extends NDB_Form
         // create user object
         $user =& User::singleton();
 
-        // check that the $candID is passed b/c the profile needs to be opened
-        if ($this->identifier != $_REQUEST['candID']) {
-            return PEAR::raiseError(
-                "NDB_Form_participant_status::_access: " 
-                . "Candidate Profile Error ($this->identifier)"
-            );
-        }
         // check user permissions
         return ($user->hasPermission('data_entry'));
     }
@@ -198,7 +191,7 @@ class NDB_Form_participant_status extends NDB_Form
                 "SELECT COUNT(*) FROM participant_status WHERE CandID = :cid", 
                 array("cid"=>$values['candID'])
             );
-            if ($ParticipantCount > 0) {
+            if ($ParticipantCount > 0) {print_r($values);
                 $success = $DB->update(
                     "participant_status", 
                     $values,
@@ -277,8 +270,8 @@ class NDB_Form_participant_status extends NDB_Form
         }
 
 
-	$eligibilityYesNo = array("null"=>"","yes"=>"Yes","no"=>"No");
-	$eligibilityStatus = array('null'=>'','active'=>'Active','stop_medication_active'=>'Stop Medication Active','withdrawn'=>'Withdrawn','excluded'=>'Excluded','death'=>'Death','completed'=>'Completed','stop_medication_completed'=>'Stop Medication Completed');
+	$eligibilityYesNo = array(null=>"","yes"=>"Yes","no"=>"No");
+	$eligibilityStatus = array(null=>'','active'=>'Active','stop_medication_active'=>'Stop Medication Active','withdrawn'=>'Withdrawn','excluded'=>'Excluded','death'=>'Death','completed'=>'Completed','stop_medication_completed'=>'Stop Medication Completed');
         $this->addSelect(
             'naproxen_eligibility',
             "Eligible for Naproxen trial?",
