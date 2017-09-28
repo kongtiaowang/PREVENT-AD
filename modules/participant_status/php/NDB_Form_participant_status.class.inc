@@ -635,7 +635,7 @@ class NDB_Form_participant_status extends NDB_Form
         }
 
         // (if Global Ineligible and DNA collected at Eligibility) or (if Global Excluded or Withdrawn and request to destroy DNA), date of destruction should be required
-        if ((($fields['dna_collected_eligibility'] == 'yes') || ($fields['dna_request_destroy'] == 'yes')) && (($fields['dna_destroy_date']['Y'] == "" || $fields['dna_destroy_date']['M'] == "" || $fields['dna_destroy_date']['d'] == "") && $fields['dna_destroy_date_status'] != 'not_answered')) {
+        if ((($fields['dna_collected_eligibility'] == 'yes') || ($fields['dna_request_destroy'] == 'yes')) && ($fields['dna_destroy_date'] == "" && $fields['dna_destroy_date_status'] != 'not_answered')) {
             $errors['dna_destroy_date_group'] = "Required";
         }
 
@@ -645,7 +645,7 @@ class NDB_Form_participant_status extends NDB_Form
         }
 
 	// date of status change required, unless only modifying DNA data
-	if (($fields['data_changed_date']['Y'] == "" || $fields['data_changed_date']['M'] == "" || $fields['data_changed_date']['d'] == "") && $fields['only_DNA'] != 'yes') {
+	if ($fields['data_changed_date'] == "" && $fields['only_DNA'] != 'yes') {
             $errors['data_changed_date'] = 'Required';
 	}
         return $errors;
