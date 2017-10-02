@@ -361,26 +361,26 @@
         Participant Status History
     </div>
         <div class="table-responsive">
-        <table class="table">
+        <table class="table table-hover table-bordered dynamictable">
             <thead>
-                <tr>
-                    <td><b>Global</b></td>
-                    <td><b>MCI Converter</b></td>
-                    <td><b>MCI Converter Onset</b></td>
-                    <td><b>NAP Eligibility</b></td>
-                    <td><b>NAP Excluded Reason</b></td>
-                    <td><b>NAP Status</b></td>
-                    <td><b>NAP ITT</b></td>
-                    <td><b>NAP mITT</b></td>
-                    <td><b>PRO Eligibility</b></td>
-                    <td><b>PRO Excluded Reason</b></td>
-                    <td><b>PRO Status</b></td>
-                    <td><b>MCI Eligibility</b></td>
-                    <td><b>MCI Excluded Reason</b></td>
-                    <td><b>MCI Status</b></td>
-                    <td><b>Data Entry Staff</b></td>
-                    <td><b>Status Changed Date</b></td>
-                    <td><b>Last Data Entry Date</b></td>
+                <tr class="info">
+                    <th><b>Global</b></th>
+                    <th><b>MCI Converter</b></th>
+                    <th><b>MCI Converter Onset</b></th>
+                    <th><b>NAP Eligibility</b></th>
+                    <th><b>NAP Excluded Reason</b></th>
+                    <th><b>NAP Status</b></th>
+                    <th><b>NAP ITT</b></th>
+                    <th><b>NAP mITT</b></th>
+                    <th><b>PRO Eligibility</b></th>
+                    <th><b>PRO Excluded Reason</b></th>
+                    <th><b>PRO Status</b></th>
+                    <th><b>MCI Eligibility</b></th>
+                    <th><b>MCI Excluded Reason</b></th>
+                    <th><b>MCI Status</b></th>
+                    <th><b>Data Entry Staff</b></th>
+                    <th><b>Status Changed Date</b></th>
+                    <th><b>Last Data Entry Date</b></th>
                 </tr>
             </thead>
             <tbody>
