@@ -264,6 +264,68 @@
         </div>
     </div>
     <div class="panel-heading">
+        MCI Participant Status
+    </div>
+    <div class="panel-body">
+        <div class="row">
+                <label class="col-sm-2">{$form.mci_eligibility.label}</label>
+                <div class="col-sm-8">
+                    {$form.mci_eligibility.html}
+                        {if $form.errors.mci_eligibility}
+                            <span class='error'>{$form.errors.mci_eligibility}</span>
+                        {/if}
+                </div>
+        </div>
+        <br>
+        <div class="row">
+                <label class="col-sm-2">{$form.mci_eligibility_reason_specify_group.label}</label>
+                <div class="col-sm-8">
+                    {$form.mci_eligibility_reason_specify_group.html}
+                        {if $form.errors.mci_eligibility_reason_specify_group}
+                            <span class='error'>{$form.errors.mci_eligibility_reason_specify_group}</span>
+                        {/if}
+                </div>
+        </div>
+        <br>
+        <div class="row">
+                <label class="col-sm-2">{$form.mci_eligibility_status.label}</label>
+                <div class="col-sm-8">
+                    {$form.mci_eligibility_status.html}
+                        {if $form.errors.mci_eligibility_status}
+                            <span class='error'>{$form.errors.mci_eligibility_status}</span>
+                        {/if}
+                </div>
+        </div>
+        <div class="row">
+                <label class="col-sm-2">{$form.mci_excluded_reason_specify_group.label}</label>
+                <div class="col-sm-8">
+                    {$form.mci_excluded_reason_specify_group.html}
+                        {if $form.errors.mci_excluded_reason_specify_group}
+                            <span class='error'>{$form.errors.mci_excluded_reason_specify_group}</span>
+                        {/if}
+                </div>
+        </div>
+        <br>
+        <div class="row">
+                <label class="col-sm-2">{$form.mci_withdrawal_reasons.label}</label>
+                <div class="col-sm-8">
+                    {$form.mci_withdrawal_reasons.html}
+                        {if $form.errors.mci_withdrawal_reasons}
+                            <span class='error'>{$form.errors.mci_withdrawal_reasons}</span>
+                        {/if}
+                </div>
+        </div>
+        <div class="row">
+                <label class="col-sm-2">{$form.mci_withdrawal_reasons_other_specify_group.label}</label>
+                <div class="col-sm-8">
+                    {$form.mci_withdrawal_reasons_other_specify_group.html}
+                        {if $form.errors.mci_withdrawal_reasons_other_specify_group}
+                            <span class='error'>{$form.errors.mci_withdrawal_reasons_other_specify_group}</span>
+                        {/if}
+                </div>
+        </div>
+    </div>
+    <div class="panel-heading">
         Participant Status Data Changed
     </div>
     <div class="panel-body">
@@ -313,6 +375,9 @@
                     <td><b>PRO Eligibility</b></td>
                     <td><b>PRO Excluded Reason</b></td>
                     <td><b>PRO Status</b></td>
+                    <td><b>MCI Eligibility</b></td>
+                    <td><b>MCI Excluded Reason</b></td>
+                    <td><b>MCI Status</b></td>
                     <td><b>Data Entry Staff</b></td>
                     <td><b>Status Changed Date</b></td>
                     <td><b>Last Data Entry Date</b></td>
