@@ -139,7 +139,7 @@ class NDB_Form_participant_status extends NDB_Form
 //        if ($values['data_changed_date']['Y'] == "" && $values['data_changed_date']['M'] == "" && $values['data_changed_date']['d'] == "") {
 //                $values['data_changed_date'] = NULL;
 
-	if ($values['naproxen_eligibility_status'] == 'death' || $values['probucol_eligibility_status'] == 'death') {
+	if ($values['naproxen_eligibility_status'] == 'death' || $values['probucol_eligibility_status'] == 'death' || $values['mci_eligibility_status'] == 'death') {
 		$values['participant_status'] = 6;
 	}
 
@@ -322,6 +322,27 @@ foreach ($values as $k => $v) {
             array(null => null) + $notAns4
         );
 
+        $this->addSelect(
+            'mci_eligibility',
+            "Eligible for MCI trial?",
+            $eligibilityYesNo
+        );
+        $this->addTextAreaGroup(
+            'mci_eligibility_reason_specify',
+            'If not eligible for MCI and Active(Global Status), please specify reason:',
+            array(null => null) + $notAns4
+        );
+        $this->addSelect(
+            'mci_eligibility_status',
+            "If eligible for MCI, what is the MCI status?",
+            $eligibilityStatus
+        );
+        $this->addTextAreaGroup(
+            'mci_excluded_reason_specify',
+            'If MCI Status is Excluded or Stop Medication Active, please specify reason:',
+            array(null => null) + $notAns4
+        );
+
         $config =& NDB_Config::singleton();
         $dateOptions = array(
         'language' => 'en',
@@ -397,6 +418,17 @@ foreach ($values as $k => $v) {
         );
         $this->addTextAreaGroup(
             'probucol_withdrawal_reasons_other_specify',
+            $this->indent . 'If reason specified for withdrawal, please explain:',
+            array(null => null) + $notAns4
+        );
+
+        $this->addSelect(
+            'mci_withdrawal_reasons',
+            "If MCI Status is Withdrawn, please specify:",
+            $options
+        );
+        $this->addTextAreaGroup(
+            'mci_withdrawal_reasons_other_specify',
             $this->indent . 'If reason specified for withdrawal, please explain:',
             array(null => null) + $notAns4
         );
@@ -484,6 +516,7 @@ foreach ($values as $k => $v) {
                   naproxen_eligibility,naproxen_excluded_reason_specify,naproxen_eligibility_status,
                   naproxen_ITT, naproxen_mITT,
                   probucol_eligibility,probucol_excluded_reason_specify,probucol_eligibility_status,
+                  mci_eligibility,mci_excluded_reason_specify,mci_eligibility_status,
                   entry_staff, data_changed_date, data_entry_date
                   FROM participant_status_history p join participant_status_options po on (po.ID = p.participant_status)
                   WHERE CandID=:cid ORDER BY data_changed_date ASC", array('cid'=>$this->identifier));
@@ -601,6 +634,31 @@ foreach ($values as $k => $v) {
         // if Probucol withdrawn, and reason is required, then the 'other' reason is required as a further explanation if '4. Other' was chosen as the reason
         if (($fields['probucol_eligibility_status'] == 'withdrawn' && $fields['probucol_withdrawal_reasons'] == '4_other') && (empty($fields['probucol_withdrawal_reasons_other_specify']) && empty($fields['probucol_withdrawal_reasons_other_specify_status']))) {
             $errors['probucol_withdrawal_reasons_other_specify_group'] = "Required";
+        }
+
+	// if eligible for mci, must specify status
+        if ($fields['mci_eligibility'] == "yes" && $fields['mci_eligibility_status'] == 'null') {
+            $errors['mci_eligibility_status'] = "Required if eligible for MCI";
+	}
+
+        // if not eligible for mci and global status is active
+        if ($fields['mci_eligibility'] == "no" && $fields['participant_status'] == 1 && empty($fields['mci_eligibility_reason_specify'])) {
+            $errors['mci_eligibility_reason_specify_group'] = "Required if not eligible but Global Status is Active";
+        }
+
+        // if mci excluded or stop medication active, reason required
+        if (($fields['mci_eligibility_status'] == 'excluded' || $fields['mci_eligibility_status'] == 'stop_medication_active') && (empty($fields['mci_excluded_reason_specify']) && empty($fields['mci_excluded_reason_specify_status']))) {
+            $errors['mci_excluded_reason_specify_group'] = "Required if MCI Excluded or Stop Medication Active";
+        }
+
+        // if MCI withdrawn, reason required
+        if ($fields['mci_eligibility_status'] == 'withdrawn' && empty($fields['mci_withdrawal_reasons'])) {
+            $errors['mci_withdrawal_reasons'] = "Required if MCI Withdrawn";
+        }
+
+        // if MCI withdrawn, and reason is required, then the 'other' reason is required as a further explanation if '4. Other' was chosen as the reason
+        if (($fields['mci_eligibility_status'] == 'withdrawn' && $fields['mci_withdrawal_reasons'] == '4_other') && (empty($fields['mci_withdrawal_reasons_other_specify']) && empty($fields['mci_withdrawal_reasons_other_specify_status']))) {
+            $errors['mci_withdrawal_reasons_other_specify_group'] = "Required";
         }
 
         // if Global Active, must specify if Naproxen or Probucol eligibility
