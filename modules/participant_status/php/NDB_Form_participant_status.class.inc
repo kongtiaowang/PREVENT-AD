@@ -118,7 +118,7 @@ class NDB_Form_participant_status extends NDB_Form
             unset($values['pscid']);
         }
 
-        $values['candID'] = $this->identifier;
+        $values['CandID'] = $this->identifier;
 
         if (!(is_null($_SESSION['State']))) {
             $currentUser =& User::singleton($_SESSION['State']->getUsername());
@@ -162,7 +162,7 @@ class NDB_Form_participant_status extends NDB_Form
         unset($values['dna_destroy_date_status']);
         $DNA_PSCID = $DB->pselectOne(
             "SELECT PSCID FROM candidate WHERE CandID = :cid",
-            array('cid'=>$values['candID'])                       
+            array('cid'=>$values['CandID'])                       
         );
         $GeneticsCount = $DB->pselectOne(
             "SELECT COUNT(*) FROM genetics WHERE PSCID = :pscid",
@@ -189,18 +189,26 @@ class NDB_Form_participant_status extends NDB_Form
             //if it exists update it
             $ParticipantCount = $DB->pselectOne(
                 "SELECT COUNT(*) FROM participant_status WHERE CandID = :cid", 
-                array("cid"=>$values['candID'])
+                array("cid"=>$values['CandID'])
             );
-            if ($ParticipantCount > 0) {print_r($values);
+            if ($ParticipantCount > 0) {
+foreach ($values as $k => $v) {
+ if (empty($v)) {
+  unset($values["{$k}"]);
+ }
+}
+                $tempCandID = $values['CandID'];
+                unset($values['CandID']);var_dump($values);
                 $success = $DB->update(
-                    "participant_status", 
+                    "participant_status",
                     $values,
-                    array("candID"=>$values['candID'])
+                    array("CandID"=>$tempCandID)
                 );
             } else {
                 //insert it
                 $success = $DB->insert("participant_status", $values);
             }
+            $values['CandID'] = $tempCandID;
             // update participant_status_history
             $success = $DB->insert("participant_status_history", $values);
         }
