@@ -587,7 +587,7 @@ foreach ($values as $k => $v) {
         }
 
 	// if eligible for naproxen, must specify status
-        if ($fields['naproxen_eligibility'] == "yes" && $fields['naproxen_eligibility_status'] == 'null') {
+        if ($fields['naproxen_eligibility'] == "yes" && $fields['naproxen_eligibility_status'] == '') {
             $errors['naproxen_eligibility_status'] = "Required if eligible for Naproxen";
 	}
 
@@ -612,7 +612,7 @@ foreach ($values as $k => $v) {
         }
 
 	// if eligible for probucol, must specify status
-        if ($fields['probucol_eligibility'] == "yes" && $fields['probucol_eligibility_status'] == 'null') {
+        if ($fields['probucol_eligibility'] == "yes" && $fields['probucol_eligibility_status'] == '') {
             $errors['probucol_eligibility_status'] = "Required if eligible for Probucol";
 	}
 
@@ -637,7 +637,7 @@ foreach ($values as $k => $v) {
         }
 
 	// if eligible for mci, must specify status
-        if ($fields['mci_eligibility'] == "yes" && $fields['mci_eligibility_status'] == 'null') {
+        if ($fields['mci_eligibility'] == "yes" && $fields['mci_eligibility_status'] == '') {
             $errors['mci_eligibility_status'] = "Required if eligible for MCI";
 	}
 
@@ -662,7 +662,7 @@ foreach ($values as $k => $v) {
         }
 
         // if Global Active, must specify if Naproxen or Probucol eligibility
-        if ($fields['participant_status'] == 1 && ($fields['naproxen_eligibility'] == 'null' && $fields['probucol_eligibility'] == 'null')) {
+        if ($fields['participant_status'] == 1 && ($fields['naproxen_eligibility'] == '' && $fields['probucol_eligibility'] == '' && $fields['mci_eligibility'] == '')) {
             $errors['participant_status'] = "Please specify at least 1 trial eligibility below";
         }
 
