@@ -12,11 +12,6 @@ class NDB_Form_candidate_parameters extends NDB_Form
         // create user object
         $user =& User::singleton();
 
-        // check that the $candID is passed b/c the profile needs to be opened
-        if ($this->identifier != $_REQUEST['candID']) {
-            return PEAR::raiseError("NDB_Form_candidate_parameters::_access: Candidate Profile Error (".$_REQUEST['candID']."): ");
-        }
-
         $candidate =& Candidate::singleton($this->identifier);
 
         // check user permissions
