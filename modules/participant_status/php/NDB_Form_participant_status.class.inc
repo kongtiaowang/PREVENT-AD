@@ -198,7 +198,7 @@ foreach ($values as $k => $v) {
 }
             if ($ParticipantCount > 0) {
                 $tempCandID = $values['CandID'];
-                unset($values['CandID']);var_dump($values);
+                unset($values['CandID']);//var_dump($values);
                 $success = $DB->update(
                     "participant_status",
                     $values,
