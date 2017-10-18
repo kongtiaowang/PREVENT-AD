@@ -191,12 +191,12 @@ class NDB_Form_participant_status extends NDB_Form
                 "SELECT COUNT(*) FROM participant_status WHERE CandID = :cid", 
                 array("cid"=>$values['CandID'])
             );
-            if ($ParticipantCount > 0) {
 foreach ($values as $k => $v) {
  if (empty($v)) {
   unset($values["{$k}"]);
  }
 }
+            if ($ParticipantCount > 0) {
                 $tempCandID = $values['CandID'];
                 unset($values['CandID']);var_dump($values);
                 $success = $DB->update(
