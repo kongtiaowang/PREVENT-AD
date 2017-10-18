@@ -625,6 +625,6 @@
             </tr>
         </thead>
         <tbody>
-            {$form.history.html}
+            {$form.history.html|unescape:"html"}
         </tbody>
     </table>
