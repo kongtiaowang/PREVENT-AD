@@ -15,7 +15,7 @@ class NDB_Form_candidate_parameters extends NDB_Form
         $candidate =& Candidate::singleton($this->identifier);
 
         // check user permissions
-        return ($user->getData('CenterID') == $candidate->getData('CenterID'));
+        return (in_array($candidate->getData('CenterID'), $user->getData('CenterIDs')));
     }
 
     function _getDefaults()
