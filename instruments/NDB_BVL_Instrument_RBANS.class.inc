@@ -380,7 +380,7 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $this->_requiredElements = array('Examiner','list_learning1_trial1','line_orientation1','digit_span1_string1','list_recognition1');
         $this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'general_comments');
 
-        $this->localDefaults = array_merge($this->localDefaults, array("current_scores_header"=>"<b>Current Scores</b>", "trial_1_header"=>"<b>Trial 1</b>", "trial_2_header"=>"<b>Trial 2</b>", "trial_3_header"=>"<b>Trial 3</b>", "trial_4_header"=>"<b>Trial 4</b>", "item_score_header"=>"<b>Item Score</b>", "total_score_header"=>"<b>Total Score</b>", "drawing_header"=>"<b>Drawing</b>", "placement_header"=>"<b>Placement</b>", "first_string_header"=>"<b>1st String Score</b>", "second_string_header"=>"<b>2nd String Score</b>", "score_header"=>"<b>Score</b>", "difference_header"=>"<b>Difference</b>", "stat_sig_header"=>"<b>Stat. Sig. 0.05 Level</b>", "freq_diff_stand_header"=>"<b>Freq. Diff. in Standardization Sample</b>"));
+        $this->localDefaults = array_merge($this->localDefaults, array("current_scores_header"=>"Current Scores", "trial_1_header"=>"Trial 1", "trial_2_header"=>"Trial 2", "trial_3_header"=>"Trial 3", "trial_4_header"=>"Trial 4", "item_score_header"=>"Item Score", "total_score_header"=>"Total Score", "drawing_header"=>"Drawing", "placement_header"=>"Placement", "first_string_header"=>"1st String Score", "second_string_header"=>"2nd String Score", "score_header"=>"Score", "difference_header"=>"Difference", "stat_sig_header"=>"Stat. Sig. 0.05 Level", "freq_diff_stand_header"=>"Freq. Diff. in Standardization Sample"));
 
 	// setup variables for RBANS form
 	$this->setupRBANS();
