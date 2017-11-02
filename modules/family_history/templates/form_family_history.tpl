@@ -534,4 +534,27 @@ You are currently editing: <b>{$PSCID}</b>
                         </div>
         </div>
         </form>
+        <br>
+        <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <td><b>Field: Valid values</b></td>
+                </tr>
+            </thead>
+            <tbody>
+                {foreach from=$validvalues item=row}
+                    <tr>
+                        {foreach from=$row item=value key=name}
+                            <td>{$value}</td>
+                        {/foreach}
+                    </tr>
+                {/foreach}
+                    <tr>
+                            <td><b>* Note</b>: If you set any of the 3 'status' fields as 'not_answered', the corresponding text field will be automatically cleared. And vice versa, if the text field contains data, the corresponding 'status' field will be cleared.</td>
+                    </tr>
+            </tbody>
+        </table>
+        </div>
+
 </div>
