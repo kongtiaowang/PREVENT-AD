@@ -29,6 +29,7 @@ class NDB_Form_family_history extends NDB_Form
 {
 
     var $indent = "&nbsp;&nbsp;&nbsp;&nbsp;";
+    var $modifiablefields = array('family_member'=>'Family member', 'parental_side'=>'Parental side', 'living_age'=>'Living age', 'death_age'=>'Age of death', 'death_cause'=>'Death cause', 'death_cause_status'=>'Death cause status', 'ad_dementia'=>'AD-like dementia', 'ad_dementia_age'=>'Age of onset', 'diagnosis_history'=>'Diagnosis history', 'diagnosis_history_status'=>'Diagnosis history status', 'other_memory_problems'=>'Other memory problems', 'other_memory_problems_status'=>'Other memory problems status');
 
     /**
      * Determine if the user should have access to this page.
@@ -66,6 +67,12 @@ class NDB_Form_family_history extends NDB_Form
         }
         $DB =& Database::singleton();
 
+        foreach ($values as $k => $v) {
+         if (empty($v)) {
+          unset($values["{$k}"]);
+         }
+        }
+
         unset($values['action']);
         $values['CandID'] = $this->identifier;
 
@@ -83,9 +90,23 @@ class NDB_Form_family_history extends NDB_Form
             }
         } elseif ($_POST['action'] == 'modify') {
             if (!empty($this->identifier) && !empty($values['modify_entry_ID'])) {
-                if ($values['modify_table'] == 'family_history_first_degree' || ($values['modify_table'] == 'family_history_ad_other' && $values['modify_field'] != 'diagnosis_history')) {
-                    if ($values['modify_field'] == 'death_age' || $values['modify_field'] == 'death_cause' || $values['modify_field'] == 'ad_dementia_age' || $values['modify_field'] == 'diagnosis_history') {
-                        $success = $DB->update($values['modify_table'], array($values['modify_field']=>$values['modify_value']), array('CandID'=>$this->identifier,'ID'=>$values['modify_entry_ID']));
+                if ($values['modify_table'] == 'family_history_first_degree' || ($values['modify_table'] == 'family_history_ad_other' || $values['modify_table'] == 'family_history_memory_problem_other')) {
+                    if (in_array($values['modify_field'], array_keys($this->modifiablefields))) {
+                        if ($values['modify_field'] == 'death_cause' || $values['modify_field'] == 'diagnosis_history' || $values['modify_field'] == 'other_memory_problems') {
+                            $success = $DB->update($values['modify_table'], array($values['modify_field']=>$values['modify_value']), array('CandID'=>$this->identifier,'ID'=>$values['modify_entry_ID']));
+                            $values['modify_field'] = $values['modify_field'] . "_status";
+                            $values['modify_value'] = null;
+                            $success = $DB->update($values['modify_table'], array($values['modify_field']=>$values['modify_value']), array('CandID'=>$this->identifier,'ID'=>$values['modify_entry_ID']));
+                        } else if ($values['modify_field'] == 'death_cause_status' || $values['modify_field'] == 'diagnosis_history_status' || $values['modify_field'] == 'other_memory_problems_status') {
+                            if ($values['modify_value'] == 'not_answered') {
+                                $success = $DB->update($values['modify_table'], array($values['modify_field']=>$values['modify_value']), array('CandID'=>$this->identifier,'ID'=>$values['modify_entry_ID']));
+                                $values['modify_field'] = str_replace("_status", "", $values['modify_field']);
+                                $values['modify_value'] = null;
+                                $success = $DB->update($values['modify_table'], array($values['modify_field']=>$values['modify_value']), array('CandID'=>$this->identifier,'ID'=>$values['modify_entry_ID']));
+                            }
+                        } else {
+                            $success = $DB->update($values['modify_table'], array($values['modify_field']=>$values['modify_value']), array('CandID'=>$this->identifier,'ID'=>$values['modify_entry_ID']));
+                        }
                     }
                 }
             }
@@ -135,7 +156,7 @@ class NDB_Form_family_history extends NDB_Form
         $yes_no = array('Y'=>'Yes','N'=>'No','not_answered'=>'Not Answered');
         $parental_sides = array('maternal'=>'Maternal','paternal'=>'Paternal','not_applicable'=>'Not Applicable','not_answered'=>'Not Answered');
         $tables = array('family_history_first_degree'=>'First Degree','family_history_ad_other'=>'AD Other','family_history_memory_problem_other'=>'Memory Problem Other');
-        $modifiablefields = array('death_age'=>'Age of death', 'death_cause'=>'Cause of death', 'ad_dementia_age'=>'Age of onset', 'diagnosis_history'=>'Diagnosis history');
+        $validvalues = array("Family member: 'aunt','uncle','niece','nephew','half-sibling','first-cousin', 'mother','father','brother','sister','son','daughter', 'grandmother','grandfather','aunt','uncle','niece','nephew','half-sibling','first-cousin','other'", "Parental side: 'maternal','paternal','not_applicable','not_answered'", "* any of the 3 'status' fields: 'not_answered'", "any age field: '1','2','3',...,'120','not_applicable','not_answered'", "AD-like dementia: 'Y','N','not_answered'", "Death cause/Diagnosis history/Other memory problems: 'bla bla bla blaaaaa'");
 
         $this->tpl_data['family_members'] = $family_members;
         $this->tpl_data['living_ages'] = $ages;
@@ -147,7 +168,8 @@ class NDB_Form_family_history extends NDB_Form
         $this->tpl_data['parental_sides'] = $parental_sides;
         $this->tpl_data['other_memory_problems_statuss'] = $not_answered;
         $this->tpl_data['tables'] = $tables;
-        $this->tpl_data['modifiablefields'] = $modifiablefields;
+        $this->tpl_data['modifiablefields'] = $this->modifiablefields;
+        $this->tpl_data['validvalues'] = $validvalues;
 
     }
 
