@@ -79,6 +79,10 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                                         $visit = 'NAPLP36';
                                 elseif($thisField[$key] == 'F48')
                                         $visit = 'NAPLP48';
+                                elseif($thisField[$key] == 'BL')
+                                        $visit = 'NAPLP00';
+                                elseif($thisField[$key] == 'A')
+                                        $visit = 'YNGLP00';
 
 				echo "Visit: " . $thisField[$key] . "\n";
 			}
