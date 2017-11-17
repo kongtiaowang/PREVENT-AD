@@ -136,7 +136,7 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->form->addElement("static", null, "1. ASL</br>2. T1W ADNI</br>3. Resting BOLD</br>4. FLAIR</br>5. Fieldmap for DTI</br>6. 64 dir DTI</br>7. 20 dir DTI b0</br>8. 20 dir DTI b2000</br>9. 20 dir DTI b3000</br></br>");
         } elseif (preg_match('/FU24/', $this->visitLabel)) {
             $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI (Scan 1 + Scan 2)</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>10. FLAIR</br>11. Fieldmap for DTI</br>12. 64 dir DTI</br></br>");
-        } elseif (preg_match('/FU36/', $this->visitLabel)) {
+        } elseif (preg_match('/FU36/', $this->visitLabel) || preg_match('/FU60/', $this->visitLabel)) {
             $this->form->addElement("static", null, "1. T1W ADNI</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. FLAIR</br>5. GRE T2</br>6. Fieldmap for DTI</br>7. 64 dir DTI</br>8. T1W ADNI</br>9. Calibrated fMRI</br>10. Calibrated fMRI fieldmaps</br></br>");
         } elseif (preg_match('/FU12/', $this->visitLabel) || preg_match('/BL/', $this->visitLabel)) {
             $this->form->addElement("static", null, "1. ASL</br>2. Fieldmap for BOLD</br>3. Resting BOLD</br>4. Encoding BOLD (not Enrolment)</br>5. T1W ADNI</br>6. GRE T2*</br>7. Retrieval BOLD (not Enrolment)</br>8. High res. T1W (TI 900) (if done)</br>9. High res. T1W (no TI) (if done)</br></br>");
@@ -360,8 +360,8 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
             $this->XINRegisterRule("msDWI_b2000_PA_number_attempts", array("ASL_number_attempts{@}=={@}NEVER_REQUIRED"));
         }
 
-        // FU36
-        if (preg_match('/FU36/', $this->visitLabel)) {
+        // FU36 || FU60
+        if (preg_match('/FU36/', $this->visitLabel) || preg_match('/FU60/', $this->visitLabel)) {
             $db =& Database::singleton();
             $date_taken = $db->pselectOne("SELECT Date_taken FROM ".$this->table." WHERE CommentID='".$this->getCommentID()."'",array());
             $may102016 = '2016-05-10';
