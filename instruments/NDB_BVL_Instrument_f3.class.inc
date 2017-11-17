@@ -405,7 +405,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "</br>");
 
-        if ($this->timepoint != '24' && $this->timepoint != '36') {
+        if ($this->timepoint != '24' && $this->timepoint != '36' && $this->timepoint != '60') {
                 $this->XINRegisterRule("family_update", array("family_update{@}=={@}NEVER_REQUIRED"), "family_update");
                 $this->XINRegisterRule("age_onset_header", array("age_onset_header{@}=={@}NEVER_REQUIRED"), "age_onset_header");
                 $this->XINRegisterRule("age_death_header", array("age_death_header{@}=={@}NEVER_REQUIRED"), "age_death_header");
