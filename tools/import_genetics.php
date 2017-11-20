@@ -1,6 +1,5 @@
 <?php
-require_once "generic_includes.php";
-require_once "PEAR.php";
+require_once "../../tools/generic_includes.php";
 
 $fixedLines = file("/tmp/genetics.csv");
 $fields = array();
