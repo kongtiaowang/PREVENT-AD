@@ -749,6 +749,10 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
             $age_range = "70_79";
         } elseif($this->candidate_age >=80 && $this->candidate_age <= 89) {
             $age_range = "80_89";
+        } elseif($this->candidate_age >=20 && $this->candidate_age <= 39) {
+            $age_range = "20_39";
+        elseif($this->candidate_age >=40 && $this->candidate_age <= 49) {
+            $age_range = "40_49";
         } else {
             $age_range = "60_69";
         }
@@ -1846,6 +1850,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         $scores["delayed_memory_index_score"]  = $db->pselectOne("SELECT score FROM delayed_memory_index_scores_$age_range where list_recognition_ts ='" . $scores['list_recognition_score'] . "' AND sum_of_list_story_figure_ts =". $list_story_figure,null);
 
         // statistical significance scores
+        if ($age_range == "20_39" || $age_range == "40_49")
+            $age_range = "60_69";
         $scores["ImmMem_VisuospConstr_stat_sig"] = $db->pselectOne("SELECT imm_vis_con from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
         $scores["ImmMem_Attention_stat_sig"] = $db->pselectOne("SELECT imm_attn from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
         $scores["ImmMem_Language_stat_sig"] = $db->pselectOne("SELECT imm_lang from differences_statistical_significance_$age_range where level_of_significance = 0.05",null);
