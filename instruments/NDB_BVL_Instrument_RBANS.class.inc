@@ -1822,8 +1822,8 @@ class NDB_BVL_Instrument_RBANS extends NDB_BVL_Instrument
         elseif($this->candidate_age >=80 && $this->candidate_age <= 89) {
             $age_range = "80_89";
         }
-        elseif($this->candidate_age >=30 && $this->candidate_age <= 39) {
-            $age_range = "30_39";
+        elseif($this->candidate_age >=20 && $this->candidate_age <= 39) {
+            $age_range = "20_39";
         }
         elseif($this->candidate_age >=40 && $this->candidate_age <= 49) {
             $age_range = "40_49";
