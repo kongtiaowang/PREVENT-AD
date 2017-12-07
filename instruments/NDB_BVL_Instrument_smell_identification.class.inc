@@ -16,6 +16,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         "bsit_a_new",
         "bsit_b",
         "total_score",
+        "total_answered",
+        "total_score_answered",
         "diagnosis"
     );
 
@@ -63,7 +65,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', 'test_done');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'comments', 'part1_score', 'part2_score', 'part3_score', 'part4_score', 'ccsit_bsit', 'bsit_a', 'bsit_a_new', 'bsit_b', 'total_score','diagnosis');
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate', 'comments', 'part1_score', 'part2_score', 'part3_score', 'part4_score', 'ccsit_bsit', 'bsit_a', 'bsit_a_new', 'bsit_b', 'total_score','total_answered','total_score_answered','diagnosis');
 
 		// setup the form
 		$this->_setupForm();
@@ -286,6 +288,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 	$this->form->addElement("static", "bsit_a_new", "<b>BSIT version A new score:</b>");
 	$this->form->addElement("static", "bsit_b", "<b>BSIT version B score:</b>");
 	$this->form->addElement("static", "total_score", "<b>Total score:</b>");
+        $this->form->addElement("static", "total_answered", "<b>Total answered:</b>");
+        $this->form->addElement("static", "total_score_answered", "<b>Total score answered:</b>");
 	$this->form->addElement("static", "diagnosis", "<b>Olfactory diagnosis:</b>");
 	$this->form->addElement("static", null, "</br>");
 	$this->form->addElement("static", null, "</br>");
@@ -344,6 +348,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $scores['bsit_a_new'] = 0;
         $scores['bsit_b'] = 0;
         $total_score = 0;
+        $total_answered = 0;
+        $total_score_answered = 0;
 
         foreach ($questions as $question) {
             $question_answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
@@ -378,10 +384,13 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             }
         }
 
+        $scores['total_score_answered'] = $total_score;
+
         foreach ($questions as $question) {
             $question_answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
 
             if ($question_answer == 'not_answered') {
+                $total_answered += 1;
                 $total_score = null;
                 if (in_array($question, $part1)) {
                     $scores['part1_score'] = null;
@@ -410,6 +419,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             }
         }
 
+        $scores['total_answered'] = 40 - $total_answered;
+
         $test_done = $db->pselectOne("SELECT test_done from $this->table WHERE CommentID=:cid", array("cid"=>$this->getCommentID()));
         $scores['total_score'] = $total_score;
         if ($test_done == 'no') {
@@ -422,6 +433,8 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
             $scores['bsit_a_new']  = NULL;
             $scores['bsit_b']  = NULL;
             $scores['total_score'] = NULL;
+            $scores['total_answered'] = NULL;
+            $scores['total_score_answered'] = NULL;
             $scores['diagnosis'] = NULL;
         }
 
