@@ -111,7 +111,9 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
 
         	$this->form->addElement("header", null, "General Medical History");
         	$this->form->addElement("static", null, "</br>");
-        	$this->form->addElement("static", null, "</br>");
+                $this->form->addElement("static", medical_condition_summary, "Medical condition summary:");
+                $this->form->addElement("static", null, "</br>");
+
 		$this->form->addElement("select", "1_peptic_ulcer_complications", "1. History of peptic ulcer disease complicated by perforation, hemorrhage or obstruction?", $this->yesNo);
         	$this->form->addElement("static", null, $this->indent . "<b>If yes, not eligible.</b>");
 		$this->form->addElement("select", "2_peptic_ulcer_uncomplicated", "2. Uncomplicated peptic ulcer with symptoms within 28 days prior to eligibility visit?", $this->yesNo);
@@ -187,3 +189,4 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
 
 }
 ?>
+
