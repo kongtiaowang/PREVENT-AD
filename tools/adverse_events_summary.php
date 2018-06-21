@@ -1,5 +1,12 @@
 <?php
 
+/*
+
+This script is for importing/replacing our existing adverse_events table
+and inserting data into the new adverse_events_summary table
+
+*/
+
 require_once "../../tools/generic_includes.php";
 
 $config =& NDB_Config::singleton();
