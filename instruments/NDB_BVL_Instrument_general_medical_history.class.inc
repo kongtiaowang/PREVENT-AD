@@ -481,10 +481,9 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
             }
         }
 
-echo $concat;
         // save scores
         $scores = array('medical_condition_summary' => $concat);
-//        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
+        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
 
         }
 
