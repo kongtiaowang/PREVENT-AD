@@ -157,7 +157,7 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
 //		$this->addTextAreaElement("15_surgery_2", $this->indent . "If yes, specify surgery 2:", array("15_surgery_2{@}=={@}NEVER_REQUIRED"));
 		
                 //bad engrish
-                $this->form->addElement("select", "planned_surgery", "16. Has the participant have surgery planned for the following years (eliective surgeries?)", $this->yesNo);
+                $this->form->addElement("select", "planned_surgery", "16. Has the participant have surgery planned for the following years (elective surgeries?)", $this->yesNo);
                 $this->addTextAreaElement("planned_surgery_specify", $this->indent . "If yes, list each surgical procedure planned and year planned:", array("planned_surgery{@}=={@}yes"), "Required if specified 'yes'");
                 $db =& Database::singleton();
                 $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID =:id", array('id'=>$_REQUEST['sessionID']));
