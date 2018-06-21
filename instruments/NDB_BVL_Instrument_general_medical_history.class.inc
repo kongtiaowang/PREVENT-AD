@@ -111,7 +111,7 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
 
         	$this->form->addElement("header", null, "General Medical History");
         	$this->form->addElement("static", null, "</br>");
-                $this->form->addElement("static", medical_condition_summary, "Medical condition summary:");
+                $this->form->addElement("static", "medical_condition_summary", "Medical condition summary:");
                 $this->form->addElement("static", null, "</br>");
 
 		$this->form->addElement("select", "1_peptic_ulcer_complications", "1. History of peptic ulcer disease complicated by perforation, hemorrhage or obstruction?", $this->yesNo);
@@ -185,6 +185,306 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
                         $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$this->commentID."&subtest=".$this->testName."_page".$nextPage;
                         $this->form->addElement("link", null, "", $url, $this->indent . $this->indent . $this->indent . $this->indent .$this->indent .$this->indent .$this->indent . "Next Page (is this page saved?)");
                 }
+        }
+
+
+        function score()
+        {
+
+        //get the saved scores
+        $db =& Database::singleton();
+
+        $concat = "";
+        $saved_data = "SELECT *FROM $this->table WHERE CommentID = '$this->commentID'";
+        $results = $db->pselectRow($saved_data, array());
+        if ($results['1_peptic_ulcer_complications'] == 'yes') {
+            $concat = $concat . "History of peptic ulcer disease complicated by perforation, hemorrhage or obstruction;";
+        }
+        if ($results['2_peptic_ulcer_uncomplicated'] == 'yes') {
+            $concat = $concat . "Uncomplicated peptic ulcer with symptoms within 28 days prior to eligibility visit;";
+        }
+        if ($results['3_treatment_hypertension'] != 'not_answered') {
+            switch ($results['3_treatment_hypertension']) {
+                case "a_never":
+                    $concat = $concat . "hypertension (never treated);";
+                    break;
+                case "b_treated":
+                    $concat = $concat . "hypertension (treated in the past);";
+                    break;
+                case "c_currently_treated":
+                    $concat = $concat . "hypertension (currently treated);";
+                    break;
+            }
+        }
+        if ($results['4_treatment_hyperlipidemia'] != 'not_answered') {
+            switch ($results['4_treatment_hyperlipidemia']) {
+                case "a_never":
+                    $concat = $concat . "hyperlipidemia (never treated);";
+                    break;
+                case "b_treated":
+                    $concat = $concat . "hyperlipidemia (treated in the past);";
+                    break;
+                case "c_currently_treated":
+                    $concat = $concat . "hyperlipidemia (currently treated);";
+                    break;
+            }
+        }
+        if ($results['5_treatment_diabetes'] != 'not_answered') {
+            switch ($results['5_treatment_diabetes']) {
+                case "a_never":
+                    $concat = $concat . "diabetes (never treated);";
+                    break;
+                case "b_treated":
+                    $concat = $concat . "diabetes (treated in the past);";
+                    break;
+                case "c_currently_treated":
+                    $concat = $concat . "diabetes (currently treated);";
+                    break;
+            }
+        }
+        if ($results['6_strokes'] == 'yes') {
+            if ($results['6_strokes_number_status'] == 'not_answered') {
+                $concat = $concat . "strokes (number = " . "not answered" . ";";
+            } else {
+                $concat = $concat . "strokes (number = " . $results['6_strokes_number'] . ";";
+            }
+            if ($results['6_strokes_year_status'] == 'not_answered') {
+                $concat = $concat . "last stroke = " . "not answered" . ");";
+            } else {
+                $concat = $concat . "last stroke = " . $results['6_strokes_year'] . ");";
+            }
+        }
+        if ($results['7_tia'] == 'yes') {
+            $concat = $concat . "transient ischemic attack (TIA);";
+        }
+        if ($results['8_head_injury'] == 'yes') {
+            $concat = $concat . "head injury that caused loss of consciousness or amnesia lasting for an hour or longer;";
+        }
+        if ($results['9_past_conditions'] != 'none' && $results['9_past_conditions'] != NULL && $results['9_past_conditions'] != 'not_answered') {
+            $a = explode("{@}", $results['9_past_conditions']);
+            foreach ($a as $b) {
+                if ($b == 'a_brain_surgery') {
+                    $concat = $concat . "brain surgery;";
+                }
+                if ($b == 'b_penetrating_brain_surgery') {
+                    $concat = $concat . "penetrating brain surgery;";
+                }
+                if ($b == 'c_depressed_skull_fracture') {
+                    $concat = $concat . "depressed skull fracture;";
+                }
+                if ($b == 'd_coronary_artery_bypass') {
+                    $concat = $concat . "coronary artery bypass surgery;";
+                }
+                if ($b == 'e_angioplasty') {
+                    $concat = $concat . "angioplasty;";
+                }
+            }
+        }
+        if ($results['10_past_diagnoses'] != 'none' && $results['10_past_diagnoses'] != NULL && $results['10_past_diagnoses'] != 'not_answered') {
+            $a = explode("{@}", $results['10_past_diagnoses']);
+            foreach ($a as $b) {
+                if ($b == 'a_cancer') {
+                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                        $concat = $concat . "cancer;";
+                    } else {
+                        $concat = $concat . "cancer (" . $results["10_$b_specify"] . ");";
+                    }
+                }
+                if ($b == 'b_depression') {
+                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                        $concat = $concat . "clinical depression, chronic anxiety or psychiatric illness;";
+                    } else {
+                        $concat = $concat . "clinical depression, chronic anxiety or psychiatric illness (" . $results["10_$b_specify"] . ");";
+                    }
+                }
+                if ($b == 'c_angina') {
+                    $concat = $concat . "angina, which lasted half an hour or more;";
+                }
+                if ($b == 'd_congestive_heart_disease') {
+                    $concat = $concat . "congestive heart disease or failure;";
+                }
+                if ($b == 'e_myocardial_infarction') {
+                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                        $concat = $concat . "myocardial infarction;";
+                    } else {
+                        $concat = $concat . "myocardial infarction (specify year of most recent) (" . $results["10_$b_specify"] . ");";
+                    }
+                }
+                if ($b == 'f_atrial_fibrillation') {
+                    $concat = $concat . "atrial fibrillation/arrhythmia/palpitations;";
+                }
+                if ($b == 'g_asthma') {
+                    $concat = $concat . "asthma;";
+                }
+                if ($b == 'h_emphysema') {
+                    $concat = $concat . "emphysema or chronic obstructive pulmonary disease;";
+                }
+                if ($b == 'i_parkinsons') {
+                    $concat = $concat . "parkinson's disease;";
+                }
+                if ($b == 'j_other_neurodegenerative') {
+                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                        $concat = $concat . "other neurodegenerative disorder;";
+                    } else {
+                        $concat = $concat . "other neurodegenerative disorder (" . $results["10_$b_specify"] . ");";
+                    }
+                }
+                if ($b == 'k_epilepsy') {
+                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                        $concat = $concat . "epilepsy;";
+                    } else {
+                        $concat = $concat . "eilepsy (specify year of most recent seizure) (" . $results["10_$b_specify"] . ");";
+                    }
+                }
+                if ($b == 'l_arthritis') {
+                    $concat = $concat . "rheumatoid arthritis;";
+                }
+                if ($b == 'm_osteoarthritis') {
+                    $concat = $concat . "osteoarthritis;";
+                }
+                if ($b == 'n_osteoporosis') {
+                    $concat = $concat . "osteoporosis;";
+                }
+                if ($b == 'o_diverticulitis') {
+                    $concat = $concat . "diverticulitis;";
+                }
+                if ($b == 'p_polyps') {
+                    $concat = $concat . "polyps;";
+                }
+                if ($b == 'q_autoimmune_disorder') {
+                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                        $concat = $concat . "autoimmune disorder;";
+                    } else {
+                        $concat = $concat . "autoimmune disorder (" . $results["10_$b_specify"] . ");";
+                    }
+                }
+                if ($b == 'r_migraine') {
+                    $concat = $concat . "severe headaches, migraine;";
+                }
+                if ($b == 's_thyroidism') {
+                    $concat = $concat . "hypo/hyperthyroidism;";
+                }
+                if ($b == 't_macular_degeneration') {
+                    $concat = $concat . "macular degeneration;";
+                }
+                if ($b == 'u_cataracts') {
+                    $concat = $concat . "cataracts;";
+                }
+                if ($b == 'v_other') {
+                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                        $concat = $concat . "other diagnosis;";
+                    } else {
+                        $concat = $concat . "other diagnosis (" . $results["10_$b_specify"] . ");";
+                    }
+                }
+            }
+        }
+        if ($results['11_prostate_hypertrophy'] == 'yes') {
+            $concat = $concat . "prostate hypertrophy;";
+        }
+        if ($results['12_other_diagnoses'] != 'none' && $results['12_other_diagnoses'] != NULL && $results['12_other_diagnoses'] != 'not_answered') {
+            $a = explode("{@}", $results['10_past_diagnoses']);
+            foreach ($a as $b) {
+                if ($b == 'a_infectious_hepatitis') {
+                    $concat = $concat . "infectious hepatitis;";
+                }
+                if ($b == 'b_cirrhosis') {
+                    $concat = $concat . "cirrhosis;";
+                }
+                if ($b == 'c_obstructive_jaundice') {
+                    $concat = $concat . "obstructive jaundice;";
+                }
+                if ($b == 'd_other_liver') {
+                    if ($results["12_$b_specify_status"] == 'not_answered') {
+                        $concat = $concat . "other liver disease;";
+                    } else {
+                        $concat = $concat . "other liver disease (" . $results["12_$b_specify"] . ");";
+                    }
+                }
+            }
+        }
+        if ($results['13_other_diagnoses'] != 'none' && $results['13_other_diagnoses'] != NULL && $results['13_other_diagnoses'] != 'not_answered') {
+            $a = explode("{@}", $results['13_other_diagnoses']);
+            foreach ($a as $b) {
+                if ($b == 'a_kidney_stones') {
+                    $concat = $concat . "kidney or ureter stones;";
+                }
+                if ($b == 'b_renal_insufficiency') {
+                    $concat = $concat . "renal insufficiency;";
+                }
+                if ($b == 'c_other_kidney') {
+                    if ($results["13_$b_specify_status"] == 'not_answered') {
+                        $concat = $concat . "other kidney disease;";
+                    } else {
+                        $concat = $concat . "other kidney disease (" . $results["13_$b_specify"] . ");";
+                    }
+                }
+            }
+        }
+        if ($results['14_other_diagnoses'] != 'none' && $results['14_other_diagnoses'] != NULL && $results['14_other_diagnoses'] != 'not_answered') {
+            $a = explode("{@}", $results['14_other_diagnoses']);
+            foreach ($a as $b) {
+                if ($b == 'a_ms') {
+                    $concat = $concat . "multiple sclerosis;";
+                }
+                if ($b == 'b_huntingtons') {
+                    $concat = $concat . "huntington's disease;";
+                }
+                if ($b == 'c_hydrocephalus') {
+                    $concat = $concat . "hydrocephalus;";
+                }
+                if ($b == 'd_encephalitis') {
+                    $concat = $concat . "encephalitis;";
+                }
+                if ($b == 'e_toxi_exposure') {
+                    $concat = $concat . "exposure to toxic chemicals (e.g. lead, asbestos);";
+                }
+                if ($b == 'f_lupus') {
+                    $concat = $concat . "lupus;";
+                }
+                if ($b == 'g_meningitis') {
+                    $concat = $concat . "meningitis;";
+                }
+                if ($b == 'h_polio') {
+                    $concat = $concat . "polio;";
+                }
+                if ($b == 'i_rheumatic_fever') {
+                    $concat = $concat . "rheumatic fever;";
+                }
+                if ($b == 'j_scarlet_fever') {
+                    $concat = $concat . "scarlet fever;";
+                }
+                if ($b == 'k_syphilis') {
+                    $concat = $concat . "syphilis;";
+                }
+            }
+        }
+        if ($results['15_surgery'] == 'yes') {
+            if ($results['15_surgery_1_status'] == 'not_answered') {
+                $concat = $concat . "surgery in the past (procedures & years = " . "not answered" . ");";
+            } else {
+                $concat = $concat . "surgery in the past (procedures & years = " . $results['15_surgery_1'] . ");";
+            }
+        }
+        if ($results['planned_surgery'] == 'yes') {
+            if ($results['planned_surgery_specify_status'] == 'not_answered') {
+                $concat = $concat . "planned surgery (procedures & years = " . "not answered" . ");";
+            } else {
+                $concat = $concat . "planned surgery (procedures & years = " . $results['planned_surgery_specify'] . ");";
+            }
+        }
+        if ($results['16_hospitalizations'] == 'yes') {
+            if ($results['16_hospitalizations_number_status'] == 'not_answered') {
+                $concat = $concat . "hospitalizations in the past (number of times & days = " . "not answered" . ");";
+            } else {
+                $concat = $concat . "hospitalizations in the past (number of times & days = " . $results['16_hospitalizations_number'] . ");";
+            }
+        }
+
+        // save scores
+        $scores = array('medical_condition_summary' => $concat);
+//        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
+
         }
 
 }
