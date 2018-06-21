@@ -383,7 +383,7 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
             $concat = $concat . "prostate hypertrophy;";
         }
         if ($results['12_other_diagnoses'] != 'none' && $results['12_other_diagnoses'] != NULL && $results['12_other_diagnoses'] != 'not_answered') {
-            $a = explode("{@}", $results['10_past_diagnoses']);
+            $a = explode("{@}", $results['12_other_diagnoses']);
             foreach ($a as $b) {
                 if ($b == 'a_infectious_hepatitis') {
                     $concat = $concat . "infectious hepatitis;";
