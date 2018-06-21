@@ -304,10 +304,10 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
                     $concat = $concat . "congestive heart disease or failure;";
                 }
                 if ($b == 'e_myocardial_infarction') {
-                    if ($results["10_{$b}_specify_status"] == 'not_answered') {
-                        $concat = $concat . "myocardial infarction;";
+                    if ($results["10_e_myocardial_infraction_specify_status"] == 'not_answered') {
+                        $concat = $concat . "myocardial infraction;";
                     } else {
-                        $concat = $concat . "myocardial infarction (specify year of most recent) (" . $results["10_{$b}_specify"] . ");";
+                        $concat = $concat . "myocardial infraction (specify year of most recent) (" . $results["10_e_myocardial_infraction_specify"] . ");";
                     }
                 }
                 if ($b == 'f_atrial_fibrillation') {
