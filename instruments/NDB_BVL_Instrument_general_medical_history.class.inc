@@ -284,17 +284,17 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
             $a = explode("{@}", $results['10_past_diagnoses']);
             foreach ($a as $b) {
                 if ($b == 'a_cancer') {
-                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                    if ($results["10_{$b}_specify_status"] == 'not_answered') {
                         $concat = $concat . "cancer;";
                     } else {
-                        $concat = $concat . "cancer (" . $results["10_$b_specify"] . ");";
+                        $concat = $concat . "cancer (" . $results["10_{$b}_specify"] . ");";
                     }
                 }
                 if ($b == 'b_depression') {
-                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                    if ($results["10_{$b}_specify_status"] == 'not_answered') {
                         $concat = $concat . "clinical depression, chronic anxiety or psychiatric illness;";
                     } else {
-                        $concat = $concat . "clinical depression, chronic anxiety or psychiatric illness (" . $results["10_$b_specify"] . ");";
+                        $concat = $concat . "clinical depression, chronic anxiety or psychiatric illness (" . $results["10_{$b}_specify"] . ");";
                     }
                 }
                 if ($b == 'c_angina') {
@@ -304,10 +304,10 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
                     $concat = $concat . "congestive heart disease or failure;";
                 }
                 if ($b == 'e_myocardial_infarction') {
-                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                    if ($results["10_{$b}_specify_status"] == 'not_answered') {
                         $concat = $concat . "myocardial infarction;";
                     } else {
-                        $concat = $concat . "myocardial infarction (specify year of most recent) (" . $results["10_$b_specify"] . ");";
+                        $concat = $concat . "myocardial infarction (specify year of most recent) (" . $results["10_{$b}_specify"] . ");";
                     }
                 }
                 if ($b == 'f_atrial_fibrillation') {
@@ -323,17 +323,17 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
                     $concat = $concat . "parkinson's disease;";
                 }
                 if ($b == 'j_other_neurodegenerative') {
-                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                    if ($results["10_{$b}_specify_status"] == 'not_answered') {
                         $concat = $concat . "other neurodegenerative disorder;";
                     } else {
-                        $concat = $concat . "other neurodegenerative disorder (" . $results["10_$b_specify"] . ");";
+                        $concat = $concat . "other neurodegenerative disorder (" . $results["10_{$b}_specify"] . ");";
                     }
                 }
                 if ($b == 'k_epilepsy') {
-                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                    if ($results["10_{$b}_specify_status"] == 'not_answered') {
                         $concat = $concat . "epilepsy;";
                     } else {
-                        $concat = $concat . "eilepsy (specify year of most recent seizure) (" . $results["10_$b_specify"] . ");";
+                        $concat = $concat . "eilepsy (specify year of most recent seizure) (" . $results["10_{$b}_specify"] . ");";
                     }
                 }
                 if ($b == 'l_arthritis') {
@@ -352,10 +352,10 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
                     $concat = $concat . "polyps;";
                 }
                 if ($b == 'q_autoimmune_disorder') {
-                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                    if ($results["10_{$b}_specify_status"] == 'not_answered') {
                         $concat = $concat . "autoimmune disorder;";
                     } else {
-                        $concat = $concat . "autoimmune disorder (" . $results["10_$b_specify"] . ");";
+                        $concat = $concat . "autoimmune disorder (" . $results["10_{$b}_specify"] . ");";
                     }
                 }
                 if ($b == 'r_migraine') {
@@ -371,10 +371,10 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
                     $concat = $concat . "cataracts;";
                 }
                 if ($b == 'v_other') {
-                    if ($results["10_$b_specify_status"] == 'not_answered') {
+                    if ($results["10_{$b}_specify_status"] == 'not_answered') {
                         $concat = $concat . "other diagnosis;";
                     } else {
-                        $concat = $concat . "other diagnosis (" . $results["10_$b_specify"] . ");";
+                        $concat = $concat . "other diagnosis (" . $results["10_{$b}_specify"] . ");";
                     }
                 }
             }
@@ -395,10 +395,10 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
                     $concat = $concat . "obstructive jaundice;";
                 }
                 if ($b == 'd_other_liver') {
-                    if ($results["12_$b_specify_status"] == 'not_answered') {
+                    if ($results["12_{$b}_specify_status"] == 'not_answered') {
                         $concat = $concat . "other liver disease;";
                     } else {
-                        $concat = $concat . "other liver disease (" . $results["12_$b_specify"] . ");";
+                        $concat = $concat . "other liver disease (" . $results["12_{$b}_specify"] . ");";
                     }
                 }
             }
@@ -413,10 +413,10 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
                     $concat = $concat . "renal insufficiency;";
                 }
                 if ($b == 'c_other_kidney') {
-                    if ($results["13_$b_specify_status"] == 'not_answered') {
+                    if ($results["13_{$b}_specify_status"] == 'not_answered') {
                         $concat = $concat . "other kidney disease;";
                     } else {
-                        $concat = $concat . "other kidney disease (" . $results["13_$b_specify"] . ");";
+                        $concat = $concat . "other kidney disease (" . $results["13_{$b}_specify"] . ");";
                     }
                 }
             }
@@ -481,6 +481,7 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
             }
         }
 
+echo $concat;
         // save scores
         $scores = array('medical_condition_summary' => $concat);
 //        $resultScores = $db->update($this->table, $scores, array("CommentID"=>$this->getCommentID()));
