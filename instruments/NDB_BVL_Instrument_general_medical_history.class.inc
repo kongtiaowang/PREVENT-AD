@@ -195,7 +195,7 @@ class NDB_BVL_Instrument_general_medical_history extends NDB_BVL_Instrument
         $db =& Database::singleton();
 
         $concat = "";
-        $saved_data = "SELECT *FROM $this->table WHERE CommentID = '$this->commentID'";
+        $saved_data = "SELECT * FROM $this->table WHERE CommentID = '$this->commentID'";
         $results = $db->pselectRow($saved_data, array());
         if ($results['1_peptic_ulcer_complications'] == 'yes') {
             $concat = $concat . "History of peptic ulcer disease complicated by perforation, hemorrhage or obstruction;";
