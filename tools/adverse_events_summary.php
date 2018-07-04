@@ -33,7 +33,7 @@ foreach ($results as $key => $value) {
         $date_onset = $value["{$onset_var}"];
         if (is_null($date_onset)) { continue; }
         $date_end = $value["{$end_var}"];
-        $query = "select ID, date_visit from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%EN%' or visit_label like '%BL%' or visit_label like '%FU12%' or visit_label like '%FU24%' or visit_label like '%FU36%' or visit_label like '%POI%') order by date_visit asc";
+        $query = "select ID, date_visit from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%EN%' or visit_label like '%BL%' or visit_label like '%FU12%' or visit_label like '%FU24%' or visit_label like '%FU36%' or visit_label like '%FU48%' or visit_label like '%POI%') order by date_visit asc";
         $closest_session_ID = "";
         $closest_session_date = "";
         $closest_sessions = $db->pselect($query, array());
