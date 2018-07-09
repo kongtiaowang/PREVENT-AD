@@ -20,6 +20,8 @@ $db =& Database::singleton();
 $truncate = "truncate adverse_events_summary";
 $clearance = $db->run($truncate);
 
+$major = array("EN", "BL", "FU", "POI");
+
 // select *
 $query = "select * from adverse_events join flag using (commentid) join session on (session.id=flag.sessionid) where candid!=702711 and candid!=998877 and candid!=576695 and candid!=175961 order by candid";
 $results = $db->pselect($query, array());
@@ -33,41 +35,57 @@ foreach ($results as $key => $value) {
         $date_onset = $value["{$onset_var}"];
         if (is_null($date_onset)) { continue; }
         $date_end = $value["{$end_var}"];
-        $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%EN%' or visit_label like '%BL%' or visit_label like '%FU12%' or visit_label like '%FU24%' or visit_label like '%FU36%' or visit_label like '%FU48%' or visit_label like '%POI%') order by date_visit asc";
+        $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%EN%' or visit_label like '%BL%' or visit_label like '%FU12%' or visit_label like '%FU24%' or visit_label like '%FU36%' or visit_label like '%FU48%' or (visit_label like '%POI%' and visit_label not like '%AE%')) order by date_visit asc";
         $closest_session_ID = "";
         $closest_session_date = "";
         $closest_sessions = $db->pselect($query, array());
         $duration = "";
 //        print_r($closest_sessions); die();
         if (count($closest_sessions) > 1 && $closest_sessions[0]['date_visit'] == $closest_sessions[1]['date_visit']) {
-            if (count($closest_sessions) > 2 && $closest_sessions[0]['date_visit'] == $closest_sessions[1]['date_visit'] && $closest_sessions[0]['date_visit'] == $closest_sessions[3]['date_visit']) {
-                echo $value['CandID'] . " new case with 3 visit labels with same date of visit!";
+            if (count($closest_sessions) > 2 && $closest_sessions[0]['date_visit'] == $closest_sessions[1]['date_visit'] && $closest_sessions[0]['date_visit'] == $closest_sessions[2]['date_visit']) {
+                echo $value['CandID'] . " new case with 3 major visit labels with same date of visit! $closest_sessions[0]['ID'] & $closest_sessions[1]['ID'] & $closest_sessions[2]['ID']\n";
+            } elseif ((strpos($closest_sessions[0]['visit_label'], 'CA') !== false && strpos($closest_sessions[1]['visit_label'], 'WA') !== false) || (strpos($closest_sessions[0]['visit_label'], 'WA') !== false && strpos($closest_sessions[1]['visit_label'], 'CA') !== false)) {
+                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='POIWA" . substr($closest_sessions[0]['visit_label'], -2) . "'";
+                $closest_sessions = $db->pselect($query, array());
+            } elseif (strpos($closest_sessions[0]['visit_label'], 'POI') !== false || in_array(substr($closest_sessions[0]['visit_label'], 3, 4), $major)) {
+                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[0]['visit_label'] . "'";
+                $closest_sessions = $db->pselect($query, array());
+            } elseif (strpos($closest_sessions[1]['visit_label'], 'POI') !== false || in_array(substr($closest_sessions[1]['visit_label'], 3, 4), $major)) {
+                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[1]['visit_label'] . "'";
+                $closest_sessions = $db->pselect($query, array());
             } else {
-                if ((strpos($closest_sessions[0]['visit_label'], 'TL01') !== false && strpos($closest_sessions[1]['visit_label'], 'LA01') !== false) || (strpos($closest_sessions[0]['visit_label'], 'LA01') !== false && strpos($closest_sessions[1]['visit_label'], 'TL01') !== false)) {
-                    $tmp_visit_label = "NAPTL01";
-                    $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} visit_label='NAPTL01'";
-                    $closest_sessions = $db->pselect($query, array());
-                } else {
-                    echo $value['CandID'] . " double visit date found for session IDs: $closest_sessions[0]['ID'] & $closest_sessions[1]['ID']";
-                }
+print_r($closest_sessions);
+                echo $value['CandID'] . " new case with 2 major visit labels with same date of visit! $closest_sessions[0]['ID'] & $closest_sessions[1]['ID']\n";
             }
         } elseif (count($closest_sessions) == 0) {
-            echo $value['CandID'] . " has 0 sessions that can be linked, checking minors";
-            $query = "select ID, date_visit from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%LP%' or visit_label like '%01' or visit_label like '%03' or visit_label like '%06' or visit_label like '%09' or visit_label like '%15' or visit_label like '%18' or visit_label like '%21' or visit_label like '%25' or visit_label like '%30' or visit_label like '%42' or visit_label like '%54') order by date_visit asc";
+//            echo $value['CandID'] . " has 0 sessions that can be linked, checking minors\n";
+            $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%LP%' or visit_label like '%01' or visit_label like '%03' or visit_label like '%06' or visit_label like '%09' or visit_label like '%15' or visit_label like '%18' or visit_label like '%21' or visit_label like '%25' or visit_label like '%30' or visit_label like '%42' or visit_label like '%54') order by date_visit asc";
             $closest_sessions = $db->pselect($query, array());
-            if (count($closest_sessions) > 1) {
-                echo $value['CandID'] . " tried all possibilities";
+            if (count($closest_sessions) > 1 && $closest_sessions[0]['date_visit'] == $closest_sessions[1]['date_visit']) {
+                if ((strpos($closest_sessions[0]['visit_label'], 'TL01') !== false && strpos($closest_sessions[1]['visit_label'], 'LA01') !== false) || (strpos($closest_sessions[0]['visit_label'], 'LA01') !== false && strpos($closest_sessions[1]['visit_label'], 'TL01') !== false)) {
+                    $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='NAPTL01'";
+                    $closest_sessions = $db->pselect($query, array());
+                } else {
+                    echo $value['CandID'] . " matching visit dates amongst minor visit labels! $closest_sessions[0]['visit_label'] & $closest_sessions[1]['visit_label']\n";
+                }
             }
+// else {
+//                echo $value['CandID'] . " tried all possibilities for $date_onset\n";
+//            }
+
 //if count > 1 then recurse?
-        } else {
-            echo $value['CandID'] . " unknown case";
         }
+// else {
+//            echo $value['CandID'] . " unknown case";
+//        }
 
         $closest_session_ID = $closest_sessions[0]['ID'];
         $closest_session_date = $closest_sessions[0]['date_visit'];
         $earlier = new DateTime($value["{$onset_var}"]);
         $later = new DateTime($value["{$end_var}"]);
         $duration = $later->diff($earlier)->format("%a") + 1;
+
+        if (is_null($closest_session_ID)) { echo $value['CandID'] . " tried all possibilities for $date_onset\n"; }
 
         $set = array('SessionID'=>$closest_session_ID, 'CandID'=>$value['CandID'], 'AE_description'=>$value["{$i}_event"], 'DateOnset'=>$value["{$i}_start_date_date"] , 'DateEnd'=>$value["{$i}_end_date_date"], 'Duration'=>$duration, 'Severity'=>$value["{$i}_severity"], 'Serious'=>$value["{$i}_SAE"], 'Relationship'=>$value["{$i}_relationship"], 'ActionTaken'=>$value["{$i}_action"]);
         $db->insert('adverse_events_summary',$set);
