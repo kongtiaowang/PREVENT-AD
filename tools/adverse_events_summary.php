@@ -53,6 +53,9 @@ foreach ($results as $key => $value) {
             } elseif (strpos($closest_sessions[1]['visit_label'], 'POI') !== false || in_array(substr($closest_sessions[1]['visit_label'], 3, 4), $major)) {
                 $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[1]['visit_label'] . "'";
                 $closest_sessions = $db->pselect($query, array());
+            } elseif ($value['CandID'] == 211391 && $closest_sessions[0]['date_visit'] == '2013-09-27') {
+                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='NAPEN00'";
+                $closest_sessions = $db->pselect($query, array());
             } else {
 print_r($closest_sessions);
                 echo $value['CandID'] . " new case with 2 major visit labels with same date of visit! $closest_sessions[0]['ID'] & $closest_sessions[1]['ID']\n";
