@@ -54,6 +54,9 @@ foreach ($results as $key => $value) {
             } elseif ($value['CandID'] == 211391 && $closest_sessions[0]['date_visit'] == '2013-09-27') {
                 $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='NAPEN00'";
                 $closest_sessions = $db->pselect($query, array());
+            } elseif ((strpos($closest_sessions[0]['visit_label'], 'MCIEN00') !== false && strpos($closest_sessions[1]['visit_label'], 'MCIBL00') !== false) || (strpos($closest_sessions[0]['visit_label'], 'MCIBL00') !== false && strpos($closest_sessions[1]['visit_label'], 'MCIEN00') !== false)) {
+                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='MCIBL00'";
+                $closest_sessions = $db->pselect($query, array());
             } else {
 print_r($closest_sessions);
                 echo $value['CandID'] . " new case with 2 major visit labels with same date of visit! $closest_sessions[0]['ID'] & $closest_sessions[1]['ID']\n";
@@ -80,11 +83,12 @@ print_r($closest_sessions);
 //            echo $value['CandID'] . " unknown case";
 //        }
 
+if (count($closest_sessions) == 0) {
         //last case scenario where there are no visits equal to or after the AE, look for the last visit
-        $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' order by date_visit asc";
+        $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and visit_label not like '%AE%' order by date_visit asc";
         $lastcase = $db->pselect($query, array());
         if (count($lastcase) == 0) {
-            $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit<='$date_onset' order by date_visit desc";
+            $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit<='$date_onset' and visit_label not like '%AE%' order by date_visit desc";
             $closest_sessions = $db->pselect($query, array());
             if (count($closest_sessions) > 2 && $closest_sessions[0]['date_visit'] == $closest_sessions[1]['date_visit'] && $closest_sessions[0]['date_visit'] == $closest_sessions[2]['date_visit']) {
                 echo $value['CandID'] . " new case with lastcase visit labels with same date of visits! $closest_sessions[0]['ID'] & $closest_sessions[1]['ID'] & $closest_sessions[2]['ID']\n";
@@ -98,11 +102,15 @@ print_r($closest_sessions);
                 } elseif (strpos($closest_sessions[1]['visit_label'], 'POI') !== false || in_array(substr($closest_sessions[1]['visit_label'], 3, 4), $major)) {
                     $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[1]['visit_label'] . "'";
                     $closest_sessions = $db->pselect($query, array());
+                } elseif ((strpos($closest_sessions[0]['visit_label'], 'MCIEN00') !== false && strpos($closest_sessions[1]['visit_label'], 'MCIBL00') !== false) || (strpos($closest_sessions[0]['visit_label'], 'MCIBL00') !== false && strpos($closest_sessions[1]['visit_label'], 'MCIEN00') !== false)) {
+                    $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='MCIBL00'";
+                    $closest_sessions = $db->pselect($query, array());
                 }
             }
         } else {
-            echo $value['CandID'] . " there are still visits after this AE, this case was not caught on earlier criteria";
+            echo $value['CandID'] . " there are still visits after this AE, this case was not caught on earlier criteria\n";
         }
+}
 
         $closest_session_ID = $closest_sessions[0]['ID'];
         $closest_session_date = $closest_sessions[0]['date_visit'];
