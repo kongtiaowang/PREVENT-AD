@@ -60,6 +60,10 @@ foreach ($results as $key => $value) {
 //specific case
                 $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='NAPEN00'";
                 $closest_sessions = $db->pselect($query, array());
+            } elseif ($value['CandID'] == 853177 && $closest_sessions[0]['date_visit'] == '2015-04-28') {
+//specific case
+                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='PREBL00'";
+                $closest_sessions = $db->pselect($query, array());
             } elseif ((strpos($closest_sessions[0]['visit_label'], 'MCIEN00') !== false && strpos($closest_sessions[1]['visit_label'], 'MCIBL00') !== false) || (strpos($closest_sessions[0]['visit_label'], 'MCIBL00') !== false && strpos($closest_sessions[1]['visit_label'], 'MCIEN00') !== false)) {
 //MCIEN and MCIBL same date
                 $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='MCIBL00'";
