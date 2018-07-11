@@ -23,7 +23,7 @@ $clearance = $db->run($truncate);
 $major = array("EN", "BL", "FU", "POI");
 
 // select all the adverse_events to parse through
-$query = "select * from adverse_events join flag using (commentid) join session on (session.id=flag.sessionid) where candid!=702711 and candid!=998877 and candid!=576695 and candid!=175961 order by candid";
+$query = "select * from adverse_events join flag using (commentid) join session on (session.id=flag.sessionid) where candid!=702711 and candid!=998877 and candid!=576695 and candid!=175961 and candid in (select distinct candid from session where visit_label like '%BL%') order by candid";
 $results = $db->pselect($query, array());
 
 // for each ae, ordered by candid, select "major" visits of candid where date_visit is not null and date_visit > date_onset order by date_visit asc
