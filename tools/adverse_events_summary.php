@@ -23,7 +23,7 @@ $clearance = $db->run($truncate);
 $major = array("EN", "BL", "FU", "POI");
 
 // select all the adverse_events to parse through
-$query = "select * from adverse_events join flag using (commentid) join session on (session.id=flag.sessionid) where candid!=702711 and candid!=998877 and candid!=576695 and candid!=175961 and candid in (select distinct candid from session where visit_label like '%BL%') order by candid";
+$query = "select * from adverse_events join flag using (commentid) join session on (session.id=flag.sessionid) where candid!=702711 and candid!=998877 and candid!=576695 and candid!=175961 and candid in (select distinct candid from session where visit_label like '%BL%' and (current_stage='Visit' or current_stage='Approval')) order by candid";
 $results = $db->pselect($query, array());
 
 // for each ae, ordered by candid, select "major" visits of candid where date_visit is not null and date_visit > date_onset order by date_visit asc
@@ -35,7 +35,7 @@ foreach ($results as $key => $value) {
         $date_onset = $value["{$onset_var}"];
         if (is_null($date_onset)) { continue; }
         $date_end = $value["{$end_var}"];
-        $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%EN%' or visit_label like '%BL%' or visit_label like '%FU12%' or visit_label like '%FU24%' or visit_label like '%FU36%' or visit_label like '%FU48%' or visit_label like '%FU60%' or (visit_label like '%POI%' and visit_label not like '%AE%')) order by date_visit asc";
+        $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%EN%' or visit_label like '%BL%' or visit_label like '%FU12%' or visit_label like '%FU24%' or visit_label like '%FU36%' or visit_label like '%FU48%' or visit_label like '%FU60%' or (visit_label like '%POI%' and visit_label not like '%AE%')) order by date_visit asc";
         $closest_session_ID = "";
         $closest_session_date = "";
         $closest_sessions = $db->pselect($query, array());
@@ -46,27 +46,27 @@ foreach ($results as $key => $value) {
                 echo $value['CandID'] . " new case with 3 major visit labels with same date of visit! $closest_sessions[0]['ID'] & $closest_sessions[1]['ID'] & $closest_sessions[2]['ID']\n";
             } elseif ((strpos($closest_sessions[0]['visit_label'], 'CA') !== false && strpos($closest_sessions[1]['visit_label'], 'WA') !== false) || (strpos($closest_sessions[0]['visit_label'], 'WA') !== false && strpos($closest_sessions[1]['visit_label'], 'CA') !== false)) {
 //take POIWA when POIWA and POICA same date
-                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='POIWA" . substr($closest_sessions[0]['visit_label'], -2) . "'";
+                $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='POIWA" . substr($closest_sessions[0]['visit_label'], -2) . "'";
                 $closest_sessions = $db->pselect($query, array());
             } elseif (strpos($closest_sessions[0]['visit_label'], 'POI') !== false || in_array(substr($closest_sessions[0]['visit_label'], 3, 4), $major)) {
 //visits switching from one to POI labels
-                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[0]['visit_label'] . "'";
+                $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[0]['visit_label'] . "'";
                 $closest_sessions = $db->pselect($query, array());
             } elseif (strpos($closest_sessions[1]['visit_label'], 'POI') !== false || in_array(substr($closest_sessions[1]['visit_label'], 3, 4), $major)) {
 //visits switching from POI to another label
-                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[1]['visit_label'] . "'";
+                $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[1]['visit_label'] . "'";
                 $closest_sessions = $db->pselect($query, array());
             } elseif ($value['CandID'] == 211391 && $closest_sessions[0]['date_visit'] == '2013-09-27') {
 //specific case
-                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='NAPEN00'";
+                $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='NAPEN00'";
                 $closest_sessions = $db->pselect($query, array());
             } elseif ($value['CandID'] == 853177 && $closest_sessions[0]['date_visit'] == '2015-04-28') {
 //specific case
-                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='PREBL00'";
+                $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='PREBL00'";
                 $closest_sessions = $db->pselect($query, array());
             } elseif ((strpos($closest_sessions[0]['visit_label'], 'MCIEN00') !== false && strpos($closest_sessions[1]['visit_label'], 'MCIBL00') !== false) || (strpos($closest_sessions[0]['visit_label'], 'MCIBL00') !== false && strpos($closest_sessions[1]['visit_label'], 'MCIEN00') !== false)) {
 //MCIEN and MCIBL same date
-                $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='MCIBL00'";
+                $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='MCIBL00'";
                 $closest_sessions = $db->pselect($query, array());
             } else {
 print_r($closest_sessions);
@@ -74,12 +74,12 @@ print_r($closest_sessions);
             }
         } elseif (count($closest_sessions) == 0) {
             //checking minors
-            $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%LP%' or visit_label like '%01' or visit_label like '%03' or visit_label like '%06' or visit_label like '%09' or visit_label like '%15' or visit_label like '%18' or visit_label like '%21' or visit_label like '%25' or visit_label like '%30' or visit_label like '%42' or visit_label like '%54') order by date_visit asc";
+            $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%LP%' or visit_label like '%01' or visit_label like '%03' or visit_label like '%06' or visit_label like '%09' or visit_label like '%15' or visit_label like '%18' or visit_label like '%21' or visit_label like '%25' or visit_label like '%30' or visit_label like '%42' or visit_label like '%54') order by date_visit asc";
             $closest_sessions = $db->pselect($query, array());
             if (count($closest_sessions) > 1 && $closest_sessions[0]['date_visit'] == $closest_sessions[1]['date_visit']) {
                 if ((strpos($closest_sessions[0]['visit_label'], 'TL01') !== false && strpos($closest_sessions[1]['visit_label'], 'LA01') !== false) || (strpos($closest_sessions[0]['visit_label'], 'LA01') !== false && strpos($closest_sessions[1]['visit_label'], 'TL01') !== false)) {
 //case where TL01 and LA01 same date
-                    $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='NAPTL01'";
+                    $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='NAPTL01'";
                     $closest_sessions = $db->pselect($query, array());
                 } else {
                     echo $value['CandID'] . " matching visit dates amongst minor visit labels! $closest_sessions[0]['visit_label'] & $closest_sessions[1]['visit_label']\n";
@@ -90,25 +90,25 @@ print_r($closest_sessions);
 
     if (count($closest_sessions) == 0) {
         //last case scenario where there are no visits equal to or after the AE, look for the last visit
-        $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and visit_label not like '%AE%' order by date_visit asc";
+        $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and visit_label not like '%AE%' order by date_visit asc";
         $lastcase = $db->pselect($query, array());
         if (count($lastcase) == 0) {
-            $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and date_visit is not null and date_visit<='$date_onset' and visit_label not like '%AE%' order by date_visit desc";
+            $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and date_visit is not null and date_visit<='$date_onset' and visit_label not like '%AE%' order by date_visit desc";
             $closest_sessions = $db->pselect($query, array());
             if (count($closest_sessions) > 2 && $closest_sessions[0]['date_visit'] == $closest_sessions[1]['date_visit'] && $closest_sessions[0]['date_visit'] == $closest_sessions[2]['date_visit']) {
                 echo $value['CandID'] . " new case with lastcase visit labels with same date of visits! $closest_sessions[0]['ID'] & $closest_sessions[1]['ID'] & $closest_sessions[2]['ID']\n";
             } elseif (count($closest_sessions) > 1 && $closest_sessions[0]['date_visit'] == $closest_sessions[1]['date_visit']) {
                 if ((strpos($closest_sessions[0]['visit_label'], 'CA') !== false && strpos($closest_sessions[1]['visit_label'], 'WA') !== false) || (strpos($closest_sessions[0]['visit_label'], 'WA') !== false && strpos($closest_sessions[1]['visit_label'], 'CA') !== false)) {
-                    $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='POIWA" . substr($closest_sessions[0]['visit_label'], -2) . "'";
+                    $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='POIWA" . substr($closest_sessions[0]['visit_label'], -2) . "'";
                     $closest_sessions = $db->pselect($query, array());
                 } elseif (strpos($closest_sessions[0]['visit_label'], 'POI') !== false || in_array(substr($closest_sessions[0]['visit_label'], 3, 4), $major)) {
-                    $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[0]['visit_label'] . "'";
+                    $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[0]['visit_label'] . "'";
                     $closest_sessions = $db->pselect($query, array());
                 } elseif (strpos($closest_sessions[1]['visit_label'], 'POI') !== false || in_array(substr($closest_sessions[1]['visit_label'], 3, 4), $major)) {
-                    $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[1]['visit_label'] . "'";
+                    $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[1]['visit_label'] . "'";
                     $closest_sessions = $db->pselect($query, array());
                 } elseif ((strpos($closest_sessions[0]['visit_label'], 'MCIEN00') !== false && strpos($closest_sessions[1]['visit_label'], 'MCIBL00') !== false) || (strpos($closest_sessions[0]['visit_label'], 'MCIBL00') !== false && strpos($closest_sessions[1]['visit_label'], 'MCIEN00') !== false)) {
-                    $query = "select ID, date_visit, visit_label from session where candid={$value['CandID']} and visit_label='MCIBL00'";
+                    $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='MCIBL00'";
                     $closest_sessions = $db->pselect($query, array());
                 }
             }
@@ -125,6 +125,9 @@ print_r($closest_sessions);
 
         if (is_null($closest_session_ID)) {
             echo $value['CandID'] . " tried all possibilities for $date_onset\n";
+        }
+        if ($closest_sessions[0]['Current_stage'] == "Recycling Bin") {
+            echo $value['CandID'] . " $closest_sessions[0]['visit_label'] is Recycling Bin\n";
         }
 
         $set = array('SessionID'=>$closest_session_ID, 'CandID'=>$value['CandID'], 'AE_description'=>$value["{$i}_event"], 'DateOnset'=>$value["{$i}_start_date_date"] , 'DateEnd'=>$value["{$i}_end_date_date"], 'Duration'=>$duration, 'Severity'=>$value["{$i}_severity"], 'Serious'=>$value["{$i}_SAE"], 'Relationship'=>$value["{$i}_relationship"], 'ActionTaken'=>$value["{$i}_action"]);
