@@ -5,7 +5,8 @@
 This script is for importing/replacing our existing adverse_events table
 and (re)creating data into the new adverse_events_summary table
 
-Needs severe refactoring
+Needs severe refactoring. Code turned out this way because requirements
+changed over 9000 times
 
 */
 
@@ -18,13 +19,14 @@ $db =& Database::singleton();
 $truncate = "truncate adverse_events_summary";
 $clearance = $db->run($truncate);
 
+// "major" visit labels
 $major = array("EN", "BL", "FU", "POI");
 
-// select *
+// select all the adverse_events to parse through
 $query = "select * from adverse_events join flag using (commentid) join session on (session.id=flag.sessionid) where candid!=702711 and candid!=998877 and candid!=576695 and candid!=175961 order by candid";
 $results = $db->pselect($query, array());
 
-// for each ae, ordered by candid, select visits of candid where date_visit is not null and date_visit > date_onset order by date_visit asc
+// for each ae, ordered by candid, select "major" visits of candid where date_visit is not null and date_visit > date_onset order by date_visit asc
 foreach ($results as $key => $value) {
 
     for ($i = 1; $i <= 90; $i++) {
@@ -79,7 +81,7 @@ print_r($closest_sessions);
                     echo $value['CandID'] . " matching visit dates amongst minor visit labels! $closest_sessions[0]['visit_label'] & $closest_sessions[1]['visit_label']\n";
                 }
             }
-//if count > 1 then recurse?
+//maybe TODO during refactoring: if count > 1 then recurse?
         }
 
     if (count($closest_sessions) == 0) {
@@ -117,7 +119,9 @@ print_r($closest_sessions);
         $later = new DateTime($value["{$end_var}"]);
         $duration = $later->diff($earlier)->format("%a") + 1;
 
-        if (is_null($closest_session_ID)) { echo $value['CandID'] . " tried all possibilities for $date_onset\n"; }
+        if (is_null($closest_session_ID)) {
+            echo $value['CandID'] . " tried all possibilities for $date_onset\n";
+        }
 
         $set = array('SessionID'=>$closest_session_ID, 'CandID'=>$value['CandID'], 'AE_description'=>$value["{$i}_event"], 'DateOnset'=>$value["{$i}_start_date_date"] , 'DateEnd'=>$value["{$i}_end_date_date"], 'Duration'=>$duration, 'Severity'=>$value["{$i}_severity"], 'Serious'=>$value["{$i}_SAE"], 'Relationship'=>$value["{$i}_relationship"], 'ActionTaken'=>$value["{$i}_action"]);
         $db->insert('adverse_events_summary',$set);
