@@ -127,7 +127,7 @@ print_r($closest_sessions);
             echo $value['CandID'] . " tried all possibilities for $date_onset\n";
         }
         if ($closest_sessions[0]['Current_stage'] == "Recycling Bin") {
-            echo $value['CandID'] . " $closest_sessions[0]['visit_label'] is Recycling Bin\n";
+            echo $value['CandID'] . " {$closest_sessions[0]['visit_label']} is Recycling Bin\n";
         }
 
         $set = array('SessionID'=>$closest_session_ID, 'CandID'=>$value['CandID'], 'AE_description'=>$value["{$i}_event"], 'DateOnset'=>$value["{$i}_start_date_date"] , 'DateEnd'=>$value["{$i}_end_date_date"], 'Duration'=>$duration, 'Severity'=>$value["{$i}_severity"], 'Serious'=>$value["{$i}_SAE"], 'Relationship'=>$value["{$i}_relationship"], 'ActionTaken'=>$value["{$i}_action"]);
