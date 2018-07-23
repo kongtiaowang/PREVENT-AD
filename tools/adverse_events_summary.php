@@ -23,7 +23,7 @@ $clearance = $db->run($truncate);
 $major = array("EN", "BL", "FU", "POI");
 
 // select all the adverse_events to parse through
-$query = "select * from adverse_events join flag using (commentid) join session on (session.id=flag.sessionid) where candid!=702711 and candid!=998877 and candid!=576695 and candid!=175961 and candid in (select distinct candid from session where visit_label like '%BL%' and (current_stage='Visit' or current_stage='Approval')) order by candid";
+$query = "select * from adverse_events join flag using (commentid) join session on (session.id=flag.sessionid) where adverse_events.commentid not like 'DDE%' and candid!=702711 and candid!=998877 and candid!=576695 and candid!=175961 and candid in (select distinct candid from session where visit_label like '%BL%' and (current_stage='Visit' or current_stage='Approval')) order by candid";
 $results = $db->pselect($query, array());
 
 // for each ae, ordered by candid, select "major" visits of candid where date_visit is not null and date_visit > date_onset order by date_visit asc
@@ -127,7 +127,7 @@ print_r($closest_sessions);
             echo $value['CandID'] . " tried all possibilities for $date_onset\n";
         }
         if ($closest_sessions[0]['Current_stage'] == "Recycling Bin") {
-            echo $value['CandID'] . " {$closest_sessions[0]['visit_label']} is Recycling Bin\n";
+            echo $value['CandID'] . " {$closest_sessions[0]['visit_label']} is Recycling Bin for AE #{$i} startdate " . $value["{$i}_start_date_date"] . "\n";
         }
 
         $set = array('SessionID'=>$closest_session_ID, 'CandID'=>$value['CandID'], 'AE_description'=>$value["{$i}_event"], 'DateOnset'=>$value["{$i}_start_date_date"] , 'DateEnd'=>$value["{$i}_end_date_date"], 'Duration'=>$duration, 'Severity'=>$value["{$i}_severity"], 'Serious'=>$value["{$i}_SAE"], 'Relationship'=>$value["{$i}_relationship"], 'ActionTaken'=>$value["{$i}_action"]);
