@@ -147,7 +147,11 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                         }
 */
                         if ($key == 'ApoE') {
+                           if ($thisField[$key] == "0.000") {
+                                $sixplex_ApoE = "";
+                           } else {
                                 $sixplex_ApoE = $thisField[$key];
+                           }
                         }
 /*
                         if (strpos($key, '6plex_date') !== FALSE) {
@@ -265,7 +269,11 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                         }
 
                         if ($key == 'TNF_alpha') {
-                                $TNF_alpha = $thisField[$key];
+                           if ($thisField[$key] == "0.000") {
+                               $TNF_alpha = "";
+                           } else {
+                               $TNF_alpha = $thisField[$key];
+                           }
                         }
 
                         if ($key == 'TNF_beta') {
