@@ -56,6 +56,13 @@ foreach ($results as $key => $value) {
 //visits switching from POI to another label
 //                $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[1]['visit_label'] . "'";
 //                $closest_sessions = $db->pselect($query, array());
+//visits switching from major to another label
+            } elseif (in_array(substr($closest_sessions[0]['visit_label'], 3, 2), $major) && !in_array(substr($closest_sessions[1]['visit_label'], 3, 2), $major)) {echo 'wtf';
+                $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[0]['visit_label'] . "'";
+                $closest_sessions = $db->pselect($query, array());
+            } elseif (in_array(substr($closest_sessions[1]['visit_label'], 3, 2), $major) && !in_array(substr($closest_sessions[0]['visit_label'], 3, 2), $major)) {echo 'wtf2';
+                $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[1]['visit_label'] . "'";
+                $closest_sessions = $db->pselect($query, array());
             } elseif ($value['CandID'] == 211391 && $closest_sessions[0]['date_visit'] == '2013-09-27') {
 //specific case
                 $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='NAPEN00'";
@@ -111,7 +118,7 @@ print_r($closest_sessions);
 //                    $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='MCIBL00'";
 //                    $closest_sessions = $db->pselect($query, array());
 //                }
-                echo $value['CandID'] . " new case with lastcase visit labels with same date of visits! $closest_sessions[0]['ID'] & $closest_sessions[1]['ID']\n";
+print_r($closest_sessions);                echo $value['CandID'] . " new case with lastcase visit labels with same date of visits! $closest_sessions[0]['ID'] & $closest_sessions[1]['ID']\n";
             }
         } else {
             echo $value['CandID'] . " there are still visits after this AE, this case was not caught on earlier criteria\n";
