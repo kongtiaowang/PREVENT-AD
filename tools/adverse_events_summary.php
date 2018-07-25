@@ -126,9 +126,9 @@ print_r($closest_sessions);
         if (is_null($closest_session_ID)) {
             echo $value['CandID'] . " tried all possibilities for $date_onset\n";
         }
-        if ($closest_sessions[0]['Current_stage'] == "Recycling Bin") {
-            echo $value['CandID'] . " {$closest_sessions[0]['visit_label']} is Recycling Bin for AE #{$i} startdate " . $value["{$i}_start_date_date"] . "\n";
-        }
+//        if ($closest_sessions[0]['Current_stage'] == "Recycling Bin") {
+//            echo $value['CandID'] . " {$closest_sessions[0]['visit_label']} is Recycling Bin for AE #{$i} startdate " . $value["{$i}_start_date_date"] . "\n";
+//        }
 
         $set = array('SessionID'=>$closest_session_ID, 'CandID'=>$value['CandID'], 'AE_description'=>$value["{$i}_event"], 'DateOnset'=>$value["{$i}_start_date_date"] , 'DateEnd'=>$value["{$i}_end_date_date"], 'Duration'=>$duration, 'Severity'=>$value["{$i}_severity"], 'Serious'=>$value["{$i}_SAE"], 'Relationship'=>$value["{$i}_relationship"], 'ActionTaken'=>$value["{$i}_action"]);
         $db->insert('adverse_events_summary',$set);
