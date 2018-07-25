@@ -118,10 +118,10 @@ print_r($closest_sessions);
 //                    $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='MCIBL00'";
 //                    $closest_sessions = $db->pselect($query, array());
 //                }
-                if (in_array(substr($closest_sessions[0]['visit_label'], 3, 2), $major) && !in_array(substr($closest_sessions[1]['visit_label'], 3, 2), $major)) {echo 'wtf';
+                if (in_array(substr($closest_sessions[0]['visit_label'], 3, 2), $major) && !in_array(substr($closest_sessions[1]['visit_label'], 3, 2), $major)) {
                     $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[0]['visit_label'] . "'";
                     $closest_sessions = $db->pselect($query, array());
-                } elseif (in_array(substr($closest_sessions[1]['visit_label'], 3, 2), $major) && !in_array(substr($closest_sessions[0]['visit_label'], 3, 2), $major)) {echo 'wtf2';
+                } elseif (in_array(substr($closest_sessions[1]['visit_label'], 3, 2), $major) && !in_array(substr($closest_sessions[0]['visit_label'], 3, 2), $major)) {
                     $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='" . $closest_sessions[1]['visit_label'] . "'";
                     $closest_sessions = $db->pselect($query, array());
                 }
