@@ -20,7 +20,7 @@ $truncate = "truncate adverse_events_summary";
 $clearance = $db->run($truncate);
 
 // "major" visit labels
-$major = array("EN", "BL", "FU", "POI");
+$major = array("EN", "BL", "FU");
 
 // select all the adverse_events to parse through
 $query = "select * from adverse_events join flag using (commentid) join session on (session.id=flag.sessionid) where adverse_events.commentid not like 'DDE%' and candid!=702711 and candid!=998877 and candid!=576695 and candid!=175961 and candid in (select distinct candid from session where (visit_label='PREBL00' or visit_label='NAPBL00') and (current_stage='Visit' or current_stage='Approval')) order by candid";
@@ -35,7 +35,7 @@ foreach ($results as $key => $value) {
         $date_onset = $value["{$onset_var}"];
         if (is_null($date_onset)) { continue; }
         $date_end = $value["{$end_var}"];
-        $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%EN%' or visit_label like '%BL%' or visit_label like '%FU12%' or visit_label like '%FU24%' or visit_label like '%FU36%' or visit_label like '%FU48%' or visit_label like '%FU60%' or (visit_label like '%POI%' and visit_label not like '%AE%')) order by date_visit asc";
+        $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and date_visit is not null and date_visit>='$date_onset' and (visit_label like '%EN%' or visit_label like '%BL%' or visit_label like '%FU12%' or visit_label like '%FU24%' or visit_label like '%FU36%' or visit_label like '%FU48%' or visit_label like '%FU60%') and visit_label not like 'MCI%' and visit_label not like 'POI%' and visit_label not like '%AE%' order by date_visit asc";
         $closest_session_ID = "";
         $closest_session_date = "";
         $closest_sessions = $db->pselect($query, array());
