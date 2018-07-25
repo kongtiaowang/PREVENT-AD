@@ -111,6 +111,7 @@ print_r($closest_sessions);
 //                    $query = "select ID, date_visit, visit_label, Current_stage from session where candid={$value['CandID']} and visit_label='MCIBL00'";
 //                    $closest_sessions = $db->pselect($query, array());
 //                }
+                echo $value['CandID'] . " new case with lastcase visit labels with same date of visits! $closest_sessions[0]['ID'] & $closest_sessions[1]['ID']\n";
             }
         } else {
             echo $value['CandID'] . " there are still visits after this AE, this case was not caught on earlier criteria\n";
