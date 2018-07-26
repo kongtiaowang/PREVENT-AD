@@ -10,7 +10,7 @@ changed over 9000 times
 
 */
 
-require_once "../../tools/generic_includes.php";
+require_once __DIR__ . "/../../tools/generic_includes.php";
 
 $config =& NDB_Config::singleton();
 $db =& Database::singleton();
