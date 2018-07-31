@@ -135,8 +135,10 @@ print_r($closest_sessions);
         $closest_session_ID = $closest_sessions[0]['ID'];
         $closest_session_date = $closest_sessions[0]['date_visit'];
         $earlier = new DateTime($value["{$onset_var}"]);
-        $later = new DateTime($value["{$end_var}"]);
-        $duration = $later->diff($earlier)->format("%a") + 1;
+        if (!empty($value["{$onset_var}"])) {
+            $later = new DateTime($value["{$end_var}"]);
+            $duration = $later->diff($earlier)->format("%a") + 1;
+        }
 
         if (is_null($closest_session_ID)) {
             echo $value['CandID'] . " tried all possibilities for $date_onset\n";
