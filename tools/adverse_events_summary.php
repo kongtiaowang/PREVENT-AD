@@ -39,7 +39,7 @@ foreach ($results as $key => $value) {
         $closest_session_ID = "";
         $closest_session_date = "";
         $closest_sessions = $db->pselect($query, array());
-        $duration = "";
+        $duration = null;
         if (count($closest_sessions) > 1 && $closest_sessions[0]['date_visit'] == $closest_sessions[1]['date_visit']) {
             if (count($closest_sessions) > 2 && $closest_sessions[0]['date_visit'] == $closest_sessions[1]['date_visit'] && $closest_sessions[0]['date_visit'] == $closest_sessions[2]['date_visit']) {
 //if somehow 3 sessions with same date
@@ -135,7 +135,7 @@ print_r($closest_sessions);
         $closest_session_ID = $closest_sessions[0]['ID'];
         $closest_session_date = $closest_sessions[0]['date_visit'];
         $earlier = new DateTime($value["{$onset_var}"]);
-        if (!empty($value["{$onset_var}"])) {
+        if (!empty($value["{$end_var}"])) {
             $later = new DateTime($value["{$end_var}"]);
             $duration = $later->diff($earlier)->format("%a") + 1;
         }
