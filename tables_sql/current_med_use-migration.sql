@@ -108,3 +108,10 @@ alter table current_med_use add column 18_prn_other_at_this_timepoint text after
 alter table current_med_use add column 18_discontinued_other_at_this_timepoint text after 18_discontinued_other_status;
 
 alter table current_med_use add column current_summary text;
+
+insert into test_battery values ('','current_med_use', 6500,33000,"Y","Visit",null,"EN", null, 2, "N", null);
+insert into test_battery values ('','current_med_use', 6500,33000,"Y","Visit",null,"BL", null, 2, "N", null);
+insert into test_battery values ('','current_med_use', 6500,33000,"Y","Visit",null,"FU", null, 2, "N", null);
+insert into test_battery values ('','current_med_use', 6500,33000,"Y","Visit",null,"TL", null, 2, "N", null);
+insert into test_battery values ('','current_med_use', 6500,33000,"Y","Visit",null,"FU", "other", 2, "N", null);
+
