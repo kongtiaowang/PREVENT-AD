@@ -106,3 +106,5 @@ alter table current_med_use add column 17_alpha_a1_discontinued_at_this_timepoin
 alter table current_med_use add column 18_su_other_at_this_timepoint text after 18_su_other_status;
 alter table current_med_use add column 18_prn_other_at_this_timepoint text after 18_prn_other_status;
 alter table current_med_use add column 18_discontinued_other_at_this_timepoint text after 18_discontinued_other_status;
+
+alter table current_med_use add column current_summary text;
