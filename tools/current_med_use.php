@@ -450,9 +450,11 @@ foreach ($current_med_use as $key => $value) {
 
 $candidates = $db->pselect("SELECT CandID FROM candidate", array());
 
+$count = 0;
 foreach ($candidates as $key => $value) {
 
-    $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL ORDER BY Date_visit", array());
+    //Visit_label desc because we want result to have EN00 to be before BL00
+    $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL ORDER BY Date_visit asc, Visit_label desc", array());
 
     if (count($visitlist) === 1) {
         continue;
@@ -467,12 +469,17 @@ foreach ($candidates as $key => $value) {
         }
     }
 
-    $temp = "";
-    foreach (array_values($ordered) as $date) {
-        if ($temp !== $date) {
-            $temp = $date;
+    $tempvl = "";
+    $tempdate = "";
+    foreach ($ordered as $vl => $date) {
+        if ($tempdate !== $date) {
+            $tempvl = $vl;
+            $tempdate = $date;
         } else {
-            fwrite(STDERR, "Visits with same date found for {$value['CandID']}!\n");
+            //[MCI/CTL/YNG]EN00 and [MCI/CTL/YNG]BL00 are supposed to be ok as same date + exceptions
+            if (($value['CandID'] != 853177 && $tempvl !== "PREEN00" && $vl !== "PREBL00") && ($tempvl !== "MCIEN00" && $vl !== "MCIBL00") && ($tempvl !== "YNGEN00" && $vl !== "YNGBL00") && ($tempvl !== "CTLEN00" && $vl !== "CTLBL00")) {
+                fwrite(STDERR, "Visits with same date found for {$value['CandID']}!\n");
+            }
         }
     }
 
@@ -481,7 +488,9 @@ foreach ($candidates as $key => $value) {
         fwrite(STDERR, "Duplicate visit found for {$value['CandID']}!\n");
     }
 
-
-
+print_r($ordered);
+//if ($count > 5) {
+//die();
+//} $count = $count + 1;
 
 }
