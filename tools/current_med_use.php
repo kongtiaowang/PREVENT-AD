@@ -9,7 +9,7 @@ chronology: EL EN BL TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30
 
 require_once "../../tools/generic_includes.php";
 
-$order = array("EN", "BL", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
+$order = array("EN00", "BL00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
 
 $db = Database::singleton();
 
@@ -413,6 +413,7 @@ SELECT CommentID, Examiner, Data_entry_completion_status, Date_taken, Candidate_
 FROM current_med_use WHERE CommentID NOT LIKE 'DDE%'
 ", array());
 
+/*
 foreach ($current_med_use as $key => $value) {
 
     $details = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid", array("commentid"=>$value['CommentID']));
@@ -436,6 +437,49 @@ foreach ($current_med_use as $key => $value) {
         exit();
     }
 //$order = array("EN", "BL", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
+
+
+
+
+}
+*/
+
+
+
+
+
+$candidates = $db->pselect("SELECT CandID FROM candidate", array());
+
+foreach ($candidates as $key => $value) {
+
+    $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL ORDER BY Date_visit", array());
+
+    if (count($visitlist) === 1) {
+        continue;
+    }
+
+    $ordered = array();
+    foreach ($visitlist as $k => $v) {
+        foreach ($order as $needle) {
+            if (strpos($v['Visit_label'], $needle) !== false) {
+                $ordered[$v['Visit_label']] = $v['Date_visit'];
+            }
+        }
+    }
+
+    $temp = "";
+    foreach (array_values($ordered) as $date) {
+        if ($temp !== $date) {
+            $temp = $date;
+        } else {
+            fwrite(STDERR, "Visits with same date found for {$value['CandID']}!\n");
+        }
+    }
+
+    $uniquevisits = array_unique(array_keys($ordered));
+    if (count($uniquevisits) !== count(array_keys($ordered))) {
+        fwrite(STDERR, "Duplicate visit found for {$value['CandID']}!\n");
+    }
 
 
 
