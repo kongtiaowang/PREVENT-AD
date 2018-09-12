@@ -15,7 +15,7 @@ $db = Database::singleton();
 
 function checkup($table, $sessionID) {
 
-$fields = "SELECT CommentID, Examiner, Data_entry_completion_status, Date_taken, Candidate_Age, 
+$fields = "SELECT flag.CommentID, Examiner, Data_entry_completion_status, Date_taken, Candidate_Age, 
  2_a_pain_relievers_su                                     , 
  2_a_pain_relievers_su_other                               , 
  2_a_pain_relievers_su_other_status                        , 
@@ -177,26 +177,150 @@ $fields = "SELECT CommentID, Examiner, Data_entry_completion_status, Date_taken,
  2_r_discontinued_other_status                             
 ";
 if ($table === "baseline" || $table === "enrollment") {
-    $fields = str_replace("2", "3", $query);
+    $fields = str_replace("2_h_vitamins_su_other                                     ,", "", $fields);
+    $fields = str_replace("2_h_vitamins_su_other_status                              ,", "", $fields);
+    $fields = str_replace("2_h_vitamins_prn_other                                    ,", "", $fields);
+    $fields = str_replace("2_h_vitamins_prn_other_status                             ,", "", $fields);
+    $fields = str_replace("2_h_vitamins_discontinued_other                           ,", "", $fields);
+    $fields = str_replace("2_h_vitamins_discontinued_other_status                    ,", "", $fields);
+    $fields = str_replace("2", "3", $fields);
 }
 
-$query = $fields . " FROM $table JOIN flag USING (CommentID) JOIN session on (flag.sessionID=session.ID) WHERE flag.CommentID NOT LIKE 'DDE%' AND session.ID='" . $sessionID . "'";
+$fields = mapping($fields);
+
+$query = $fields . " FROM $table JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE flag.CommentID NOT LIKE 'DDE%' AND session.ID='" . $sessionID . "'";
+
+global $db;
 $row = $db->pselectRow($query, array());
 
 return $row;
 
 }
 
-function mapping() {
 
+function mapping($string) {
 
+$string = str_replace("_a_pain_relievers_su","_a_pain_relievers_su as 1_pain_relievers_su",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+$string = str_replace("","",$string);
+
+return $string;
 
 }
 
 
 $current_med_use = $db->pselect(
 "
-SELECT CommentID, Examiner, Data_entry_completion_status, Date_taken, Candidate_Age, current_summary, 
+SELECT current_med_use.CommentID, Examiner, Data_entry_completion_status, Date_taken, Candidate_Age, current_summary, 
  1_pain_relievers_su                                           , 
  1_pain_relievers_su_other                                     , 
  1_pain_relievers_su_other_status                              , 
@@ -410,13 +534,18 @@ SELECT CommentID, Examiner, Data_entry_completion_status, Date_taken, Candidate_
  18_discontinued_other                                         , 
  18_discontinued_other_status                                  , 
  18_discontinued_other_at_this_timepoint                       
-FROM current_med_use WHERE CommentID NOT LIKE 'DDE%'
+FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE CommentID NOT LIKE 'DDE%' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877
 ", array());
 
 foreach ($current_med_use as $key => $value) {
 
-    $destination = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid AND Visit_label!='PREEL00'", array("commentid"=>$value['CommentID']));
+    $destination = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid AND Visit_label!='PREEL00' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877", array("commentid"=>$value['CommentID']));
     $DDE = "DDE_" . $value['CommentID'];
+
+    //candidate only has PREEL00
+    if (empty($destination)) {
+        continue;
+    }
 
     if (strpos($destination['Visit_label'], 'EN') !== false) {
         $source = checkup("enrollment", $destination['sessionID']);
@@ -436,10 +565,13 @@ foreach ($current_med_use as $key => $value) {
         exit();
     }
 
+    unset($source['CommentID']);
+    $set = $source;
+    $where = array("CommentID"=>$value['CommentID']);
+//    $db->update("current_med_use", $set, $where);
 
-
-
-
+    $where = array("CommentID"=>$DDE);
+//    $db->update("current_med_use", $set, $where);
 
 }
 
