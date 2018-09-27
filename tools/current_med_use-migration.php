@@ -596,7 +596,7 @@ foreach ($current_med_use as $key => $value) {
 
     if (strpos($destination['Visit_label'], 'EN') !== false) {
         $source = checkup("enrollment", $destination['sessionID']);
-    } elseif (strpos($destination['Visit_label'], 'BL') !== false) {
+    } elseif (strpos($destination['Visit_label'], 'BL') !== false || strpos($destination['Visit_label'], 'WA00') !== false) {
         $source = checkup("baseline", $destination['sessionID']);
     } elseif (strpos($destination['Visit_label'], 'TL') !== false) {
         $source = checkup("telephone_visit", $destination['sessionID']);
