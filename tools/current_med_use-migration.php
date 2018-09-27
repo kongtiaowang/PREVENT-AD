@@ -585,10 +585,10 @@ FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID
 
 foreach ($current_med_use as $key => $value) {
 
-    $destination = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid AND Visit_label!='PREEL00' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877", array("commentid"=>$value['CommentID']));
+    $destination = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid AND Visit_label!='PREEL00' AND Visit_label!='MCIEL00' AND Visit_label!='YNGEL00' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877", array("commentid"=>$value['CommentID']));
     $DDE = "DDE_" . $value['CommentID'];
 
-    //candidate only has PREEL00
+    //candidate probably only has EL00 visit(s), therefore no migration necessary
     if (empty($destination)) {
         continue;
     }
@@ -614,11 +614,13 @@ foreach ($current_med_use as $key => $value) {
     unset($source['CommentID']);
     $set = $source;
     $where = array("CommentID"=>$value['CommentID']);
+print_r($set);
+print_r($where);
 //    $db->update("current_med_use", $set, $where);
 
     $where = array("CommentID"=>$DDE);
 //    $db->update("current_med_use", $set, $where);
-
+die();
 }
 
 
