@@ -6,7 +6,6 @@ EL == initial current_med_use form
 chronology: EL EN BL TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30 FU36 TL42 FU48 TL52 FU60
 
 @todo still need to migrate flags
-@todo still need to update current med use instrument with the new fields
 
 */
 
