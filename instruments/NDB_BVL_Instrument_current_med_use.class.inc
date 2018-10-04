@@ -8,7 +8,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
 	var $yesNo = array(null=>"", "yes"=>"Yes", "no"=>"No", "not_answered"=>"Not Answered");
 /*
 	var $education_choices = array(null => "", "not_answered" => "Not Answered", "j_high" => "Junior High", "some_hs" => "Some Highschool", "some_college_12yr_degree" => "Some College 12yr Degree", "college_degree" => "College Degree", "some_grad_level" => "Some Graduate Level", "grad_degree" => "Graduate Degree");
-*/	
+*/
 	/*
 	INSERT INTO test_names VALUES ('', 'current_med_use', 'Demographics', '0', '1');
 
@@ -17,7 +17,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
 
 	INSERT INTO test_battery VALUES ('', 'current_med_use', '150', '210', 'Y', 'Screening', '1');
 	INSERT INTO test_battery VALUES ('', 'current_med_use', '300', '420', 'Y', 'Screening', '2');
-	
+
 	*/
 
 	/**
@@ -55,8 +55,8 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
 
 		// required fields for data entry completion status
 		$this->_requiredElements = array('Examiner', '1_pain_relievers_su');
-		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
-		
+		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate');
+
 	  //   $this->localDefaults = array_merge($this->localDefaults, array("family_member_header"=>"Family member:", "age_death_header"=>"Age at death:", "cause_death_header"=>"Cause of death:", "memory_problems_header"=>"Memory problems:", "health_concerns_header"=>"Health concerns"));
 
 		// setup the form
@@ -129,7 +129,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "1_pain_relievers_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 2
-        $this->form->addElement("static", null, "2. Is the participant currently taking any histamine H2 receptor antagonist/other gastrointestinal medications (select all that apply):"); 
+        $this->form->addElement("static", null, "2. Is the participant currently taking any histamine H2 receptor antagonist/other gastrointestinal medications (select all that apply):");
 		$this->form->addElement("select", "2_histamine_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above","cimetidine"=>"Cimetidine (Tagamet)", "famotidine"=>"Famotidine (Pepcid)", "lansoprazole"=>"Lansoprazole (Prevacid)", "omeprazole"=>"Omeprazole (Losec)", "ranitidine"=>"Ranitidine (Zantac)", "nexium"=>"Nexium", "patoprazole"=>"Pantoprazole (Pantoloc)", "tums"=>"Tums", "mylanta"=>"Mylanta", "maalox"=>"Maalox", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("2_histamine_su_other", $this->indent . $this->indent . "Other SU (specify):", array("2_histamine_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "2_histamine_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above","cimetidine"=>"Cimetidine (Tagamet)", "famotidine"=>"Famotidine (Pepcid)", "lansoprazole"=>"Lansoprazole (Prevacid)", "omeprazole"=>"Omeprazole (Losec)", "ranitidine"=>"Ranitidine (Zantac)", "nexium"=>"Nexium", "patoprazole"=>"Pantoprazole (Pantoloc)", "tums"=>"Tums", "mylanta"=>"Mylanta", "maalox"=>"Maalox", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -140,7 +140,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
 		$this->form->addElement("static", "2_histamine_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 3
-        $this->form->addElement("static", null, "3. Is the participant currently taking any anticoagulant/antiplatelet medications (select all that apply):"); 
+        $this->form->addElement("static", null, "3. Is the participant currently taking any anticoagulant/antiplatelet medications (select all that apply):");
 		$this->form->addElement("select", "3_anticoagulant_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "clopidogrel"=>"Clopidogrel (Plavix)", "heparin"=>"Heparin", "warfarin"=>"Warfarin (Coumadin)", "dipyridamole"=>"Dipyridamole (Aggrenox)", "ticlopidine"=>"Ticlopidine (Ticlid)", "dabigatran"=>"Dabigatran etexilate (Pradax)", " acenocoumaral"=>"Acenocoumaral (Sintrom)", "enoxaparin"=>"Enoxaparin (Lovenox)", "dalteparin"=>"Dalteparin (Fragmin)", "rivaroxaban"=>"Rivaroxaban (Xarelto)",  "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("3_anticoagulant_su_other", $this->indent . $this->indent . "Other SU (specify):", array("3_anticoagulant_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "3_anticoagulant_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "clopidogrel"=>"Clopidogrel (Plavix)", "heparin"=>"Heparin", "warfarin"=>"Warfarin (Coumadin)", "dipyridamole"=>"Dipyridamole (Aggrenox)", "ticlopidine"=>"Ticlopidine (Ticlid)", "dabigatran"=>"Dabigatran etexilate (Pradax)", " acenocoumaral"=>"Acenocoumaral (Sintrom)", "enoxaparin"=>"Enoxaparin (Lovenox)", "dalteparin"=>"Dalteparin (Fragmin)", "rivaroxaban"=>"Rivaroxaban (Xarelto)",  "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -151,7 +151,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
 		$this->form->addElement("static", "3_anticoagulant_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 4
-        $this->form->addElement("static", null, "4. Is the participant currently taking any systemic corticosteroids (select all that apply):"); 
+        $this->form->addElement("static", null, "4. Is the participant currently taking any systemic corticosteroids (select all that apply):");
 		$this->form->addElement("select", "4_corticosteroids_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "betamethasone"=>"Betamethasone sodium (Celestone)", "cortisol"=>"Cortisol", "cortisone"=>"Cortisone", "dexamethasone"=>"Dexamethasone (Decadron)", "hydrocortisone"=>"Hydrocortisone (Hydrocortone)", "methylprednisolone"=>"Methylprednisolone (Solu-medrol)", "prednisone"=>"Prednisone", "prednisolone"=>"Prednisolone (Prelone)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("4_corticosteroids_su_other", $this->indent . $this->indent . "Other SU (specify):", array("4_corticosteroids_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "4_corticosteroids_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "betamethasone"=>"Betamethasone sodium (Celestone)", "cortisol"=>"Cortisol", "cortisone"=>"Cortisone", "dexamethasone"=>"Dexamethasone (Decadron)", "hydrocortisone"=>"Hydrocortisone (Hydrocortone)", "methylprednisolone"=>"Methylprednisolone (Solu-medrol)", "prednisone"=>"Prednisone", "prednisolone"=>"Prednisolone (Prelone)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -162,7 +162,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "4_corticosteroids_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 5
-        $this->form->addElement("static", null, "5. Is the participant currently taking any HMG-CO A reductase inhibitors (Statins) (select all that apply):"); 
+        $this->form->addElement("static", null, "5. Is the participant currently taking any HMG-CO A reductase inhibitors (Statins) (select all that apply):");
 		$this->form->addElement("select", "5_reductase_inhibitors_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "atorvastatin_calcium"=>"Atorvastatin calcium (Lipitor)", "simvastatin"=>"Simvastatin (Zocor)", "pravastatin_sodium"=>"Pravastatin sodium (Pravachol)", "lovastatin"=>"Lovastatin (Mevacor)", "fluvastatin_sodium"=>"Fluvastatin sodium (Lescol)", /*"lovastatin2"=>"Lovastatin (Advicor)",*/ "fenofibrate"=>"Fenofibrate (Tricor)", "cholestyramine"=>"Cholestyramine (Questran)", "gemfibrozil"=>"Gemfibrozil (Lopid)", "rosuvastatin"=>"Rosuvastatin (Crestor)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("5_reductase_inhibitors_su_other", $this->indent . $this->indent . "Other SU (specify):", array("5_reductase_inhibitors_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "5_reductase_inhibitors_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "atorvastatin_calcium"=>"Atorvastatin calcium (Lipitor)", "simvastatin"=>"Simvastatin (Zocor)", "pravastatin_sodium"=>"Pravastatin sodium (Pravachol)", "lovastatin"=>"Lovastatin (Mevacor)", "fluvastatin_sodium"=>"Fluvastatin sodium (Lescol)", /*"lovastatin2"=>"Lovastatin (Advicor)",*/ "fenofibrate"=>"Fenofibrate (Tricor)", "cholestyramine"=>"Cholestyramine (Questran)", "gemfibrozil"=>"Gemfibrozil (Lopid)", "rosuvastatin"=>"Rosuvastatin (Crestor)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -173,7 +173,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "5_reductase_inhibitors_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 6
-        $this->form->addElement("static", null, "6. Is the participant currently taking any cardiovascular/antihypertensive medications (select all that apply):"); 
+        $this->form->addElement("static", null, "6. Is the participant currently taking any cardiovascular/antihypertensive medications (select all that apply):");
 		$this->form->addElement("select", "6_cardiovascular_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "amlodipine_besylate"=>"Amlodipine besylate (Norvasc)", "atenol"=>"Atenolol (Tenormin)", "captopril"=>"Captopril (Capoten)", "clonidine"=>"Clonidine (Catapress)", "digoxin"=>"Digoxin (Lanoxin)", "diltiazem"=>"Diltiazem (Cardizem)", "doxazosin"=>"Doxazosin (Cardura)", "enalapril"=>"Enalapril (Vasotec)", "felodipine"=>"Felodipine (Plendil)", "furosemide"=>"Furosemide (Lasix)", "hydrochlorothiazide"=>"Hydrochlorothiazide (Hydrodiuril)", "hydrochlorothiazide_triamterene"=>"Hydrochlorothiazide+triamterene (Diazyde)", "lisinopril"=>"Lisinopril (Prinivil, Zestril)", "lozartan_potassium"=>"Lozartan potassium (Cozaar)", "lozartan_potassium_hydrochlorothiazide"=>"Lozartan potassium with hydrochlorothiazide (Hyzaar)", "metoprolol"=>"Metoprolol (Lopressor)", "nifedipine"=>"Nifedipine (Procardia, Adalat)", "propanolol"=>"Propanolol (Inderal)", "quinapril"=>"Quinapril (Accupril)", "terazosin"=>"Terazosin (Hytrin)", "valsartan"=>"Valsartan (Diovan)", "candesartan"=>"Candesartan (Atacand)", "verapamil"=>"Verapamil (Isoptin)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("6_cardiovascular_su_other", $this->indent . $this->indent . "Other SU medication (specify):", array("6_cardiovascular_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "6_cardiovascular_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "amlodipine_besylate"=>"Amlodipine besylate (Norvasc)", "atenol"=>"Atenolol (Tenormin)", "captopril"=>"Captopril (Capoten)", "clonidine"=>"Clonidine (Catapress)", "digoxin"=>"Digoxin (Lanoxin)", "diltiazem"=>"Diltiazem (Cardizem)", "doxazosin"=>"Doxazosin (Cardura)", "enalapril"=>"Enalapril (Vasotec)", "felodipine"=>"Felodipine (Plendil)", "furosemide"=>"Furosemide (Lasix)", "hydrochlorothiazide"=>"Hydrochlorothiazide (Hydrodiuril)", "hydrochlorothiazide_triamterene"=>"Hydrochlorothiazide+triamterene (Diazyde)", "lisinopril"=>"Lisinopril (Prinivil, Zestril)", "lozartan_potassium"=>"Lozartan potassium (Cozaar)", "lozartan_potassium_hydrochlorothiazide"=>"Lozartan potassium with hydrochlorothiazide (Hyzaar)", "metoprolol"=>"Metoprolol (Lopressor)", "nifedipine"=>"Nifedipine (Procardia, Adalat)", "propanolol"=>"Propanolol (Inderal)", "quinapril"=>"Quinapril (Accupril)", "terazosin"=>"Terazosin (Hytrin)", "valsartan"=>"Valsartan (Diovan)", "candesartan"=>"Candesartan (Atacand)", "verapamil"=>"Verapamil (Isoptin)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -184,7 +184,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "6_cardiovascular_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 7
-        $this->form->addElement("static", null, "7. Is the participant currently taking any oestrogen or hormone replacement therapy or selective oestrogens receptor modulators (select all that apply):");  
+        $this->form->addElement("static", null, "7. Is the participant currently taking any oestrogen or hormone replacement therapy or selective oestrogens receptor modulators (select all that apply):");
 		$this->form->addElement("select", "7_hormone_replacement_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "conjugated_oestrogens"=>"Conjugated oestrogens (Premarin)", "raloxifene"=>"Raloxifene (Evista)", "tamoxifen"=>"Tamoxifen (Tamofen, Nolvadex)", "medroxyprogesteron_acetate"=>"Medroxyprogesteron acetate (Provera)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("7_hormone_replacement_su_other", $this->indent . $this->indent . "Other SU medication (specify):", array("7_hormone_replacement_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "7_hormone_replacement_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "conjugated_oestrogens"=>"Conjugated oestrogens (Premarin)", "raloxifene"=>"Raloxifene (Evista)", "tamoxifen"=>"Tamoxifen (Tamofen, Nolvadex)", "medroxyprogesteron_acetate"=>"Medroxyprogesteron acetate (Provera)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -195,7 +195,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "7_hormone_replacement_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 8
-        $this->form->addElement("static", null, "8. Is the participant currently taking any vitamins (select all that apply):");  
+        $this->form->addElement("static", null, "8. Is the participant currently taking any vitamins (select all that apply):");
 		$this->form->addElement("select", "8_vitamins_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "multivitamins"=>"Multivitamins", "vit_b"=>"Vitamin B (any)", "vit_c"=>"Vitamin C", "vit_d"=>"Vitamin D", "vit_e"=>"Vitamin E", "vit_k"=>"Vitamin K", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
                 $this->addTextAreaElement("8_vitamins_su_other", $this->indent . $this->indent . "Other SU medication (specify):", array("8_vitamins_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "8_vitamins_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "multivitamins"=>"Multivitamins", "vit_b"=>"Vitamin B (any)", "vit_c"=>"Vitamin C", "vit_d"=>"Vitamin D", "vit_e"=>"Vitamin E", "vit_k"=>"Vitamin K", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -206,7 +206,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "8_vitamins_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 9
-        $this->form->addElement("static", null, "9. Is the participant currently taking any supplements (select all that apply):");  
+        $this->form->addElement("static", null, "9. Is the participant currently taking any supplements (select all that apply):");
 		$this->form->addElement("select", "9_supplements_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "beta_carotene"=>"Beta-carotene", "calcium"=>"Calcium (any form)", "chondroitin"=>"Chondroitin", "cod_liver_oil"=>"Cod liver oil", "echinacea"=>"Echinacea", "fish_oil"=>"Fish oil", "flax_seed_oil"=>"Flax seed oil", "garlic"=>"Garlic", "gingko_biloba"=>"Gingko biloba", "glucosamine"=>"Glucosamine (any form)", "iron"=>"Iron", "magnesium"=>"Magnesium", "potassium"=>"Potassium (any form)", "selenium"=>"Selenium", "zinc"=>"Zinc", "coenzyme_q10"=>"Coenzyme Q10", "folic_acid"=>"Folic acid",  "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("9_supplements_su_other", $this->indent . $this->indent . "Other SU supplement (specify):", array("9_supplements_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "9_supplements_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "beta_carotene"=>"Beta-carotene", "calcium"=>"Calcium (any form)", "chondroitin"=>"Chondroitin", "cod_liver_oil"=>"Cod liver oil", "echinacea"=>"Echinacea", "fish_oil"=>"Fish oil", "flax_seed_oil"=>"Flax seed oil", "garlic"=>"Garlic", "gingko_biloba"=>"Gingko biloba", "glucosamine"=>"Glucosamine (any form)", "iron"=>"Iron", "magnesium"=>"Magnesium", "potassium"=>"Potassium (any form)", "selenium"=>"Selenium", "zinc"=>"Zinc", "coenzyme_q10"=>"Coenzyme Q10", "folic_acid"=>"Folic acid",  "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -217,7 +217,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "9_supplements_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 10
-        $this->form->addElement("static", null, "10. Is the participant currently taking any osteoporosis medications (select all that apply):"); 
+        $this->form->addElement("static", null, "10. Is the participant currently taking any osteoporosis medications (select all that apply):");
 		$this->form->addElement("select", "10_osteoporosis_su", $this->indent . "Sustained Use (SU):",  array(null=>"", "none"=>"None of the above", "alendronate"=>"Alendronate (Fosamax)", "risedronate"=>"Risedronate (Actonel)", "raloxifene"=>"Raloxifene (Evista)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("10_osteoporosis_su_other", $this->indent . $this->indent . "Other SU medication (specify):", array("10_osteoporosis_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "10_osteoporosis_prn", $this->indent . "Per-need Use (PRN):",  array(null=>"", "none"=>"None of the above", "alendronate"=>"Alendronate (Fosamax)", "risedronate"=>"Risedronate (Actonel)", "raloxifene"=>"Raloxifene (Evista)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -228,7 +228,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "10_osteoporosis_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 11
-        $this->form->addElement("static", null, "11. Is the participant currently taking any thyroid medications (select all that apply):"); 
+        $this->form->addElement("static", null, "11. Is the participant currently taking any thyroid medications (select all that apply):");
 		$this->form->addElement("select", "11_thyroid_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "levothyroxine_sodium"=>"Levothyroxine sodium (Synthroid)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("11_thyroid_su_other", $this->indent . $this->indent . "Other SU medication (specify):", array("11_thyroid_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "11_thyroid_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "levothyroxine_sodium"=>"Levothyroxine sodium (Synthroid)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -239,7 +239,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "11_thyroid_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 12
-        $this->form->addElement("static", null, "12. Is the participant currently taking any allergy medications (select all that apply):"); 
+        $this->form->addElement("static", null, "12. Is the participant currently taking any allergy medications (select all that apply):");
 		$this->form->addElement("select", "12_allergy_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", /*"diphen_hydramine"=>"Diphen Hydramine (Benadryl)",*/ "loratidine"=>"Loratidine (Claritin)", "fexofenadine"=>"Fexofenadine (Allegra)", "fluticasone_propionate"=>"Fluticasone propionate (Flonase)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("12_allergy_su_other", $this->indent . $this->indent . "Other SU medication (specify):", array("12_allergy_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "12_allergy_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", /*"diphen_hydramine"=>"Diphen Hydramine (Benadryl)",*/ "loratidine"=>"Loratidine (Claritin)", "fexofenadine"=>"Fexofenadine (Allegra)", "fluticasone_propionate"=>"Fluticasone propionate (Flonase)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -250,7 +250,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "12_allergy_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 13
-        $this->form->addElement("static", null, "13. Is the participant currently taking any medications for diabetes (select all that apply):"); 
+        $this->form->addElement("static", null, "13. Is the participant currently taking any medications for diabetes (select all that apply):");
 		$this->form->addElement("select", "13_diabetes_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "glucophage"=>"Glucophage", "glyburide"=>"Glyburide (Diabeta)", "insulin"=>"Insulin", "gliclazide"=>"Gliclazide (Diamicron)", "repaglinide"=>"Repaglinide (GlucoNorm)", "acarbose"=>"Acarbose (Prandase)", "sitabliptin"=>"Sitabliptin (Januvia)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("13_diabetes_su_other", $this->indent . $this->indent . "Other SU medication (specify):", array("13_diabetes_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "13_diabetes_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "glucophage"=>"Glucophage", "glyburide"=>"Glyburide (Diabeta)", "insulin"=>"Insulin", "gliclazide"=>"Gliclazide (Diamicron)", "repaglinide"=>"Repaglinide (GlucoNorm)", "acarbose"=>"Acarbose (Prandase)", "sitabliptin"=>"Sitabliptin (Januvia)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -261,7 +261,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                 $this->form->addElement("static", "13_diabetes_prn_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 
         //q. 14
-        $this->form->addElement("static", null, "14. Is the participant currently taking any corticosteroids inhalator (select all that apply):"); 
+        $this->form->addElement("static", null, "14. Is the participant currently taking any corticosteroids inhalator (select all that apply):");
 		$this->form->addElement("select", "14_corticosteroids_inhalator_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "fluticasone"=>"Fluticasone (Flovent, Flovent Rotadisk)", "budesonide"=>"Budesonide (Pulmicort, Pulmicort turbuhaler, Symbicort)", "beclomethasone"=>"Beclomethasone (Beclovent, Becloforte, Vanceril)", "triamcinolone"=>"Triamcinolone (Azmacort)", "beclomethasone_dipropionate"=>"Beclomethasone Dipropionate (QVAR)", "mometasone_fuorate"=>"Mometasone Fuorate / Formoterol Fumarate Dihydrate (Zenhale)", "fluticasone_propionate"=>"Fluticasone Propionate  (Advair)", "ciclesonide"=>"Ciclesonide (Omnaris)", "beclomethasone_beconase"=>"Beclomethasone (Beconase)", "fusidic_acid"=>"Fusidic acid (Fucidin) (cream)", "hydrocortisone_acetate"=>"Hydrocortisone acetate (Uremol HC, HemCort, Anusol)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
 		$this->addTextAreaElement("14_corticosteroids_inhalator_su_other", $this->indent . $this->indent . "Other SU inhalator (specify):", array("14_corticosteroids_inhalator_su{@}=={@}other"), "This field is required if you specified 'other'");
 		$this->form->addElement("select", "14_corticosteroids_inhalator_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "fluticasone"=>"Fluticasone (Flovent, Flovent Rotadisk)", "budesonide"=>"Budesonide (Pulmicort, Pulmicort turbuhaler, Symbicort)", "beclomethasone"=>"Beclomethasone (Beclovent, Becloforte, Vanceril)", "triamcinolone"=>"Triamcinolone (Azmacort)", "beclomethasone_dipropionate"=>"Beclomethasone Dipropionate (QVAR)", "mometasone_fuorate"=>"Mometasone Fuorate / Formoterol Fumarate Dihydrate (Zenhale)", "fluticasone_propionate"=>"Fluticasone Propionate  (Advair)", "ciclesonide"=>"Ciclesonide (Omnaris)", "beclomethasone_beconase_beconase"=>"Beclomethasone (Beconase)", "fusidic_acid"=>"Fusidic acid (Fucidin) (cream)", "hydrocortisone_acetate"=>"Hydrocortisone acetate (Uremol HC, HemCort, Anusol)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -325,7 +325,7 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
                         $url = "main.php?test_name=".$this->testName."&candID=".$_REQUEST['candID']."&sessionID=".$_REQUEST['sessionID']."&commentID=".$this->commentID."&subtest=".$this->testName."_page".$nextPage;
                         $this->form->addElement("link", null, "", $url, $this->indent . $this->indent . $this->indent . $this->indent .$this->indent .$this->indent .$this->indent . "Next Page (is this page saved?)");
                 }
-        }	
+        }
 
 }
 ?>
