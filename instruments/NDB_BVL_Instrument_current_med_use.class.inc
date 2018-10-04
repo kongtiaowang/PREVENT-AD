@@ -113,6 +113,10 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
 
         $this->form->addElement("header", null, "Current Medication Use");
         $this->form->addElement("static", null, "</br>");
+
+        $this->form->addElement("static", "current_summary", "Current Summary:");
+        $this->form->addElement("static", null, "</br>");
+
         //q. 1
         $this->form->addElement("static", null, "1. Is the participant currently taking any non-steroidal anti-inflammatory, pain relieving, or aspirin-containing medications (select all that apply):");
 		$this->form->addElement("select", "1_pain_relievers_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "acetaminophen"=>"Acetaminophen (Tylenol)", "acetylsalicylic_acid"=>"Acetylsalicylic Acid (Entrophen, Aspirin)", "celecoxib"=>"Celecoxib (Celebrex)", "ibuprofen"=>"Ibuprofen (Advil, Motrin)", "indomethacin"=>"Indomethacin (Indocid)", "naproxen"=>"Naproxen (Naprosyn, Aleve)", "diclofenac"=>"Diclofenac (Voltaren)", "meloxicam"=>"Meloxicam (Mobicox)", "diclofenac_sodique"=>"Diclofenac sodique - misoprostol (Arthrotec)", "piroxicam"=>"Piroxicam (Feldene)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
