@@ -5,6 +5,9 @@
 EL == initial current_med_use form
 chronology: EL EN BL TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30 FU36 TL42 FU48 TL52 FU60
 
+@todo still need to migrate flags
+@todo still need to update current med use instrument with the new fields
+
 */
 
 require_once "../../tools/generic_includes.php";
@@ -585,7 +588,7 @@ FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID
 
 foreach ($current_med_use as $key => $value) {
 
-    $destination = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid AND Visit_label!='PREEL00' AND Visit_label!='MCIEL00' AND Visit_label!='YNGEL00' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877", array("commentid"=>$value['CommentID']));
+    $destination = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid AND Visit_label!='PREEL00' AND Visit_label!='MCIEL00' AND Visit_label!='YNGEL00' AND Visit_label!='CTLEL00' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877", array("commentid"=>$value['CommentID']));
     $DDE = "DDE_" . $value['CommentID'];
 
     //candidate probably only has EL00 visit(s), therefore no migration necessary
@@ -616,11 +619,11 @@ foreach ($current_med_use as $key => $value) {
     $where = array("CommentID"=>$value['CommentID']);
 print_r($set);
 print_r($where);
-//    $db->update("current_med_use", $set, $where);
+    $db->update("current_med_use", $set, $where);
 
     $where = array("CommentID"=>$DDE);
-//    $db->update("current_med_use", $set, $where);
-die();
+    $db->update("current_med_use", $set, $where);
+//die();
 }
 
 
