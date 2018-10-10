@@ -3,20 +3,19 @@
 /*
 
 EL == initial current_med_use form
-chronology: EL EN BL TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30 FU36 TL42 FU48 TL52 FU60
+chronology: EL EN BL WA00 TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30 FU36 TL42 FU48 TL52 FU60
 
 */
 
 require_once "../../tools/generic_includes.php";
 
-//WA00?
-$order = array("EN00", "BL00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
+$order = array("EN00", "BL00", "WA00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
 
 $db = Database::singleton();
 
-function checkup($table, $CommentID) {
+function checkup($table, $sessionID) {
 
-$fields = "SELECT CommentID, Examiner, Data_entry_completion_status, Date_taken, Candidate_Age, 
+$fields = "SELECT flag.CommentID, flag.Data_entry, flag.Administration, Examiner, Data_entry_completion_status, Date_taken, Candidate_Age, 
  2_a_pain_relievers_su                                     , 
  2_a_pain_relievers_su_other                               , 
  2_a_pain_relievers_su_other_status                        , 
@@ -178,19 +177,189 @@ $fields = "SELECT CommentID, Examiner, Data_entry_completion_status, Date_taken,
  2_r_discontinued_other_status                             
 ";
 if ($table === "baseline" || $table === "enrollment") {
-    $fields = str_replace("2", "3", $query);
+    $fields = str_replace("2_h_vitamins_su_other                                     ,", "", $fields);
+    $fields = str_replace("2_h_vitamins_su_other_status                              ,", "", $fields);
+    $fields = str_replace("2_h_vitamins_prn_other                                    ,", "", $fields);
+    $fields = str_replace("2_h_vitamins_prn_other_status                             ,", "", $fields);
+    $fields = str_replace("2_h_vitamins_discontinued_other                           ,", "", $fields);
+    $fields = str_replace("2_h_vitamins_discontinued_other_status                    ,", "", $fields);
+    $fields = str_replace("2", "3", $fields);
 }
 
-$query = $fields . " FROM $table WHERE CommentID='" . $CommentID . "'";
+$fields = mapping($fields);
+
+$query = $fields . " FROM $table JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE flag.CommentID NOT LIKE 'DDE%' AND session.ID='" . $sessionID . "'";
+
+global $db;
 $row = $db->pselectRow($query, array());
 
 return $row;
 
 }
 
-function mapping() {
 
+function mapping($string) {
+$string = str_replace("_r_discontinued_other_status ","_r_discontinued_other_status as 18_discontinued_other_status ",$string);
+$string = str_replace("_r_discontinued_other ","_r_discontinued_other as 18_discontinued_other ",$string);
+$string = str_replace("_r_prn_other_status ","_r_prn_other_status as 18_prn_other_status ",$string);
+$string = str_replace("_r_prn_other ","_r_prn_other as 18_prn_other ",$string);
+$string = str_replace("_r_su_other_status ","_r_su_other_status as 18_su_other_status ",$string);
+$string = str_replace("_r_su_other ","_r_su_other as 18_su_other ",$string);
+$string = str_replace("_q_alpha_a1_discontinued_other_status ","_q_alpha_a1_discontinued_other_status as 17_alpha_a1_discontinued_other_status ",$string);
+$string = str_replace("_q_alpha_a1_discontinued_other ","_q_alpha_a1_discontinued_other as 17_alpha_a1_discontinued_other ",$string);
+$string = str_replace("_q_alpha_a1_discontinued ","_q_alpha_a1_discontinued as 17_alpha_a1_discontinued ",$string);
+$string = str_replace("_q_alpha_a1_prn_other_status ","_q_alpha_a1_prn_other_status as 17_alpha_a1_prn_other_status ",$string);
+$string = str_replace("_q_alpha_a1_prn_other ","_q_alpha_a1_prn_other as 17_alpha_a1_prn_other ",$string);
+$string = str_replace("_q_alpha_a1_prn ","_q_alpha_a1_prn as 17_alpha_a1_prn ",$string);
+$string = str_replace("_q_alpha_a1_su_other_status ","_q_alpha_a1_su_other_status as 17_alpha_a1_su_other_status ",$string);
+$string = str_replace("_q_alpha_a1_su_other ","_q_alpha_a1_su_other as 17_alpha_a1_su_other ",$string);
+$string = str_replace("_q_alpha_a1_su ","_q_alpha_a1_su as 17_alpha_a1_su ",$string);
+$string = str_replace("_p_antidepressants_discontinued_other_status ","_p_antidepressants_discontinued_other_status as 16_antidepressants_discontinued_other_status ",$string);
+$string = str_replace("_p_antidepressants_discontinued_other ","_p_antidepressants_discontinued_other as 16_antidepressants_discontinued_other ",$string);
+$string = str_replace("_p_antidepressants_discontinued ","_p_antidepressants_discontinued as 16_antidepressants_discontinued ",$string);
+$string = str_replace("_p_antidepressants_prn_other_status ","_p_antidepressants_prn_other_status as 16_antidepressants_prn_other_status ",$string);
+$string = str_replace("_p_antidepressants_prn_other ","_p_antidepressants_prn_other as 16_antidepressants_prn_other ",$string);
+$string = str_replace("_p_antidepressants_prn ","_p_antidepressants_prn as 16_antidepressants_prn ",$string);
+$string = str_replace("_p_antidepressants_su_other_status ","_p_antidepressants_su_other_status as 16_antidepressants_su_other_status ",$string);
+$string = str_replace("_p_antidepressants_su_other ","_p_antidepressants_su_other as 16_antidepressants_su_other ",$string);
+$string = str_replace("_p_antidepressants_su ","_p_antidepressants_su as 16_antidepressants_su ",$string);
+$string = str_replace("_o_anxiolytics_benzodiazepines_discontinued_other_status ","_o_anxiolytics_benzodiazepines_discontinued_other_status as 15_anxiolytics_benzodiazepines_discontinued_other_status ",$string);
+$string = str_replace("_o_anxiolytics_benzodiazepines_discontinued_other ","_o_anxiolytics_benzodiazepines_discontinued_other as 15_anxiolytics_benzodiazepines_discontinued_other ",$string);
+$string = str_replace("_o_anxiolytics_benzodiazepines_discontinued ","_o_anxiolytics_benzodiazepines_discontinued as 15_anxiolytics_benzodiazepines_discontinued ",$string);
+$string = str_replace("_o_anxiolytics_benzodiazepines_prn_other_status ","_o_anxiolytics_benzodiazepines_prn_other_status as 15_anxiolytics_benzodiazepines_prn_other_status ",$string);
+$string = str_replace("_o_anxiolytics_benzodiazepines_prn_other ","_o_anxiolytics_benzodiazepines_prn_other as 15_anxiolytics_benzodiazepines_prn_other ",$string);
+$string = str_replace("_o_anxiolytics_benzodiazepines_prn ","_o_anxiolytics_benzodiazepines_prn as 15_anxiolytics_benzodiazepines_prn ",$string);
+$string = str_replace("_o_anxiolytics_benzodiazepines_su_other_status ","_o_anxiolytics_benzodiazepines_su_other_status as 15_anxiolytics_benzodiazepines_su_other_status ",$string);
+$string = str_replace("_o_anxiolytics_benzodiazepines_su_other ","_o_anxiolytics_benzodiazepines_su_other as 15_anxiolytics_benzodiazepines_su_other ",$string);
+$string = str_replace("_o_anxiolytics_benzodiazepines_su ","_o_anxiolytics_benzodiazepines_su as 15_anxiolytics_benzodiazepines_su ",$string);
+$string = str_replace("_n_corticosteroids_inhalator_discontinued_other_status ","_n_corticosteroids_inhalator_discontinued_other_status as 14_corticosteroids_inhalator_discontinued_other_status ",$string);
+$string = str_replace("_n_corticosteroids_inhalator_discontinued_other ","_n_corticosteroids_inhalator_discontinued_other as 14_corticosteroids_inhalator_discontinued_other ",$string);
+$string = str_replace("_n_corticosteroids_inhalator_discontinued ","_n_corticosteroids_inhalator_discontinued as 14_corticosteroids_inhalator_discontinued ",$string);
+$string = str_replace("_n_corticosteroids_inhalator_prn_other_status ","_n_corticosteroids_inhalator_prn_other_status as 14_corticosteroids_inhalator_prn_other_status ",$string);
+$string = str_replace("_n_corticosteroids_inhalator_prn_other ","_n_corticosteroids_inhalator_prn_other as 14_corticosteroids_inhalator_prn_other ",$string);
+$string = str_replace("_n_corticosteroids_inhalator_prn ","_n_corticosteroids_inhalator_prn as 14_corticosteroids_inhalator_prn ",$string);
+$string = str_replace("_n_corticosteroids_inhalator_su_other_status ","_n_corticosteroids_inhalator_su_other_status as 14_corticosteroids_inhalator_su_other_status ",$string);
+$string = str_replace("_n_corticosteroids_inhalator_su_other ","_n_corticosteroids_inhalator_su_other as 14_corticosteroids_inhalator_su_other ",$string);
+$string = str_replace("_n_corticosteroids_inhalator_su ","_n_corticosteroids_inhalator_su as 14_corticosteroids_inhalator_su ",$string);
+$string = str_replace("_m_diabetes_discontinued_other_status ","_m_diabetes_discontinued_other_status as 13_diabetes_discontinued_other_status ",$string);
+$string = str_replace("_m_diabetes_discontinued_other ","_m_diabetes_discontinued_other as 13_diabetes_discontinued_other ",$string);
+$string = str_replace("_m_diabetes_discontinued ","_m_diabetes_discontinued as 13_diabetes_discontinued ",$string);
+$string = str_replace("_m_diabetes_prn_other_status ","_m_diabetes_prn_other_status as 13_diabetes_prn_other_status ",$string);
+$string = str_replace("_m_diabetes_prn_other ","_m_diabetes_prn_other as 13_diabetes_prn_other ",$string);
+$string = str_replace("_m_diabetes_prn ","_m_diabetes_prn as 13_diabetes_prn ",$string);
+$string = str_replace("_m_diabetes_su_other_status ","_m_diabetes_su_other_status as 13_diabetes_su_other_status ",$string);
+$string = str_replace("_m_diabetes_su_other ","_m_diabetes_su_other as 13_diabetes_su_other ",$string);
+$string = str_replace("_m_diabetes_su ","_m_diabetes_su as 13_diabetes_su ",$string);
+$string = str_replace("_l_allergy_discontinued_other_status ","_l_allergy_discontinued_other_status as 12_allergy_discontinued_other_status ",$string);
+$string = str_replace("_l_allergy_discontinued_other ","_l_allergy_discontinued_other as 12_allergy_discontinued_other ",$string);
+$string = str_replace("_l_allergy_discontinued ","_l_allergy_discontinued as 12_allergy_discontinued ",$string);
+$string = str_replace("_l_allergy_prn_other_status ","_l_allergy_prn_other_status as 12_allergy_prn_other_status ",$string);
+$string = str_replace("_l_allergy_prn_other ","_l_allergy_prn_other as 12_allergy_prn_other ",$string);
+$string = str_replace("_l_allergy_prn ","_l_allergy_prn as 12_allergy_prn ",$string);
+$string = str_replace("_l_allergy_su_other_status ","_l_allergy_su_other_status as 12_allergy_su_other_status ",$string);
+$string = str_replace("_l_allergy_su_other ","_l_allergy_su_other as 12_allergy_su_other ",$string);
+$string = str_replace("_l_allergy_su ","_l_allergy_su as 12_allergy_su ",$string);
+$string = str_replace("_k_thyroid_discontinued_other_status ","_k_thyroid_discontinued_other_status as 11_thyroid_discontinued_other_status ",$string);
+$string = str_replace("_k_thyroid_discontinued_other ","_k_thyroid_discontinued_other as 11_thyroid_discontinued_other ",$string);
+$string = str_replace("_k_thyroid_discontinued ","_k_thyroid_discontinued as 11_thyroid_discontinued ",$string);
+$string = str_replace("_k_thyroid_prn_other_status ","_k_thyroid_prn_other_status as 11_thyroid_prn_other_status ",$string);
+$string = str_replace("_k_thyroid_prn_other ","_k_thyroid_prn_other as 11_thyroid_prn_other ",$string);
+$string = str_replace("_k_thyroid_prn ","_k_thyroid_prn as 11_thyroid_prn ",$string);
+$string = str_replace("_k_thyroid_su_other_status ","_k_thyroid_su_other_status as 11_thyroid_su_other_status ",$string);
+$string = str_replace("_k_thyroid_su_other ","_k_thyroid_su_other as 11_thyroid_su_other ",$string);
+$string = str_replace("_k_thyroid_su ","_k_thyroid_su as 11_thyroid_su ",$string);
+$string = str_replace("_j_osteoporosis_discontinued_other_status ","_j_osteoporosis_discontinued_other_status as 10_osteoporosis_discontinued_other_status ",$string);
+$string = str_replace("_j_osteoporosis_discontinued_other ","_j_osteoporosis_discontinued_other as 10_osteoporosis_discontinued_other ",$string);
+$string = str_replace("_j_osteoporosis_discontinued ","_j_osteoporosis_discontinued as 10_osteoporosis_discontinued ",$string);
+$string = str_replace("_j_osteoporosis_prn_other_status ","_j_osteoporosis_prn_other_status as 10_osteoporosis_prn_other_status ",$string);
+$string = str_replace("_j_osteoporosis_prn_other ","_j_osteoporosis_prn_other as 10_osteoporosis_prn_other ",$string);
+$string = str_replace("_j_osteoporosis_prn ","_j_osteoporosis_prn as 10_osteoporosis_prn ",$string);
+$string = str_replace("_j_osteoporosis_su_other_status ","_j_osteoporosis_su_other_status as 10_osteoporosis_su_other_status ",$string);
+$string = str_replace("_j_osteoporosis_su_other ","_j_osteoporosis_su_other as 10_osteoporosis_su_other ",$string);
+$string = str_replace("_j_osteoporosis_su ","_j_osteoporosis_su as 10_osteoporosis_su ",$string);
+$string = str_replace("_i_supplements_discontinued_other_status ","_i_supplements_discontinued_other_status as 9_supplements_discontinued_other_status ",$string);
+$string = str_replace("_i_supplements_discontinued_other ","_i_supplements_discontinued_other as 9_supplements_discontinued_other ",$string);
+$string = str_replace("_i_supplements_discontinued ","_i_supplements_discontinued as 9_supplements_discontinued ",$string);
+$string = str_replace("_i_supplements_prn_other_status ","_i_supplements_prn_other_status as 9_supplements_prn_other_status ",$string);
+$string = str_replace("_i_supplements_prn_other ","_i_supplements_prn_other as 9_supplements_prn_other ",$string);
+$string = str_replace("_i_supplements_prn ","_i_supplements_prn as 9_supplements_prn ",$string);
+$string = str_replace("_i_supplements_su_other_status ","_i_supplements_su_other_status as 9_supplements_su_other_status ",$string);
+$string = str_replace("_i_supplements_su_other ","_i_supplements_su_other as 9_supplements_su_other ",$string);
+$string = str_replace("_i_supplements_su ","_i_supplements_su as 9_supplements_su ",$string);
+$string = str_replace("_h_vitamins_discontinued_other_status ","_h_vitamins_discontinued_other_status as 8_vitamins_discontinued_other_status ",$string);
+$string = str_replace("_h_vitamins_discontinued_other ","_h_vitamins_discontinued_other as 8_vitamins_discontinued_other ",$string);
+$string = str_replace("_h_vitamins_discontinued ","_h_vitamins_discontinued as 8_vitamins_discontinued ",$string);
+$string = str_replace("_h_vitamins_prn_other_status ","_h_vitamins_prn_other_status as 8_vitamins_prn_other_status ",$string);
+$string = str_replace("_h_vitamins_prn_other ","_h_vitamins_prn_other as 8_vitamins_prn_other ",$string);
+$string = str_replace("_h_vitamins_prn ","_h_vitamins_prn as 8_vitamins_prn ",$string);
+$string = str_replace("_h_vitamins_su_other_status ","_h_vitamins_su_other_status as 8_vitamins_su_other_status ",$string);
+$string = str_replace("_h_vitamins_su_other ","_h_vitamins_su_other as 8_vitamins_su_other ",$string);
+$string = str_replace("_h_vitamins_su ","_h_vitamins_su as 8_vitamins_su ",$string);
+$string = str_replace("_g_hormone_replacement_discontinued_other_status ","_g_hormone_replacement_discontinued_other_status as 7_hormone_replacement_discontinued_other_status ",$string);
+$string = str_replace("_g_hormone_replacement_discontinued_other ","_g_hormone_replacement_discontinued_other as 7_hormone_replacement_discontinued_other ",$string);
+$string = str_replace("_g_hormone_replacement_discontinued ","_g_hormone_replacement_discontinued as 7_hormone_replacement_discontinued ",$string);
+$string = str_replace("_g_hormone_replacement_prn_other_status ","_g_hormone_replacement_prn_other_status as 7_hormone_replacement_prn_other_status ",$string);
+$string = str_replace("_g_hormone_replacement_prn_other ","_g_hormone_replacement_prn_other as 7_hormone_replacement_prn_other ",$string);
+$string = str_replace("_g_hormone_replacement_prn ","_g_hormone_replacement_prn as 7_hormone_replacement_prn ",$string);
+$string = str_replace("_g_hormone_replacement_su_other_status ","_g_hormone_replacement_su_other_status as 7_hormone_replacement_su_other_status ",$string);
+$string = str_replace("_g_hormone_replacement_su_other ","_g_hormone_replacement_su_other as 7_hormone_replacement_su_other ",$string);
+$string = str_replace("_g_hormone_replacement_su ","_g_hormone_replacement_su as 7_hormone_replacement_su ",$string);
+$string = str_replace("_f_cardiovascular_discontinued_other_status ","_f_cardiovascular_discontinued_other_status as 6_cardiovascular_discontinued_other_status ",$string);
+$string = str_replace("_f_cardiovascular_discontinued_other ","_f_cardiovascular_discontinued_other as 6_cardiovascular_discontinued_other ",$string);
+$string = str_replace("_f_cardiovascular_discontinued ","_f_cardiovascular_discontinued as 6_cardiovascular_discontinued ",$string);
+$string = str_replace("_f_cardiovascular_prn_other_status ","_f_cardiovascular_prn_other_status as 6_cardiovascular_prn_other_status ",$string);
+$string = str_replace("_f_cardiovascular_prn_other ","_f_cardiovascular_prn_other as 6_cardiovascular_prn_other ",$string);
+$string = str_replace("_f_cardiovascular_prn ","_f_cardiovascular_prn as 6_cardiovascular_prn ",$string);
+$string = str_replace("_f_cardiovascular_su_other_status ","_f_cardiovascular_su_other_status as 6_cardiovascular_su_other_status ",$string);
+$string = str_replace("_f_cardiovascular_su_other ","_f_cardiovascular_su_other as 6_cardiovascular_su_other ",$string);
+$string = str_replace("_f_cardiovascular_su ","_f_cardiovascular_su as 6_cardiovascular_su ",$string);
+$string = str_replace("_e_reductase_inhibitors_discontinued_other_status ","_e_reductase_inhibitors_discontinued_other_status as 5_reductase_inhibitors_discontinued_other_status ",$string);
+$string = str_replace("_e_reductase_inhibitors_discontinued_other ","_e_reductase_inhibitors_discontinued_other as 5_reductase_inhibitors_discontinued_other ",$string);
+$string = str_replace("_e_reductase_inhibitors_discontinued ","_e_reductase_inhibitors_discontinued as 5_reductase_inhibitors_discontinued ",$string);
+$string = str_replace("_e_reductase_inhibitors_prn_other_status ","_e_reductase_inhibitors_prn_other_status as 5_reductase_inhibitors_prn_other_status ",$string);
+$string = str_replace("_e_reductase_inhibitors_prn_other ","_e_reductase_inhibitors_prn_other as 5_reductase_inhibitors_prn_other ",$string);
+$string = str_replace("_e_reductase_inhibitors_prn ","_e_reductase_inhibitors_prn as 5_reductase_inhibitors_prn ",$string);
+$string = str_replace("_e_reductase_inhibitors_su_other_status ","_e_reductase_inhibitors_su_other_status as 5_reductase_inhibitors_su_other_status ",$string);
+$string = str_replace("_e_reductase_inhibitors_su_other ","_e_reductase_inhibitors_su_other as 5_reductase_inhibitors_su_other ",$string);
+$string = str_replace("_e_reductase_inhibitors_su ","_e_reductase_inhibitors_su as 5_reductase_inhibitors_su ",$string);
+$string = str_replace("_d_corticosteroids_discontinued_other_status ","_d_corticosteroids_discontinued_other_status as 4_corticosteroids_discontinued_other_status ",$string);
+$string = str_replace("_d_corticosteroids_discontinued_other ","_d_corticosteroids_discontinued_other as 4_corticosteroids_discontinued_other ",$string);
+$string = str_replace("_d_corticosteroids_discontinued ","_d_corticosteroids_discontinued as 4_corticosteroids_discontinued ",$string);
+$string = str_replace("_d_corticosteroids_prn_other_status ","_d_corticosteroids_prn_other_status as 4_corticosteroids_prn_other_status ",$string);
+$string = str_replace("_d_corticosteroids_prn_other ","_d_corticosteroids_prn_other as 4_corticosteroids_prn_other ",$string);
+$string = str_replace("_d_corticosteroids_prn ","_d_corticosteroids_prn as 4_corticosteroids_prn ",$string);
+$string = str_replace("_d_corticosteroids_su_other_status ","_d_corticosteroids_su_other_status as 4_corticosteroids_su_other_status ",$string);
+$string = str_replace("_d_corticosteroids_su_other ","_d_corticosteroids_su_other as 4_corticosteroids_su_other ",$string);
+$string = str_replace("_d_corticosteroids_su ","_d_corticosteroids_su as 4_corticosteroids_su ",$string);
+$string = str_replace("_c_anticoagulant_discontinued_other_status ","_c_anticoagulant_discontinued_other_status as 3_anticoagulant_discontinued_other_status ",$string);
+$string = str_replace("_c_anticoagulant_discontinued_other ","_c_anticoagulant_discontinued_other as 3_anticoagulant_discontinued_other ",$string);
+$string = str_replace("_c_anticoagulant_discontinued ","_c_anticoagulant_discontinued as 3_anticoagulant_discontinued ",$string);
+$string = str_replace("_c_anticoagulant_prn_other_status ","_c_anticoagulant_prn_other_status as 3_anticoagulant_prn_other_status ",$string);
+$string = str_replace("_c_anticoagulant_prn_other ","_c_anticoagulant_prn_other as 3_anticoagulant_prn_other ",$string);
+$string = str_replace("_c_anticoagulant_prn ","_c_anticoagulant_prn as 3_anticoagulant_prn ",$string);
+$string = str_replace("_c_anticoagulant_su_other_status ","_c_anticoagulant_su_other_status as 3_anticoagulant_su_other_status ",$string);
+$string = str_replace("_c_anticoagulant_su_other ","_c_anticoagulant_su_other as 3_anticoagulant_su_other ",$string);
+$string = str_replace("_c_anticoagulant_su ","_c_anticoagulant_su as 3_anticoagulant_su ",$string);
+$string = str_replace("_b_histamine_discontinued_other_status ","_b_histamine_discontinued_other_status as 2_histamine_discontinued_other_status ",$string);
+$string = str_replace("_b_histamine_discontinued_other ","_b_histamine_discontinued_other as 2_histamine_discontinued_other ",$string);
+$string = str_replace("_b_histamine_discontinued ","_b_histamine_discontinued as 2_histamine_discontinued ",$string);
+$string = str_replace("_b_histamine_prn_other_status ","_b_histamine_prn_other_status as 2_histamine_prn_other_status ",$string);
+$string = str_replace("_b_histamine_prn_other ","_b_histamine_prn_other as 2_histamine_prn_other ",$string);
+$string = str_replace("_b_histamine_prn ","_b_histamine_prn as 2_histamine_prn ",$string);
+$string = str_replace("_b_histamine_su_other_status ","_b_histamine_su_other_status as 2_histamine_su_other_status ",$string);
+$string = str_replace("_b_histamine_su_other ","_b_histamine_su_other as 2_histamine_su_other ",$string);
+$string = str_replace("_b_histamine_su ","_b_histamine_su as 2_histamine_su ",$string);
+$string = str_replace("_a_pain_relievers_discontinued_other_status ","_a_pain_relievers_discontinued_other_status as 1_pain_relievers_discontinued_other_status ",$string);
+$string = str_replace("_a_pain_relievers_discontinued_other ","_a_pain_relievers_discontinued_other as 1_pain_relievers_discontinued_other ",$string);
+$string = str_replace("_a_pain_relievers_discontinued ","_a_pain_relievers_discontinued as 1_pain_relievers_discontinued ",$string);
+$string = str_replace("_a_pain_relievers_prn_other_status ","_a_pain_relievers_prn_other_status as 1_pain_relievers_prn_other_status ",$string);
+$string = str_replace("_a_pain_relievers_prn_other ","_a_pain_relievers_prn_other as 1_pain_relievers_prn_other ",$string);
+$string = str_replace("_a_pain_relievers_prn ","_a_pain_relievers_prn as 1_pain_relievers_prn ",$string);
+$string = str_replace("_a_pain_relievers_su_other_status ","_a_pain_relievers_su_other_status as 1_pain_relievers_su_other_status ",$string);
+$string = str_replace("_a_pain_relievers_su_other ","_a_pain_relievers_su_other as 1_pain_relievers_su_other ",$string);
+$string = str_replace("_a_pain_relievers_su ","_a_pain_relievers_su as 1_pain_relievers_su ",$string);
 
+return $string;
 
 }
 
@@ -393,42 +562,62 @@ SELECT current_med_use.CommentID, Examiner, Data_entry_completion_status, Date_t
  18_prn_other_at_this_timepoint                                , 
  18_discontinued_other                                         , 
  18_discontinued_other_status                                  
-FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID NOT LIKE 'DDE%' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877
+FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE CommentID NOT LIKE 'DDE%' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877
 ", array());
+
 
 /*
 foreach ($current_med_use as $key => $value) {
 
-    $details = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid", array("commentid"=>$value['CommentID']));
+    $destination = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid AND Visit_label!='PREEL00' AND Visit_label!='MCIEL00' AND Visit_label!='YNGEL00' AND Visit_label!='CTLEL00' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877", array("commentid"=>$value['CommentID']));
     $DDE = "DDE_" . $value['CommentID'];
 
-    if (strpos($details['Visit_label'], 'EN') !== false) {
-        $results = checkup("enrollment", $value['CommentID']);
-    } elseif (strpos($details['Visit_label'], 'BL') !== false) {
-        $results = checkup("baseline", $value['CommentID']);
-    } elseif (strpos($details['Visit_label'], 'TL') !== false) {
-        $results = checkup("telephone_visit", $value['CommentID']);
-    } elseif (strpos($details['Visit_label'], 'FU') !== false) {
-        $results = checkup("f3", $value['CommentID']);
+    //candidate probably only has EL00 visit(s), therefore no migration necessary
+    if (empty($destination)) {
+        continue;
+    }
+
+    if (strpos($destination['Visit_label'], 'EN') !== false) {
+        $source = checkup("enrollment", $destination['sessionID']);
+    } elseif (strpos($destination['Visit_label'], 'BL') !== false || strpos($destination['Visit_label'], 'WA00') !== false) {
+        $source = checkup("baseline", $destination['sessionID']);
+    } elseif (strpos($destination['Visit_label'], 'TL') !== false) {
+        $source = checkup("telephone_visit", $destination['sessionID']);
+    } elseif (strpos($destination['Visit_label'], 'FU') !== false) {
+        $source = checkup("f3", $destination['sessionID']);
     } else {
-        fwrite(STDERR, "Unknown visit label case for {$details['Visit_label']}\n");
+        fwrite(STDERR, "Unknown visit label case for {$destination['Visit_label']}\n");
         exit();
     }
 
-    if (empty($results)) {
-        fwrite(STDERR, "No source migration row found for {$details['Visit_label']}!\n");
+    if (empty($source)) {
+        fwrite(STDERR, "No source migration row found for {$destination['Visit_label']}!\n");
         exit();
     }
-//$order = array("EN", "BL", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
 
+    $where = array("CommentID"=>$value['CommentID']);
+    $whereDDE = array("CommentID"=>$DDE);
+    //update flag 'Data_entry' and 'Administration'
+    $setflags = array("Data_entry"=>$source['Data_entry'], "Administration"=>$source['Administration']);
+    unset($source['Data_entry']);
+    unset($source['Administration']);
+    $db->update("flag", $setflags, $where);
+    $db->update("flag", $setflags, $whereDDE);
 
-
-
+    unset($source['CommentID']);
+    $set = $source;
+print_r($set);
+print_r($where);
+    $db->update("current_med_use", $set, $where);
+    $db->update("current_med_use", $set, $whereDDE);
+//die();
 }
+
+
+//if ($count > 5) {
+//die();
+//} $count = $count + 1;
 */
-
-
-
 
 
 $candidates = $db->pselect("SELECT CandID FROM candidate WHERE CandID!=702711 AND CandID!=576695 AND CandID!=175961 AND CandID!=998877", array());
@@ -476,4 +665,3 @@ print_r($ordered);
 //die();
 //} $count = $count + 1;
 
-}
