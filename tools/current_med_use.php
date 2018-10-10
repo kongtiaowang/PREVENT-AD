@@ -9,7 +9,7 @@ chronology: EL EN BL WA00 TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24
 
 require_once "../../tools/generic_includes.php";
 
-$order = array("EN00", "BL00", "WA00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
+$order = array("EL00", "EN00", "BL00", "WA00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
 
 $db = Database::singleton();
 
@@ -648,8 +648,8 @@ foreach ($candidates as $key => $value) {
             $tempvl = $vl;
             $tempdate = $date;
         } else {
-            //[MCI/CTL/YNG]EN00 and [MCI/CTL/YNG]BL00 are supposed to be ok as same date + exceptions
-            if (($value['CandID'] != 853177 && $tempvl !== "PREEN00" && $vl !== "PREBL00") && ($tempvl !== "MCIEN00" && $vl !== "MCIBL00") && ($tempvl !== "YNGEN00" && $vl !== "YNGBL00") && ($tempvl !== "CTLEN00" && $vl !== "CTLBL00")) {
+            //[MCI/CTL/YNG]EL00 and [MCI/CTL/YNG]EN00 and [MCI/CTL/YNG]BL00 are supposed to be ok as same date + exceptions
+            if (($value['CandID'] != 853177 && $tempvl !== "PREEN00" && $vl !== "PREBL00") && ($tempvl !== "MCIEL00" && $vl !== "MCIEN00") && ($tempvl !== "MCIEN00" && $vl !== "MCIBL00") && ($tempvl !== "YNGEL00" && $vl !== "YNGEN00") && ($tempvl !== "YNGEN00" && $vl !== "YNGBL00") && ($tempvl !== "CTLEL00" && $vl !== "CTLEN00") && ($tempvl !== "CTLEN00" && $vl !== "CTLBL00")) {
                 fwrite(STDERR, "Visits with same date found for {$value['CandID']}!\n");
             }
         }
