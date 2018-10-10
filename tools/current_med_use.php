@@ -9,6 +9,7 @@ chronology: EL EN BL WA00 TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24
 
 require_once "../../tools/generic_includes.php";
 
+//this list is to be maintained in order by field query at the bottom
 $order = array("EL00", "EN00", "BL00", "WA00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
 
 $db = Database::singleton();
@@ -625,8 +626,7 @@ $candidates = $db->pselect("SELECT CandID FROM candidate WHERE CandID!=702711 AN
 $count = 0;
 foreach ($candidates as $key => $value) {
 
-    //Visit_label desc because we want result to have EN00 to be before BL00
-    $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877 ORDER BY Date_visit asc, Visit_label desc", array());
+    $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877 ORDER BY Date_visit asc, FIELD(Visit_label, 'EL00', 'EN00', 'BL00', 'WA00', 'TL01', 'FU03', 'FU06', 'TL06', 'TL09', 'FU12', 'TL15', 'FU18', 'TL18', 'TL21', 'FU24', 'TL30', 'FU36', 'TL42', 'FU48', 'TL52', 'FU60'))", array());
 
     if (count($visitlist) === 1) {
         continue;
@@ -662,6 +662,6 @@ foreach ($candidates as $key => $value) {
 
 print_r($ordered);
 //if ($count > 5) {
-//die();
+die();
 //} $count = $count + 1;
-
+}
