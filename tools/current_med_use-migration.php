@@ -5,8 +5,6 @@
 EL == initial current_med_use form
 chronology: EL EN BL TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30 FU36 TL42 FU48 TL52 FU60
 
-@todo still need to migrate flags
-
 */
 
 require_once "../../tools/generic_includes.php";
@@ -17,7 +15,7 @@ $db = Database::singleton();
 
 function checkup($table, $sessionID) {
 
-$fields = "SELECT flag.CommentID, Examiner, Data_entry_completion_status, Date_taken, Candidate_Age, 
+$fields = "SELECT flag.CommentID, flag.Data_entry, flag.Administration, Examiner, Data_entry_completion_status, Date_taken, Candidate_Age, 
  2_a_pain_relievers_su                                     , 
  2_a_pain_relievers_su_other                               , 
  2_a_pain_relievers_su_other_status                        , 
@@ -567,6 +565,7 @@ SELECT current_med_use.CommentID, Examiner, Data_entry_completion_status, Date_t
 FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE CommentID NOT LIKE 'DDE%' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877
 ", array());
 
+
 foreach ($current_med_use as $key => $value) {
 
     $destination = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid AND Visit_label!='PREEL00' AND Visit_label!='MCIEL00' AND Visit_label!='YNGEL00' AND Visit_label!='CTLEL00' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877", array("commentid"=>$value['CommentID']));
@@ -595,15 +594,21 @@ foreach ($current_med_use as $key => $value) {
         exit();
     }
 
+    $where = array("CommentID"=>$value['CommentID']);
+    $whereDDE = array("CommentID"=>$DDE);
+    //update flag 'Data_entry' and 'Administration'
+    $setflags = array("Data_entry"=>$source['Data_entry'], "Administration"=>$source['Administration']);
+    unset($source['Data_entry']);
+    unset($source['Administration']);
+    $db->update("flag", $setflags, $where);
+    $db->update("flag", $setflags, $whereDDE);
+
     unset($source['CommentID']);
     $set = $source;
-    $where = array("CommentID"=>$value['CommentID']);
 print_r($set);
 print_r($where);
     $db->update("current_med_use", $set, $where);
-
-    $where = array("CommentID"=>$DDE);
-    $db->update("current_med_use", $set, $where);
+    $db->update("current_med_use", $set, $whereDDE);
 //die();
 }
 
