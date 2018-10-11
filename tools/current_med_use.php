@@ -567,59 +567,6 @@ FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID
 ", array());
 
 
-/*
-foreach ($current_med_use as $key => $value) {
-
-    $destination = $db->pselectRow("SELECT sessionID, Visit_label FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID=:commentid AND Visit_label!='PREEL00' AND Visit_label!='MCIEL00' AND Visit_label!='YNGEL00' AND Visit_label!='CTLEL00' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877", array("commentid"=>$value['CommentID']));
-    $DDE = "DDE_" . $value['CommentID'];
-
-    //candidate probably only has EL00 visit(s), therefore no migration necessary
-    if (empty($destination)) {
-        continue;
-    }
-
-    if (strpos($destination['Visit_label'], 'EN') !== false) {
-        $source = checkup("enrollment", $destination['sessionID']);
-    } elseif (strpos($destination['Visit_label'], 'BL') !== false || strpos($destination['Visit_label'], 'WA00') !== false) {
-        $source = checkup("baseline", $destination['sessionID']);
-    } elseif (strpos($destination['Visit_label'], 'TL') !== false) {
-        $source = checkup("telephone_visit", $destination['sessionID']);
-    } elseif (strpos($destination['Visit_label'], 'FU') !== false) {
-        $source = checkup("f3", $destination['sessionID']);
-    } else {
-        fwrite(STDERR, "Unknown visit label case for {$destination['Visit_label']}\n");
-        exit();
-    }
-
-    if (empty($source)) {
-        fwrite(STDERR, "No source migration row found for {$destination['Visit_label']}!\n");
-        exit();
-    }
-
-    $where = array("CommentID"=>$value['CommentID']);
-    $whereDDE = array("CommentID"=>$DDE);
-    //update flag 'Data_entry' and 'Administration'
-    $setflags = array("Data_entry"=>$source['Data_entry'], "Administration"=>$source['Administration']);
-    unset($source['Data_entry']);
-    unset($source['Administration']);
-    $db->update("flag", $setflags, $where);
-    $db->update("flag", $setflags, $whereDDE);
-
-    unset($source['CommentID']);
-    $set = $source;
-print_r($set);
-print_r($where);
-    $db->update("current_med_use", $set, $where);
-    $db->update("current_med_use", $set, $whereDDE);
-//die();
-}
-
-
-//if ($count > 5) {
-//die();
-//} $count = $count + 1;
-*/
-
 
 $candidates = $db->pselect("SELECT CandID FROM candidate WHERE CandID!=702711 AND CandID!=576695 AND CandID!=175961 AND CandID!=998877", array());
 
