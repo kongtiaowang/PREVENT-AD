@@ -3,14 +3,14 @@
 /*
 
 EL == initial current_med_use form
-chronology: EL EN BL WA00 TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30 FU36 TL42 FU48 TL52 FU60
+chronology: EL EN BL TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30 FU36 TL42 FU48 TL52 FU60
 
 */
 
 require_once "../../tools/generic_includes.php";
 
 //this list is to be maintained in order by field query at the bottom
-$order = array("EL00", "EN00", "BL00", "WA00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
+$order = array("EL00", "EN00", "BL00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
 
 $db = Database::singleton();
 
@@ -624,6 +624,7 @@ print_r($where);
 $candidates = $db->pselect("SELECT CandID FROM candidate WHERE CandID!=702711 AND CandID!=576695 AND CandID!=175961 AND CandID!=998877", array());
 
 $count = 0;
+//algo needs to 'continue' on Administration='None' forms
 foreach ($candidates as $key => $value) {
 
     $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877 ORDER BY Date_visit asc, 
@@ -631,25 +632,24 @@ foreach ($candidates as $key => $value) {
                                     WHEN Visit_label LIKE '%EL00' THEN 1
                                     WHEN Visit_label LIKE '%EN00' THEN 2
                                     WHEN Visit_label LIKE '%BL00' THEN 3
-                                    WHEN Visit_label LIKE '%WA00' THEN 4
-                                    WHEN Visit_label LIKE '%TL01' THEN 5
-                                    WHEN Visit_label LIKE '%FU03' THEN 6
-                                    WHEN Visit_label LIKE '%FU06' THEN 7
-                                    WHEN Visit_label LIKE '%TL06' THEN 8
-                                    WHEN Visit_label LIKE '%TL09' THEN 9
-                                    WHEN Visit_label LIKE '%FU12' THEN 10
-                                    WHEN Visit_label LIKE '%TL15' THEN 11
-                                    WHEN Visit_label LIKE '%FU18' THEN 12
-                                    WHEN Visit_label LIKE '%TL18' THEN 13
-                                    WHEN Visit_label LIKE '%TL21' THEN 14
-                                    WHEN Visit_label LIKE '%FU24' THEN 15
-                                    WHEN Visit_label LIKE '%TL30' THEN 16
-                                    WHEN Visit_label LIKE '%FU36' THEN 17
-                                    WHEN Visit_label LIKE '%TL42' THEN 18
-                                    WHEN Visit_label LIKE '%FU48' THEN 19
-                                    WHEN Visit_label LIKE '%TL52' THEN 20
-                                    WHEN Visit_label LIKE '%FU60' THEN 21
-                                    ELSE 22
+                                    WHEN Visit_label LIKE '%TL01' THEN 4
+                                    WHEN Visit_label LIKE '%FU03' THEN 5
+                                    WHEN Visit_label LIKE '%FU06' THEN 6
+                                    WHEN Visit_label LIKE '%TL06' THEN 7
+                                    WHEN Visit_label LIKE '%TL09' THEN 8
+                                    WHEN Visit_label LIKE '%FU12' THEN 9
+                                    WHEN Visit_label LIKE '%TL15' THEN 10
+                                    WHEN Visit_label LIKE '%FU18' THEN 11
+                                    WHEN Visit_label LIKE '%TL18' THEN 12
+                                    WHEN Visit_label LIKE '%TL21' THEN 13
+                                    WHEN Visit_label LIKE '%FU24' THEN 14
+                                    WHEN Visit_label LIKE '%TL30' THEN 15
+                                    WHEN Visit_label LIKE '%FU36' THEN 16
+                                    WHEN Visit_label LIKE '%TL42' THEN 17
+                                    WHEN Visit_label LIKE '%FU48' THEN 18
+                                    WHEN Visit_label LIKE '%TL52' THEN 19
+                                    WHEN Visit_label LIKE '%FU60' THEN 20
+                                    ELSE 21
                                 END
                               ", array());
 
@@ -673,23 +673,24 @@ foreach ($candidates as $key => $value) {
             $tempvl = $vl;
             $tempdate = $date;
         } else {
-            //[MCI/CTL/YNG]EL00 and [MCI/CTL/YNG]EN00 and [MCI/CTL/YNG]BL00 are supposed to be ok as same date + exceptions
-            if (($value['CandID'] != 853177 && $tempvl !== "PREEN00" && $vl !== "PREBL00") && ($tempvl !== "MCIEL00" && $vl !== "MCIEN00") && ($tempvl !== "MCIEN00" && $vl !== "MCIBL00") && ($tempvl !== "YNGEL00" && $vl !== "YNGEN00") && ($tempvl !== "YNGEN00" && $vl !== "YNGBL00") && ($tempvl !== "CTLEL00" && $vl !== "CTLEN00") && ($tempvl !== "CTLEN00" && $vl !== "CTLBL00")) {
-                fwrite(STDERR, "Visits with same date found for {$value['CandID']}!\n");
+            //[MCI/CTL/YNG]EL00 and [MCI/CTL/YNG]EN00 and [MCI/CTL/YNG]BL00 are supposed to be ok as same date + exceptions.
+            //211391 NAPEN00&PREFU12 same date but NAPEN00 Administration=None, so should be ok to skip ahead even though NAPEN00 comes before PREFU12
+            if (($value['CandID'] != 853177 && $tempvl !== "PREEN00" && $vl !== "PREBL00") && ($value['CandID'] != 211391 && $tempvl !== "NAPEN00" && $vl !== "PREFU12") && ($tempvl !== "MCIEL00" && $vl !== "MCIEN00") && ($tempvl !== "MCIEN00" && $vl !== "MCIBL00") && ($tempvl !== "YNGEL00" && $vl !== "YNGEN00") && ($tempvl !== "YNGEN00" && $vl !== "YNGBL00") && ($tempvl !== "CTLEL00" && $vl !== "CTLEN00") && ($tempvl !== "CTLEN00" && $vl !== "CTLBL00")) {
+                fwrite(STDERR, "Visits with same date found for {$value['CandID']}!\n");print_r($ordered);die();
             }
         }
     }
 
     $uniquevisits = array_unique(array_keys($ordered));
     if (count($uniquevisits) !== count(array_keys($ordered))) {
-        fwrite(STDERR, "Duplicate visit found for {$value['CandID']}!\n");
+        fwrite(STDERR, "Duplicate visit found for {$value['CandID']}!\n");print_r($ordered);die();
     }
 
 
 
 print_r($ordered);
-if ($count > 5) {
-die();
-} $count = $count + 1;
+//if ($count > 5) {
+//die();
+//} $count = $count + 1;
 
 }
