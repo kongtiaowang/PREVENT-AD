@@ -12,7 +12,7 @@ chronology: EL EN BL TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30
 
 require_once "../../tools/generic_includes.php";
 
-$order = array("EN00", "BL00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60", "WA00");
+$order = array("EN00", "BL00", "WA00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
 
 $db = Database::singleton();
 
@@ -603,15 +603,15 @@ foreach ($current_med_use as $key => $value) {
     $setflags = array("Data_entry"=>$source['Data_entry'], "Administration"=>$source['Administration']);
     unset($source['Data_entry']);
     unset($source['Administration']);
-    $db->update("flag", $setflags, $where);
-    $db->update("flag", $setflags, $whereDDE);
+//    $db->update("flag", $setflags, $where);
+//    $db->update("flag", $setflags, $whereDDE);
 
     unset($source['CommentID']);
     $set = $source;
 print_r($set);
 print_r($where);
-    $db->update("current_med_use", $set, $where);
-    $db->update("current_med_use", $set, $whereDDE);
+//    $db->update("current_med_use", $set, $where);
+//    $db->update("current_med_use", $set, $whereDDE);
 //die();
 }
 
