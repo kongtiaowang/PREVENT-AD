@@ -574,7 +574,7 @@ $count = 0;
 //algo needs to 'continue' on Administration='None' forms
 foreach ($candidates as $key => $value) {
 
-    $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877 ORDER BY Date_visit asc, 
+    $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL AND Visit_label like 'PRE%' AND Visit_label like 'NAP%' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877 ORDER BY Date_visit asc, 
                                 CASE
                                     WHEN Visit_label LIKE '%EL00' THEN 1
                                     WHEN Visit_label LIKE '%EN00' THEN 2
