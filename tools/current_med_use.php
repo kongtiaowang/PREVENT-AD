@@ -626,7 +626,32 @@ $candidates = $db->pselect("SELECT CandID FROM candidate WHERE CandID!=702711 AN
 $count = 0;
 foreach ($candidates as $key => $value) {
 
-    $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877 ORDER BY Date_visit asc, FIELD(Visit_label, 'EL00', 'EN00', 'BL00', 'WA00', 'TL01', 'FU03', 'FU06', 'TL06', 'TL09', 'FU12', 'TL15', 'FU18', 'TL18', 'TL21', 'FU24', 'TL30', 'FU36', 'TL42', 'FU48', 'TL52', 'FU60')", array());
+    $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877 ORDER BY Date_visit asc, 
+    CASE
+        WHEN Visit_label LIKE '%EL00' THEN 1
+        WHEN Visit_label LIKE '%EN00' THEN 2
+        WHEN Visit_label LIKE '%BL00' THEN 3
+        WHEN Visit_label LIKE '%WA00' THEN 4
+        WHEN Visit_label LIKE '%TL01' THEN 5
+        WHEN Visit_label LIKE '%FU03' THEN 6
+        WHEN Visit_label LIKE '%FU06' THEN 7
+        WHEN Visit_label LIKE '%TL06' THEN 8
+        WHEN Visit_label LIKE '%TL09' THEN 9
+        WHEN Visit_label LIKE '%FU12' THEN 10
+        WHEN Visit_label LIKE '%TL15' THEN 11
+        WHEN Visit_label LIKE '%FU18' THEN 12
+        WHEN Visit_label LIKE '%TL18' THEN 13
+        WHEN Visit_label LIKE '%TL21' THEN 14
+        WHEN Visit_label LIKE '%FU24' THEN 15
+        WHEN Visit_label LIKE '%TL30' THEN 16
+        WHEN Visit_label LIKE '%FU36' THEN 17
+        WHEN Visit_label LIKE '%TL42' THEN 18
+        WHEN Visit_label LIKE '%FU48' THEN 19
+        WHEN Visit_label LIKE '%TL52' THEN 20
+        WHEN Visit_label LIKE '%FU60' THEN 21
+        ELSE 22
+    END
+    ", array());
 
     if (count($visitlist) === 1) {
         continue;
