@@ -620,9 +620,9 @@ foreach ($candidates as $key => $value) {
             $tempvl = $vl;
             $tempdate = $date;
         } else {
-            //[MCI/CTL/YNG]EL00 and [MCI/CTL/YNG]EN00 and [MCI/CTL/YNG]BL00 are supposed to be ok as same date + exceptions.
+            //same date exceptions.
             //211391 NAPEN00&PREFU12 same date but NAPEN00 Administration=None, so should be ok to skip ahead even though NAPEN00 comes before PREFU12
-            if (($value['CandID'] != 853177 && $tempvl !== "PREEN00" && $vl !== "PREBL00") && ($value['CandID'] != 211391 && $tempvl !== "NAPEN00" && $vl !== "PREFU12") && ($tempvl !== "MCIEL00" && $vl !== "MCIEN00") && ($tempvl !== "MCIEN00" && $vl !== "MCIBL00") && ($tempvl !== "YNGEL00" && $vl !== "YNGEN00") && ($tempvl !== "YNGEN00" && $vl !== "YNGBL00") && ($tempvl !== "CTLEL00" && $vl !== "CTLEN00") && ($tempvl !== "CTLEN00" && $vl !== "CTLBL00")) {
+            if (($value['CandID'] != 853177 && $tempvl !== "PREEN00" && $vl !== "PREBL00") && ($value['CandID'] != 211391 && $tempvl !== "NAPEN00" && $vl !== "PREFU12")) {
                 fwrite(STDERR, "Visits with same date found for {$value['CandID']}!\n");print_r($ordered);die();
             }
         }
