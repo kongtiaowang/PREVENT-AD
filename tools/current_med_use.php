@@ -633,6 +633,10 @@ foreach ($candidates as $key => $value) {
         fwrite(STDERR, "Duplicate visit found for {$value['CandID']}!\n");print_r($ordered);die();
     }
 
+    //Mainly cuz of YNG candidiates, or irrelevant visits
+    if (count($ordered) === 0) {
+        continue;
+    }
 
 
 //print_r($ordered);
