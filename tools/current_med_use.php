@@ -364,10 +364,12 @@ return $string;
 
 }
 
+function lookup($commentID) {
 
+global $db;
 $current_med_use = $db->pselect(
 "
-SELECT current_med_use.CommentID, Examiner, Data_entry_completion_status, Date_taken, Candidate_Age, current_summary, 
+SELECT current_med_use.CommentID, current_summary, 
  1_pain_relievers_su                                           , 
  1_pain_relievers_su_other                                     , 
  1_pain_relievers_su_other_status                              , 
@@ -563,9 +565,11 @@ SELECT current_med_use.CommentID, Examiner, Data_entry_completion_status, Date_t
  18_prn_other_at_this_timepoint                                , 
  18_discontinued_other                                         , 
  18_discontinued_other_status                                  
-FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE CommentID NOT LIKE 'DDE%' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877
-", array());
+FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID LIKE '{$commentID}'", array());
 
+return $current_med_use;
+
+}
 
 
 $candidates = $db->pselect("SELECT CandID FROM candidate WHERE CandID!=702711 AND CandID!=576695 AND CandID!=175961 AND CandID!=998877", array());
@@ -638,6 +642,90 @@ foreach ($candidates as $key => $value) {
         continue;
     }
 
+    //keep track of the last current med use form
+    //diff the prn, diff the su, maintain any that are not discontinued
+    //aggregate each category in the summary?
+    $last = array();
+    $base = array(
+             "1_pain_relievers",
+             "2_histamine",
+             "3_anticoagulant",
+             "4_corticosteroids",
+             "5_reductase_inhibitors",
+             "6_cardiovascular",
+             "7_hormone_replacement",
+             "8_vitamins",
+             "9_supplements",
+             "10_osteoporosis",
+             "11_thyroid",
+             "12_allergy",
+             "13_diabetes",
+             "14_corticosteroids_inhalator",
+             "15_anxiolytics_benzodiazepines",
+             "16_antidepressant",
+             "17_alpha_a1",
+            );
+/*
+    $running = array();
+    foreach ($base as $b) {
+        $su = $b . "_su";
+        $prn = $b . "_prn";
+        $running[] = array("$su" => array());
+        $running[] = array("$prn" => array());
+    }
+*/
+    foreach ($ordered as $vl => $date) {
+        $sidquery = "SELECT ID FROM session WHERE CandID=" . $value['CandID'] . " AND Visit_label='" . $vl . "'";
+        $sessionID = $db->pselectOne($sidquery, array());
+        $commentidquery = "SELECT CommentID FROM flag WHERE SessionID=" . $sessionID . " AND CommentID NOT LIKE 'DDE%'";
+        $commentID = $db->pselectOne($commentidquery, array());
+        if (empty($last)) {
+            $last = lookup($commentID);
+            foreach ($base as $b) {
+                $su = $b . "_su";
+                $prn = $b . "_prn";
+                $sutimepoint = $su . "_at_this_timepoint";
+                $prntimepoint = $prn . "_at_this_timepoint";
+                $last[$sutimepoint] = $last[$su];
+                $last[$prntimepoint] = $last[$prn];
+            }
+            $db->update("current_med_use", $last, array("CommentID"=>$last['CommentID']));
+            $db->update("current_med_use", $last, array("CommentID"=>"DDE_" . $last['CommentID']));
+            continue;
+        }
+        $current = lookup($commentID);
+
+echo $value['CandID'] . "@" . $vl . "@" . $sessionID . "@" . $commentID . "\n";
+print_r($last);
+print_r($current);
+
+//if first, running = last, at this timepoint = running
+//merge running su and current's su to $running's su
+//array_diff each on current's discontinued => corresponding at_this_timepoint
+//running's su = at_this_timepoint
+
+        foreach ($base as $b) {
+            $su = $b . "_su";
+            $prn = $b . "_prn";
+            $dc = $b . "_discontinued";
+            $sutimepoint = $su . "_at_this_timepoint";
+            $prntimepoint = $prn . "_at_this_timepoint";
+            $tmp_su = array_merge(explode("{@}", $last[$sutimepoint]), explode("{@}", $current[$su]));
+            $tmp_prn = array_merge(explode("{@}", $last[$prntimepoint]), explode("{@}", $current[$prn]));
+            $current[$sutimepoint] = implode("{@}", array_diff($tmp_su, explode("{@}", $current[$dc])));
+            $current[$prntimepoint] = implode("{@}", array_diff($tmp_prn, explode("{@}", $current[$dc])));
+        }
+/*          [17_alpha_a1_su] => 
+            [17_alpha_a1_su_at_this_timepoint] => 
+            [17_alpha_a1_prn] => 
+            [17_alpha_a1_prn_at_this_timepoint] => 
+            [17_alpha_a1_discontinued] => 
+*/
+        $db->update("current_med_use", $current, array("CommentID"=>$current['CommentID']));
+        $db->update("current_med_use", $current, array("CommentID"=>"DDE_" . $current['CommentID']));
+die();
+        $last = $current;
+    }
 
 //print_r($ordered);
 //if ($count > 5) {
