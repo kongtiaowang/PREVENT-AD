@@ -674,7 +674,9 @@ foreach ($candidates as $key => $value) {
         $running[] = array("$prn" => array());
     }
 */
+$count = 0;
     foreach ($ordered as $vl => $date) {
+$count = $count + 1;
         $sidquery = "SELECT ID FROM session WHERE CandID=" . $value['CandID'] . " AND Visit_label='" . $vl . "'";
         $sessionID = $db->pselectOne($sidquery, array());
         $commentidquery = "SELECT CommentID FROM flag WHERE SessionID=" . $sessionID . " AND flag.test_name='current_med_use' AND CommentID NOT LIKE 'DDE%'";
@@ -695,8 +697,10 @@ foreach ($candidates as $key => $value) {
                 $sutimepoint = $su . "_at_this_timepoint";
                 $sutimepointlist = explode("{@}", $last[$sutimepoint]);
                 foreach ($sutimepointlist as $s) {
-                    if (!empty($s) && $s !== "none") {
-                        $last["current_summary"] = $last["current_summary"] . $s . ";";
+                    if (!empty($s) && $s !== "none" && $s !== "other") {
+//                        if (!(strpos($last["current_summary"], 'other;') !== false && $s === "other")) {
+                            $last["current_summary"] = $last["current_summary"] . $s . ";";
+//                        }
                     }
                 }
             }
@@ -706,8 +710,10 @@ foreach ($candidates as $key => $value) {
                 $prntimepoint = $prn . "_at_this_timepoint";
                 $prntimepointlist = explode("{@}", $last[$prntimepoint]);
                 foreach ($prntimepointlist as $p) {
-                    if (!empty($p) && $p !== "none") {
-                        $last["current_summary"] = $last["current_summary"] . $p . ";";
+                    if (!empty($p) && $p !== "none" && $p !== "other") {
+//                        if (!(strpos($last["current_summary"], 'other;') !== false && $p === "other")) {
+                            $last["current_summary"] = $last["current_summary"] . $p . ";";
+//                        }
                     }
                 }
             }
@@ -762,8 +768,10 @@ echo "after\n";
             $sutimepoint = $su . "_at_this_timepoint";
             $sutimepointlist = explode("{@}", $current[$sutimepoint]);
             foreach ($sutimepointlist as $s) {
-                if (!empty($s) && $s !== "none") {
-                    $current["current_summary"] = $current["current_summary"] . $s . ";";
+                if (!empty($s) && $s !== "none" && $s !== "other") {
+//                    if (!(strpos($current["current_summary"], 'other;') !== false && $s === "other")) {
+                        $current["current_summary"] = $current["current_summary"] . $s . ";";
+//                    }
                 }
             }
         }
@@ -773,8 +781,10 @@ echo "after\n";
             $prntimepoint = $prn . "_at_this_timepoint";
             $prntimepointlist = explode("{@}", $current[$prntimepoint]);
             foreach ($prntimepointlist as $p) {
-                if (!empty($p) && $p !== "none") {
-                    $current["current_summary"] = $current["current_summary"] . $p . ";";
+                if (!empty($p) && $p !== "none" && $p !== "other") {
+//                    if (!(strpos($current["current_summary"], 'other;') !== false && $p === "other")) {
+                        $current["current_summary"] = $current["current_summary"] . $p . ";";
+//                    }
                 }
             }
         }
@@ -787,14 +797,14 @@ echo "after\n";
 */
 //        $db->update("current_med_use", $current, array("CommentID"=>$current['CommentID']));
 //        $db->update("current_med_use", $current, array("CommentID"=>"DDE_" . $current['CommentID']));
-print_r($current);echo "\n";
-die();
+print_r($current);echo "\n";echo "\n";echo "\n";echo "\n";echo "\n";
+//if ($count == 7) die();
         $last = $current;
     }
 
 //print_r($ordered);
 //if ($count > 5) {
-//die();
+die();
 //} $count = $count + 1;
 
 }
