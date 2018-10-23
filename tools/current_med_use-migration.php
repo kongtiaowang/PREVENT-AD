@@ -191,7 +191,7 @@ if ($table === "baseline" || $table === "enrollment") {
 
 $fields = mapping($fields);
 
-$query = $fields . " FROM $table JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE flag.CommentID NOT LIKE 'DDE%' AND session.ID='" . $sessionID . "'";
+$query = $fields . " FROM $table JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE flag.test_name='" . $table . "' AND flag.CommentID NOT LIKE 'DDE%' AND session.ID='" . $sessionID . "'";
 
 global $db;
 $row = $db->pselectRow($query, array());
