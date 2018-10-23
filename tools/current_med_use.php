@@ -717,7 +717,7 @@ foreach ($candidates as $key => $value) {
         }
         $current = lookup($commentID);
 
-echo $value['CandID'] . "@" . $vl . "@" . $sessionID . "@" . $commentID . "\n";
+echo "\n" . $value['CandID'] . " @ " . $vl . " @ " . $sessionID . " @ " . $commentID . "\n";
 print_r($last);
 print_r($current);
 echo "after\n";
@@ -732,10 +732,28 @@ echo "after\n";
             $dc = $b . "_discontinued";
             $sutimepoint = $su . "_at_this_timepoint";
             $prntimepoint = $prn . "_at_this_timepoint";
-            $tmp_su = array_merge(explode("{@}", $last[$sutimepoint]), explode("{@}", $current[$su]));
-            $tmp_prn = array_merge(explode("{@}", $last[$prntimepoint]), explode("{@}", $current[$prn]));
+            if (empty($last[$sutimepoint]) || $last[$sutimepoint] === "none") {
+                $last[$sutimepoint] = "";
+            }
+            if (empty($last[$prntimepoint]) || $last[$prntimepoint] === "none") {
+                $last[$prntimepoint] = "";
+            }
+            if (empty($current[$su]) || $current[$su] === "none") {
+                $current[$su] = "";
+            }
+            if (empty($current[$prn]) || $current[$prn] === "none") {
+                $current[$prn] = "";
+            }
+            if (empty($current[$dc]) || $current[$dc] === "none") {
+                $current[$dc] = "";
+            }
+            $tmp_su = array_filter(array_merge(explode("{@}", $last[$sutimepoint]), explode("{@}", $current[$su])));
+            $tmp_prn = array_filter(array_merge(explode("{@}", $last[$prntimepoint]), explode("{@}", $current[$prn])));
             $current[$sutimepoint] = implode("{@}", array_diff($tmp_su, explode("{@}", $current[$dc])));
             $current[$prntimepoint] = implode("{@}", array_diff($tmp_prn, explode("{@}", $current[$dc])));
+//var_dump($tmp_su);var_dump($tmp_prn);var_dump($current[$dc]);var_dump($current[$sutimepoint]);var_dump($current[$prntimepoint]);
+//if ($b == "1_pain_relievers") die();
+
         }
 
         $current["current_summary"] = "SU: ";
@@ -769,7 +787,7 @@ echo "after\n";
 */
 //        $db->update("current_med_use", $current, array("CommentID"=>$current['CommentID']));
 //        $db->update("current_med_use", $current, array("CommentID"=>"DDE_" . $current['CommentID']));
-print_r($current);
+print_r($current);echo "\n";
 die();
         $last = $current;
     }
