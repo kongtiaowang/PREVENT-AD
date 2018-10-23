@@ -367,7 +367,7 @@ return $string;
 function lookup($commentID) {
 
 global $db;
-$current_med_use = $db->pselect(
+$current_med_use = $db->pselectRow(
 "
 SELECT current_med_use.CommentID, current_summary, 
  1_pain_relievers_su                                           , 
@@ -662,7 +662,7 @@ foreach ($candidates as $key => $value) {
              "13_diabetes",
              "14_corticosteroids_inhalator",
              "15_anxiolytics_benzodiazepines",
-             "16_antidepressant",
+             "16_antidepressants",
              "17_alpha_a1",
             );
 /*
@@ -677,10 +677,10 @@ foreach ($candidates as $key => $value) {
     foreach ($ordered as $vl => $date) {
         $sidquery = "SELECT ID FROM session WHERE CandID=" . $value['CandID'] . " AND Visit_label='" . $vl . "'";
         $sessionID = $db->pselectOne($sidquery, array());
-        $commentidquery = "SELECT CommentID FROM flag WHERE SessionID=" . $sessionID . " AND CommentID NOT LIKE 'DDE%'";
+        $commentidquery = "SELECT CommentID FROM flag WHERE SessionID=" . $sessionID . " AND flag.test_name='current_med_use' AND CommentID NOT LIKE 'DDE%'";
         $commentID = $db->pselectOne($commentidquery, array());
         if (empty($last)) {
-            $last = lookup($commentID);
+            $last = lookup($commentID);echo $commentID;
             foreach ($base as $b) {
                 $su = $b . "_su";
                 $prn = $b . "_prn";
@@ -689,8 +689,30 @@ foreach ($candidates as $key => $value) {
                 $last[$sutimepoint] = $last[$su];
                 $last[$prntimepoint] = $last[$prn];
             }
-            $db->update("current_med_use", $last, array("CommentID"=>$last['CommentID']));
-            $db->update("current_med_use", $last, array("CommentID"=>"DDE_" . $last['CommentID']));
+            $last["current_summary"] = "SU: ";
+            foreach ($base as $b) {
+                $su = $b . "_su";
+                $sutimepoint = $su . "_at_this_timepoint";
+                $sutimepointlist = explode("{@}", $last[$sutimepoint]);
+                foreach ($sutimepointlist as $s) {
+                    if (!empty($s) && $s !== "none") {
+                        $last["current_summary"] = $last["current_summary"] . $s . ";";
+                    }
+                }
+            }
+            $last["current_summary"] = $last["current_summary"] . "PRN: ";
+            foreach ($base as $b) {
+                $prn = $b . "_prn";
+                $prntimepoint = $prn . "_at_this_timepoint";
+                $prntimepointlist = explode("{@}", $last[$prntimepoint]);
+                foreach ($prntimepointlist as $p) {
+                    if (!empty($p) && $p !== "none") {
+                        $last["current_summary"] = $last["current_summary"] . $p . ";";
+                    }
+                }
+            }
+//            $db->update("current_med_use", $last, array("CommentID"=>$last['CommentID']));
+//            $db->update("current_med_use", $last, array("CommentID"=>"DDE_" . $last['CommentID']));
             continue;
         }
         $current = lookup($commentID);
@@ -698,7 +720,7 @@ foreach ($candidates as $key => $value) {
 echo $value['CandID'] . "@" . $vl . "@" . $sessionID . "@" . $commentID . "\n";
 print_r($last);
 print_r($current);
-
+echo "after\n";
 //if first, running = last, at this timepoint = running
 //merge running su and current's su to $running's su
 //array_diff each on current's discontinued => corresponding at_this_timepoint
@@ -715,14 +737,39 @@ print_r($current);
             $current[$sutimepoint] = implode("{@}", array_diff($tmp_su, explode("{@}", $current[$dc])));
             $current[$prntimepoint] = implode("{@}", array_diff($tmp_prn, explode("{@}", $current[$dc])));
         }
+
+        $current["current_summary"] = "SU: ";
+        foreach ($base as $b) {
+            $su = $b . "_su";
+            $sutimepoint = $su . "_at_this_timepoint";
+            $sutimepointlist = explode("{@}", $current[$sutimepoint]);
+            foreach ($sutimepointlist as $s) {
+                if (!empty($s) && $s !== "none") {
+                    $current["current_summary"] = $current["current_summary"] . $s . ";";
+                }
+            }
+        }
+        $current["current_summary"] = $current["current_summary"] . "PRN: ";
+        foreach ($base as $b) {
+            $prn = $b . "_prn";
+            $prntimepoint = $prn . "_at_this_timepoint";
+            $prntimepointlist = explode("{@}", $current[$prntimepoint]);
+            foreach ($prntimepointlist as $p) {
+                if (!empty($p) && $p !== "none") {
+                    $current["current_summary"] = $current["current_summary"] . $p . ";";
+                }
+            }
+        }
+
 /*          [17_alpha_a1_su] => 
             [17_alpha_a1_su_at_this_timepoint] => 
             [17_alpha_a1_prn] => 
             [17_alpha_a1_prn_at_this_timepoint] => 
             [17_alpha_a1_discontinued] => 
 */
-        $db->update("current_med_use", $current, array("CommentID"=>$current['CommentID']));
-        $db->update("current_med_use", $current, array("CommentID"=>"DDE_" . $current['CommentID']));
+//        $db->update("current_med_use", $current, array("CommentID"=>$current['CommentID']));
+//        $db->update("current_med_use", $current, array("CommentID"=>"DDE_" . $current['CommentID']));
+print_r($current);
 die();
         $last = $current;
     }
