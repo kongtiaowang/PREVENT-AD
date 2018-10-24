@@ -575,7 +575,7 @@ return $current_med_use;
 $candidates = $db->pselect("SELECT CandID FROM candidate WHERE CandID!=702711 AND CandID!=576695 AND CandID!=175961 AND CandID!=998877", array());
 
 $count = 0;
-//algo needs to 'continue' on Administration='None' forms
+//algo needs to 'continue' on Administration='None' forms - should be done, see below, but untested
 foreach ($candidates as $key => $value) {
 
     $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL AND (Visit_label like 'PRE%' OR Visit_label like 'NAP%') AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877 ORDER BY Date_visit asc, 
@@ -679,6 +679,11 @@ $count = 0;
 $count = $count + 1;
         $sidquery = "SELECT ID FROM session WHERE CandID=" . $value['CandID'] . " AND Visit_label='" . $vl . "'";
         $sessionID = $db->pselectOne($sidquery, array());
+        $administrationquery = "SELECT Administration FROM flag WHERE SessionID=" . $sessionID . " AND flag.test_name='current_med_use' AND CommentID NOT LIKE 'DDE%'";
+        $administration = $db->pselectOne($administrationquery, array());
+        if (!($administration === "Partial" || $administration === "All)) {
+            continue;
+        }
         $commentidquery = "SELECT CommentID FROM flag WHERE SessionID=" . $sessionID . " AND flag.test_name='current_med_use' AND CommentID NOT LIKE 'DDE%'";
         $commentID = $db->pselectOne($commentidquery, array());
         if (empty($last)) {
