@@ -681,7 +681,7 @@ $count = $count + 1;
         $sessionID = $db->pselectOne($sidquery, array());
         $administrationquery = "SELECT Administration FROM flag WHERE SessionID=" . $sessionID . " AND flag.test_name='current_med_use' AND CommentID NOT LIKE 'DDE%'";
         $administration = $db->pselectOne($administrationquery, array());
-        if (!($administration === "Partial" || $administration === "All)) {
+        if (!($administration === "Partial" || $administration === "All")) {
             continue;
         }
         $commentidquery = "SELECT CommentID FROM flag WHERE SessionID=" . $sessionID . " AND flag.test_name='current_med_use' AND CommentID NOT LIKE 'DDE%'";
@@ -809,7 +809,8 @@ print_r($current);echo "\n";echo "\n";echo "\n";echo "\n";echo "\n";
 
 //print_r($ordered);
 //if ($count > 5) {
-die();
+if ($count == 2) die();
+echo "new candidate new candidate new candidate\n";
 //} $count = $count + 1;
 
 }
