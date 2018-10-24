@@ -674,9 +674,8 @@ foreach ($candidates as $key => $value) {
         $running[] = array("$prn" => array());
     }
 */
-$count = 0;
-    foreach ($ordered as $vl => $date) {
 $count = $count + 1;
+    foreach ($ordered as $vl => $date) {
         $sidquery = "SELECT ID FROM session WHERE CandID=" . $value['CandID'] . " AND Visit_label='" . $vl . "'";
         $sessionID = $db->pselectOne($sidquery, array());
         $administrationquery = "SELECT Administration FROM flag WHERE SessionID=" . $sessionID . " AND flag.test_name='current_med_use' AND CommentID NOT LIKE 'DDE%'";
@@ -743,19 +742,19 @@ echo "after\n";
             $dc = $b . "_discontinued";
             $sutimepoint = $su . "_at_this_timepoint";
             $prntimepoint = $prn . "_at_this_timepoint";
-            if (empty($last[$sutimepoint]) || $last[$sutimepoint] === "none") {
+            if (empty($last[$sutimepoint]) || $last[$sutimepoint] === "none" || $last[$sutimepoint] === "other") {
                 $last[$sutimepoint] = "";
             }
-            if (empty($last[$prntimepoint]) || $last[$prntimepoint] === "none") {
+            if (empty($last[$prntimepoint]) || $last[$prntimepoint] === "none" || $last[$prntimepoint] === "other") {
                 $last[$prntimepoint] = "";
             }
-            if (empty($current[$su]) || $current[$su] === "none") {
+            if (empty($current[$su]) || $current[$su] === "none" || $current[$su] === "other") {
                 $current[$su] = "";
             }
-            if (empty($current[$prn]) || $current[$prn] === "none") {
+            if (empty($current[$prn]) || $current[$prn] === "none" || $current[$prn] === "other") {
                 $current[$prn] = "";
             }
-            if (empty($current[$dc]) || $current[$dc] === "none") {
+            if (empty($current[$dc]) || $current[$dc] === "none" || $current[$dc] === "other") {
                 $current[$dc] = "";
             }
             $tmp_su = array_filter(array_merge(explode("{@}", $last[$sutimepoint]), explode("{@}", $current[$su])));
