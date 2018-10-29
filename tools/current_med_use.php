@@ -599,8 +599,7 @@ foreach ($candidates as $key => $value) {
                                     WHEN Visit_label LIKE '%TL42' THEN 17
                                     WHEN Visit_label LIKE '%FU48' THEN 18
                                     WHEN Visit_label LIKE '%TL52' THEN 19
-                                    WHEN Visit_label LIKE '%FU60' THEN 20
-                                    ELSE 21
+                                    ELSE 20
                                 END
                               ", array());
 
@@ -808,7 +807,7 @@ print_r($current);echo "\n";echo "\n";echo "\n";echo "\n";echo "\n";
 
 //print_r($ordered);
 //if ($count > 5) {
-if ($count == 2) die();
+//if ($count == 2) die();
 echo "new candidate new candidate new candidate\n";
 //} $count = $count + 1;
 
