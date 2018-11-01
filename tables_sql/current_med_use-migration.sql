@@ -86,8 +86,6 @@ alter table current_med_use add column 16_antidepressants_su_at_this_timepoint t
 alter table current_med_use add column 16_antidepressants_prn_at_this_timepoint text after 16_antidepressants_prn_other_status;
 alter table current_med_use add column 17_alpha_a1_su_at_this_timepoint text after 17_alpha_a1_su_other_status;
 alter table current_med_use add column 17_alpha_a1_prn_at_this_timepoint text after 17_alpha_a1_prn_other_status;
-alter table current_med_use add column 18_su_other_at_this_timepoint text after 18_su_other_status;
-alter table current_med_use add column 18_prn_other_at_this_timepoint text after 18_prn_other_status;
 
 alter table current_med_use add column current_summary text;
 
