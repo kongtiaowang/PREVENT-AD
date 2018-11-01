@@ -308,8 +308,6 @@ class NDB_BVL_Instrument_current_med_use extends NDB_BVL_Instrument
 		$this->addTextAreaElement("18_su_other", "18. Is the participant is taking any other SU medications/supplements (specify):", array("18_su_other{@}=={@}NEVER_REQUIRED"));
 		$this->addTextAreaElement("18_prn_other", $this->indent . "Is the participant is taking any other PRN medications/supplements (specify):", array("18_prn_other{@}=={@}NEVER_REQUIRED"));
 		$this->addTextAreaElement("18_discontinued_other", $this->indent . "Has the participant discontinued any other medications/supplements (specify):", array("18_discontinued_other{@}=={@}NEVER_REQUIRED"));
-                $this->form->addElement("static", "18_su_other_at_this_timepoint", $this->indent . "SU at this timepoint:");
-                $this->form->addElement("static", "18_prn_other_at_this_timepoint", $this->indent . "PRN at this timepoint:");
 	}
 
         function nextPage()
