@@ -12,7 +12,7 @@ chronology: EL EN BL TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30
 
 require_once "../../tools/generic_includes.php";
 
-$order = array("EN00", "BL00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
+$order = array("EN00", "BL00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52");
 
 $db = Database::singleton();
 
@@ -559,10 +559,8 @@ SELECT current_med_use.CommentID, Examiner, Data_entry_completion_status, Date_t
  17_alpha_a1_discontinued_other_status                         , 
  18_su_other                                                   , 
  18_su_other_status                                            , 
- 18_su_other_at_this_timepoint                                 , 
  18_prn_other                                                  , 
  18_prn_other_status                                           , 
- 18_prn_other_at_this_timepoint                                , 
  18_discontinued_other                                         , 
  18_discontinued_other_status                                  
 FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE CommentID NOT LIKE 'DDE%' AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877
