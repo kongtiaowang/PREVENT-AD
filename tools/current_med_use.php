@@ -559,10 +559,8 @@ SELECT current_med_use.CommentID, current_summary,
  17_alpha_a1_discontinued_other_status                         , 
  18_su_other                                                   , 
  18_su_other_status                                            , 
- 18_su_other_at_this_timepoint                                 , 
  18_prn_other                                                  , 
  18_prn_other_status                                           , 
- 18_prn_other_at_this_timepoint                                , 
  18_discontinued_other                                         , 
  18_discontinued_other_status                                  
 FROM current_med_use JOIN flag USING (CommentID) JOIN session ON (flag.sessionID=session.ID) WHERE current_med_use.CommentID LIKE '{$commentID}'", array());
@@ -685,7 +683,7 @@ $count = $count + 1;
         $commentidquery = "SELECT CommentID FROM flag WHERE SessionID=" . $sessionID . " AND flag.test_name='current_med_use' AND CommentID NOT LIKE 'DDE%'";
         $commentID = $db->pselectOne($commentidquery, array());
         if (empty($last)) {
-            $last = lookup($commentID);echo $commentID;
+            $last = lookup($commentID);//echo $commentID;
             foreach ($base as $b) {
                 $su = $b . "_su";
                 $prn = $b . "_prn";
@@ -720,16 +718,18 @@ $count = $count + 1;
                     }
                 }
             }
-//            $db->update("current_med_use", $last, array("CommentID"=>$last['CommentID']));
-//            $db->update("current_med_use", $last, array("CommentID"=>"DDE_" . $last['CommentID']));
+//if ($commentID == "520826MTL064689151561494356585") var_dump($last);
+            unset($last['CommentID']);
+            $db->update("current_med_use", $last, array("CommentID"=>$commentID));
+            $db->update("current_med_use", $last, array("CommentID"=>"DDE_" . $commentID));
             continue;
         }
         $current = lookup($commentID);
 
-echo "\n" . $value['CandID'] . " @ " . $vl . " @ " . $sessionID . " @ " . $commentID . "\n";
-print_r($last);
-print_r($current);
-echo "after\n";
+/////echo "\n" . $value['CandID'] . " @ " . $vl . " @ " . $sessionID . " @ " . $commentID . "\n";
+/////print_r($last);
+/////print_r($current);
+/////echo "after\n";
 //if first, running = last, at this timepoint = running
 //merge running su and current's su to $running's su
 //array_diff each on current's discontinued => corresponding at_this_timepoint
@@ -758,6 +758,59 @@ echo "after\n";
             }
             $tmp_su = array_filter(array_merge(explode("{@}", $last[$sutimepoint]), explode("{@}", $current[$su])));
             $tmp_prn = array_filter(array_merge(explode("{@}", $last[$prntimepoint]), explode("{@}", $current[$prn])));
+            if (
+//i wonder if these are drugs that they started and discontinued really quickly? as in between the two timepoints that's why it wasn't reported
+//but could just be the unscheduled or LP visits
+/*
+($value['CandID']!=108583 && $vl!=="NAPEN00") //some a_acid
+&& ($value['CandID']!=113451 && $vl!=="NAPBL00") //naproxen
+&& ($value['CandID']!=115095 && $vl!=="PRETL06") //valsartan
+&& ($value['CandID']!=117603 && $vl!=="PREFU12") //celecoxib
+&& ($value['CandID']!=122650 && $vl!=="PRETL42") //acetylsalicylic_acid
+&& ($value['CandID']!=125043 && $vl!=="NAPTL09") //mirtazipine
+&& ($value['CandID']!=139940 && $vl!=="PREFU24") //vit_d
+&& ($value['CandID']!=156906 && $vl!=="NAPTL30") //calcium
+&& ($value['CandID']!=159332 && $vl!=="PREFU36") //acetylsalicylic_acid
+&& ($value['CandID']!=179044 && $vl!=="NAPFU03") //glucosamine
+&& ($value['CandID']!=196834 && $vl!=="PRETL18") //omeprazole
+&& ($value['CandID']!=199272 && $vl!=="PREEN00") //citalopram
+&& ($value['CandID']!=202177 && $vl!=="NAPFU36") //chondroitin
+&& ($value['CandID']!=211391 && $vl!=="NAPFU24") //acetylsalicylic_acid
+&& ($value['CandID']!=216448 && $vl!=="PREBL00") //naproxen
+&& ($value['CandID']!=224125 && $vl!=="NAPFU06") //prednisone
+&& ($value['CandID']!=224536 && $vl!=="NAPTL21") //vit_d
+&& ($value['CandID']!=250222 && $vl!=="NAPFU48") //vit_d
+&& ($value['CandID']!=322960 && $vl!=="NAPTL42") //conjugated_oestrogens
+&& ($value['CandID']!=329467 && $vl!=="NAPFU18") //conjugated_oestrogens
+&& ($value['CandID']!=396148 && $vl!=="NAPTL01") //rosuvastatin
+&& ($value['CandID']!=424955 && $vl!=="NAPTL15") //risedronate
+&& ($value['CandID']!=508668 && $vl!=="PRETL30") //venlafaxine
+&& ($value['CandID']!=788260 && $vl!=="NAPFU12") //vit_e
+&& ($value['CandID']!=882120 && $vl!=="PREFU48") //prednisone
+*/
+ (true) 
+) {
+$kount = 0;
+              if (!empty($current[$dc]) && !empty(array_diff(explode("{@}", $current[$dc]), $tmp_su))) {
+                //echo "DCed an su drug that never started: {$value['CandID']} @ $vl \n"; 
+$kount = $kount + 1;// echo "kount: $kount\n";
+//                var_dump(explode("{@}", $current[$dc]));var_dump($tmp_su);
+//var_dump(array_diff(explode("{@}", $current[$dc]), $tmp_su));die();
+              }
+              if (!empty($current[$dc]) && !empty(array_diff(explode("{@}", $current[$dc]), $tmp_prn))) {
+                //echo "DCed a prn drug that never started: {$value['CandID']} @ $vl \n"; 
+$kount = $kount + 1;// echo "kount: $kount\n";
+//                var_dump(explode("{@}", $current[$dc]));var_dump($tmp_prn);
+//var_dump(array_diff(explode("{@}", $current[$dc]), $tmp_prn));die();
+              }
+if ($kount == 2) {
+echo "DCed a drug(s) that never started: {$value['CandID']} @ $vl \n";
+                var_dump(explode("{@}", $current[$dc]));var_dump($tmp_su);
+                var_dump(explode("{@}", $current[$dc]));var_dump($tmp_prn);
+}
+//$ttt = $ttt + 1;
+//echo $ttt;
+            }
             $current[$sutimepoint] = implode("{@}", array_diff($tmp_su, explode("{@}", $current[$dc])));
             $current[$prntimepoint] = implode("{@}", array_diff($tmp_prn, explode("{@}", $current[$dc])));
 //var_dump($tmp_su);var_dump($tmp_prn);var_dump($current[$dc]);var_dump($current[$sutimepoint]);var_dump($current[$prntimepoint]);
@@ -798,9 +851,11 @@ echo "after\n";
             [17_alpha_a1_prn_at_this_timepoint] => 
             [17_alpha_a1_discontinued] => 
 */
-//        $db->update("current_med_use", $current, array("CommentID"=>$current['CommentID']));
-//        $db->update("current_med_use", $current, array("CommentID"=>"DDE_" . $current['CommentID']));
-print_r($current);echo "\n";echo "\n";echo "\n";echo "\n";echo "\n";
+        unset($current['CommentID']);
+        $db->update("current_med_use", $current, array("CommentID"=>$commentID));
+        $db->update("current_med_use", $current, array("CommentID"=>"DDE_" . $commentID));
+//print_r($current);
+//echo "\n";echo "\n";echo "\n";echo "\n";echo "\n";
 //if ($count == 7) die();
         $last = $current;
     }
@@ -808,7 +863,7 @@ print_r($current);echo "\n";echo "\n";echo "\n";echo "\n";echo "\n";
 //print_r($ordered);
 //if ($count > 5) {
 //if ($count == 2) die();
-echo "new candidate new candidate new candidate\n";
+/////echo "new candidate new candidate new candidate\n";
 //} $count = $count + 1;
 
 }
