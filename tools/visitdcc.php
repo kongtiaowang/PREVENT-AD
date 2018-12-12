@@ -23,7 +23,7 @@ $DB =& Database::singleton();
 
 print "----------------------------------------------------\r\n";
 
-$query = "SELECT ID,candid,visit_label,visit,submitted from session where submitted='N' and candid!=702711 and candid!=998877 and candid!=576695 and candid!=175961 and candid!=424640";
+$query = "SELECT ID,candid,visit_label,visit,submitted from session where submitted='N' and visit_label not like '%phantom%' and candid!=702711 and candid!=576695 and candid!=175961 and candid!=998877 and visit_label not like 'CTL%' and visit_label not like 'MCI%' and visit_label not like '%AE%'"; //visit='Pass'
 $results = $DB->pselect($query, array());
 foreach ($results as $result) {
  $candid = $result['candid'];
