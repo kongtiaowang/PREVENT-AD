@@ -122,7 +122,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "</br>");
 
-        $this->form->addElement("static", null, "These two 'perceive weak odor' questions are for Follow Up 24/36/48/60:");
+        $this->form->addElement("static", null, "These two 'perceive weak odor' questions are for Follow Up 24/36/48/60/72/84/96:");
         $this->form->addElement("select", "perceive_weak_normal", "According to you, how is your ability to perceive weak odors compared to normal?", array(null=>"", "no_ability"=>"no ability", "worse_than_normal"=>"worse than normal", "normal"=>"normal", "better_than_normal"=>"better than normal", "not_answered"=>"Not Answered"));
         $this->form->addElement("select", "perceive_weak_2yrs_ago", "According to you, how is your ability to perceive weak odors comparatively to two years ago (start of study)?", array(null=>"", "much_better_now"=>"much better now", "better_now"=>"better now", "about_the_same"=>"about the same", "worse_now"=>"worse now", "much_more_worse"=>"much more worse", "not_answered"=>"Not Answered"));
         $this->form->addElement("select", "perceive_weak_beginning", "According to you, how is your ability to perceive weak odors comparatively to the beginning of the study (N/A at baseline)?", array(null=>"", "much_better_now"=>"much better now", "better_now"=>"better now", "about_the_same"=>"about the same", "worse_now"=>"worse now", "much_more_worse"=>"much more worse", "not_answered"=>"Not Answered"));
@@ -132,7 +132,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $this->sessionID = $_REQUEST['sessionID'];
         if (!empty($this->sessionID)) {
             $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-            if (!($visit_label == 'PREFU24' || $visit_label == 'NAPFU24' || $visit_label == 'PREFU36' || $visit_label == 'NAPFU36' ||$visit_label == 'PREFU48' || $visit_label == 'NAPFU48' || $visit_label == 'NAPFU60' || $visit_label == 'PREFU60')) {
+            if (!($visit_label == 'PREFU24' || $visit_label == 'NAPFU24' || $visit_label == 'PREFU36' || $visit_label == 'NAPFU36' ||$visit_label == 'PREFU48' || $visit_label == 'NAPFU48' || $visit_label == 'NAPFU60' || $visit_label == 'PREFU60' || $visit_label == 'PREFU72' || $visit_label == 'PREFU84' || $visit_label == 'PREFU96' || $visit_label == 'NAPFU72' || $visit_label == 'NAPFU84' || $visit_label == 'NAPFU96')) {
                 $this->XINRegisterRule("perceive_weak_normal", array('perceive_weak_normal{@}=={@}NEVER_REQUIRED'));
                 $this->XINRegisterRule("perceive_weak_2yrs_ago", array('perceive_weak_2yrs_ago{@}=={@}NEVER_REQUIRED'));
             }
