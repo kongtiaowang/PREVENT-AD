@@ -320,7 +320,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         //differentiating PRE vs NAP form
         $db =& Database::singleton();
         $visit_label = $db->pselectOne("SELECT Visit_label from session where ID =:sid", array("sid"=>$this->sessionID));
-        if ($visit_label == 'PREFU12' || $visit_label == 'PREFU24' || $visit_label == 'PREFU36' || $visit_label == 'NAPFU36' || $visit_label == 'PREFU48' || $visit_label == 'NAPFU48' || $visit_label == 'PREFU60' || $visit_label == 'NAPFU60' || $visit_label == 'PREFU72' || $visit_label == 'NAPFU72') {
+        if ($visit_label == 'PREFU12' || $visit_label == 'PREFU24' || $visit_label == 'PREFU36' || $visit_label == 'NAPFU36' || $visit_label == 'PREFU48' || $visit_label == 'NAPFU48' || $visit_label == 'PREFU60' || $visit_label == 'NAPFU60' || $visit_label == 'PREFU72' || $visit_label == 'NAPFU72' || $visit_label == 'PREFU84' || $visit_label == 'NAPFU84' || $visit_label == 'PREFU96' || $visit_label == 'NAPFU96') {
                 $this->XINRegisterRule("3_medical_questionnaire_a", array("3_medical_questionnaire_a{@}=={@}NEVER_REQUIRED"), "3_medical_questionnaire_a");
                 $this->XINRegisterRule("3_medical_questionnaire_b", array("3_medical_questionnaire_b{@}=={@}NEVER_REQUIRED"), "3_medical_questionnaire_b");
                 $this->XINRegisterRule("3_medical_questionnaire_c", array("3_medical_questionnaire_c{@}=={@}NEVER_REQUIRED"), "3_medical_questionnaire_c");
@@ -581,7 +581,7 @@ class NDB_BVL_Instrument_f3 extends NDB_BVL_Instrument
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "</br>");
 
-        if ($visit_label != 'PREFU12' && $visit_label != 'PREFU24' && $visit_label != 'NAPFU24' && $visit_label != 'PREFU36' && $visit_label != 'NAPFU36' && $visit_label != 'PREFU48' && $visit_label != 'NAPFU48' && $visit_label != 'PREFU60' && $visit_label != 'NAPFU60' && $visit_label != 'PREFU72' && $visit_label != 'NAPFU72') {
+        if ($visit_label != 'PREFU12' && $visit_label != 'PREFU24' && $visit_label != 'NAPFU24' && $visit_label != 'PREFU36' && $visit_label != 'NAPFU36' && $visit_label != 'PREFU48' && $visit_label != 'NAPFU48' && $visit_label != 'PREFU60' && $visit_label != 'NAPFU60' && $visit_label != 'PREFU72' && $visit_label != 'NAPFU72' && $visit_label != 'PREFU84' && $visit_label != 'NAPFU84' && $visit_label != 'PREFU96' && $visit_label != 'NAPFU96') {
                 $this->XINRegisterRule("5_continue_cohort", array("5_continue_cohort{@}=={@}NEVER_REQUIRED"));
         } else {
                 $this->XINRegisterRule("5_continue_trial", array("5_continue_trial{@}=={@}NEVER_REQUIRED"));
