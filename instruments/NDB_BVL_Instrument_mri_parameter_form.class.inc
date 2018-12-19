@@ -55,13 +55,13 @@ class NDB_BVL_Instrument_mri_parameter_form extends NDB_BVL_Instrument
         $db =& Database::singleton();
 
         $query = "SELECT * FROM ".$this->table." WHERE CommentID='".$this->getCommentID()."'";
-        $db->selectRow($query, $record);
+        $record = $db->pselectRow($query, array());
 
         $range = array_combine(range(0, 10), range(0, 10));
         $this->oneToTen = array(null=>"") + ($range) + array("not_answered" => "Not Answered");
 
         if (isset($_REQUEST['sessionID'])) {
-            $this->visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
+            $this->visitLabel = $db->pselectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'", array());
         }
         // necessary for DQT purposes...to catch all fields on form
         if (empty($_REQUEST['sessionID'])) {
@@ -1565,7 +1565,7 @@ $this->XINRegisterRule("msDWI_b2000_PA_physiological_data1_data_dir", array("msD
      */
     function getTargetDirectory(&$file, $args){
         $db =& Database::singleton();
-        $visitLabel = $db->selectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'");
+        $visitLabel = $db->pselectOne("SELECT Visit_label from session where ID = '" . $_REQUEST['sessionID'] . "'", array());
         $output=$args['candID'] . "_" . $visitLabel . "/";
         return $output;
     }
