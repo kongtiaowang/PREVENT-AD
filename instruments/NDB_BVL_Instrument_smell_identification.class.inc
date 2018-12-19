@@ -299,7 +299,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         function nextPage()
         {
                 $db =& Database::singleton();
-                $record = $db->select("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'");
+                $record = $db->pselect("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'", array());
                 $thisPage = substr($_REQUEST['subtest'], -1);
                 $nextPage = $thisPage + 1;
                 $size = sizeof($record);
@@ -352,9 +352,9 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $total_score_answered = 0;
 
         foreach ($questions as $question) {
-            $question_answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
+            $question_answer = $db->pselectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'", array());
 
-            $correct_answer = $db->selectOne("SELECT Answer from smell_identification_lookup where Question = '$question'");
+            $correct_answer = $db->pselectOne("SELECT Answer from smell_identification_lookup where Question = '$question'", array());
             if ($question_answer == $correct_answer) {
                 $total_score +=1;
                 if (in_array($question, $part1)) {
@@ -387,7 +387,7 @@ class NDB_BVL_Instrument_smell_identification extends NDB_BVL_Instrument
         $scores['total_score_answered'] = $total_score;
 
         foreach ($questions as $question) {
-            $question_answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
+            $question_answer = $db->pselectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'", array());
 
             if ($question_answer == 'not_answered') {
                 $total_answered += 1;
