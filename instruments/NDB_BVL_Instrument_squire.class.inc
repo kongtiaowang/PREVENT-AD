@@ -144,7 +144,7 @@ class NDB_BVL_Instrument_squire extends NDB_BVL_Instrument
         function nextPage()
         {
                 $db =& Database::singleton();
-                $record = $db->select("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'");
+                $record = $db->pselect("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'", array());
                 $thisPage = substr($_REQUEST['subtest'], -1);
                 $nextPage = $thisPage + 1;
                 $size = sizeof($record);
