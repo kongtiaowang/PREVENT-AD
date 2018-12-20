@@ -95,8 +95,12 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 				$ELISA_b_amyloid = $thisField[$key];
 			}
 
-                        if ($key == 'final-b-amyloid1-42') {
+                        if (strpos($key, 'final-b-amyloid1-42') !== FALSE) {
+                           if ($thisField[$key] != '' && $thisField[$key] != "\r\n") {
                                 $ELISA_final_b_amyloid1_42 = $thisField[$key];
+                           } else {
+                                $ELISA_final_b_amyloid1_42 = "";
+                           }
                         }
 
 /*
