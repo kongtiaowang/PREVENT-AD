@@ -172,7 +172,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
         $questions = array("1_writing", "2_drawing", "3_throwing", "4_scissors", "5_toothbrush", "6_knife", "7_spoon", "8_broom", "9_match", "10_box");
 
         foreach ($questions as $question) {
-            $answer = $db->selectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'");
+            $answer = $db->pselectOne("SELECT $question FROM $this->table WHERE CommentID = '$this->commentID'", array());
 
             if ($answer == "L") {
                 $left += 1;
@@ -236,7 +236,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
         function nextPage()
         {
                 $db =& Database::singleton();
-                $record = $db->select("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'");
+                $record = $db->pselect("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'", array());
                 $thisPage = substr($_REQUEST['subtest'], -1);
                 $nextPage = $thisPage + 1;
                 $size = sizeof($record);
