@@ -229,7 +229,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
         function nextPage()
         {
                 $db =& Database::singleton();
-                $record = $db->select("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'");
+                $record = $db->pselect("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'", array());
                 $thisPage = substr($_REQUEST['subtest'], -1);
                 $nextPage = $thisPage + 1;
                 $size = sizeof($record);
@@ -281,43 +281,43 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
 
         $query_visuospatial = "SELECT 1_trace, 2_cube, 3_clock_contour, 3_clock_numbers, 3_clock_hands FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_visuospatial = array();
-        $db->selectRow($query_visuospatial, $record_visuospatial);
+        $record_visuospatial = $db->pselectRow($query_visuospatial, $record_visuospatial);
 
         $query_naming = "SELECT 4_lion, 5_rhino, 6_camel FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_naming = array();
-        $db->selectRow($query_naming, $record_naming);
+        $record_naming = $db->pselectRow($query_naming, $record_naming);
 
         $query_attention_numbers = "SELECT 8_numbers_forward, 9_numbers_backward FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_attention_numbers = array();
-        $db->selectRow($query_attention_numbers, $record_attention_numbers);
+        $record_attention_numbers = $db->pselectRow($query_attention_numbers, $record_attention_numbers);
 
         $query_attention_letters = "SELECT 10_letters FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_attention_letters = array();
-        $db->selectRow($query_attention_letters, $record_attention_letters);
+        $record_attention_letters = $db->pselectRow($query_attention_letters, $record_attention_letters);
 
         $query_subtractions = "SELECT 11_subtraction_93, 11_subtraction_86, 11_subtraction_79, 11_subtraction_72, 11_subtraction_65 FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_subtractions = array();
-        $db->selectRow($query_subtractions, $record_subtractions);
+        $record_subtractions = $db->pselectRow($query_subtractions, $record_subtractions);
 
         $query_language_repeat = "SELECT 12_repeat_1, 12_repeat_2 FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_language_repeat = array();
-        $db->selectRow($query_language_repeat, $record_language_repeat);
+        $record_language_repeat = $db->pselectRow($query_language_repeat, $record_language_repeat);
 
         $query_language_fluency = "SELECT 13_fluency FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_language_fluency = array();
-        $db->selectRow($query_language_fluency, $record_language_fluency);
+        $record_language_fluency = $db->pselectRow($query_language_fluency, $record_language_fluency);
 
         $query_abstraction = "SELECT 14_similarity_train_bicycle, 14_similarity_watch_ruler FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_abstraction = array();
-        $db->selectRow($query_abstraction, $record_abstraction);
+        $record_abstraction = $db->pselectRow($query_abstraction, $record_abstraction);
 
         $query_delayed_recall = "SELECT 15_face, 15_velvet, 15_church, 15_daisy, 15_red FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_delayed_recall = array();
-        $db->selectRow($query_delayed_recall, $record_delayed_recall);
+        $record_delayed_recall = $db->pselectRow($query_delayed_recall, $record_delayed_recall);
 
         $query_orientation = "SELECT 16_date, 16_month, 16_year, 16_day, 16_place, 16_city FROM $this->table WHERE CommentID = '$this->commentID'";
         $record_orientation = array();
-        $db->selectRow($query_orientation, $record_orientation);
+        $record_orientation = $db->pselectRow($query_orientation, $record_orientation);
 
 //$education is no longer asked, it is now retrieved from General Information(see code above)
 	//$education = $db->selectOne("SELECT education from MOCA where CommentID = '$this->commentID'");
