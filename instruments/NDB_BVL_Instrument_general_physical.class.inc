@@ -267,12 +267,12 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
                 $symptoms = $symptoms + array("other_1"=>"other_1","other_2"=>"other_2","other_3"=>"other_3","other_4"=>"other_4","other_5"=>"other_5","other_6"=>"other_6");
                 $db = Database::singleton();
-		$q9 = $db->selectOne("SELECT 9_no_symptoms from $this->table where CommentID = '$this->commentID'");
+		$q9 = $db->pselectOne("SELECT 9_no_symptoms from $this->table where CommentID = '$this->commentID'", array());
 		if ($q9 == 'none')
 		{
 			foreach ($symptoms as $field=>$value)
 			{	
-				$q9_symptoms = $db->selectOne("SELECT 9_$field from $this->table where CommentID = '$this->commentID'");
+				$q9_symptoms = $db->pselectOne("SELECT 9_$field from $this->table where CommentID = '$this->commentID'", array());
 				if ($q9_symptoms == "")
 					$db->update($this->table, array("9_$field"=>'none'), array("CommentID"=>$this->commentID));
 			}	
@@ -455,7 +455,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
 
         $query = "SELECT * FROM $this->table WHERE CommentID = '$this->commentID'";
         $record = array();
-        $db->selectRow($query, $record);
+        $record = $db->pselectRow($query, array());
 
         if (!($record["4_weight_units"] === "not_answered" || $record["5_height_units"] === "not_answered")) {
                 $height_meters = $record["5_height"] / 100.0;
@@ -558,7 +558,7 @@ class NDB_BVL_Instrument_general_physical extends NDB_BVL_Instrument
         function nextPage()
         {
                 $db =& Database::singleton();
-                $record = $db->select("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'");
+                $record = $db->pselect("SELECT subtest_name from instrument_subtests where test_name like '%$this->testName%'", array());
                 $thisPage = substr($_REQUEST['subtest'], -1);
                 $nextPage = $thisPage + 1;
                 $size = sizeof($record);
