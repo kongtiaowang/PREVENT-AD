@@ -197,7 +197,7 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
             }
         }
 
-        /* $total = $db->selectOne("SELECT total FROM $this->table WHERE CommentID = '$this->commentID'"); */
+        /* $total = $db->pselectOne("SELECT total FROM $this->table WHERE CommentID = '$this->commentID'", array()); */
 
          if ($left === 0) {
             $scores['left_total'] = null;
