@@ -483,7 +483,7 @@ class NDB_BVL_Instrument_baseline extends NDB_BVL_Instrument
     function getAE()
     {
         $db =& Database::singleton();
-        $AECommentID = $db->selectOne("Select CommentID from flag where Test_name = 'adverse_events' and SessionID = '".$_REQUEST['sessionID']."'");
+        $AECommentID = $db->pselectOne("Select CommentID from flag where Test_name = 'adverse_events' and SessionID = '".$_REQUEST['sessionID']."'", array());
         return $AECommentID;
     }
 
