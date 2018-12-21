@@ -428,7 +428,7 @@ class NDB_BVL_Instrument_enrollment extends NDB_BVL_Instrument
     {
 
         $db =& Database::singleton();
-        $AECommentID = $db->selectOne("Select CommentID from flag where Test_name = 'adverse_events' and SessionID = '".$_REQUEST['sessionID']."'");
+        $AECommentID = $db->pselectOne("Select CommentID from flag where Test_name = 'adverse_events' and SessionID = '".$_REQUEST['sessionID']."'", array());
         return $AECommentID;
     }
 
