@@ -320,7 +320,7 @@ class NDB_BVL_Instrument_MOCA extends NDB_BVL_Instrument
         $record_orientation = $db->pselectRow($query_orientation, $record_orientation);
 
 //$education is no longer asked, it is now retrieved from General Information(see code above)
-	//$education = $db->selectOne("SELECT education from MOCA where CommentID = '$this->commentID'");
+	//$education = $db->pselectOne("SELECT education from MOCA where CommentID = '$this->commentID'", array());
 
         $scores["visuospatial_score"] = $this->countScores($record_visuospatial); 
         $scores["naming_score"] = $this->countScores($record_naming); 
