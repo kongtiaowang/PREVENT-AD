@@ -1,3 +1,4 @@
+
 <?php
 require_once "../../tools/generic_includes.php";
 
@@ -124,15 +125,12 @@ foreach ($f3 as $key => $value) {
     );
 
     $valid = false;
-
     foreach ($medications as $medication) {
-
         $medication = trim($medication);
         if (!($value[$medication] == "" || $value[$medication] == null || $value[$medication] == "none")) {
             $valid = true;
             break;
         }
-
     }
 
     if (!$valid) {
@@ -142,7 +140,6 @@ foreach ($f3 as $key => $value) {
     }
 
 }
-
 
 
 //check baseline
@@ -255,18 +252,16 @@ foreach ($baseline as $key => $value) {
  3_r_su_other                                              "," 
  3_r_prn_other                                             "," 
  3_r_discontinued_other                                    ",
+
     );
 
     $valid = false;
-
     foreach ($medications as $medication) {
-
         $medication = trim($medication);
         if (!($value[$medication] == "" || $value[$medication] == null || $value[$medication] == "none")) {
             $valid = true;
             break;
         }
-
     }
 
     if (!$valid) {
@@ -274,5 +269,6 @@ foreach ($baseline as $key => $value) {
         $vl = $db->pselectOne("SELECT Visit_label FROM baseline JOIN flag USING (CommentID) JOIN session ON (session.id=flag.sessionid) WHERE baseline.CommentID=:vc", array("vc"=>$value['CommentID']));
         echo "PSCID: $pscid at Visit: $vl said there was a change in medication but none reported!\n";
     }
+
 
 }
