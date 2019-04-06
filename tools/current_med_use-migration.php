@@ -1,5 +1,8 @@
 <?php
 
+//safety measure
+die();
+
 /*
 
 Migration script for Current Med Use - only to be used once
