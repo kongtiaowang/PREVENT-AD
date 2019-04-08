@@ -127,9 +127,9 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
 
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("select", "2_medication_changes", "2. Since the date of the last visit, were there changes in the participant's current medication?", $this->yesNo);
-        $this->form->addElement("static", null, $this->indent . "<i>If yes, fill out AE and/or SAE form (if required) and/or indicate changes:</i>");
+        $this->form->addElement("static", null, $this->indent . "<i>If yes, fill out AE and/or SAE form (if required) and/or indicate changes in the Current Med Use form.</i>");
         $this->form->addElement("static", null, "</br>");
-
+/*
         //q. a
         $this->form->addElement("static", null, "a. Is the participant currently taking any non-steroidal anti-inflammatory, pain relieving, or aspirin-containing medications (select all that apply):");
         $this->form->addElement("select", "2_a_pain_relievers_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "acetaminophen"=>"Acetaminophen (Tylenol)", "acetylsalicylic_acid"=>"Acetylsalicylic Acid (Entrophen, Aspirin)", "celecoxib"=>"Celecoxib (Celebrex)", "ibuprofen"=>"Ibuprofen (Advil, Motrin)", "indomethacin"=>"Indomethacin (Indocid)", "naproxen"=>"Naproxen (Naprosyn, Aleve)", "diclofenac"=>"Diclofenac (Voltaren)", "meloxicam"=>"Meloxicam (Mobicox)", "diclofenac_sodique"=>"Diclofenac sodique - misoprostol (Arthrotec)", "piroxicam"=>"Piroxicam (Feldene)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -168,12 +168,12 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
 
         //q. e
         $this->form->addElement("static", null, "e. Is the participant currently taking any HMG-CO A reductase inhibitors (Statins) (select all that apply):");
-        $this->form->addElement("select", "2_e_reductase_inhibitors_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "atorvastatin_calcium"=>"Atorvastatin calcium (Lipitor)", "simvastatin"=>"Simvastatin (Zocor)", "pravastatin_sodium"=>"Pravastatin sodium (Pravachol)", "lovastatin"=>"Lovastatin (Mevacor)", "fluvastatin_sodium"=>"Fluvastatin sodium (Lescol)", /*"lovastatin2"=>"Lovastatin (Advicor)",*/ "fenofibrate"=>"Fenofibrate (Tricor)", "cholestyramine"=>"Cholestyramine (Questran)", "gemfibrozil"=>"Gemfibrozil (Lopid)", "rosuvastatin"=>"Rosuvastatin (Crestor)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
-        $this->addTextAreaElement("2_e_reductase_inhibitors_su_other", $this->indent . $this->indent . "Other SU (specify):", array("2_e_reductase_inhibitors_su{@}=={@}other"), "This field is required if you specified 'other'");
-        $this->form->addElement("select", "2_e_reductase_inhibitors_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "atorvastatin_calcium"=>"Atorvastatin calcium (Lipitor)", "simvastatin"=>"Simvastatin (Zocor)", "pravastatin_sodium"=>"Pravastatin sodium (Pravachol)", "lovastatin"=>"Lovastatin (Mevacor)", "fluvastatin_sodium"=>"Fluvastatin sodium (Lescol)", /*"lovastatin2"=>"Lovastatin (Advicor)",*/ "fenofibrate"=>"Fenofibrate (Tricor)", "cholestyramine"=>"Cholestyramine (Questran)", "gemfibrozil"=>"Gemfibrozil (Lopid)", "rosuvastatin"=>"Rosuvastatin (Crestor)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
-        $this->addTextAreaElement("2_e_reductase_inhibitors_prn_other", $this->indent . $this->indent . "Other PRN (specify):", array("2_e_reductase_inhibitors_prn{@}=={@}other"), "This field is required if you specified 'other'");
-        $this->form->addElement("select", "2_e_reductase_inhibitors_discontinued", $this->indent . "Discontinued:", array(null=>"", "none"=>"None of the above", "atorvastatin_calcium"=>"Atorvastatin calcium (Lipitor)", "simvastatin"=>"Simvastatin (Zocor)", "pravastatin_sodium"=>"Pravastatin sodium (Pravachol)", "lovastatin"=>"Lovastatin (Mevacor)", "fluvastatin_sodium"=>"Fluvastatin sodium (Lescol)", /*"lovastatin2"=>"Lovastatin (Advicor)",*/ "fenofibrate"=>"Fenofibrate (Tricor)", "cholestyramine"=>"Cholestyramine (Questran)", "gemfibrozil"=>"Gemfibrozil (Lopid)", "rosuvastatin"=>"Rosuvastatin (Crestor)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
-        $this->addTextAreaElement("2_e_reductase_inhibitors_discontinued_other", $this->indent . $this->indent . "Other discontinued (specify):", array("2_e_reductase_inhibitors_discontinued{@}=={@}other"), "This field is required if you specified 'other'");
+*///        $this->form->addElement("select", "2_e_reductase_inhibitors_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "atorvastatin_calcium"=>"Atorvastatin calcium (Lipitor)", "simvastatin"=>"Simvastatin (Zocor)", "pravastatin_sodium"=>"Pravastatin sodium (Pravachol)", "lovastatin"=>"Lovastatin (Mevacor)", "fluvastatin_sodium"=>"Fluvastatin sodium (Lescol)", /*"lovastatin2"=>"Lovastatin (Advicor)",*/ "fenofibrate"=>"Fenofibrate (Tricor)", "cholestyramine"=>"Cholestyramine (Questran)", "gemfibrozil"=>"Gemfibrozil (Lopid)", "rosuvastatin"=>"Rosuvastatin (Crestor)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
+/*        $this->addTextAreaElement("2_e_reductase_inhibitors_su_other", $this->indent . $this->indent . "Other SU (specify):", array("2_e_reductase_inhibitors_su{@}=={@}other"), "This field is required if you specified 'other'");
+*///        $this->form->addElement("select", "2_e_reductase_inhibitors_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", "atorvastatin_calcium"=>"Atorvastatin calcium (Lipitor)", "simvastatin"=>"Simvastatin (Zocor)", "pravastatin_sodium"=>"Pravastatin sodium (Pravachol)", "lovastatin"=>"Lovastatin (Mevacor)", "fluvastatin_sodium"=>"Fluvastatin sodium (Lescol)", /*"lovastatin2"=>"Lovastatin (Advicor)",*/ "fenofibrate"=>"Fenofibrate (Tricor)", "cholestyramine"=>"Cholestyramine (Questran)", "gemfibrozil"=>"Gemfibrozil (Lopid)", "rosuvastatin"=>"Rosuvastatin (Crestor)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
+/*        $this->addTextAreaElement("2_e_reductase_inhibitors_prn_other", $this->indent . $this->indent . "Other PRN (specify):", array("2_e_reductase_inhibitors_prn{@}=={@}other"), "This field is required if you specified 'other'");
+*///        $this->form->addElement("select", "2_e_reductase_inhibitors_discontinued", $this->indent . "Discontinued:", array(null=>"", "none"=>"None of the above", "atorvastatin_calcium"=>"Atorvastatin calcium (Lipitor)", "simvastatin"=>"Simvastatin (Zocor)", "pravastatin_sodium"=>"Pravastatin sodium (Pravachol)", "lovastatin"=>"Lovastatin (Mevacor)", "fluvastatin_sodium"=>"Fluvastatin sodium (Lescol)", /*"lovastatin2"=>"Lovastatin (Advicor)",*/ "fenofibrate"=>"Fenofibrate (Tricor)", "cholestyramine"=>"Cholestyramine (Questran)", "gemfibrozil"=>"Gemfibrozil (Lopid)", "rosuvastatin"=>"Rosuvastatin (Crestor)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
+/*        $this->addTextAreaElement("2_e_reductase_inhibitors_discontinued_other", $this->indent . $this->indent . "Other discontinued (specify):", array("2_e_reductase_inhibitors_discontinued{@}=={@}other"), "This field is required if you specified 'other'");
 
         //q. f
         $this->form->addElement("static", null, "f. Is the participant currently taking any cardiovascular/antihypertensive medications (select all that apply):");
@@ -220,14 +220,14 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
         $this->form->addElement("select", "2_j_osteoporosis_discontinued", $this->indent . "Discontinued:",  array(null=>"", "none"=>"None of the above", "alendronate"=>"Alendronate (Fosamax)", "risedronate"=>"Risedronate (Actonel)", "raloxifene"=>"Raloxifene (Evista)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
         $this->addTextAreaElement("2_j_osteoporosis_discontinued_other", $this->indent . $this->indent . "Other discontinued medication (specify):", array("2_j_osteoporosis_discontinued{@}=={@}other"), "This field is required if you specified 'other'");
         $this->form->addElement("static", null, "</br>");
-
+*/
     }
 
     function _page2(){
 
         $this->form->addElement("header", null, "Telephone visit 2");
         $this->form->addElement("static", null, "</br>");
-
+/*
         //q. k
         $this->form->addElement("static", null, "k. Is the participant currently taking any thyroid medications (select all that apply):");
         $this->form->addElement("select", "2_k_thyroid_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", "levothyroxine_sodium"=>"Levothyroxine sodium (Synthroid)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
@@ -239,12 +239,12 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
 
         //q. l
         $this->form->addElement("static", null, "l. Is the participant currently taking any allergy medications (select all that apply):");
-        $this->form->addElement("select", "2_l_allergy_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", /*"diphen_hydramine"=>"Diphen Hydramine (Benadryl)",*/ "loratidine"=>"Loratidine (Claritin)", "fexofenadine"=>"Fexofenadine (Allegra)", "fluticasone_propionate"=>"Fluticasone propionate (Flonase)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
-        $this->addTextAreaElement("2_l_allergy_su_other", $this->indent . $this->indent . "Other SU medication (specify):", array("2_l_allergy_su{@}=={@}other"), "This field is required if you specified 'other'");
-        $this->form->addElement("select", "2_l_allergy_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", /*"diphen_hydramine"=>"Diphen Hydramine (Benadryl)",*/ "loratidine"=>"Loratidine (Claritin)", "fexofenadine"=>"Fexofenadine (Allegra)", "fluticasone_propionate"=>"Fluticasone propionate (Flonase)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
-        $this->addTextAreaElement("2_l_allergy_prn_other", $this->indent . $this->indent . "Other PRN medication (specify):", array("2_l_allergy_prn{@}=={@}other"), "This field is required if you specified 'other'");
-        $this->form->addElement("select", "2_l_allergy_discontinued", $this->indent . "Discontinued:", array(null=>"", "none"=>"None of the above",/* "diphen_hydramine"=>"Diphen Hydramine (Benadryl)",*/ "loratidine"=>"Loratidine (Claritin)", "fexofenadine"=>"Fexofenadine (Allegra)", "fluticasone_propionate"=>"Fluticasone propionate (Flonase)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
-        $this->addTextAreaElement("2_l_allergy_discontinued_other", $this->indent . $this->indent . "Other discontinued medication (specify):", array("2_l_allergy_discontinued{@}=={@}other"), "This field is required if you specified 'other'");
+*///        $this->form->addElement("select", "2_l_allergy_su", $this->indent . "Sustained Use (SU):", array(null=>"", "none"=>"None of the above", /*"diphen_hydramine"=>"Diphen Hydramine (Benadryl)",*/ "loratidine"=>"Loratidine (Claritin)", "fexofenadine"=>"Fexofenadine (Allegra)", "fluticasone_propionate"=>"Fluticasone propionate (Flonase)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
+/*        $this->addTextAreaElement("2_l_allergy_su_other", $this->indent . $this->indent . "Other SU medication (specify):", array("2_l_allergy_su{@}=={@}other"), "This field is required if you specified 'other'");
+*///        $this->form->addElement("select", "2_l_allergy_prn", $this->indent . "Per-need Use (PRN):", array(null=>"", "none"=>"None of the above", /*"diphen_hydramine"=>"Diphen Hydramine (Benadryl)",*/ "loratidine"=>"Loratidine (Claritin)", "fexofenadine"=>"Fexofenadine (Allegra)", "fluticasone_propionate"=>"Fluticasone propionate (Flonase)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
+/*        $this->addTextAreaElement("2_l_allergy_prn_other", $this->indent . $this->indent . "Other PRN medication (specify):", array("2_l_allergy_prn{@}=={@}other"), "This field is required if you specified 'other'");
+*///        $this->form->addElement("select", "2_l_allergy_discontinued", $this->indent . "Discontinued:", array(null=>"", "none"=>"None of the above",/* "diphen_hydramine"=>"Diphen Hydramine (Benadryl)",*/ "loratidine"=>"Loratidine (Claritin)", "fexofenadine"=>"Fexofenadine (Allegra)", "fluticasone_propionate"=>"Fluticasone propionate (Flonase)", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
+/*        $this->addTextAreaElement("2_l_allergy_discontinued_other", $this->indent . $this->indent . "Other discontinued medication (specify):", array("2_l_allergy_discontinued{@}=={@}other"), "This field is required if you specified 'other'");
 
         //q. m
         $this->form->addElement("static", null, "m. Is the participant currently taking any medications for diabetes (select all that apply):");
@@ -295,7 +295,7 @@ class NDB_BVL_Instrument_telephone_visit extends NDB_BVL_Instrument
         $this->addTextAreaElement("2_r_su_other", "r. Is the participant is taking any other SU medications/supplements (specify):", array("2_r_su_other{@}=={@}NEVER_REQUIRED"));
         $this->addTextAreaElement("2_r_prn_other", $this->indent . "Is the participant is taking any other PRN medications/supplements (specify):", array("2_r_prn_other{@}=={@}NEVER_REQUIRED"));
         $this->addTextAreaElement("2_r_discontinued_other", $this->indent . "Has the participant discontinued any other medications/supplements (specify):", array("2_r_discontinued_other{@}=={@}NEVER_REQUIRED"));
-
+*/
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, "3. Telephone Medical questionnaire");
 
