@@ -7,7 +7,7 @@ chronology: EL EN BL TL01 FU03 FU06/TL06 TL09 FU12 TL15 FU18/TL18 TL21 FU24 TL30
 
 */
 
-require_once __DIR__ . "../../tools/generic_includes.php";
+require_once __DIR__ . "/../../tools/generic_includes.php";
 
 //this list is to be maintained in order by field query at the bottom
 $order = array("EL00", "EN00", "BL00", "TL01", "FU03", "FU06", "TL06", "TL09", "FU12", "TL15", "FU18", "TL18", "TL21", "FU24", "TL30", "FU36", "TL42", "FU48", "TL52", "FU60");
