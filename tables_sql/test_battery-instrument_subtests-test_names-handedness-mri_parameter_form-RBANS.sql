@@ -4,13 +4,13 @@ insert into test_names values ('', 'handedness', 'Edinburgh Handedness Inventory
 insert into test_names values ('', 'mri_parameter_form', 'MRI Parameter Form', 1, null);
 insert into test_names values ('', 'RBANS', 'Repeatable Battery for the Assessment of Neuropsychological Status (RBANS)', 1, null);
 
-insert into test_battery values ('', 'handedness',6500,33000,"Y","Visit", null, "EN", null, 2, "N", null;
-insert into test_battery values ('', 'mri_parameter_form',6500,33000,"Y","Visit", null, "EN", null, 2, "N", null;
-insert into test_battery values ('', 'mri_parameter_form',6500,33000,"Y","Visit", null, "BL", null, 2, "N", null;
-insert into test_battery values ('', 'mri_parameter_form',6500,33000,"Y","Visit", null, "FU", null, 2, "N", null;
-insert into test_battery values ('', 'mri_parameter_form',0,0,"Y","Visit", null, "phantom", null, 2, "N", null;
-insert into test_battery values ('', 'RBANS',6500,33000,"Y","Visit", null, "BL", null, 2, "N", null;
-insert into test_battery values ('', 'RBANS',6500,33000,"Y","Visit", null, "FU", null, 2, "N", null;
+insert into test_battery values ('', 'handedness',6500,33000,"Y","Visit", null, "EN", null, 2, "N", null);
+insert into test_battery values ('', 'mri_parameter_form',6500,33000,"Y","Visit", null, "EN", null, 2, "N", null);
+insert into test_battery values ('', 'mri_parameter_form',6500,33000,"Y","Visit", null, "BL", null, 2, "N", null);
+insert into test_battery values ('', 'mri_parameter_form',6500,33000,"Y","Visit", null, "FU", null, 2, "N", null);
+insert into test_battery values ('', 'mri_parameter_form',0,0,"Y","Visit", null, "phantom", null, 2, "N", null);
+insert into test_battery values ('', 'RBANS',6500,33000,"Y","Visit", null, "BL", null, 2, "N", null);
+insert into test_battery values ('', 'RBANS',6500,33000,"Y","Visit", null, "FU", null, 2, "N", null);
 
 insert into instrument_subtests values ('', 'handedness', 'handedness_page1', 'Edinburgh Handedness Inventory', 1);
 insert into instrument_subtests values ('', 'mri_parameter_form', 'mri_parameter_form_page1', 'MRI Parameter Form', 1);
