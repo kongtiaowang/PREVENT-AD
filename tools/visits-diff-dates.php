@@ -1,4 +1,7 @@
 <?php
+
+echo "Running " . basename(__FILE__) . "\n";
+
 require_once "../../tools/generic_includes.php";
 
 $config =& NDB_Config::singleton();
