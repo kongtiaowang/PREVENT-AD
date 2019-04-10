@@ -1,3 +1,9 @@
+alter table test_battery add column `Timepoint` enum('01','02','03','other') DEFAULT NULL after Visit_label;
+
+insert into test_names values ('', 'handedness', 'Edinburgh Handedness Inventory', 1, null);
+insert into test_names values ('', 'mri_parameter_form', 'MRI Parameter Form', 1, null);
+insert into test_names values ('', 'RBANS', 'Repeatable Battery for the Assessment of Neuropsychological Status (RBANS)', 1, null);
+
 insert into test_battery values ('', 'handedness',6500,33000,"Y","Visit", null, "EN", null, 2, "N", null;
 insert into test_battery values ('', 'mri_parameter_form',6500,33000,"Y","Visit", null, "EN", null, 2, "N", null;
 insert into test_battery values ('', 'mri_parameter_form',6500,33000,"Y","Visit", null, "BL", null, 2, "N", null;
@@ -21,7 +27,3 @@ insert into instrument_subtests values ('', 'RBANS', 'RBANS_page2', 'RBANS Raw a
 insert into instrument_subtests values ('', 'RBANS', 'RBANS_page3', 'RBANS Raw and Index Scores 2', 3);
 insert into instrument_subtests values ('', 'RBANS', 'RBANS_page4', 'RBANS Raw and Index Scores 3', 4);
 insert into instrument_subtests values ('', 'RBANS', 'RBANS_page5', 'RBANS Raw and Index Scores 4', 5);
-
-insert into test_names values ('', 'handedness', 'Edinburgh Handedness Inventory', 1, null, null);
-insert into test_names values ('', 'mri_parameter_form', 'MRI Parameter Form', 1, null, null);
-insert into test_names values ('', 'RBANS', 'Repeatable Battery for the Assessment of Neuropsychological Status (RBANS)', 1, null, null);
