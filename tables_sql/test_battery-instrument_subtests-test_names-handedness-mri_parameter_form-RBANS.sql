@@ -9,8 +9,8 @@ insert into test_battery values ('', 'mri_parameter_form',0,1,"Y","Visit", null,
 insert into test_battery values ('', 'mri_parameter_form',0,1,"Y","Visit", null, "BL", null, 2, "N", null);
 insert into test_battery values ('', 'mri_parameter_form',0,1,"Y","Visit", null, "FU", null, 2, "N", null);
 insert into test_battery values ('', 'mri_parameter_form',0,1,"Y","Visit", null, "phantom", null, 2, "N", null);
-insert into test_battery values ('', 'RBANS',0,0,"Y","Visit", null, "BL", null, 2, "N", null);
-insert into test_battery values ('', 'RBANS',0,0,"Y","Visit", null, "FU", null, 2, "N", null);
+insert into test_battery values ('', 'RBANS',0,1,"Y","Visit", null, "BL", null, 2, "N", null);
+insert into test_battery values ('', 'RBANS',0,1,"Y","Visit", null, "FU", null, 2, "N", null);
 
 insert into instrument_subtests values ('', 'handedness', 'handedness_page1', 'Edinburgh Handedness Inventory', 1);
 insert into instrument_subtests values ('', 'mri_parameter_form', 'mri_parameter_form_page1', 'MRI Parameter Form', 1);
