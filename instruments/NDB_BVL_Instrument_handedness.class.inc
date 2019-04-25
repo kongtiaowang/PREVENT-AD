@@ -96,11 +96,6 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
 	function _main(){
 		// display test name
 		$this->form->addElement('header', 'instrument_title', "Edinburgh Handedness Inventory");
-        $this->form->addElement("static", null, "</br>");
-
-		// automatically adds examiner & date of administration
-        $this->_addMetadataFields();
-        $this->form->addElement("static", null, "</br>");
 
 		$config =& NDB_Config::singleton();
 	        $this->dateOptions = array(
@@ -111,10 +106,6 @@ class NDB_BVL_Instrument_handedness extends NDB_BVL_Instrument
         	'addEmptyOption' => true,
         	'emptyOptionValue' => null
 	    	);
-
-	}
-
-	function _page1(){
 
         $options = array(null=>"", "L"=>"L", "LL"=>"LL", "R"=>"R", "RR"=>"RR", "LR"=>"LR", "not_answered"=>"Not Answered");
 
