@@ -12,7 +12,8 @@ insert into test_battery values ('', 'mri_parameter_form',0,1,"Y","Visit", null,
 insert into test_battery values ('', 'RBANS',0,1,"Y","Visit", null, "BL", null, 2, "N", null);
 insert into test_battery values ('', 'RBANS',0,1,"Y","Visit", null, "FU", null, 2, "N", null);
 
-insert into instrument_subtests values ('', 'handedness', 'handedness_page1', 'Edinburgh Handedness Inventory', 1);
+-- disabling subtests page 1 cuz Top page is the first & only page 
+-- insert into instrument_subtests values ('', 'handedness', 'handedness_page1', 'Edinburgh Handedness Inventory', 1);
 insert into instrument_subtests values ('', 'mri_parameter_form', 'mri_parameter_form_page1', 'MRI Parameter Form', 1);
 insert into instrument_subtests values ('', 'mri_parameter_form', 'mri_parameter_form_page2', 'MRI Parameter Form ASL', 2);
 insert into instrument_subtests values ('', 'mri_parameter_form', 'mri_parameter_form_page3', 'MRI Parameter Form T1', 3);
