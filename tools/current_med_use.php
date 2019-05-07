@@ -575,6 +575,8 @@ $candidates = $db->pselect("SELECT CandID FROM candidate WHERE CandID!=702711 AN
 $count = 0;
 //algo needs to 'continue' on Administration='None' forms - should be done, see below, but untested
 foreach ($candidates as $key => $value) {
+$other_medications_su = false;
+$other_medications_prn = false;
 
     $visitlist = $db->pselect("SELECT Visit_label, Date_visit FROM session WHERE CandID={$value['CandID']} AND Date_visit IS NOT NULL AND Date_visit<='2017-11-27' AND (Visit_label like 'PRE%' OR Visit_label like 'NAP%') AND (SUBSTRING(Visit_label, 6, 2) < 60) AND session.CandID!=702711 AND session.CandID!=576695 AND session.CandID!=175961 AND session.CandID!=998877 ORDER BY Date_visit asc, 
                                 CASE
@@ -691,6 +693,12 @@ $count = $count + 1;
                 $prntimepoint = $prn . "_at_this_timepoint";
                 $last[$sutimepoint] = $last[$su];
                 $last[$prntimepoint] = $last[$prn];
+                if (empty($last[$sutimepoint]) || $last[$sutimepoint] === "none") {
+                    $last[$sutimepoint] = "";
+                }
+                if (empty($last[$prntimepoint]) || $last[$prntimepoint] === "none") {
+                    $last[$prntimepoint] = "";
+                }
             }
             $last["current_summary"] = "SU: ";
             foreach ($base as $b) {
@@ -703,7 +711,13 @@ $count = $count + 1;
                             $last["current_summary"] = $last["current_summary"] . $s . ";";
 //                        }
                     }
+                    if ($s === "other") {
+                        $other_medications_su = true;
+                    }
                 }
+            }
+            if ($other_medications_su) {
+                $last["current_summary"] = $last["current_summary"] . "other SU medication(s)" . ";";
             }
             $last["current_summary"] = $last["current_summary"] . "PRN: ";
             foreach ($base as $b) {
@@ -716,7 +730,13 @@ $count = $count + 1;
                             $last["current_summary"] = $last["current_summary"] . $p . ";";
 //                        }
                     }
+                    if ($p === "other") {
+                        $other_medications_prn = true;
+                    }
                 }
+            }
+            if ($other_medications_prn) {
+                $last["current_summary"] = $last["current_summary"] . "other PRN medication(s)" . ";";
             }
             unset($last['CommentID']);
             $db->update("current_med_use", $last, array("CommentID"=>$commentID));
@@ -740,19 +760,13 @@ $count = $count + 1;
             $dc = $b . "_discontinued";
             $sutimepoint = $su . "_at_this_timepoint";
             $prntimepoint = $prn . "_at_this_timepoint";
-            if (empty($last[$sutimepoint]) || $last[$sutimepoint] === "none" || $last[$sutimepoint] === "other") {
-                $last[$sutimepoint] = "";
-            }
-            if (empty($last[$prntimepoint]) || $last[$prntimepoint] === "none" || $last[$prntimepoint] === "other") {
-                $last[$prntimepoint] = "";
-            }
-            if (empty($current[$su]) || $current[$su] === "none" || $current[$su] === "other") {
+            if (empty($current[$su]) || $current[$su] === "none") {
                 $current[$su] = "";
             }
-            if (empty($current[$prn]) || $current[$prn] === "none" || $current[$prn] === "other") {
+            if (empty($current[$prn]) || $current[$prn] === "none") {
                 $current[$prn] = "";
             }
-            if (empty($current[$dc]) || $current[$dc] === "none" || $current[$dc] === "other") {
+            if (empty($current[$dc]) || $current[$dc] === "none") {
                 $current[$dc] = "";
             }
             $tmp_su = array_filter(array_merge(explode("{@}", $last[$sutimepoint]), explode("{@}", $current[$su])));
@@ -772,7 +786,13 @@ $count = $count + 1;
                         $current["current_summary"] = $current["current_summary"] . $s . ";";
 //                    }
                 }
+                if ($s === "other") {
+                    $other_medications_prn = true;
+                }
             }
+        }
+        if ($other_medications_su == true && strpos($current["current_summary"], 'other SU medication') === false) {
+            $current["current_summary"] =  $current["current_summary"] . "other SU medication(s)" . ";";
         }
         $current["current_summary"] = $current["current_summary"] . "PRN: ";
         foreach ($base as $b) {
@@ -785,7 +805,13 @@ $count = $count + 1;
                         $current["current_summary"] = $current["current_summary"] . $p . ";";
 //                    }
                 }
+                if ($p === "other") {
+                    $other_medications_prn = true;
+                }
             }
+        }
+        if ($other_medications_prn == true && strpos($current["current_summary"], 'other PRN medication') === false) {
+            $current["current_summary"] =  $current["current_summary"] . "other PRN medication(s)" . ";";
         }
 
         unset($current['CommentID']);
