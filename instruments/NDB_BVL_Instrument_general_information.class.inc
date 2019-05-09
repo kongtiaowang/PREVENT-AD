@@ -141,8 +141,8 @@ class NDB_BVL_Instrument_general_information extends NDB_BVL_Instrument
 
 
         $this->addTextAreaElement("5_work", "5. What kind of work/profession do you have/have you had?", array("4_education{@}>={@}6"), "This field is required");
-        $this->form->addElement("select", "6_retired_yet", "6. Are you retired?", $retired);
-        $this->addTextAreaElement("6_retired", "6. If you are retired, when did you retire?", array("4_education{@}>={@}6"), "This field is required");
+        $this->form->addElement("select", "6_retired_yet", "6a. Are you retired yet?", $retired);
+        $this->addTextAreaElement("6_retired", "6b. If you are retired, when did you retire?", array("4_education{@}>={@}6"), "This field is required");
         $this->form->addElement('select', "7_language", "7. Language fluenly spoken and written (select 1 or more):", array(null=>"", "english"=>"English", "french"=>"French", "other"=>"Other", "not_answered"=>"Not Answered"), array("multiple"));
         $this->form->addElement("static", null, "</br>");
         $this->form->addElement("static", null, $this->indent . "<b>If none, not eligible. Stop.");
