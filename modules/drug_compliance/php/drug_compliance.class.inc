@@ -1,4 +1,6 @@
 <?php
+namespace LORIS\drug_compliance;
+
 /**
  * This form contains the code for the drug compliance module.
  * This module allows you to enter drug compliance for each candidate.
@@ -14,7 +16,7 @@
  *  @link     https://github.com/Jkat/Loris
  */
 
-class NDB_Form_drug_compliance extends NDB_Form
+class Drug_Compliance extends \NDB_Form
 {
     var $indent = "&nbsp;&nbsp;&nbsp;&nbsp;";
 
@@ -27,14 +29,11 @@ class NDB_Form_drug_compliance extends NDB_Form
     function _hasAccess()
     {
         // create user object
-        $user =& User::singleton();
+        $user =& \User::singleton();
 
         // check that the $candID is passed b/c the profile needs to be opened
         if ($this->identifier != $_REQUEST['candID']) {
-            return PEAR::raiseError(
-                "NDB_Form_drug_compliance::_access: " 
-                . "Candidate Profile Error ($this->identifier)"
-            );
+            throw new Exception("Drug Compliance module candidate profile error: " . $this->identifier . " : " . $_REQUEST['candID']);
         }
         // check user permissions
         return ($user->hasPermission('data_entry'));
@@ -60,7 +59,7 @@ class NDB_Form_drug_compliance extends NDB_Form
      */
     static function calculateSpecific($candid, $DCID) {
 
-        $DB =& Database::singleton();
+        $DB =& \Database::singleton();
         $update = array();
 
         $pills_returned_status = $DB->pselectOne("SELECT pills_returned_status from drug_compliance where ID=:dcid",array('dcid'=>$DCID));
@@ -172,9 +171,7 @@ class NDB_Form_drug_compliance extends NDB_Form
         }
 
         if (isset($success) && !$success) {
-            return PEAR::raiseError(
-                "NDB_Form_drug_compliance::calculateSpecific: ".$success->getMessage()
-            );
+            throw new Exception("Drug Compliance calculateSpecific error: " . $success->getMessage());
         }
 
 
@@ -298,17 +295,17 @@ class NDB_Form_drug_compliance extends NDB_Form
      */
     static function calculate($candid = null, $ID = null) {
 
-        $DB =& Database::singleton();
+        $DB =& \Database::singleton();
 
         if ($candid == null) {
             $candids = $DB->pselect("SELECT ID, candid from drug_compliance", array());
             foreach ($candids as $key => $value) {
                 $currentCandID = $value['candid'];
                 $currentID = $value['ID'];
-                NDB_Form_drug_compliance::calculateSpecific($currentCandID, $currentID);
+                \drug_compliance::calculateSpecific($currentCandID, $currentID);
             }
         } else {
-            NDB_Form_drug_compliance::calculateSpecific($candid, $ID);
+            \drug_compliance::calculateSpecific($candid, $ID);
         }
 
     }
@@ -327,7 +324,7 @@ class NDB_Form_drug_compliance extends NDB_Form
             return true;
         }
 
-        $DB =& Database::singleton();
+        $DB =& \Database::singleton();
 
         //pscid is not saved
         if (array_key_exists('pscid', $values)) {
@@ -337,7 +334,7 @@ class NDB_Form_drug_compliance extends NDB_Form
         $values['candID'] = $this->identifier;
 
         if (!(is_null($_SESSION['State']))) {
-            $currentUser =& User::singleton($_SESSION['State']->getUsername());
+            $currentUser =& \User::singleton($_SESSION['State']->getUsername());
             $id = $currentUser->getData("UserID");
             $values['entry_staff'] = $id;
         }
@@ -356,13 +353,11 @@ class NDB_Form_drug_compliance extends NDB_Form
         $newID = $DB->pselectOne("SELECT ID from drug_compliance where candid=:cid order by ID desc", array('cid'=>$this->identifier));
 
         if (isset($success) && !$success) {
-            return PEAR::raiseError(
-                "NDB_Form_drug_compliance::_process: ".$success->getMessage()
-            );
+            throw new Exception("Drug Compliance module process error: " . $success->getMessage());
         }
 
         // calculate compliance using saved values
-        NDB_Form_drug_compliance::calculate($this->identifier, $newID);
+        \drug_compliance::calculate($this->identifier, $newID);
 
         $this->tpl_data['success'] = true;
         $this->form->freeze();
@@ -375,17 +370,19 @@ class NDB_Form_drug_compliance extends NDB_Form
      *
      * @return null
      */
-    function drug_compliance()
+    function setup()
     {
+
+        parent::setup();
 
         $this->tpl_data['candID'] = $this->identifier;
 
-        $config =& NDB_Config::singleton();
-        $DB =& Database::singleton();
+        $config =& \NDB_Config::singleton();
+        $DB =& \Database::singleton();
 
         //entry staff info
         if (!(is_null($_SESSION['State']))) {
-            $currentUser =& User::singleton($_SESSION['State']->getUsername());
+            $currentUser =& \User::singleton($_SESSION['State']->getUsername());
             $id = $currentUser->getData("UserID");
             $entry_staff = $id;
         }
@@ -406,7 +403,6 @@ class NDB_Form_drug_compliance extends NDB_Form
             $drug
         );
 
-        $config =& NDB_Config::singleton();
         $dateOptions = array(
         'language' => 'en',
         'format'   => 'YMd',
@@ -581,7 +577,7 @@ class NDB_Form_drug_compliance extends NDB_Form
     function drug_compliance_details() {
         
         $this->tpl_data['candID'] = $_REQUEST['candID'];
-        $DB =& Database::singleton();
+        $DB =& \Database::singleton();
         $pscid = $DB->pselectOne(
                 'SELECT PSCID FROM candidate where CandID = :candid',
                 array('candid'=>$this->identifier)
@@ -635,7 +631,7 @@ class NDB_Form_drug_compliance extends NDB_Form
         }
 
         if ($fields['visit_label'] != 'not_applicable') {
-            $DB =& Database::singleton();
+            $DB =& \Database::singleton();
             $exists = $DB->pselectOne(
                 "SELECT 'X' FROM drug_compliance WHERE visit_label=:vlabel AND candid=:cid",
                 array('vlabel'=>$fields['visit_label'],'cid'=>$this->identifier)
@@ -653,7 +649,7 @@ class NDB_Form_drug_compliance extends NDB_Form
 
     function getJSDependencies() {
         $depends = parent::getJSDependencies();
-        $factory = NDB_Factory::singleton();
+        $factory = \NDB_Factory::singleton();
         $baseurl = $factory->settings()->getBaseURL();
         $depends = array_merge($depends,
             array(
