@@ -1,4 +1,5 @@
 <?php
+namespace LORIS\family_history;
 /**
  * This file handles the Family History for LORIS
  *
@@ -22,10 +23,7 @@
  * @link     https://www.github.com/aces/Loris
 */
 
-require_once "NDB_Form.class.inc";
-require_once "Utility.class.inc";
-
-class NDB_Form_family_history extends NDB_Form
+class Family_History extends \NDB_Form
 {
 
     var $indent = "&nbsp;&nbsp;&nbsp;&nbsp;";
@@ -40,13 +38,10 @@ class NDB_Form_family_history extends NDB_Form
     function _hasAccess()
     {
         // create user object
-        $user =& User::singleton();
+        $user =& \User::singleton();
         // check that the $candID is passed b/c the profile needs to be opened
         if ($this->identifier != $_REQUEST['candID']) {
-            return PEAR::raiseError(
-                "NDB_Form_family_history::_access: "
-                . "Candidate Profile Error ($this->identifier)"
-            );
+            throw new Exception("Family History module candidate profile error: " . $this->identifier . " : " . $_REQUEST['candID']);
         }
         // check user permissions
         return ($user->hasPermission('data_entry'));
@@ -65,7 +60,7 @@ class NDB_Form_family_history extends NDB_Form
         if (!is_array($values) || count($values) === 0) {
             return true;
         }
-        $DB =& Database::singleton();
+        $DB =& \Database::singleton();
 
         foreach ($values as $k => $v) {
          if (empty($v)) {
@@ -123,11 +118,12 @@ class NDB_Form_family_history extends NDB_Form
      *
      * @return null
      */
-    function family_history()
+    function setup()
     {
+        parent::setup();
 
-        $config =& NDB_Config::singleton();
-        $DB =& Database::singleton();
+        $config =& \NDB_Config::singleton();
+        $DB =& \Database::singleton();
 
         $this->tpl_data['CandID'] = $this->identifier;
         $this->tpl_data['PSCID'] = $DB->pselectOne(
@@ -175,7 +171,7 @@ class NDB_Form_family_history extends NDB_Form
 
     function getJSDependencies() {
         $depends = parent::getJSDependencies();
-        $factory = NDB_Factory::singleton();
+        $factory = \NDB_Factory::singleton();
         $baseurl = $factory->settings()->getBaseURL();
         $depends = array_merge($depends,
             array(
