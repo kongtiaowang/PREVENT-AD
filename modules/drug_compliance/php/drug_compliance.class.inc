@@ -74,8 +74,8 @@ class Drug_Compliance extends \NDB_Form
 
             $drug_issued_date = $DB->pselectOne("SELECT drug_issued_date from drug_compliance where ID=:dcid",array('dcid'=>$DCID));
             $drug_returned_date = $DB->pselectOne("SELECT drug_returned_date from drug_compliance where ID=:dcid",array('dcid'=>$DCID));
-            $datetime1 = new DateTime($drug_issued_date);
-            $datetime2 = new DateTime($drug_returned_date);
+            $datetime1 = new \DateTime($drug_issued_date);
+            $datetime2 = new \DateTime($drug_returned_date);
             $interval = $datetime1->diff($datetime2,true);
             $drug = $DB->pselectOne("SELECT drug from drug_compliance where ID=:dcid",array('dcid'=>$DCID));
             $expected = $interval->days * 2; 
@@ -131,8 +131,8 @@ class Drug_Compliance extends \NDB_Form
                         }
                         if (strtotime($value) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_returned_date)) {
                             $last_date = strtotime($interruption_to_date[$key]) < strtotime($drug_returned_date) ? $interruption_to_date[$key] : $drug_returned_date;
-                            $start_date = new DateTime($value);
-                            $last_date = new DateTime($last_date);
+                            $start_date = new \DateTime($value);
+                            $last_date = new \DateTime($last_date);
                                 if ((strtotime($interruption_to_date[$key]) >= strtotime($drug_returned_date)) && (strtotime($value) == strtotime($drug_issued_date))) {
                                     $interruptions[] = (($start_date->diff($last_date,true)->days+1) * 2) - 2;
                                 } elseif (strtotime($interruption_to_date[$key]) >= strtotime($drug_returned_date)) {
@@ -144,8 +144,8 @@ class Drug_Compliance extends \NDB_Form
                                 }
                         } elseif (strtotime($interruption_to_date[$key]) >= strtotime($drug_issued_date) && strtotime($value) <= strtotime($drug_issued_date)) {
                             $last_date = strtotime($interruption_to_date[$key]) < strtotime($drug_returned_date) ? $interruption_to_date[$key] : $drug_returned_date;
-                            $start_date = new DateTime($drug_issued_date);
-                            $last_date = new DateTime($last_date);
+                            $start_date = new \DateTime($drug_issued_date);
+                            $last_date = new \DateTime($last_date);
                             $interruptions[] = (($start_date->diff($last_date,true)->days+1) * 2) - 1;
                         }
 
@@ -185,8 +185,8 @@ class Drug_Compliance extends \NDB_Form
             $startDate = $DB->pselectOne("SELECT drug_issued_date from drug_compliance where candid=$candid and drug_issued_date!='0000-00-00' and drug_issued_date is not null and drug_issued_date!='' order by drug_issued_date asc",array());
             $lastDate = $NAPFU24completed;
                 if (!empty($lastDate) && !empty($startDate)) {
-                    $datetime1 = new DateTime($startDate);
-                    $datetime2 = new DateTime($lastDate);
+                    $datetime1 = new \DateTime($startDate);
+                    $datetime2 = new \DateTime($lastDate);
                     $interval = $datetime1->diff($datetime2,true);
                 }
         // If treatment_termination == yes
@@ -197,8 +197,8 @@ class Drug_Compliance extends \NDB_Form
                     $lastDate = $DB->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID='$NAPTIcommID'",array());
                     $startDate = $DB->pselectOne("SELECT drug_issued_date from drug_compliance where candid=$candid and drug_issued_date!='0000-00-00' and drug_issued_date is not null and drug_issued_date!='' order by drug_issued_date asc",array());
                     if (!empty($lastDate) && !empty($startDate)) {
-                        $datetime1 = new DateTime($startDate);
-                        $datetime2 = new DateTime($lastDate);
+                        $datetime1 = new \DateTime($startDate);
+                        $datetime2 = new \DateTime($lastDate);
                         $interval = $datetime1->diff($datetime2,true);
                         break;
                     }
@@ -215,8 +215,8 @@ class Drug_Compliance extends \NDB_Form
             $startDate = $DB->pselectOne("SELECT drug_issued_date from drug_compliance where candid=$candid and visit_label='POIWA01' and drug_issued_date!='0000-00-00' and drug_issued_date is not null and drug_issued_date!='' order by drug_issued_date asc",array());
             $lastDate = $POIMA03completed;
                 if (!empty($lastDate) && !empty($startDate)) {
-                    $datetime1 = new DateTime($startDate);
-                    $datetime2 = new DateTime($lastDate);
+                    $datetime1 = new \DateTime($startDate);
+                    $datetime2 = new \DateTime($lastDate);
                     $intervalPOIP1TA = $datetime1->diff($datetime2,true);
                 }
         // If treatment_termination == yes
@@ -227,8 +227,8 @@ class Drug_Compliance extends \NDB_Form
                     $lastDate = $DB->pselectOne("SELECT {$i}_interruption_from_date from treatment_interruption where CommentID='$POITIcommID'",array());
                     $startDate = $DB->pselectOne("SELECT drug_issued_date from drug_compliance where candid=$candid and visit_label='POIWA01' and drug_issued_date!='0000-00-00' and drug_issued_date is not null and drug_issued_date!='' order by drug_issued_date asc",array());
                     if (!empty($lastDate) && !empty($startDate)) {
-                        $datetime1 = new DateTime($startDate);
-                        $datetime2 = new DateTime($lastDate);
+                        $datetime1 = new \DateTime($startDate);
+                        $datetime2 = new \DateTime($lastDate);
                         $intervalPOIP1TA = $datetime1->diff($datetime2,true);
                         break;
                     }
@@ -302,10 +302,10 @@ class Drug_Compliance extends \NDB_Form
             foreach ($candids as $key => $value) {
                 $currentCandID = $value['candid'];
                 $currentID = $value['ID'];
-                \drug_compliance::calculateSpecific($currentCandID, $currentID);
+                self::calculateSpecific($currentCandID, $currentID);
             }
         } else {
-            \drug_compliance::calculateSpecific($candid, $ID);
+            self::calculateSpecific($candid, $ID);
         }
 
     }
@@ -357,7 +357,7 @@ class Drug_Compliance extends \NDB_Form
         }
 
         // calculate compliance using saved values
-        \drug_compliance::calculate($this->identifier, $newID);
+        self::calculate($this->identifier, $newID);
 
         $this->tpl_data['success'] = true;
         $this->form->freeze();
