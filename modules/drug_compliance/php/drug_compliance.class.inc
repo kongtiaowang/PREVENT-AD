@@ -608,7 +608,7 @@ class Drug_Compliance extends \NDB_Form
         if ($fields['drug'] == null) {
             $errors['drug'] = 'Required!';
         }
-        if (($fields['drug_issued_date_status'] == null) && ($fields['drug_issued_date']['Y'] == "" || $fields['drug_issued_date']['M'] == "" || $fields['drug_issued_date']['d'] == "")) {
+        if (($fields['drug_issued_date_status'] == null) && ($fields['drug_issued_date'] == "")) {
             $errors['drug_issued_date_group'] = 'Required!';
         }
         if ($fields['pills_issued'] == null && $fields['pills_issued_status'] == null) {
@@ -617,7 +617,7 @@ class Drug_Compliance extends \NDB_Form
         if ($fields['pills_issued_status'] == null && !is_numeric($fields['pills_issued']) && $fields['pills_issued'] != null) {
             $errors['pills_issued_group'] = 'Numeric values only!';
         }
-        if (($fields['drug_returned_date_status'] == null) && ($fields['drug_returned_date']['Y'] == "" || $fields['drug_returned_date']['M'] == "" || $fields['drug_returned_date']['d'] == "")) {
+        if (($fields['drug_returned_date_status'] == null) && ($fields['drug_returned_date'] == "")) {
             $errors['drug_returned_date_group'] = 'Required!';
         }
         if ($fields['pills_returned'] == null && $fields['pills_returned_status'] == null) {
