@@ -25,6 +25,16 @@
                  </span>
                 {/if}
           </div>
+
+  <script src="https://www.google.com/recaptcha/api.js?render=6LeXh6kUAAAAALUkPdoxWz6RJ7aelB4SWCnAfaMh"></script>
+  <script>
+  grecaptcha.ready(function() {
+      grecaptcha.execute('6LeXh6kUAAAAALUkPdoxWz6RJ7aelB4SWCnAfaMh', {action: 'homepage'}).then(function(token) {
+//...
+      });
+  });
+  </script>
+
           <div class="form-group">
             <input type="submit" name="submit" class="btn btn-primary btn-block"
                    value="Reset"/>
