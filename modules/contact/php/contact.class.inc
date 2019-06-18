@@ -23,7 +23,7 @@ namespace LORIS\login;
  * @license    http://www.gnu.org/licenses/gpl-3.0.txt GPLv3
  * @link       https://www.github.com/aces/Loris/
  */
-class PasswordReset extends \NDB_Form
+class Contact extends \NDB_Form
 {
     /**
      * Determine whether the user has permission to view this page
@@ -43,7 +43,7 @@ class PasswordReset extends \NDB_Form
      */
     function setup()
     {
-        $this->tpl_data['page_title'] = 'Reset Password';
+        $this->tpl_data['page_title'] = 'Contact';
         $this->addBasicText("username", "");
 
     }
