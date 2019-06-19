@@ -63,6 +63,27 @@ class Contact extends \NDB_Form
         $this->tpl_data['success'] = 'Password reset. '
         . 'You should receive an email within a few minutes.';
 
+        $config = \NDB_Config::singleton();
+
+        $postdata = http_build_query(
+            array(
+                'secret' => $config->getSetting('reCAPTCHAPrivate'),
+                'response' => $values['g-recaptcha-response']
+            )
+        );
+
+        $opts = array('http' =>
+            array(
+                'method'  => 'POST',
+                'header'  => 'Content-Type: application/x-www-form-urlencoded',
+                'content' => $postdata
+            )
+        );
+
+        $context  = stream_context_create($opts);
+
+        $result = file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $context);
+
         // create the user object
         $username = $values['username'];
         $user     =& \User::singleton($username);
@@ -72,8 +93,6 @@ class Contact extends \NDB_Form
         if (empty($email) || empty($user)) {
             return;
         }
-
-echo $values['g-recaptcha-response'];
 
         try {
             // check that the email is valid
