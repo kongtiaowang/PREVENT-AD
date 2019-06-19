@@ -51,7 +51,7 @@ class Contact extends \NDB_Form
             'Request',
             array(
              'cols' => 140,
-             'rows' => 30,
+             'rows' => 5,
             )
         );
     }
