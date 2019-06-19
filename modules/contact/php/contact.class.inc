@@ -44,8 +44,16 @@ class Contact extends \NDB_Form
     function setup()
     {
         $this->tpl_data['page_title'] = 'Contact';
-        $this->addBasicText("username", "");
-
+        $this->addBasicText("name", "");
+        $this->addBasicText("email", "");
+        $this->addBasicTextArea(
+            'request',
+            'Request',
+            array(
+             'cols' => 140,
+             'rows' => 30,
+            )
+        );
     }
 
     /**
@@ -59,9 +67,6 @@ class Contact extends \NDB_Form
      */
     function _process($values)
     {
-        // Always claim success to phishers.
-        $this->tpl_data['success'] = 'Password reset. '
-        . 'You should receive an email within a few minutes.';
 
         $config = \NDB_Config::singleton();
 
@@ -83,6 +88,14 @@ class Contact extends \NDB_Form
         $context  = stream_context_create($opts);
 
         $result = file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $context);
+
+        if ($result["success"] == 'false') {
+            $this->tpl_data['success'] = ''
+            . 'There was an error verifying your request. Please try again later.';
+        } elseif ($result["success"] == 'true') {
+            $this->tpl_data['success'] = ''
+            . 'Thank you for your request.';
+        }
 
         // create the user object
         $username = $values['username'];
@@ -124,21 +137,6 @@ class Contact extends \NDB_Form
         } catch(\Exception $e) {
             error_log("Unhandled exception in reset_password.");
         }
-    }
-
-
-
-    function getJSDependencies()
-    {
-        $factory = \NDB_Factory::singleton();
-        $baseURL = $factory->settings()->getBaseURL();
-        $deps    = parent::getJSDependencies();
-        return array_merge(
-            $deps,
-            array(
-             $baseURL . "/contact/js/recaptcha.js",
-            )
-        );
     }
 
 
