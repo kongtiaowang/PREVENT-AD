@@ -6,22 +6,40 @@
     <div class="panel-body">
       {if $success}
         <div class="success-message">
-          <h1>Thank you!</h1>
           <p>{$success}</p>
-          <a href="/" class="btn btn-primary btn-block">
-            Return to Login Page
-          </a>
         </div>
       {else}
         <form method="POST">
           <p class="text-center">
-            Please enter your username below, and a new password will be sent to you.
+            Name
           </p>
           <div class="form-group">
-		{$form.username.html} 
-                {if $form.username.error}
+		{$form.name.html} 
+                {if $form.name.error}
                 <span id="helpBlock" class="help-block">
-                   <b class="text-danger">{$form.username.error}</b>
+                   <b class="text-danger">{$form.name.error}</b>
+                 </span>
+                {/if}
+          </div>
+          <p class="text-center">
+            Email
+          </p>
+          <div class="form-group">
+                {$form.email.html}
+                {if $form.email.error}
+                <span id="helpBlock" class="help-block">
+                   <b class="text-danger">{$form.email.error}</b>
+                 </span>
+                {/if}
+          </div>
+          <p class="text-center">
+            Request
+          </p>
+          <div class="form-group">
+                {$form.request.html}
+                {if $form.request.error}
+                <span id="helpBlock" class="help-block">
+                   <b class="text-danger">{$form.request.error}</b>
                  </span>
                 {/if}
           </div>
@@ -39,9 +57,6 @@
             <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
             <input type="submit" name="submit" class="btn btn-primary btn-block"
                    value="Reset"/>
-          </div>
-          <div class="form-group">
-            <a href="/">Back to login page</a>
           </div>
         </form>
       {/if}
