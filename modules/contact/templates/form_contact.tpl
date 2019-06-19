@@ -56,7 +56,7 @@
           <div class="form-group">
             <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response">
             <input type="submit" name="submit" class="btn btn-primary btn-block"
-                   value="Reset"/>
+                   value="Submit"/>
           </div>
         </form>
       {/if}
