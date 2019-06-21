@@ -95,47 +95,35 @@ class Contact extends \NDB_Form
         } elseif ($result["success"] == 'true') {
             $this->tpl_data['success'] = ''
             . 'Thank you for your request.';
-        }
 
-        // create the user object
-        $username = $values['username'];
-        $user     =& \User::singleton($username);
+            // create the user object
+            $name = $values['name'];
+            $email = $values['email'];
+            $request = $values['request'];
+            $to = 'justin.kat@mcin.ca';
+//            $to = 'openpreventadsupport@mcin.ca';
 
-        $email = $user->getData('Email');
-        // check that it is a valid user
-        if (empty($email) || empty($user)) {
-            return;
-        }
-
-        try {
-            // check that the email is valid
-            if ($user->isEmailValid()) {
-                  $config = \NDB_Config::singleton();
-                  // generate a new password
-                  $password = \User::newPassword();
-                  // reset the password in the database
-                  // expire password so user must change it upon login
-                  $success = $user->updatePassword($password, '1999-01-01');
-                if ($success === false) {
-                     error_log("Could not update password for $username");
-                    return;
+            try {
+                // check that the email is valid
+                if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                      $config = \NDB_Config::singleton();
+                      // send the email
+                      $msg_data['study']    = $config->getSetting('title');
+                      $msg_data['url']      = $config->getSetting('url');
+                      $msg_data['name'] = $name;
+                      $msg_data['email'] = $email;
+                      $msg_data['request'] = $request;
+                      \Email::send($email, 'contact.tpl', $msg_data);
+                } else {
+                    error_log(
+                        $_SERVER['REMOTE_ADDR']
+                        . '(' . $_SERVER['HTTP_X_FORWARDED_FOR'] . ')'
+                        . " attempted request by $name from invalid $email with message $request"
+                    );
                 }
-                  // send the user an email
-                  $msg_data['study']    = $config->getSetting('title');
-                  $msg_data['url']      = $config->getSetting('url');
-                  $msg_data['realname'] = $user->getData('Real_name');
-                  $msg_data['password'] = $password;
-                  \Email::send($email, 'lost_password.tpl', $msg_data);
-
-            } else {
-                error_log(
-                    $_SERVER['REMOTE_ADDR']
-                    . '(' . $_SERVER['HTTP_X_FORWARDED_FOR'] . ')'
-                    . " attempted to reset password for $username"
-                );
+            } catch(\Exception $e) {
+                error_log("Unhandled exception from Contact request: " . print_r($values, true));
             }
-        } catch(\Exception $e) {
-            error_log("Unhandled exception in reset_password.");
         }
     }
 
