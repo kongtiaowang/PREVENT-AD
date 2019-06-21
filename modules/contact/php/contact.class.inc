@@ -88,11 +88,12 @@ class Contact extends \NDB_Form
         $context  = stream_context_create($opts);
 
         $result = file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $context);
+        $result = json_decode($result, true);
 
-        if ($result["success"] == 'false') {
+        if ($result["success"] === false) {
             $this->tpl_data['success'] = ''
             . 'There was an error verifying your request. Please try again later.';
-        } elseif ($result["success"] == 'true') {
+        } elseif ($result["success"] === true) {
             $this->tpl_data['success'] = ''
             . 'Thank you for your request.';
 
@@ -100,8 +101,7 @@ class Contact extends \NDB_Form
             $name = $values['name'];
             $email = $values['email'];
             $request = $values['request'];
-            $to = 'justin.kat@mcin.ca';
-//            $to = 'openpreventadsupport@mcin.ca';
+            $to = 'openpreventadsupport@mcin.ca';
 
             try {
                 // check that the email is valid
@@ -113,7 +113,7 @@ class Contact extends \NDB_Form
                       $msg_data['name'] = $name;
                       $msg_data['email'] = $email;
                       $msg_data['request'] = $request;
-                      \Email::send($email, 'contact.tpl', $msg_data);
+                      \Email::send($to, 'contact.tpl', $msg_data);
                 } else {
                     error_log(
                         $_SERVER['REMOTE_ADDR']
@@ -122,7 +122,7 @@ class Contact extends \NDB_Form
                     );
                 }
             } catch(\Exception $e) {
-                error_log("Unhandled exception from Contact request: " . print_r($values, true));
+                error_log("Unhandled exception from Contact request: " . print_r($values, true) . " recaptcha results: " . print_r($result, true));
             }
         }
     }
