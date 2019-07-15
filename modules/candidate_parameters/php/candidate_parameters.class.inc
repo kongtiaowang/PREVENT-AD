@@ -66,7 +66,7 @@ class Candidate_Parameters extends \NDB_Form
                 $value = $value['Y']."-".$value['M']."-".$value['d'];
             }
 */            
-            $old = $DB->pselectOne("SELECT $field from candidate where CandID =" . $this->identifier);
+            $old = $DB->pselectOne("SELECT $field from candidate where CandID =" . $this->identifier, array());
 
 /*            $set="";
             $set['ParameterTypeID']=$parts[2];//str_replace("PTID_","",$key);
