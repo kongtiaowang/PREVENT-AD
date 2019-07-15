@@ -24,7 +24,7 @@ class Candidate_Parameters extends \NDB_Form
         $DB =& \Database::singleton();
         //Get the default values
         //$DB->select("SELECT parameter_candidate.ParameterTypeID, Value, SourceField FROM parameter_candidate, parameter_type WHERE CandID='".$this->identifier."'",&$value_results);
-        $value_results = $DB->pselect("SELECT SourceField FROM parameter_type pt JOIN parameter_type_category_rel ptcr on pt.ParameterTypeID = ptcr.ParameterTypeID JOIN parameter_type_category ptc on ptcr.ParameterTypeCategoryID=ptc.ParameterTypeCategoryID WHERE ptc.Name = 'Candidate Parameters' AND pt.Name != 'candidate_treatment' AND pt.Name != 'participant_status'");
+        $value_results = $DB->pselect("SELECT SourceField FROM parameter_type pt JOIN parameter_type_category_rel ptcr on pt.ParameterTypeID = ptcr.ParameterTypeID JOIN parameter_type_category ptc on ptcr.ParameterTypeCategoryID=ptc.ParameterTypeCategoryID WHERE ptc.Name = 'Candidate Parameters' AND pt.Name != 'candidate_treatment' AND pt.Name != 'participant_status'", array());
 
         foreach($value_results AS $vresult){
             $val = $DB->pselectOne("SELECT ".$vresult['SourceField']." from candidate where CandID =" . $this->identifier);
