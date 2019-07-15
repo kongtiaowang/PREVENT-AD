@@ -115,7 +115,7 @@ class Candidate_Parameters extends \NDB_Form
         $this->tpl_data['candID'] = $candidate->getData('CandID');
         //Extract the fields from the parameter_type table
 //        $DB->select("SELECT pt.ParameterTypeID, pt.Name, pt.Type, pt.SourceField, Description FROM parameter_type as pt, parameter_type_category as ptc, parameter_type_category_rel as ptcr WHERE pt.ParameterTypeID=ptcr.ParameterTypeID AND ptcr.ParameterTypeCategoryID=ptc.ParameterTypeCategoryID AND ptc.Name='Candidate Parameters' ORDER BY pt.name ASC", &$field_results);
-        $field_results = $DB->pselect("SELECT SourceField, pt.Type FROM parameter_type pt JOIN parameter_type_category_rel ptcr on pt.ParameterTypeID = ptcr.ParameterTypeID JOIN parameter_type_category ptc on ptcr.ParameterTypeCategoryID=ptc.ParameterTypeCategoryID WHERE ptc.Name = 'Candidate Parameters' AND pt.Name != 'candidate_treatment' AND pt.Name != 'participant_status'");
+        $field_results = $DB->pselect("SELECT SourceField, pt.Type FROM parameter_type pt JOIN parameter_type_category_rel ptcr on pt.ParameterTypeID = ptcr.ParameterTypeID JOIN parameter_type_category ptc on ptcr.ParameterTypeCategoryID=ptc.ParameterTypeCategoryID WHERE ptc.Name = 'Candidate Parameters' AND pt.Name != 'candidate_treatment' AND pt.Name != 'participant_status'", array());
         //If there are no defined fields pritn a message to that effect
         if(empty($field_results)){
             $this->form->addElement('static', "static", "No candidate parameters have been defined for this study");
