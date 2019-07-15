@@ -27,7 +27,7 @@ class Candidate_Parameters extends \NDB_Form
         $value_results = $DB->pselect("SELECT SourceField FROM parameter_type pt JOIN parameter_type_category_rel ptcr on pt.ParameterTypeID = ptcr.ParameterTypeID JOIN parameter_type_category ptc on ptcr.ParameterTypeCategoryID=ptc.ParameterTypeCategoryID WHERE ptc.Name = 'Candidate Parameters' AND pt.Name != 'candidate_treatment' AND pt.Name != 'participant_status'", array());
 
         foreach($value_results AS $vresult){
-            $val = $DB->pselectOne("SELECT ".$vresult['SourceField']." from candidate where CandID =" . $this->identifier);
+            $val = $DB->pselectOne("SELECT ".$vresult['SourceField']." from candidate where CandID =" . $this->identifier, array());
 //            $defaults[$vresult['SourceField']."_PTID_".$vresult['ParameterTypeID']]=$vresult['Value'];
             $defaults[$vresult['SourceField']."_CandID_".$this->identifier]=$val; //result['Value'];
         }
