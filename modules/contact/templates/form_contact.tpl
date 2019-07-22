@@ -44,10 +44,10 @@
                 {/if}
           </div>
   {literal}
-    <script src="https://www.google.com/recaptcha/api.js?render=6LeXh6kUAAAAALUkPdoxWz6RJ7aelB4SWCnAfaMh"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=6Lek9K4UAAAAAN5zyoI0wqbEOezDJN6YAj8aJSs1"></script>
     <script>
     grecaptcha.ready(function() {
-        grecaptcha.execute('6LeXh6kUAAAAALUkPdoxWz6RJ7aelB4SWCnAfaMh', {action: 'homepage'}).then(function(token) {
+        grecaptcha.execute('6Lek9K4UAAAAAN5zyoI0wqbEOezDJN6YAj8aJSs1', {action: 'homepage'}).then(function(token) {
             document.getElementById('g-recaptcha-response').value = token;
         });
     });
