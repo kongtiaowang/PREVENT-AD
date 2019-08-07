@@ -107,20 +107,61 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
             $this->addTextElement("part_b_time", "Part B Time:");
             $this->addTextElement("part_b_errors", "Part B Errors:");
 
-            $this->form->addElement("static", "z_score", "Z Score:");
+            $this->form->addElement("static", "z_score_part_a", "Z Score:");
+            $this->form->addElement("static", "z_score_part_b", "Z Score:");
 
         }
 
         function score() {
 
-            return;
-
             $db =& Database::singleton();
 
-            $z_score = 0;
+            $z_score_part_a = null;
+            $z_score_part_b = null;
+            $part_a_time = $db->pselectOne("SELECT part_a_time FROM TMT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $part_b_time = $db->pselectOne("SELECT part_b_time FROM TMT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $participant_age = $db->pselectOne("SELECT Candidate_Age FROM TMT WHERE CommentID=:cid", array("cid"=>$this->commentID)) / 12.0;
+            switch ($participant_age) {
+                case $participant_age >= 15 && $participant_age < 20:
+                    $z_score_part_a = ($part_a_time - 25.7) / 8.8;
+                    $z_score_part_b = ($part_b_time - 49.8) / 15.2;
+                    break;
+                case $participant_age >= 20 && $participant_age < 29:
+                    $z_score_part_a = ($part_a_time - 27.4) / 9.6;
+                    $z_score_part_b = ($part_b_time - 58.7) / 15.9;
+                    break;
+                case $participant_age >= 30 && $participant_age < 39:
+                    $z_score_part_a = ($part_a_time - 30.2) / 10.4;
+                    $z_score_part_b = ($part_b_time - 64) / 23.4;
+                    break;
+                case $participant_age >= 40 && $participant_age < 49:
+                    $z_score_part_a = ($part_a_time - 30.7) / 8.8;
+                    $z_score_part_b = ($part_b_time - 64.4) / 18.3;
+                    break;
+                case $participant_age >= 50 && $participant_age < 59:
+                    $z_score_part_a = ($part_a_time - 35.1) / 10.6;
+                    $z_score_part_b = ($part_b_time - 77.7) / 23.8;
+                    break;
+                case $participant_age >= 60 && $participant_age < 69:
+                    $z_score_part_a = ($part_a_time - 35.8) / 81.2;
+                    $z_score_part_b = ($part_b_time - 11.9) / 38.5;
+                    break;
+                case $participant_age >= 70 && $participant_age < 74:
+                    $z_score_part_a = ($part_a_time - 41.3) / 15;
+                    $z_score_part_b = ($part_b_time - 111.4) / 72.2;
+                    break;
+                case $participant_age >= 75 && $participant_age < 79:
+                    $z_score_part_a = ($part_a_time - 47.2) / 17.9;
+                    $z_score_part_b = ($part_b_time - 119.4) / 50.2;
+                    break;
+                case $participant_age >= 80 && $participant_age < 89:
+                    $z_score_part_a = ($part_a_time - 60.7) / 26;
+                    $z_score_part_b = ($part_b_time - 152.2) / 83.1;
+                    break;
+            }
 
             if (!empty($this->commentID)) {
-                $db->update($this->table, array("z_score"=>$z_score), array("CommentID"=>$this->commentID));
+                $db->update($this->table, array("z_score_part_a"=>$z_score_part_a,"z_score_part_b"=>$z_score_part_b), array("CommentID"=>$this->commentID));
             }
 
         }
