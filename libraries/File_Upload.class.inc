@@ -193,6 +193,7 @@ class File_Upload {
             $grp = $config->getSetting('FileGroup');
             if(!empty($grp)) {
                 chgrp($dest_dir,$grp);
+                chmod($dest_dir,0775);
            }
         } else if (!file_exists($dest_dir) && $this->createDirectories) {
              $this->setError($this->fieldName, "Destination directory '$destination_dir' does not exist"); 
