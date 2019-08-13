@@ -113,8 +113,8 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
             $this->form->addElement("static", "TMT_Total_Time", "TMT Total Time:");
             $this->form->addElement("static", "TMT_Total_Error", "TMT Total Error:");
 
-            $this->form->addElement("static", "z_score_part_a", "Z Score:");
-            $this->form->addElement("static", "z_score_part_b", "Z Score:");
+            $this->form->addElement("static", "z_score_part_a", "Z Score Part A:");
+            $this->form->addElement("static", "z_score_part_b", "Z Score Part B:");
 
         }
 
