@@ -104,14 +104,22 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
             $this->form->addElement("select", "Test_Version", "Test version", array(null=>"", "A"=>"A"));
             $this->form->addElement("select", "test_language", "Test language", array(null=>"", "eng"=>"eng", "fr"=>"fr"));
 
+            $this->form->addElement("static", null, "</br>");
+
             $this->addTextElement("TMT_A_time", "Part A Time:");
             $this->addTextElement("TMT_A_errors", "Part A Errors:");
+
+            $this->form->addElement("static", null, "</br>");
 
             $this->addTextElement("TMT_B_time", "Part B Time:");
             $this->addTextElement("TMT_B_errors", "Part B Errors:");
 
+            $this->form->addElement("static", null, "</br>");
+
             $this->form->addElement("static", "TMT_Total_Time", "TMT Total Time:");
             $this->form->addElement("static", "TMT_Total_Error", "TMT Total Error:");
+
+            $this->form->addElement("static", null, "</br>");
 
             $this->form->addElement("static", "z_score_part_a", "Z Score Part A:");
             $this->form->addElement("static", "z_score_part_b", "Z Score Part B:");
