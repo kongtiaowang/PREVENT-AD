@@ -10,9 +10,6 @@ CREATE TABLE `TMT` (
 
 `Test_Version` varchar(255) DEFAULT NULL,
 `test_language` varchar(255) DEFAULT NULL,
-`Test_Version` varchar(255) DEFAULT NULL,
-`Test_Version` varchar(255) DEFAULT NULL,
-`Test_Version` varchar(255) DEFAULT NULL,
 
 
 TMT_A_time varchar(255) default NULL,
