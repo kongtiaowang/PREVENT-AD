@@ -101,11 +101,17 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
             $this->form->addElement("header", null, "Trail Making Test");
             $this->form->addElement("static", null, "</br>");
 
-            $this->addTextElement("part_a_time", "Part A Time:");
-            $this->addTextElement("part_a_errors", "Part A Errors:");
+            $this->form->addElement("select", "Test_Version", "Test version", array(null=>"", "A"=>"A"));
+            $this->form->addElement("select", "test_language", "Test language", array(null=>"", "eng"=>"eng", "fr"=>"fr"));
 
-            $this->addTextElement("part_b_time", "Part B Time:");
-            $this->addTextElement("part_b_errors", "Part B Errors:");
+            $this->addTextElement("TMT_A_time", "Part A Time:");
+            $this->addTextElement("TMT_A_errors", "Part A Errors:");
+
+            $this->addTextElement("TMT_B_time", "Part B Time:");
+            $this->addTextElement("TMT_B_errors", "Part B Errors:");
+
+            $this->form->addElement("static", "TMT_Total_Time", "TMT Total Time:");
+            $this->form->addElement("static", "TMT_Total_Error", "TMT Total Error:");
 
             $this->form->addElement("static", "z_score_part_a", "Z Score:");
             $this->form->addElement("static", "z_score_part_b", "Z Score:");
@@ -118,8 +124,8 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
 
             $z_score_part_a = null;
             $z_score_part_b = null;
-            $part_a_time = $db->pselectOne("SELECT part_a_time FROM TMT WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $part_b_time = $db->pselectOne("SELECT part_b_time FROM TMT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $part_a_time = $db->pselectOne("SELECT TMT_A_time FROM TMT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $part_b_time = $db->pselectOne("SELECT TMT_B_time FROM TMT WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $participant_age = $db->pselectOne("SELECT Candidate_Age FROM TMT WHERE CommentID=:cid", array("cid"=>$this->commentID)) / 12.0;
             switch ($participant_age) {
                 case $participant_age >= 15 && $participant_age < 20:
@@ -160,8 +166,14 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
                     break;
             }
 
+            $TMT_Total_Time = $part_a_time + $part_b_time;
+
+            $part_a_errors = $db->pselectOne("SELECT TMT_A_errors FROM TMT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $part_b_errors = $db->pselectOne("SELECT TMT_B_errors FROM TMT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $TMT_Total_Error = $part_a_errors + $part_b_errors;
+
             if (!empty($this->commentID)) {
-                $db->update($this->table, array("z_score_part_a"=>$z_score_part_a,"z_score_part_b"=>$z_score_part_b), array("CommentID"=>$this->commentID));
+                $db->update($this->table, array("TMT_Total_Time"=>$TMT_Total_Time,"TMT_Total_Error"=>$TMT_Total_Error,"z_score_part_a"=>$z_score_part_a,"z_score_part_b"=>$z_score_part_b), array("CommentID"=>$this->commentID));
             }
 
         }
