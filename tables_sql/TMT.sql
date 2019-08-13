@@ -8,17 +8,28 @@ CREATE TABLE `TMT` (
 `Candidate_Age` varchar(255) DEFAULT NULL,
 `Window_Difference` varchar(255) DEFAULT NULL,
 
-part_a_time varchar(255) default NULL,
-part_a_time_status enum('not_answered'),
-part_a_errors varchar(255) default NULL,
-part_a_errors_status enum('not_answered'),
+`Test_Version` varchar(255) DEFAULT NULL,
+`test_language` varchar(255) DEFAULT NULL,
+`Test_Version` varchar(255) DEFAULT NULL,
+`Test_Version` varchar(255) DEFAULT NULL,
+`Test_Version` varchar(255) DEFAULT NULL,
 
-part_b_time varchar(255) default NULL,
-part_b_time_status enum('not_answered'),
-part_b_errors varchar(255) default NULL,
-part_b_errors_status enum('not_answered'),
 
-z_score varchar(255) default NULL,
+TMT_A_time varchar(255) default NULL,
+TMT_A_time_status enum('not_answered'),
+TMT_A_errors varchar(255) default NULL,
+TMT_A_errors_status enum('not_answered'),
+
+TMT_B_time varchar(255) default NULL,
+TMT_B_time_status enum('not_answered'),
+TMT_B_errors varchar(255) default NULL,
+TMT_B_errors_status enum('not_answered'),
+
+TMT_Total_Time varchar(255) default NULL,
+TMT_Total_Error varchar(255) default NULL,
+
+z_score_part_a varchar(255) default NULL,
+z_score_part_b varchar(255) default NULL,
 
 PRIMARY KEY  (`CommentID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
