@@ -87,7 +87,7 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
 	function _main(){
 
             // display test name
-            $this->form->addElement("header", null, "Trail Making Test");
+            $this->form->addElement("header", null, "Delis–Kaplan Executive Function System");
             $this->form->addElement("static", null, "</br>");
 
             // automatically adds examiner & date of administration
