@@ -101,28 +101,57 @@ class NDB_BVL_Instrument_RAVLT extends NDB_BVL_Instrument
             $this->form->addElement("header", null, "Rey Auditory Verbal Learning Test");
             $this->form->addElement("static", null, "</br>");
 
-            $this->form->addElement("select", "Test_Version", "Test version", array(null=>"", "A"=>"A"));
+            $this->form->addElement("select", "Test_Version", "Test version", array(null=>"", "1"=>"1", "2"=>"2"));
             $this->form->addElement("select", "test_language", "Test language", array(null=>"", "eng"=>"eng", "fr"=>"fr"));
 
             $this->form->addElement("static", null, "</br>");
 
-            $this->addTextElement("TMT_A_time", "Part A Time:");
-            $this->addTextElement("TMT_A_errors", "Part A Errors:");
+            $this->addTextElement("ListA_Recall1_Correct_Answers", "List A Recall 1 Correct Answers:");
+            $this->addTextElement("ListA_Recall1_Repetitions", "List A Recall 1 Repetitions:");
+            $this->addTextElement("ListA_Recall1_Incorrect_Answers", "List A Recall 1 Incorrect Answers:");
+            $this->addTextElement("ListA_Recall2_Correct_Answers", "List A Recall 2 Correct Answers:");
+            $this->addTextElement("ListA_Recall2_Repetitions", "List A Recall 2 Repetitions:");
+            $this->addTextElement("ListA_Recall2_Incorrect_Answers", "List A Recall 2 Incorrect Answers:");
+            $this->addTextElement("ListA_Recall3_Correct_Answers", "List A Recall 3 Correct Answers:");
+            $this->addTextElement("ListA_Recall3_Repetitions", "List A Recall 3 Repetitions:");
+            $this->addTextElement("ListA_Recall3_Incorrect_Answers", "List A Recall 3 Incorrect Answers:");
+            $this->addTextElement("ListA_Recall4_Correct_Answers", "List A Recall 4 Correct Answers:");
+            $this->addTextElement("ListA_Recall4_Repetitions_Answers", "List A Recall 4 Repetitions Answers:");
+            $this->addTextElement("ListA_Recall4_Incorrect_Answers", "List A Recall 4 Incorrect Answers:");
+            $this->addTextElement("ListA_Recall5_Correct_Answers", "List A Recall 5 Correct Answers:");
+            $this->addTextElement("ListA_Recall5_Repetitions", "List A Recall 5 Repetitions:");
+            $this->addTextElement("ListA_Recall5_Incorrect_Answers", "List a Recall 5 Incorrect Answers:");
 
             $this->form->addElement("static", null, "</br>");
 
-            $this->addTextElement("TMT_B_time", "Part B Time:");
-            $this->addTextElement("TMT_B_errors", "Part B Errors:");
+            $this->addTextElement("ListB_Recall_Correct_Answers", "List B Recall Correct Answers:");
+            $this->addTextElement("ListB_Recall_Repetitions", "List B Recall Repetitions:");
+            $this->addTextElement("ListB_Recall_Incorrect_Answers", "List B Recall Incorrect Answers:");
+            $this->addTextElement("ListB_Recall_Intrusions_ListA", "List B Recall Intrusions List A:");
 
             $this->form->addElement("static", null, "</br>");
 
-            $this->form->addElement("static", "TMT_Total_Time", "TMT Total Time:");
-            $this->form->addElement("static", "TMT_Total_Error", "TMT Total Error:");
+            $this->addTextElement("ListA_ImmediateRecall_Correct_Answers", "List A Immediate Recall Correct Answers:");
+            $this->addTextElement("ListA_ImmediateRecall_Repetitions", "List A Immediate Recall Repetitions:");
+            $this->addTextElement("ListA_ImmediateRecall_Incorrect_Answers", "List A Immediate Recall Incorrect Answers:");
+            $this->addTextElement("ListA_ImmediateRecall_Intrusions_ListB", "List A Immediate Recall Intrusions List B:");
 
             $this->form->addElement("static", null, "</br>");
 
-            $this->form->addElement("static", "z_score_part_a", "Z Score Part A:");
-            $this->form->addElement("static", "z_score_part_b", "Z Score Part B:");
+            $this->addTextElement("ListA_Delayed_Recall_Correct_Answer", "List A Delayed Recall Correct Answer:");
+            $this->addTextElement("ListA_Delayed_Recall_Repetitions", "List A Delayed Recall Repetitions:");
+            $this->addTextElement("ListA_Delayed_Recall_Incorrect_Answers", "List A Delayed Recall Incorrect Answers:");
+            $this->addTextElement("ListA_Delayed_Recall_Intrusions_B", "List A Delayed Recall Intrusions B:");
+
+            $this->form->addElement("static", null, "</br>");
+
+            $this->addTextElement("List_A_Recognition_Recognized", "List A Recognition Recognized:");
+            $this->addTextElement("List_A_Recognition_Forgotten", "List A Recognition Forgotten:");
+            $this->addTextElement("List_A_Recognition_False_Positive", "List A Recognition False Positive:");
+
+            $this->form->addElement("static", null, "</br>");
+
+            $this->form->addElement("static", "z_score", "Z Score:");
 
         }
 
