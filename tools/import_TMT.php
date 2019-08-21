@@ -1,7 +1,7 @@
 <?php 
 require_once "../../tools/generic_includes.php";
 
-$fixedLines = file("/tmp/tmt.txt");
+$fixedLines = file("/tmp/TMT.txt");
 $thisField = array();
 $table = 'TMT';
 
@@ -61,6 +61,9 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                                 $name = $thisField[$key];
                                 $last_name = end(explode(' ',$name));
                                 $Examiner_name = $db->pselectOne("SELECT examinerID FROM examiners WHERE full_name like '%" . $last_name . "'", array());
+                                if (empty($Examiner_name)) {
+                                    echo "Could not find examinerID for: $name";
+                                }
                         }
 
                         if ($key == 'Candidate_Age') {
@@ -104,16 +107,19 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                     $whereData = array("CommentID"=>$cid);
                     $success = $db->update($table, $setData, $whereData);
 
-                    echo "Updated!\n";
+                    echo "Updated $PSCID $Visit_label!\n";
 
                     //DDE
                     $cid = "DDE" . $cid;
                     $whereData = array("CommentID"=>$cid);
                     $success = $db->update($table, $setData, $whereData);
 
-                    echo "Updated DDE!\n";
+                    echo "Updated DDE $PSCID $Visit_label!\n";
                 }
+
 	}
 }
+
+echo "Rerun scoring for TMT!";
 
 ?>
