@@ -50,7 +50,7 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
 		$this->_selectMultipleElements = array();
 
 		// required fields for data entry completion status
-		$this->_requiredElements = array('Examiner');
+		$this->_requiredElements = array('Examiner', 'test_language');
 		$this->_doubleDataEntryDiffIgnoreColumns = array('CommentID', 'Testdate'); 
 		
 	    $this->localDefaults = array_merge($this->localDefaults, array());
@@ -127,6 +127,9 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
         }
 
         function score() {
+
+            if ($this->_determineDataEntryCompletionStatus() == "Incomplete")
+                return;
 
             $db =& Database::singleton();
 
