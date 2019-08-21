@@ -137,22 +137,22 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
 
             $db =& Database::singleton();
 
-            $Stroop_Condition1_scaled_score = $db->pselectOne("SELECT Stroop_Condition1_scaled_score FROM DKEFS WHERE CommentID = " . $this->commentID, array());
+            $Stroop_Condition1_scaled_score = $db->pselectOne("SELECT Stroop_Condition1_scaled_score FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $z_score_Stroop_Condition1_scaled_score = ($Stroop_Condition1_scaled_score - 10.0) / 3.0;
 
-            $Stroop_Condition2_scaled_score = $db->pselectOne("SELECT Stroop_Condition2_scaled_score FROM DKEFS WHERE CommentID = " . $this->commentID, array());
+            $Stroop_Condition2_scaled_score = $db->pselectOne("SELECT Stroop_Condition2_scaled_score FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $z_score_Stroop_Condition2_scaled_score = ($Stroop_Condition2_scaled_score - 10.0) / 3.0;
 
-            $Stroop_Condition3_scaled_score = $db->pselectOne("SELECT Stroop_Condition3_scaled_score FROM DKEFS WHERE CommentID = " . $this->commentID, array());
+            $Stroop_Condition3_scaled_score = $db->pselectOne("SELECT Stroop_Condition3_scaled_score FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $z_score_Stroop_Condition3_scaled_score = ($Stroop_Condition3_scaled_score - 10.0) / 3.0;
 
-            $Stroop_Condition4_scaled_score = $db->pselectOne("SELECT Stroop_Condition4_scaled_score FROM DKEFS WHERE CommentID = " . $this->commentID, array());
+            $Stroop_Condition4_scaled_score = $db->pselectOne("SELECT Stroop_Condition4_scaled_score FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $z_score_Stroop_Condition4_scaled_score = ($Stroop_Condition4_scaled_score - 10.0) / 3.0;
 
             $set = array("z_score_Stroop_Condition1_scaled_score"=>$z_score_Stroop_Condition1_scaled_score, "z_score_Stroop_Condition2_scaled_score"=>$z_score_Stroop_Condition2_scaled_score, "z_score_Stroop_Condition3_scaled_score"=>$z_score_Stroop_Condition3_scaled_score, "z_score_Stroop_Condition4_scaled_score"=>$z_score_Stroop_Condition4_scaled_score);
 
             if (!empty($this->commentID)) {
-                $db->update($this->table, $set, array("CommentID"=>$$this->commentID));
+                $db->update($this->table, $set, array("CommentID"=>$this->commentID));
             }
 
         }
