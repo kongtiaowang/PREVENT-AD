@@ -97,9 +97,22 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 
                 }
 
-                $insertData = array("Examiner"=>$Examiner_name,"Data_entry_completion_status"=>"Complete","Candidate_Age"=>$Candidate_Age,"Date_taken"=>$Date_taken,"Test_Version"=>$Test_Version,"test_language"=>$test_language,"TMT_A_time"=>$TMT_A_time,"TMT_A_errors"=>$TMT_A_errors,"TMT_B_time"=>$TMT_B_time,"TMT_B_errors"=>$TMT_B_errors);
-                $success = $db->insert($table, $insertData);
-                echo "Inserted!\n";
+                $setData = array("Examiner"=>$Examiner_name,"Data_entry_completion_status"=>"Complete","Candidate_Age"=>$Candidate_Age,"Date_taken"=>$Date_taken,"Test_Version"=>$Test_Version,"test_language"=>$test_language,"TMT_A_time"=>$TMT_A_time,"TMT_A_errors"=>$TMT_A_errors,"TMT_B_time"=>$TMT_B_time,"TMT_B_errors"=>$TMT_B_errors);
+
+                $cid = $db->pselectOne("SELECT CommentID FROM TMT JOIN flag USING (CommentID) JOIN session ON (session.ID=flag.sessionID) JOIN candidate USING (CandID) WHERE candidate.PSCID='{$PSCID}'", array());
+                if (!empty($cid)) {
+                    $whereData = array("CommentID"=>$cid);
+                    $success = $db->update($table, $setData, $whereData);
+
+                    echo "Updated!\n";
+
+                    //DDE
+                    $cid = "DDE" . $cid;
+                    $whereData = array("CommentID"=>$cid);
+                    $success = $db->update($table, $setData, $whereData);
+
+                    echo "Updated DDE!\n";
+                }
 	}
 }
 
