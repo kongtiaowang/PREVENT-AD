@@ -7,6 +7,9 @@ $table = 'TMT';
 
 $counter = 0;
 
+$config =& NDB_Config::singleton();
+$db =& Database::singleton();
+
 for( $i = 0; $i < sizeof($fixedLines); $i++ )
 {
 	if ($i == 0)
@@ -22,9 +25,6 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 
 	else
 	{
-
-                $config =& NDB_Config::singleton();
-                $db =& Database::singleton();
 
 		$fieldNum = 0;
 		$data = explode("\t", $fixedLines[$i]);
