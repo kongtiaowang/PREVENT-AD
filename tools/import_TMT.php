@@ -14,7 +14,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 {
 	if ($i == 0)
 	{
-		$key = explode("\t", $fixedLines[$i]);
+		$key = explode(",", $fixedLines[$i]);
 
 		for ($j = 0; $j < sizeof($key); $j++)
 		{
@@ -27,7 +27,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 	{
 
 		$fieldNum = 0;
-		$data = explode("\t", $fixedLines[$i]);
+		$data = explode(",", $fixedLines[$i]);
 
 
 		foreach ($thisField as $key=>$value)
@@ -58,8 +58,8 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 			}
 
                         if ($key == 'Examiner_name') {
-                                $name = $thisField[$key];
-                                $last_name = end(explode(' ',$name));
+                                $name = explode(' ', $thisField[$key]);
+                                $last_name = end($name);
                                 $Examiner_name = $db->pselectOne("SELECT examinerID FROM examiners WHERE full_name like '%" . $last_name . "'", array());
                                 if (empty($Examiner_name)) {
                                     echo "Could not find examinerID for: $name";
@@ -102,6 +102,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 
                 $setData = array("Examiner"=>$Examiner_name,"Data_entry_completion_status"=>"Complete","Candidate_Age"=>$Candidate_Age,"Date_taken"=>$Date_taken,"Test_Version"=>$Test_Version,"test_language"=>$test_language,"TMT_A_time"=>$TMT_A_time,"TMT_A_errors"=>$TMT_A_errors,"TMT_B_time"=>$TMT_B_time,"TMT_B_errors"=>$TMT_B_errors);
 
+                echo "Looking up $PSCID $Visit_label\n\n";
                 $cid = $db->pselectOne("SELECT CommentID FROM TMT JOIN flag USING (CommentID) JOIN session ON (session.ID=flag.sessionID) JOIN candidate USING (CandID) WHERE candidate.PSCID='{$PSCID}'", array());
                 if (!empty($cid)) {
                     $whereData = array("CommentID"=>$cid);
