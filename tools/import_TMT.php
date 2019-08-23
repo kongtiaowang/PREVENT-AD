@@ -1,7 +1,7 @@
 <?php 
 require_once "../../tools/generic_includes.php";
 
-$fixedLines = file("/tmp/TMT.txt");
+$fixedLines = file("/tmp/TMT.csv");
 $thisField = array();
 $table = 'TMT';
 
@@ -120,6 +120,6 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 	}
 }
 
-echo "Rerun scoring for TMT!";
+echo "\nRerun scoring for TMT!\n";
 
 ?>
