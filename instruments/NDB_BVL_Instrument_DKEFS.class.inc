@@ -106,20 +106,62 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
 
             $this->form->addElement("static", null, "</br>");
 
-            $this->addTextElement("Stroop_Condition1_scaled_score", "Condition1 Scaled Score:");
-            $this->addTextElement("Stroop_Condition2_scaled_score", "Condition2 Scaled Score:");
-            $this->addTextElement("Stroop_Condition3_scaled_score", "Condition3 Scaled Score:");
-            $this->addTextElement("Stroop_Condition4_scaled_score", "Condition4 Scaled Score:");
+            $numbers = array(""=>null, '0'=>'0','1'=>'1','2'=>'2','3'=>'3','4'=>'4','5'=>'5','6'=>'6','7'=>'7','8'=>'8','9'=>'9','10'=>'10','11'=>'11','12'=>'12','13'=>'13','14'=>'14','15'=>'15','16'=>'16','17'=>'17','18'=>'18','19'=>'19','20'=>'20','21'=>'21','22'=>'22','23'=>'23','24'=>'24','25'=>'25','26'=>'26','27'=>'27','28'=>'28','29'=>'29','30'=>'30','31'=>'31','32'=>'32','33'=>'33','34'=>'34','35'=>'35','36'=>'36','37'=>'37','38'=>'38','39'=>'39','40'=>'40','41'=>'41','42'=>'42','43'=>'43','44'=>'44','45'=>'45','46'=>'46','47'=>'47','48'=>'48','49'=>'49','50'=>'50','51'=>'51','52'=>'52','53'=>'53','54'=>'54','55'=>'55','56'=>'56','57'=>'57','58'=>'58','59'=>'59','60'=>'60','61'=>'61','62'=>'62','63'=>'63','64'=>'64','65'=>'65','66'=>'66','67'=>'67','68'=>'68','69'=>'69','70'=>'70','71'=>'71','72'=>'72','73'=>'73','74'=>'74','75'=>'75','76'=>'76','77'=>'77','78'=>'78','79'=>'79','80'=>'80','81'=>'81','82'=>'82','83'=>'83','84'=>'84','85'=>'85','86'=>'86','87'=>'87','88'=>'88','89'=>'89','90'=>'90','not_applicable'=>'Not Applicable','not_answered'=>'Not Answered');
+
+            $this->form->addElement("select", "Color_Naming_Uncorrected", "Color Naming Uncorrected", $numbers);
+            $this->form->addElement("select", "Color_Naming_Self_Corrected", "Color Naming Self Corrected", $numbers);
+            $this->form->addElement("select", "Color_Naming_Time", "Color Naming Time", $numbers);
 
             $this->form->addElement("static", null, "</br>");
 
-            $this->addTextElement("Stroop_Condition1_2_composite_scaled_score", "Condition1+2 Composite Scaled Score:");
+            $this->form->addElement("select", "Word_Reading_Uncorrected", "Word Reading Uncorrected", $numbers);
+            $this->form->addElement("select", "Word_Reading_Self_Corrected", "Word Reading Self Corrected", $numbers);
+            $this->form->addElement("select", "Word_Reading_Time", "Word Reading Time", $numbers);
 
             $this->form->addElement("static", null, "</br>");
 
-            $this->addTextElement("Stroop_Condition3vs1_contrast_scaled_score", "Condition3vs1 Contrast Scaled Score:");
-            $this->addTextElement("Stroop_Condition4vs1_2_contrast_scaled_score", "Condition4vs1+2 Contrast Scaled Score:");
-            $this->addTextElement("Stroop_Condition4vs3_contrast_scaled_score", "Condition4vs3 Contrast Scaled Score:");
+            $this->form->addElement("select", "Inhibition_Uncorrected", "Inhibition Uncorrected", $numbers);
+            $this->form->addElement("select", "Inhibition_Self_Corrected", "Inhibition Self Corrected", $numbers);
+            $this->form->addElement("select", "Inhibition_Time", "Inhibition Time", $numbers);
+
+            $this->form->addElement("static", null, "</br>");
+
+            $this->form->addElement("select", "Switching_Uncorrected", "Switching Uncorrected", $numbers);
+            $this->form->addElement("select", "Switching_Self_Corrected", "Switching Self Corrected", $numbers);
+            $this->form->addElement("select", "Switching_Time", "Switching Time", $numbers);
+
+            $this->form->addElement("static", null, "</br>");
+
+            $this->form->addElement("static", "Color_Naming_Scaled_Score", "Color Naming Scaled Score:");
+            $this->form->addElement("static", "Word_Reading_Scaled_Score", "Word Reading Scaled Score:");
+            $this->form->addElement("static", "Inhibition_Scaled_Score", "Inhibition Scaled Score:");
+            $this->form->addElement("static", "Switching_Scaled_Score", "Switching Scaled Score:");
+
+            $this->form->addElement("static", null, "</br>");
+
+            $this->form->addElement("static", "Color_Naming_Word_Reading_Composite_Scaled_Score", "Color Naming + Word Reading Composite Scaled Score:");
+
+            $this->form->addElement("static", null, "</br>");
+
+            $this->form->addElement("static", "Inhibition_vs_Color_Naming_Contrast_Scaled_Score", "Inhibition vs Color Naming Contrast Scaled Score");
+            $this->form->addElement("static", "Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score", "Switching vs Color Naming + Word Reading Contrast Scaled Score");
+            $this->form->addElement("static", "Switching_vs_Inhibition_Contrast_Scaled_Score", "Switching vs Inhibition Contrast Scaled Score");
+
+            $this->form->addElement("static", null, "</br>");
+
+            $this->form->addElement("static", "Switching_vs_Color_Naming_Contrast_Scaled_Score", "Switching vs Color Naming Contrast Scaled Score");
+            $this->form->addElement("static", "Switching_vs_Word_Reading_Contrast_Scaled_Score", "Switching vs Word Reading Contrast Scaled Score");
+
+            $this->form->addElement("static", null, "</br>");
+
+            $this->form->addElement("static", "Color_Naming_Total_Errors_Percentile", "Color Naming Total Errors Percentile");
+            $this->form->addElement("static", "Word_Reading_Total_Errors_Percentile", "Word Reading Total Errors Percentile");
+            $this->form->addElement("static", "Inhibition_Self_Corrected_Percentile", "Inhibition Self Corrected Percentile");
+            $this->form->addElement("static", "Inhibition_Uncorrected_Percentile", "Inhibition Uncorrected Percentile");
+            $this->form->addElement("static", "Inhibition_Total_Errors_Scaled_Score", "Inhibition Total Errors Scaled Score");
+            $this->form->addElement("static", "Switching_Self_Corrected_Percentile", "Switching Self Corrected Percentile");
+            $this->form->addElement("static", "Switching_Uncorrected_Percentile", "Switching Uncorrected Percentile");
+            $this->form->addElement("static", "Switching_Total_Errors_Scaled_Score", "Switching Total Errors Scaled Score");
 
             $this->form->addElement("static", null, "</br>");
 
@@ -136,6 +178,15 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
                 return;
 
             $db =& Database::singleton();
+
+//Color Naming Scoring
+
+//Word Reading Scoring
+
+//Inhibition Scoring
+
+//Switching Scoring
+
 
             $Stroop_Condition1_scaled_score = $db->pselectOne("SELECT Stroop_Condition1_scaled_score FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $z_score_Stroop_Condition1_scaled_score = ($Stroop_Condition1_scaled_score - 10.0) / 3.0;
