@@ -226,7 +226,10 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $Switching_Scaled_Score = $db->pselectOne("SELECT Switching_Scaled_Score FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $z_score_Switching_Scaled_Score = ($Switching_Scaled_Score - 10.0) / 3.0;
 */
-            $set = array("z_score_Color_Naming_Scaled_Score"=>$z_score_Color_Naming_Scaled_Score, "z_score_Word_Reading_Scaled_Score"=>$z_score_Word_Reading_Scaled_Score, "z_score_Inhibition_Scaled_Score"=>$z_score_Inhibition_Scaled_Score, "z_score_Switching_Scaled_Score"=>$z_score_Switching_Scaled_Score);
+            $set = array("z_score_Color_Naming_Scaled_Score"=>$z_score_Color_Naming_Scaled_Score, "z_score_Word_Reading_Scaled_Score"=>$z_score_Word_Reading_Scaled_Score, "z_score_Inhibition_Scaled_Score"=>$z_score_Inhibition_Scaled_Score, "z_score_Switching_Scaled_Score"=>$z_score_Switching_Scaled_Score
+"Color_Naming_Scaled_Score"=>$Color_Naming_Scaled_Score,
+"Word_Reading_Scaled_Score"=>$Word_Reading_Scaled_Score,
+                        );
 
             if (!empty($this->commentID)) {
                 $db->update($this->table, $set, array("CommentID"=>$this->commentID));
