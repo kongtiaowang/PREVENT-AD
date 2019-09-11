@@ -204,24 +204,22 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             }
 
 
-
-//Color Naming Scoring
-
-
-
-//Word Reading Scoring
-
 //Inhibition Scoring
 
 //Switching Scoring
 
+
+
+//Color Naming Scoring
             $Color_Naming_Time = $db->pselectOne("SELECT Color_Naming_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Color_Naming_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Color_Naming WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Color_Naming_Time));
             $z_score_Color_Naming_Scaled_Score = ($Color_Naming_Scaled_Score - 10.0) / 3.0;
-/*
-            $Word_Reading_Scaled_Score = $db->pselectOne("SELECT Word_Reading_Scaled_Score FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $z_score_Word_Reading_Scaled_Score = ($Word_Reading_Scaled_Score - 10.0) / 3.0;
 
+//Word Reading Scoring
+            $Word_Reading_Time = $db->pselectOne("SELECT Word_Reading_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $Word_Reading_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Word_Reading WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Word_Reading_Time));
+            $z_score_Word_Reading_Scaled_Score = ($Word_Reading_Scaled_Score - 10.0) / 3.0;
+/*
             $Inhibition_Scaled_Score = $db->pselectOne("SELECT Inhibition_Scaled_Score FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $z_score_Inhibition_Scaled_Score = ($Inhibition_Scaled_Score - 10.0) / 3.0;
 
