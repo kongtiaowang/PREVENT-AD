@@ -204,8 +204,6 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             }
 
 
-//Inhibition Scoring
-
 //Switching Scoring
 
 
@@ -219,10 +217,12 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $Word_Reading_Time = $db->pselectOne("SELECT Word_Reading_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Word_Reading_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Word_Reading WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Word_Reading_Time));
             $z_score_Word_Reading_Scaled_Score = ($Word_Reading_Scaled_Score - 10.0) / 3.0;
-/*
-            $Inhibition_Scaled_Score = $db->pselectOne("SELECT Inhibition_Scaled_Score FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $z_score_Inhibition_Scaled_Score = ($Inhibition_Scaled_Score - 10.0) / 3.0;
 
+//Inhibition Scoring
+            $Inhibition_Time = $db->pselectOne("SELECT Inhibition_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $Inhibition_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Inhibition WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Inhibition_Time));
+            $z_score_Inhibition_Scaled_Score = ($Inhibition_Scaled_Score - 10.0) / 3.0;
+/*
             $Switching_Scaled_Score = $db->pselectOne("SELECT Switching_Scaled_Score FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $z_score_Switching_Scaled_Score = ($Switching_Scaled_Score - 10.0) / 3.0;
 */
