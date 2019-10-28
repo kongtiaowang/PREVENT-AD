@@ -66,15 +66,15 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 			if (trim($key) == 'FILE SYSTEM')
 			{
                                         $visit = null;
-				if ($thisField["$key"] == 'missing')
+				if (trim($thisField["$key"]) == 'missing')
 					$visit = 'missing';
-				elseif($thisField["$key"] == 'tarchive/2019')
+				elseif(trim($thisField["$key"]) == 'tarchive/2019')
 					$visit = '/data/preventAD/data/tarchive/2019/';
-                                elseif($thisField["$key"] == 'incoming & tarchive')
+                                elseif(trim($thisField["$key"]) == 'incoming & tarchive')
                                         $visit = '/data/preventAD/data/tarchive/';
-                                elseif($thisField["$key"] == 'tarchive')
+                                elseif(trim($thisField["$key"]) == 'tarchive')
                                         $visit = '/data/preventAD/data/tarchive/';
-                                elseif($thisField["$key"] == 'incoming')
+                                elseif(trim($thisField["$key"]) == 'incoming')
                                         $visit = '/data/incoming/data/incoming/';
 
 				echo "Visit: " . $thisField[$key] . "\n";
