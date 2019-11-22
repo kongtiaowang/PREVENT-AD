@@ -119,7 +119,7 @@ create table DKEFS_Switching_Total_Corrected_Errors_Percentile (
   PRIMARY KEY (`ID`)
 );
 
-create table DKEFS_Switching_Total_Uncrrected_Errors_Percentile (
+create table DKEFS_Switching_Total_Uncorrected_Errors_Percentile (
   `ID` int(3) unsigned NOT NULL AUTO_INCREMENT,
   `age` int(3) DEFAULT NULL,
   `raw_score` int(3) DEFAULT NULL,
