@@ -218,7 +218,7 @@ insert into DKEFS_Switching values ("", 30, 43, 13);
 insert into DKEFS_Switching values ("", 30, 42, 13);
 insert into DKEFS_Switching values ("", 30, 41, 14);
 insert into DKEFS_Switching values ("", 30, 40, 14);
-insert into DKEFS_Switching values ("", 30, 39, 14)
+insert into DKEFS_Switching values ("", 30, 39, 14);
 insert into DKEFS_Switching values ("", 30, 38, 14);
 insert into DKEFS_Switching values ("", 30, 37, 15);
 insert into DKEFS_Switching values ("", 30, 36, 15);

@@ -14,7 +14,7 @@ insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 16, 
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 16, 13, 1);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 16, 14, 1);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 16, 15, 1);
-insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 16, 16, 1); greater than or equal to 16
+insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 16, 16, 1); --greater than or equal to 16
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 20, 0, 100);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 20, 1, 48);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 20, 2, 25);
@@ -31,7 +31,7 @@ insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 20, 
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 20, 13, 1);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 20, 14, 1);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 20, 15, 1);
-insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 20, 16, 1); greater than or equal to 16
+insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 20, 16, 1);-- greater than or equal to 16
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 30, 0, 100);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 30, 1, 44);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 30, 2, 20);
@@ -82,7 +82,7 @@ insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 50, 
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 50, 13, 1);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 50, 14, 1);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 50, 15, 1);
-insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 50, 16, 1); greater than or equal to 16
+insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 50, 16, 1); --greater than or equal to 16
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 60, 0, 100);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 60, 1, 57);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 60, 2, 34);
@@ -133,5 +133,5 @@ insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 80, 
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 80, 13, 5);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 80, 14, 4);
 insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 80, 15, 3);
-insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 80, 16, 2); greater than or equal to 16
+insert into DKEFS_Switching_Total_Uncorrected_Errors_Percentile values ("", 80, 16, 2); --greater than or equal to 16
 

@@ -222,7 +222,7 @@ insert into DKEFS_Word_Reading values ("", 70, 21, 12);
 insert into DKEFS_Word_Reading values ("", 70, 20. 13);
 insert into DKEFS_Word_Reading values ("", 70, 19, 13);
 insert into DKEFS_Word_Reading values ("", 70, 18, 14);
-insert into DKEFS_Word_Reading values ("", 70, 17, 14)
+insert into DKEFS_Word_Reading values ("", 70, 17, 14);
 insert into DKEFS_Word_Reading values ("", 70, 16, 15);
 insert into DKEFS_Word_Reading values ("", 70, 15, 15);
 insert into DKEFS_Word_Reading values ("", 70, 14, 16);
@@ -262,7 +262,7 @@ insert into DKEFS_Word_Reading values ("", 80, 18, 14);
 insert into DKEFS_Word_Reading values ("", 80, 17, 15);
 insert into DKEFS_Word_Reading values ("", 80, 16, 15);
 insert into DKEFS_Word_Reading values ("", 80, 15, 16);
-insert into DKEFS_Word_Reading values ("", 80, 14, 16)
+insert into DKEFS_Word_Reading values ("", 80, 14, 16);
 insert into DKEFS_Word_Reading values ("", 80, 13, 17);
 insert into DKEFS_Word_Reading values ("", 80, 12, 17);
 insert into DKEFS_Word_Reading values ("", 80, 11, 18);
