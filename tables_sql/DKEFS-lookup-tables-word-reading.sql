@@ -186,7 +186,7 @@ insert into DKEFS_Word_Reading values ("", 60, 19, 13);
 insert into DKEFS_Word_Reading values ("", 60, 18, 13);
 insert into DKEFS_Word_Reading values ("", 60, 17, 14);
 insert into DKEFS_Word_Reading values ("", 60, 16, 14);
-insert into DKEFS_Word_Reading values ("", 60, 15, 15)
+insert into DKEFS_Word_Reading values ("", 60, 15, 15);
 insert into DKEFS_Word_Reading values ("", 60, 14, 15);
 insert into DKEFS_Word_Reading values ("", 60, 13, 16);
 insert into DKEFS_Word_Reading values ("", 60, 12, 16);

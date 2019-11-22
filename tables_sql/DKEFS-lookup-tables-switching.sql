@@ -1,6 +1,6 @@
 insert into DKEFS_Switching values ("", 16, 100, 1); -- care here, because value is asking for ">99", the database needs to differentiate this and the row below
 insert into DKEFS_Switching values ("", 16, 99, 2);
-insert into DKEFS_Switching values ("", 16, 98, 2):
+insert into DKEFS_Switching values ("", 16, 98, 2);
 insert into DKEFS_Switching values ("", 16, 97, 2);
 insert into DKEFS_Switching values ("", 16, 96, 2);
 insert into DKEFS_Switching values ("", 16, 95, 2);
@@ -228,7 +228,7 @@ insert into DKEFS_Switching values ("", 30, 33, 15);
 insert into DKEFS_Switching values ("", 30, 32, 16);
 insert into DKEFS_Switching values ("", 30, 31, 16);
 insert into DKEFS_Switching values ("", 30, 30, 16);
-insert into DKEFS_Switching values ("", 30, 29, 16):
+insert into DKEFS_Switching values ("", 30, 29, 16);
 insert into DKEFS_Switching values ("", 30, 28, 16);
 insert into DKEFS_Switching values ("", 30, 27, 16);
 insert into DKEFS_Switching values ("", 30, 26, 17);
@@ -717,7 +717,7 @@ insert into DKEFS_Switching values ("", 80, 144, 5);
 insert into DKEFS_Switching values ("", 80, 143, 5);
 insert into DKEFS_Switching values ("", 80, 142, 5);
 insert into DKEFS_Switching values ("", 80, 141, 5);
-insert into DKEFS_Switching values ("", 80, 140, 5):
+insert into DKEFS_Switching values ("", 80, 140, 5);
 insert into DKEFS_Switching values ("", 80, 139, 5);
 insert into DKEFS_Switching values ("", 80, 138, 5);
 insert into DKEFS_Switching values ("", 80, 137, 5);
@@ -801,7 +801,7 @@ insert into DKEFS_Switching values ("", 80, 60, 15);
 insert into DKEFS_Switching values ("", 80, 59, 15);
 insert into DKEFS_Switching values ("", 80, 58, 15);
 insert into DKEFS_Switching values ("", 80, 57, 15);
-insert into DKEFS_Switching values ("", 80, 56, 15):
+insert into DKEFS_Switching values ("", 80, 56, 15);
 insert into DKEFS_Switching values ("", 80, 55, 15);
 insert into DKEFS_Switching values ("", 80, 54, 15);
 insert into DKEFS_Switching values ("", 80, 53, 16);
