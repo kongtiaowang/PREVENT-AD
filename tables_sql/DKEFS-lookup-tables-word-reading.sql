@@ -219,7 +219,7 @@ insert into DKEFS_Word_Reading values ("", 70, 24, 11);
 insert into DKEFS_Word_Reading values ("", 70, 23, 11);
 insert into DKEFS_Word_Reading values ("", 70, 22, 12);
 insert into DKEFS_Word_Reading values ("", 70, 21, 12);
-insert into DKEFS_Word_Reading values ("", 70, 20. 13);
+insert into DKEFS_Word_Reading values ("", 70, 20, 13);
 insert into DKEFS_Word_Reading values ("", 70, 19, 13);
 insert into DKEFS_Word_Reading values ("", 70, 18, 14);
 insert into DKEFS_Word_Reading values ("", 70, 17, 14);
