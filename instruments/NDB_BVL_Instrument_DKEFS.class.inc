@@ -241,26 +241,57 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $diff_switching_inhibition = $Switching_Scaled_Score - $Inhibition_Scaled_Score;
             $Switching_vs_Inhibition_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Inhibition_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_switching_inhibition));
 
+//switching vs color naming contrast
+            $diff_switching_color_naming = $Switching_Scaled_Score - $Color_Naming_Scaled_Score;
+            $Switching_vs_Color_Naming_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Color_Naming_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_switching_color_naming));
+
+//switching vs word reading contrast
+            $diff_switching_word_reading = $Switching_Scaled_Score - $Word_Reading_Scaled_Score;
+            $Switching_vs_Word_Reading_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Word_Reading_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_switching_word_reading));
+
+//color naming total errors percentile
+            $Color_Naming_Self_Corrected = $db->pselectOne("SELECT Color_Naming_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $Color_Naming_Uncorrected = $db->pselectOne("SELECT Color_Naming_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $total_color_naming_errors = $Color_Naming_Self_Corrected + $Color_Naming_Uncorrected;
+            $Color_Naming_Total_Errors_Percentile = $db->pselectOne("SELECT scaled_score FROM Color_Naming_Total_Errors_PercentileWHERE raw_score:=raw_score", array("raw_score"=>$total_color_naming_errors));
+
+//word reading total errors percentile
+
+Word_Reading_Total_Errors_Percentile
+//inhibition corrected percentile
+
+Inhibition_Self_Corrected_Percentile
+//inhibition uncorrected percentile
+
+Inhibition_Uncorrected_Percentile
+//inhibition total errors scaled score
+Inhibition_Total_Errors_Scaled_Score
+
+//switching corrected percentile
+Switching_Self_Corrected_Percentile
+
+//switching uncorrected percentile
+Switching_Uncorrected_Percentile
+
+//switching total errors scaled score
+Switching_Total_Errors_Scaled_Score
+
 
             $set = array("z_score_Color_Naming_Scaled_Score"=>$z_score_Color_Naming_Scaled_Score, "z_score_Word_Reading_Scaled_Score"=>$z_score_Word_Reading_Scaled_Score, "z_score_Inhibition_Scaled_Score"=>$z_score_Inhibition_Scaled_Score, "z_score_Switching_Scaled_Score"=>$z_score_Switching_Scaled_Score, "Color_Naming_Scaled_Score"=>$Color_Naming_Scaled_Score, "Word_Reading_Scaled_Score"=>$Word_Reading_Scaled_Score, "Inhibition_Scaled_Score"=>$Inhibition_Scaled_Score,"Switching_Scaled_Score"=>$Switching_Scaled_Score,
 "Color_Naming_Word_Reading_Composite_Scaled_Score"=>$Color_Naming_Word_Reading_Composite_Scaled_Score,
 "Inhibition_vs_Color_Naming_Contrast_Scaled_Score"=>$Inhibition_vs_Color_Naming_Contrast_Scaled_Score,
 "Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score"=>$Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score,
 "Switching_vs_Inhibition_Contrast_Scaled_Score"=>$Switching_vs_Inhibition_Contrast_Scaled_Score,
-
-
-
-| Switching_vs_Color_Naming_Contrast_Scaled_Score              | int(3)                        | YES  |     | NULL              |                             |
-| Switching_vs_Word_Reading_Contrast_Scaled_Score              | int(3)                        | YES  |     | NULL              |                             |
-| Color_Naming_Total_Errors_Percentile                         | int(3)                        | YES  |     | NULL              |                             |
-| Word_Reading_Total_Errors_Percentile                         | int(3)                        | YES  |     | NULL              |                             |
-| Inhibition_Self_Corrected_Percentile                         | int(3)                        | YES  |     | NULL              |                             |
-| Inhibition_Uncorrected_Percentile                            | int(3)                        | YES  |     | NULL              |                             |
-| Inhibition_Total_Errors_Scaled_Score                         | int(3)                        | YES  |     | NULL              |                             |
-| Switching_Self_Corrected_Percentile                          | int(3)                        | YES  |     | NULL              |                             |
-| Switching_Uncorrected_Percentile                             | int(3)                        | YES  |     | NULL              |                             |
-| Switching_Total_Errors_Scaled_Score 
-
+"Switching_vs_Color_Naming_Contrast_Scaled_Score"=>$Switching_vs_Color_Naming_Contrast_Scaled_Score,
+"Switching_vs_Word_Reading_Contrast_Scaled_Score"=>$Switching_vs_Word_Reading_Contrast_Scaled_Score,
+"Color_Naming_Total_Errors_Percentile"=>$Color_Naming_Total_Errors_Percentile,
+"Word_Reading_Total_Errors_Percentile"=>$Word_Reading_Total_Errors_Percentile,
+"Inhibition_Self_Corrected_Percentile"=>$Inhibition_Self_Corrected_Percentile,
+"Inhibition_Uncorrected_Percentile"=>$Inhibition_Uncorrected_Percentile,
+"Inhibition_Total_Errors_Scaled_Score"=>$Inhibition_Total_Errors_Scaled_Score,
+"Switching_Self_Corrected_Percentile"=>$Switching_Self_Corrected_Percentile,
+"Switching_Uncorrected_Percentile"=>$Switching_Uncorrected_Percentile,
+"Switching_Total_Errors_Scaled_Score"=>$Switching_Total_Errors_Scaled_Score
 );
 
             if (!empty($this->commentID)) {
