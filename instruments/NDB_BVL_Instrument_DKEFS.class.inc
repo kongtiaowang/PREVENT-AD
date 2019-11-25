@@ -227,18 +227,28 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
 
 //color naming word reading
             $sum_color_naming_word_reading = $Color_Naming_Scaled_Score + $Word_Reading_Scaled_Score;
-            $Color_Naming_Word_Reading_Composite_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Color_Naming_Word_Reading WHERE raw_score:=raw", array("raw"=>$sum_color_naming_word_reading));
+            $Color_Naming_Word_Reading_Composite_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Color_Naming_Word_Reading WHERE raw_score:=raw_score", array("raw_score"=>$sum_color_naming_word_reading));
 
-//
+//inhibition vs color naming contrast
+            $diff_inhibition_color_naming = $Inhibition_Scaled_Score - $Color_Naming_Scaled_Score;
+            $Inhibition_vs_Color_Naming_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Inhibition_vs_Color_Naming_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_inhibition_color_naming));
+
+//switching vs color naming word reading contrast
+            $diff_switching_color_naming_word_reading = $Switching_Scaled_Score - $sum_color_naming_word_reading;
+            $Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_switching_color_naming_word_reading));
+
+
 
 
 
             $set = array("z_score_Color_Naming_Scaled_Score"=>$z_score_Color_Naming_Scaled_Score, "z_score_Word_Reading_Scaled_Score"=>$z_score_Word_Reading_Scaled_Score, "z_score_Inhibition_Scaled_Score"=>$z_score_Inhibition_Scaled_Score, "z_score_Switching_Scaled_Score"=>$z_score_Switching_Scaled_Score, "Color_Naming_Scaled_Score"=>$Color_Naming_Scaled_Score, "Word_Reading_Scaled_Score"=>$Word_Reading_Scaled_Score, "Inhibition_Scaled_Score"=>$Inhibition_Scaled_Score,"Switching_Scaled_Score"=>$Switching_Scaled_Score,
 "Color_Naming_Word_Reading_Composite_Scaled_Score"=>$Color_Naming_Word_Reading_Composite_Scaled_Score,
+"Inhibition_vs_Color_Naming_Contrast_Scaled_Score"=>$Inhibition_vs_Color_Naming_Contrast_Scaled_Score,
+"Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score"=>$Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score,
+""=>$,
 
 
-| Inhibition_vs_Color_Naming_Contrast_Scaled_Score             | int(3)                        | YES  |     | NULL              |                             |
-| Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score | int(3)                        | YES  |     | NULL              |                             |
+
 | Switching_vs_Inhibition_Contrast_Scaled_Score                | int(3)                        | YES  |     | NULL              |                             |
 | Switching_vs_Color_Naming_Contrast_Scaled_Score              | int(3)                        | YES  |     | NULL              |                             |
 | Switching_vs_Word_Reading_Contrast_Scaled_Score              | int(3)                        | YES  |     | NULL              |                             |
