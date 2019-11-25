@@ -44,7 +44,7 @@ insert into DKEFS_Inhibition values ("", 16, 47, 11);
 insert into DKEFS_Inhibition values ("", 16, 46, 11);
 insert into DKEFS_Inhibition values ("", 16, 45, 11);
 insert into DKEFS_Inhibition values ("", 16, 44, 12);
-insert into DKEFS_Inhibition values ("", 16, 43 12);
+insert into DKEFS_Inhibition values ("", 16, 43, 12);
 insert into DKEFS_Inhibition values ("", 16, 42, 12);
 insert into DKEFS_Inhibition values ("", 16, 41, 12);
 insert into DKEFS_Inhibition values ("", 16, 40, 13);
