@@ -16,7 +16,7 @@ insert into DKEFS_Inhibition_vs_Color_Naming values ("", 5, 15);
 insert into DKEFS_Inhibition_vs_Color_Naming values ("", 6, 16);
 insert into DKEFS_Inhibition_vs_Color_Naming values ("", 7, 17);
 insert into DKEFS_Inhibition_vs_Color_Naming values ("", 8, 18);
-insert into DKEFS_Inhibition_vs_Color_Naming values ("", 9. 19); -- all >8
+insert into DKEFS_Inhibition_vs_Color_Naming values ("", 9, 19); -- all >8
 insert into DKEFS_Switching_vs_Color_Naming_Word_Reading values ("", -9, 1);
 insert into DKEFS_Switching_vs_Color_Naming_Word_Reading values ("", -8, 2);
 insert into DKEFS_Switching_vs_Color_Naming_Word_Reading values ("", -7, 3);
@@ -35,7 +35,7 @@ insert into DKEFS_Switching_vs_Color_Naming_Word_Reading values ("", 5, 15);
 insert into DKEFS_Switching_vs_Color_Naming_Word_Reading values ("", 6, 16);
 insert into DKEFS_Switching_vs_Color_Naming_Word_Reading values ("", 7, 17);
 insert into DKEFS_Switching_vs_Color_Naming_Word_Reading values ("", 8, 18);
-insert into DKEFS_Switching_vs_Color_Naming_Word_Reading values ("", 9. 19); -- all >8
+insert into DKEFS_Switching_vs_Color_Naming_Word_Reading values ("", 9, 19); -- all >8
 insert into DKEFS_Switching_vs_Inhibition values ("", -6, 1);
 insert into DKEFS_Switching_vs_Inhibition values ("", -7, 2);
 insert into DKEFS_Switching_vs_Inhibition values ("", -6, 3);
@@ -94,5 +94,5 @@ insert into DKEFS_Switching_vs_Word_Reading values ("", 5, 15);
 insert into DKEFS_Switching_vs_Word_Reading values ("", 6, 16);
 insert into DKEFS_Switching_vs_Word_Reading values ("", 7, 17);
 insert into DKEFS_Switching_vs_Word_Reading values ("", 8, 18);
-insert into DKEFS_Switching_vs_Word_Reading values ("", 9. 19); -- all >8
+insert into DKEFS_Switching_vs_Word_Reading values ("", 9, 19); -- all >8
 
