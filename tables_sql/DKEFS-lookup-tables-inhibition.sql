@@ -190,7 +190,7 @@ insert into DKEFS_Inhibition values ("", 30, 50, 11);
 insert into DKEFS_Inhibition values ("", 30, 49, 11);
 insert into DKEFS_Inhibition values ("", 30, 48, 11);
 insert into DKEFS_Inhibition values ("", 30, 47, 11);
-insert into DKEFS_Inhibition values ("", 30, 46. 12);
+insert into DKEFS_Inhibition values ("", 30, 46, 12);
 insert into DKEFS_Inhibition values ("", 30, 45, 12);
 insert into DKEFS_Inhibition values ("", 30, 44, 12);
 insert into DKEFS_Inhibition values ("", 30, 43, 12);
