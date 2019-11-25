@@ -4,7 +4,7 @@ insert into DKEFS_Color_Naming_Word_Reading values ("", 4, 2);
 insert into DKEFS_Color_Naming_Word_Reading values ("", 5, 3);
 insert into DKEFS_Color_Naming_Word_Reading values ("", 6, 3);
 insert into DKEFS_Color_Naming_Word_Reading values ("", 7, 4);
-insert into DKEFS_Color_Naming_Word_Reading values ("", 8. 4);
+insert into DKEFS_Color_Naming_Word_Reading values ("", 8, 4);
 insert into DKEFS_Color_Naming_Word_Reading values ("", 9, 5);
 insert into DKEFS_Color_Naming_Word_Reading values ("", 10, 5);
 insert into DKEFS_Color_Naming_Word_Reading values ("", 11, 6);
