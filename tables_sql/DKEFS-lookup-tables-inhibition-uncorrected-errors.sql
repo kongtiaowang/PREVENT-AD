@@ -113,7 +113,7 @@ insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 80,
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 80, 7, 8);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 80, 8, 6);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 80, 9, 5);
-insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 80,`10, 3);
+insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 80, 10, 3);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 80, 11, 2);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 80, 12, 1);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 80, 13, 1);
