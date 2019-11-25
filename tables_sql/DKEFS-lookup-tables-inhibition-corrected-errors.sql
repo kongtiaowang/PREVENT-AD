@@ -8,7 +8,7 @@ insert into DKEFS_Inhibition_Total_Corrected_Errors_Percentile values ("", 16, 6
 insert into DKEFS_Inhibition_Total_Corrected_Errors_Percentile values ("", 16, 7, 1);
 insert into DKEFS_Inhibition_Total_Corrected_Errors_Percentile values ("", 16, 8, 1);
 insert into DKEFS_Inhibition_Total_Corrected_Errors_Percentile values ("", 16, 9, 1);
-insert into DKEFS_Inhibition_Total_Corrected_Errors_Percentile values ("", 16, 10, 1); --greater than or equal to 10
+insert into DKEFS_Inhibition_Total_Corrected_Errors_Percentile values ("", 16, 10, 1); -- greater than or equal to 10
 insert into DKEFS_Inhibition_Total_Corrected_Errors_Percentile values ("", 20, 0, 100);
 insert into DKEFS_Inhibition_Total_Corrected_Errors_Percentile values ("", 20, 1, 20);
 insert into DKEFS_Inhibition_Total_Corrected_Errors_Percentile values ("", 20, 2, 15);
