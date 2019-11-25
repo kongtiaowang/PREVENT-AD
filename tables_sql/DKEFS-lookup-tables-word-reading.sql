@@ -149,7 +149,7 @@ insert into DKEFS_Word_Reading values ("", 50, 19, 12);
 insert into DKEFS_Word_Reading values ("", 50, 18, 13);
 insert into DKEFS_Word_Reading values ("", 50, 17, 13);
 insert into DKEFS_Word_Reading values ("", 50, 16, 14);
-insert into DKEFS_Word_Reading values ("", 50,`15, 14);
+insert into DKEFS_Word_Reading values ("", 50, 15, 14);
 insert into DKEFS_Word_Reading values ("", 50, 14, 15);
 insert into DKEFS_Word_Reading values ("", 50, 13, 15);
 insert into DKEFS_Word_Reading values ("", 50, 12, 16);
