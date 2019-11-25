@@ -253,11 +253,14 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $Color_Naming_Self_Corrected = $db->pselectOne("SELECT Color_Naming_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Color_Naming_Uncorrected = $db->pselectOne("SELECT Color_Naming_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $total_color_naming_errors = $Color_Naming_Self_Corrected + $Color_Naming_Uncorrected;
-            $Color_Naming_Total_Errors_Percentile = $db->pselectOne("SELECT scaled_score FROM Color_Naming_Total_Errors_PercentileWHERE raw_score:=raw_score", array("raw_score"=>$total_color_naming_errors));
+            $Color_Naming_Total_Errors_Percentile = $db->pselectOne("SELECT scaled_score FROM Color_Naming_Total_Errors_Percentile WHERE raw_score:=raw_score", array("raw_score"=>$total_color_naming_errors));
 
 //word reading total errors percentile
+            $Word_Reading_Self_Corrected = $db->pselectOne("SELECT Word_Reading_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $Word_Reading_Uncorrected = $db->pselectOne("SELECT Word_Reading_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $total_word_reading_errors = $Word_Reading_Self_Corrected + $Word_Reading_Uncorrected;
+            $Word_Reading_Total_Errors_Percentile = $db->pselectOne("SELECT scaled_score FROM Word_Reading_Total_Errors_Percentile WHERE raw_score:=raw_score", array("raw_score"=>$total_word_reading_errors));
 
-Word_Reading_Total_Errors_Percentile
 //inhibition corrected percentile
 
 Inhibition_Self_Corrected_Percentile
