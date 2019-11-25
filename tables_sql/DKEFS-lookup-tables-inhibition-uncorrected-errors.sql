@@ -57,7 +57,7 @@ insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 40,
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 40, 11, 1);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 40, 12, 1);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 40, 13, 1);
-insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 40, 14, 1); --greater than or equal to 14
+insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 40, 14, 1); -- greater than or equal to 14
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 50, 0, 100);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 50, 1, 30);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 50, 2, 18);
@@ -72,7 +72,7 @@ insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 50,
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 50, 11, 1);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 50, 12, 1);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 50, 13, 1);
-insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 50, 14, 1); --greater than or equal to 14
+insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 50, 14, 1); -- greater than or equal to 14
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 60, 0, 100);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 60, 1, 38);
 insert into DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile values ("", 60, 2, 20);
