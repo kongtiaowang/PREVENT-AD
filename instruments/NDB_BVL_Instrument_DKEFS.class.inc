@@ -221,17 +221,37 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $z_score_Inhibition_Scaled_Score = ($Inhibition_Scaled_Score - 10.0) / 3.0;
 
 //Switching Scoring
-            $Switching_Timee = $db->pselectOne("Switching_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $Switching_Timee = $db->pselectOne("SELECT Switching_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Switching_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Switching_Time));
             $z_score_Switching_Scaled_Score = ($Switching_Scaled_Score - 10.0) / 3.0;
 
-//dkefs color naming word reading
+//color naming word reading
+            $sum_color_naming_word_reading = $Color_Naming_Scaled_Score + $Word_Reading_Scaled_Score;
+            $Color_Naming_Word_Reading_Composite_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Color_Naming_Word_Reading WHERE raw_score:=raw", array("raw"=>$sum_color_naming_word_reading));
+
+//
 
 
 
+            $set = array("z_score_Color_Naming_Scaled_Score"=>$z_score_Color_Naming_Scaled_Score, "z_score_Word_Reading_Scaled_Score"=>$z_score_Word_Reading_Scaled_Score, "z_score_Inhibition_Scaled_Score"=>$z_score_Inhibition_Scaled_Score, "z_score_Switching_Scaled_Score"=>$z_score_Switching_Scaled_Score, "Color_Naming_Scaled_Score"=>$Color_Naming_Scaled_Score, "Word_Reading_Scaled_Score"=>$Word_Reading_Scaled_Score, "Inhibition_Scaled_Score"=>$Inhibition_Scaled_Score,"Switching_Scaled_Score"=>$Switching_Scaled_Score,
+"Color_Naming_Word_Reading_Composite_Scaled_Score"=>$Color_Naming_Word_Reading_Composite_Scaled_Score,
 
 
-            $set = array("z_score_Color_Naming_Scaled_Score"=>$z_score_Color_Naming_Scaled_Score, "z_score_Word_Reading_Scaled_Score"=>$z_score_Word_Reading_Scaled_Score, "z_score_Inhibition_Scaled_Score"=>$z_score_Inhibition_Scaled_Score, "z_score_Switching_Scaled_Score"=>$z_score_Switching_Scaled_Score, "Color_Naming_Scaled_Score"=>$Color_Naming_Scaled_Score, "Word_Reading_Scaled_Score"=>$Word_Reading_Scaled_Score, "Inhibition_Scaled_Score"=>$Inhibition_Scaled_Score,"Switching_Scaled_Score"=>$Switching_Scaled_Score);
+| Inhibition_vs_Color_Naming_Contrast_Scaled_Score             | int(3)                        | YES  |     | NULL              |                             |
+| Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score | int(3)                        | YES  |     | NULL              |                             |
+| Switching_vs_Inhibition_Contrast_Scaled_Score                | int(3)                        | YES  |     | NULL              |                             |
+| Switching_vs_Color_Naming_Contrast_Scaled_Score              | int(3)                        | YES  |     | NULL              |                             |
+| Switching_vs_Word_Reading_Contrast_Scaled_Score              | int(3)                        | YES  |     | NULL              |                             |
+| Color_Naming_Total_Errors_Percentile                         | int(3)                        | YES  |     | NULL              |                             |
+| Word_Reading_Total_Errors_Percentile                         | int(3)                        | YES  |     | NULL              |                             |
+| Inhibition_Self_Corrected_Percentile                         | int(3)                        | YES  |     | NULL              |                             |
+| Inhibition_Uncorrected_Percentile                            | int(3)                        | YES  |     | NULL              |                             |
+| Inhibition_Total_Errors_Scaled_Score                         | int(3)                        | YES  |     | NULL              |                             |
+| Switching_Self_Corrected_Percentile                          | int(3)                        | YES  |     | NULL              |                             |
+| Switching_Uncorrected_Percentile                             | int(3)                        | YES  |     | NULL              |                             |
+| Switching_Total_Errors_Scaled_Score 
+
+);
 
             if (!empty($this->commentID)) {
                 $db->update($this->table, $set, array("CommentID"=>$this->commentID));
