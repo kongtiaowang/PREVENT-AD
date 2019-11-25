@@ -237,19 +237,19 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $diff_switching_color_naming_word_reading = $Switching_Scaled_Score - $sum_color_naming_word_reading;
             $Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_switching_color_naming_word_reading));
 
-
-
+//switching vs inhibition contrast
+            $diff_switching_inhibition = $Switching_Scaled_Score - $Inhibition_Scaled_Score;
+            $Switching_vs_Inhibition_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Inhibition_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_switching_inhibition));
 
 
             $set = array("z_score_Color_Naming_Scaled_Score"=>$z_score_Color_Naming_Scaled_Score, "z_score_Word_Reading_Scaled_Score"=>$z_score_Word_Reading_Scaled_Score, "z_score_Inhibition_Scaled_Score"=>$z_score_Inhibition_Scaled_Score, "z_score_Switching_Scaled_Score"=>$z_score_Switching_Scaled_Score, "Color_Naming_Scaled_Score"=>$Color_Naming_Scaled_Score, "Word_Reading_Scaled_Score"=>$Word_Reading_Scaled_Score, "Inhibition_Scaled_Score"=>$Inhibition_Scaled_Score,"Switching_Scaled_Score"=>$Switching_Scaled_Score,
 "Color_Naming_Word_Reading_Composite_Scaled_Score"=>$Color_Naming_Word_Reading_Composite_Scaled_Score,
 "Inhibition_vs_Color_Naming_Contrast_Scaled_Score"=>$Inhibition_vs_Color_Naming_Contrast_Scaled_Score,
 "Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score"=>$Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score,
-""=>$,
+"Switching_vs_Inhibition_Contrast_Scaled_Score"=>$Switching_vs_Inhibition_Contrast_Scaled_Score,
 
 
 
-| Switching_vs_Inhibition_Contrast_Scaled_Score                | int(3)                        | YES  |     | NULL              |                             |
 | Switching_vs_Color_Naming_Contrast_Scaled_Score              | int(3)                        | YES  |     | NULL              |                             |
 | Switching_vs_Word_Reading_Contrast_Scaled_Score              | int(3)                        | YES  |     | NULL              |                             |
 | Color_Naming_Total_Errors_Percentile                         | int(3)                        | YES  |     | NULL              |                             |
