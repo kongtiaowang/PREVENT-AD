@@ -269,7 +269,7 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $Inhibition_Uncorrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Uncorrected));
 //inhibition total errors scaled score
             $total_inhibition_errors = $Inhibition_Self_Corrected + $Inhibition_Uncorrected;
-            $Inhibition_Total_Errors_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Inhibition_Total_Errors WHERE raw_score=:raw_score", array("raw_score"=>$total_inhibition_errors));
+            $Inhibition_Total_Errors_Scaled_Score = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Errors WHERE raw_score=:raw_score", array("raw_score"=>$total_inhibition_errors));
 
 //switching corrected percentile
             $Switching_Self_Corrected = $db->pselectOne("SELECT Switching_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
@@ -279,7 +279,7 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $Switching_Uncorrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Uncorrected_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Uncorrected));
 //switching total errors scaled score
             $total_switching_errors = $Switching_Self_Corrected + $Switching_Uncorrected;
-            $Switching_Total_Errors_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching_Total_Errors WHERE raw_score=:raw_score", array("raw_score"=>$total_switching_errors));
+            $Switching_Total_Errors_Scaled_Score = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Errors WHERE raw_score=:raw_score", array("raw_score"=>$total_switching_errors));
 
             $set = array("z_score_Color_Naming_Scaled_Score"=>$z_score_Color_Naming_Scaled_Score, "z_score_Word_Reading_Scaled_Score"=>$z_score_Word_Reading_Scaled_Score, "z_score_Inhibition_Scaled_Score"=>$z_score_Inhibition_Scaled_Score, "z_score_Switching_Scaled_Score"=>$z_score_Switching_Scaled_Score, "Color_Naming_Scaled_Score"=>$Color_Naming_Scaled_Score, "Word_Reading_Scaled_Score"=>$Word_Reading_Scaled_Score, "Inhibition_Scaled_Score"=>$Inhibition_Scaled_Score,"Switching_Scaled_Score"=>$Switching_Scaled_Score,
 "Color_Naming_Word_Reading_Composite_Scaled_Score"=>$Color_Naming_Word_Reading_Composite_Scaled_Score,
