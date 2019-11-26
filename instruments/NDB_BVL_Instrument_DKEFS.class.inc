@@ -253,30 +253,30 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $Color_Naming_Self_Corrected = $db->pselectOne("SELECT Color_Naming_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Color_Naming_Uncorrected = $db->pselectOne("SELECT Color_Naming_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $total_color_naming_errors = $Color_Naming_Self_Corrected + $Color_Naming_Uncorrected;
-            $Color_Naming_Total_Errors_Percentile = $db->pselectOne("SELECT scaled_score FROM DKEFS_Color_Naming_Total_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$total_color_naming_errors));
+            $Color_Naming_Total_Errors_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Color_Naming_Total_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$total_color_naming_errors));
 
 //word reading total errors percentile
             $Word_Reading_Self_Corrected = $db->pselectOne("SELECT Word_Reading_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Word_Reading_Uncorrected = $db->pselectOne("SELECT Word_Reading_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $total_word_reading_errors = $Word_Reading_Self_Corrected + $Word_Reading_Uncorrected;
-            $Word_Reading_Total_Errors_Percentile = $db->pselectOne("SELECT scaled_score FROM DKEFS_Word_Reading_Total_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$total_word_reading_errors));
+            $Word_Reading_Total_Errors_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Word_Reading_Total_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$total_word_reading_errors));
 
 //inhibition corrected percentile
             $Inhibition_Self_Corrected = $db->pselectOne("SELECT Inhibition_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $Inhibition_Self_Corrected_Percentile = $db->pselectOne("SELECT scaled_score FROM DKEFS_Inhibition_Self_Corrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Self_Corrected));
+            $Inhibition_Self_Corrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Self_Corrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Self_Corrected));
 //inhibition uncorrected percentile
             $Inhibition_Uncorrected = $db->pselectOne("SELECT Inhibition_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $Inhibition_Uncorrected_Percentile = $db->pselectOne("SELECT scaled_score FROM DKEFS_Inhibition_Uncorrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Uncorrected));
+            $Inhibition_Uncorrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Uncorrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Uncorrected));
 //inhibition total errors scaled score
             $total_inhibition_errors = $Inhibition_Self_Corrected + $Inhibition_Uncorrected;
             $Inhibition_Total_Errors_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Inhibition_Total_Errors_Scaled_Score WHERE raw_score=:raw_score", array("raw_score"=>$total_inhibition_errors));
 
 //switching corrected percentile
             $Switching_Self_Corrected = $db->pselectOne("SELECT Switching_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $Switching_Self_Corrected_Percentile = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching_Self_Corrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Self_Corrected));
+            $Switching_Self_Corrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Self_Corrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Self_Corrected));
 //switching uncorrected percentile
             $Switching_Uncorrected = $db->pselectOne("SELECT Switching_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $Switching_Uncorrected_Percentile = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching_Uncorrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Uncorrected));
+            $Switching_Uncorrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Uncorrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Uncorrected));
 //switching total errors scaled score
             $total_switching_errors = $Switching_Self_Corrected + $Switching_Uncorrected;
             $Switching_Total_Errors_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching_Total_Errors_Scaled_Score WHERE raw_score=:raw_score", array("raw_score"=>$total_switching_errors));
