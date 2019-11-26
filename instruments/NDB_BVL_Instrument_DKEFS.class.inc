@@ -221,65 +221,65 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $z_score_Inhibition_Scaled_Score = ($Inhibition_Scaled_Score - 10.0) / 3.0;
 
 //Switching Scoring
-            $Switching_Timee = $db->pselectOne("SELECT Switching_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $Switching_Time = $db->pselectOne("SELECT Switching_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Switching_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Switching_Time));
             $z_score_Switching_Scaled_Score = ($Switching_Scaled_Score - 10.0) / 3.0;
 
 //color naming word reading
             $sum_color_naming_word_reading = $Color_Naming_Scaled_Score + $Word_Reading_Scaled_Score;
-            $Color_Naming_Word_Reading_Composite_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Color_Naming_Word_Reading WHERE raw_score:=raw_score", array("raw_score"=>$sum_color_naming_word_reading));
+            $Color_Naming_Word_Reading_Composite_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Color_Naming_Word_Reading WHERE raw_score=:raw_score", array("raw_score"=>$sum_color_naming_word_reading));
 
 //inhibition vs color naming contrast
             $diff_inhibition_color_naming = $Inhibition_Scaled_Score - $Color_Naming_Scaled_Score;
-            $Inhibition_vs_Color_Naming_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Inhibition_vs_Color_Naming_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_inhibition_color_naming));
+            $Inhibition_vs_Color_Naming_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Inhibition_vs_Color_Naming_Contrast_Scaled_Score WHERE raw_score=:raw_score", array("raw_score"=>$diff_inhibition_color_naming));
 
 //switching vs color naming word reading contrast
             $diff_switching_color_naming_word_reading = $Switching_Scaled_Score - $sum_color_naming_word_reading;
-            $Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_switching_color_naming_word_reading));
+            $Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score WHERE raw_score=:raw_score", array("raw_score"=>$diff_switching_color_naming_word_reading));
 
 //switching vs inhibition contrast
             $diff_switching_inhibition = $Switching_Scaled_Score - $Inhibition_Scaled_Score;
-            $Switching_vs_Inhibition_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Inhibition_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_switching_inhibition));
+            $Switching_vs_Inhibition_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Inhibition_Contrast_Scaled_Score WHERE raw_score=:raw_score", array("raw_score"=>$diff_switching_inhibition));
 
 //switching vs color naming contrast
             $diff_switching_color_naming = $Switching_Scaled_Score - $Color_Naming_Scaled_Score;
-            $Switching_vs_Color_Naming_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Color_Naming_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_switching_color_naming));
+            $Switching_vs_Color_Naming_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Color_Naming_Contrast_Scaled_Score WHERE raw_score=:raw_score", array("raw_score"=>$diff_switching_color_naming));
 
 //switching vs word reading contrast
             $diff_switching_word_reading = $Switching_Scaled_Score - $Word_Reading_Scaled_Score;
-            $Switching_vs_Word_Reading_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Word_Reading_Contrast_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$diff_switching_word_reading));
+            $Switching_vs_Word_Reading_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_vs_Word_Reading_Contrast_Scaled_Score WHERE raw_score=:raw_score", array("raw_score"=>$diff_switching_word_reading));
 
 //color naming total errors percentile
             $Color_Naming_Self_Corrected = $db->pselectOne("SELECT Color_Naming_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Color_Naming_Uncorrected = $db->pselectOne("SELECT Color_Naming_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $total_color_naming_errors = $Color_Naming_Self_Corrected + $Color_Naming_Uncorrected;
-            $Color_Naming_Total_Errors_Percentile = $db->pselectOne("SELECT scaled_score FROM Color_Naming_Total_Errors_Percentile WHERE raw_score:=raw_score", array("raw_score"=>$total_color_naming_errors));
+            $Color_Naming_Total_Errors_Percentile = $db->pselectOne("SELECT scaled_score FROM Color_Naming_Total_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$total_color_naming_errors));
 
 //word reading total errors percentile
             $Word_Reading_Self_Corrected = $db->pselectOne("SELECT Word_Reading_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Word_Reading_Uncorrected = $db->pselectOne("SELECT Word_Reading_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $total_word_reading_errors = $Word_Reading_Self_Corrected + $Word_Reading_Uncorrected;
-            $Word_Reading_Total_Errors_Percentile = $db->pselectOne("SELECT scaled_score FROM Word_Reading_Total_Errors_Percentile WHERE raw_score:=raw_score", array("raw_score"=>$total_word_reading_errors));
+            $Word_Reading_Total_Errors_Percentile = $db->pselectOne("SELECT scaled_score FROM Word_Reading_Total_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$total_word_reading_errors));
 
 //inhibition corrected percentile
             $Inhibition_Self_Corrected = $db->pselectOne("SELECT Inhibition_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $Inhibition_Self_Corrected_Percentile = $db->pselectOne("SELECT scaled_score FROM Inhibition_Self_Corrected_Percentile WHERE raw_score:=raw_score", array("raw_score"=>$Inhibition_Self_Corrected));
+            $Inhibition_Self_Corrected_Percentile = $db->pselectOne("SELECT scaled_score FROM Inhibition_Self_Corrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Self_Corrected));
 //inhibition uncorrected percentile
             $Inhibition_Uncorrected = $db->pselectOne("SELECT Inhibition_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $Inhibition_Uncorrected_Percentile = $db->pselectOne("SELECT scaled_score FROM Inhibition_Uncorrected_Percentile WHERE raw_score:=raw_score", array("raw_score"=>$Inhibition_Uncorrected));
+            $Inhibition_Uncorrected_Percentile = $db->pselectOne("SELECT scaled_score FROM Inhibition_Uncorrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Uncorrected));
 //inhibition total errors scaled score
             $total_inhibition_errors = $Inhibition_Self_Corrected + $Inhibition_Uncorrected;
-            $Inhibition_Total_Errors_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Inhibition_Total_Errors_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$total_inhibition_errors));
+            $Inhibition_Total_Errors_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Inhibition_Total_Errors_Scaled_Score WHERE raw_score=:raw_score", array("raw_score"=>$total_inhibition_errors));
 
 //switching corrected percentile
             $Switching_Self_Corrected = $db->pselectOne("SELECT Switching_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $Switching_Self_Corrected_Percentile = $db->pselectOne("SELECT scaled_score FROM Switching_Self_Corrected_Percentile WHERE raw_score:=raw_score", array("raw_score"=>$Switching_Self_Corrected));
+            $Switching_Self_Corrected_Percentile = $db->pselectOne("SELECT scaled_score FROM Switching_Self_Corrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Self_Corrected));
 //switching uncorrected percentile
             $Switching_Uncorrected = $db->pselectOne("SELECT Switching_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-            $Switching_Uncorrected_Percentile = $db->pselectOne("SELECT scaled_score FROM Switching_Uncorrected_Percentile WHERE raw_score:=raw_score", array("raw_score"=>$Switching_Uncorrected));
+            $Switching_Uncorrected_Percentile = $db->pselectOne("SELECT scaled_score FROM Switching_Uncorrected_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Uncorrected));
 //switching total errors scaled score
             $total_switching_errors = $Switching_Self_Corrected + $Switching_Uncorrected;
-            $Switching_Total_Errors_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_Total_Errors_Scaled_Score WHERE raw_score:=raw_score", array("raw_score"=>$total_switching_errors));
+            $Switching_Total_Errors_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM Switching_Total_Errors_Scaled_Score WHERE raw_score=:raw_score", array("raw_score"=>$total_switching_errors));
 
             $set = array("z_score_Color_Naming_Scaled_Score"=>$z_score_Color_Naming_Scaled_Score, "z_score_Word_Reading_Scaled_Score"=>$z_score_Word_Reading_Scaled_Score, "z_score_Inhibition_Scaled_Score"=>$z_score_Inhibition_Scaled_Score, "z_score_Switching_Scaled_Score"=>$z_score_Switching_Scaled_Score, "Color_Naming_Scaled_Score"=>$Color_Naming_Scaled_Score, "Word_Reading_Scaled_Score"=>$Word_Reading_Scaled_Score, "Inhibition_Scaled_Score"=>$Inhibition_Scaled_Score,"Switching_Scaled_Score"=>$Switching_Scaled_Score,
 "Color_Naming_Word_Reading_Composite_Scaled_Score"=>$Color_Naming_Word_Reading_Composite_Scaled_Score,
