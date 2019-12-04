@@ -263,52 +263,52 @@ if (!empty($Color_Naming_Scaled_Score)) {
 //Word Reading Scoring
             $Word_Reading_Time = $db->pselectOne("SELECT Word_Reading_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 if ($age == 16) {
- if () {
-
- } elseif () {
-
+ if ($Word_Reading_Time > 36) {
+  $Word_Reading_Time = 37;
+ } elseif ($Word_Reading_Time < 7) {
+  $Word_Reading_Time = 6;
  }
 } elseif ($age == 20) {
- if () {
-
- } elseif () {
-
+ if ($Word_Reading_Time > 36) {
+  $Word_Reading_Time = 37;
+ } elseif ($Word_Reading_Time < 7) {
+  $Word_Reading_Time = 6;
  }
 } elseif ($age == 30) {
- if () {
-
- } elseif () {
-
+ if ($Word_Reading_Time > 36) {
+  $Word_Reading_Time = 37;
+ } elseif ($Word_Reading_Time < 7) {
+  $Word_Reading_Time = 6;
  }
 } elseif ($age == 40) {
- if () {
-
- } elseif () {
-
+ if ($Word_Reading_Time > 36) {
+  $Word_Reading_Time = 37;
+ } elseif ($Word_Reading_Time < 7) {
+  $Word_Reading_Time = 6;
  }
 } elseif ($age == 50) {
- if () {
-
- } elseif () {
-
+ if ($Word_Reading_Time > 37) {
+  $Word_Reading_Time = 38;
+ } elseif ($Word_Reading_Time < 7) {
+  $Word_Reading_Time = 6;
  }
 } elseif ($age == 60) {
- if () {
-
- } elseif () {
-
+ if ($Word_Reading_Time > 41) {
+  $Word_Reading_Time = 42;
+ } elseif ($Word_Reading_Time < 7) {
+  $Word_Reading_Time = 6;
  }
 } elseif ($age == 70) {
- if () {
-
- } elseif () {
-
+ if ($Word_Reading_Time > 42) {
+  $Word_Reading_Time = 43;
+ } elseif ($Word_Reading_Time < 9) {
+  $Word_Reading_Time = 8;
  }
 } elseif ($age == 80) {
- if () {
-
- } elseif () {
-
+ if ($Word_Reading_Time > 43) {
+  $Word_Reading_Time = 44;
+ } elseif ($Word_Reading_Time < 10) {
+  $Word_Reading_Time = 9;
  }
 }
             $Word_Reading_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Word_Reading WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Word_Reading_Time));
@@ -318,52 +318,52 @@ if (!empty($Word_Reading_Scaled_Score)) {
 //Inhibition Scoring
             $Inhibition_Time = $db->pselectOne("SELECT Inhibition_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 if ($age == 16) {
- if () {
-
- } elseif () {
-
+ if ($Inhibition_Time > 88) {
+  $Inhibition_Time = 89;
+ } elseif ($Inhibition_Time < 14) {
+  $Inhibition_Time = 13;
  }
 } elseif ($age == 20) {
- if () {
-
- } elseif () {
-
+ if ($Inhibition_Time > 84) {
+  $Inhibition_Time = 85;
+ } elseif ($Inhibition_Time < 14) {
+  $Inhibition_Time = 13;
  }
 } elseif ($age == 30) {
- if () {
-
- } elseif () {
-
+ if ($Inhibition_Time > 87) {
+  $Inhibition_Time = 88;
+ } elseif ($Inhibition_Time < 19) {
+  $Inhibition_Time = 18;
  }
 } elseif ($age == 40) {
- if () {
-
- } elseif () {
-
+ if ($Inhibition_Time > 92) {
+  $Inhibition_Time = 93;
+ } elseif ($Inhibition_Time < 19) {
+  $Inhibition_Time = 18;
  }
 } elseif ($age == 50) {
- if () {
-
- } elseif () {
-
+ if ($Inhibition_Time > 104) {
+  $Inhibition_Time = 105;
+ } elseif ($Inhibition_Time < 19) {
+  $Inhibition_Time = 18;
  }
 } elseif ($age == 60) {
- if () {
-
- } elseif () {
-
+ if ($Inhibition_Time > 118) {
+  $Inhibition_Time = 119;
+ } elseif ($Inhibition_Time < 21) {
+  $Inhibition_Time = 20;
  }
 } elseif ($age == 70) {
- if () {
-
- } elseif () {
-
+ if ($Inhibition_Time > 127) {
+  $Inhibition_Time = 128;
+ } elseif ($Inhibition_Time < 22) {
+  $Inhibition_Time = 21;
  }
 } elseif ($age == 80) {
- if () {
-
- } elseif () {
-
+ if ($Inhibition_Time > 163) {
+  $Inhibition_Time = 164;
+ } elseif ($Inhibition_Time < 22) {
+  $Inhibition_Time = 21;
  }
 }
             $Inhibition_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Inhibition WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Inhibition_Time));
