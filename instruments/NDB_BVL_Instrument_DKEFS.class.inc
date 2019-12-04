@@ -499,7 +499,7 @@ if (!empty($Color_Naming_Self_Corrected) && !empty($Color_Naming_Uncorrected)) {
 if ($total_color_naming_errors >= 7) {
  $total_color_naming_errors = 7;
 }
-            $Color_Naming_Total_Errors_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Color_Naming_Total_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$total_color_naming_errors));
+            $Color_Naming_Total_Errors_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Color_Naming_Total_Errors_Percentile WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$total_color_naming_errors));
 
 //word reading total errors percentile
             $Word_Reading_Self_Corrected = $db->pselectOne("SELECT Word_Reading_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
@@ -510,20 +510,20 @@ if (!empty($Word_Reading_Self_Corrected) && !empty($Word_Reading_Uncorrected)) {
 if ($total_word_reading_errors >= 4) {
  $total_word_reading_errors = 4;
 }
-            $Word_Reading_Total_Errors_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Word_Reading_Total_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$total_word_reading_errors));
+            $Word_Reading_Total_Errors_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Word_Reading_Total_Errors_Percentile WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$total_word_reading_errors));
 
 //inhibition corrected percentile
             $Inhibition_Self_Corrected = $db->pselectOne("SELECT Inhibition_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 if ($Inhibition_Self_Corrected >= 10) {
  $Inhibition_Self_Corrected = 10;
 }
-            $Inhibition_Self_Corrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Corrected_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Self_Corrected));
+            $Inhibition_Self_Corrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Corrected_Errors_Percentile WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Inhibition_Self_Corrected));
 //inhibition uncorrected percentile
             $Inhibition_Uncorrected = $db->pselectOne("SELECT Inhibition_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 if ($Inhibition_Uncorrected >= 14) {
  $Inhibition_Uncorrected = 14;
 }
-            $Inhibition_Uncorrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Uncorrected));
+            $Inhibition_Uncorrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Inhibition_Uncorrected));
 //inhibition total errors scaled score
 $Inhibition_Self_Corrected = $db->pselectOne("SELECT Inhibition_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 $Inhibition_Uncorrected = $db->pselectOne("SELECT Inhibition_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
@@ -555,20 +555,20 @@ if ($age == 16) {
  if ($total_inhibition_errors > 14) {
   $total_inhibition_errors = 15;
 }
-            $Inhibition_Total_Errors_Scaled_Score = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Errors WHERE raw_score=:raw_score", array("raw_score"=>$total_inhibition_errors));
+            $Inhibition_Total_Errors_Scaled_Score = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Errors WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$total_inhibition_errors));
 
 //switching corrected percentile
             $Switching_Self_Corrected = $db->pselectOne("SELECT Switching_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 if ($Switching_Self_Corrected >= 9) {
  $Switching_Self_Corrected = 9;
 }
-            $Switching_Self_Corrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Corrected_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Self_Corrected));
+            $Switching_Self_Corrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Corrected_Errors_Percentile WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Switching_Self_Corrected));
 //switching uncorrected percentile
             $Switching_Uncorrected = $db->pselectOne("SELECT Switching_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 if ($Switching_Uncorrected >= 16) {
  $Switching_Uncorrected = 16;
 }
-            $Switching_Uncorrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Uncorrected_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Uncorrected));
+            $Switching_Uncorrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Uncorrected_Errors_Percentile WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Switching_Uncorrected));
 //switching total errors scaled score
 $Switching_Self_Corrected = $db->pselectOne("SELECT Switching_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 $Switching_Uncorrected = $db->pselectOne("SELECT Switching_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
@@ -600,7 +600,7 @@ if ($age == 16) {
  if ($total_switching_errors > 12) {
   $total_switching_errors = 13;
 }
-            $Switching_Total_Errors_Scaled_Score = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Errors WHERE raw_score=:raw_score", array("raw_score"=>$total_switching_errors));
+            $Switching_Total_Errors_Scaled_Score = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Errors WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$total_switching_errors));
 
             $set = array("z_score_Color_Naming_Scaled_Score"=>$z_score_Color_Naming_Scaled_Score, "z_score_Word_Reading_Scaled_Score"=>$z_score_Word_Reading_Scaled_Score, "z_score_Inhibition_Scaled_Score"=>$z_score_Inhibition_Scaled_Score, "z_score_Switching_Scaled_Score"=>$z_score_Switching_Scaled_Score, "Color_Naming_Scaled_Score"=>$Color_Naming_Scaled_Score, "Word_Reading_Scaled_Score"=>$Word_Reading_Scaled_Score, "Inhibition_Scaled_Score"=>$Inhibition_Scaled_Score,"Switching_Scaled_Score"=>$Switching_Scaled_Score,
 "Color_Naming_Word_Reading_Composite_Scaled_Score"=>$Color_Naming_Word_Reading_Composite_Scaled_Score,
