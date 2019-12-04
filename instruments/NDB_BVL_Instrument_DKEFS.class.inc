@@ -533,27 +533,35 @@ if (!empty($Inhibition_Self_Corrected) && !empty($Inhibition_Uncorrected)) {
 if ($age == 16) {
  if ($total_inhibition_errors > 7) {
   $total_inhibition_errors = 8;
+ }
 } elseif ($age == 20) {
  if ($total_inhibition_errors > 7) {
   $total_inhibition_errors = 8;
+ }
 } elseif ($age == 30) {
  if ($total_inhibition_errors > 6) {
   $total_inhibition_errors = 7;
+ }
 } elseif ($age == 40) {
  if ($total_inhibition_errors > 6) {
   $total_inhibition_errors = 7;
+ }
 } elseif ($age == 50) {
  if ($total_inhibition_errors > 7) {
   $total_inhibition_errors = 8;
+ }
 } elseif ($age == 60) {
  if ($total_inhibition_errors > 9) {
   $total_inhibition_errors = 10;
+ }
 } elseif ($age == 70) {
  if ($total_inhibition_errors > 11) {
   $total_inhibition_errors = 12;
+ }
 } elseif ($age == 80) {
  if ($total_inhibition_errors > 14) {
   $total_inhibition_errors = 15;
+ }
 }
             $Inhibition_Total_Errors_Scaled_Score = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Errors WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$total_inhibition_errors));
 
@@ -578,27 +586,35 @@ if (!empty($Switching_Self_Corrected) && !empty($Switching_Uncorrected)) {
 if ($age == 16) {
  if ($total_switching_errors > 11) {
   $total_switching_errors = 12;
+ }
 } elseif ($age == 20) {
  if ($total_switching_errors > 10) {
   $total_switching_errors = 11;
+ }
 } elseif ($age == 30) {
  if ($total_switching_errors > 10) {
   $total_switching_errors = 11;
+ }
 } elseif ($age == 40) {
  if ($total_switching_errors > 10) {
   $total_switching_errors = 11;
+ }
 } elseif ($age == 50) {
  if ($total_switching_errors > 10) {
   $total_switching_errors = 11;
+ }
 } elseif ($age == 60) {
  if ($total_switching_errors > 11) {
   $total_switching_errors = 12;
+ }
 } elseif ($age == 70) {
  if ($total_switching_errors > 11) {
   $total_switching_errors = 12;
+ }
 } elseif ($age == 80) {
  if ($total_switching_errors > 12) {
   $total_switching_errors = 13;
+ }
 }
             $Switching_Total_Errors_Scaled_Score = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Errors WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$total_switching_errors));
 
