@@ -257,7 +257,7 @@ if ($age == 16) {
  }
 }
             $Color_Naming_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Color_Naming WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Color_Naming_Time));
-if (!empty($Color_Naming_Scaled_Score)) {
+if (!is_array($Color_Naming_Scaled_Score)) {
             $z_score_Color_Naming_Scaled_Score = ($Color_Naming_Scaled_Score - 10.0) / 3.0;
 }
 //Word Reading Scoring
@@ -312,7 +312,7 @@ if ($age == 16) {
  }
 }
             $Word_Reading_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Word_Reading WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Word_Reading_Time));
-if (!empty($Word_Reading_Scaled_Score)) {
+if (!is_array($Word_Reading_Scaled_Score)) {
             $z_score_Word_Reading_Scaled_Score = ($Word_Reading_Scaled_Score - 10.0) / 3.0;
 }
 //Inhibition Scoring
@@ -367,7 +367,7 @@ if ($age == 16) {
  }
 }
             $Inhibition_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Inhibition WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Inhibition_Time));
-if (!empty($Inhibition_Scaled_Score)) {
+if (!is_array($Inhibition_Scaled_Score)) {
             $z_score_Inhibition_Scaled_Score = ($Inhibition_Scaled_Score - 10.0) / 3.0;
 }
 //Switching Scoring
@@ -422,11 +422,11 @@ if ($age == 16) {
  }
 }
             $Switching_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Switching_Time));
-if (!empty($Switching_Scaled_Score)) {
+if (!is_array($Switching_Scaled_Score)) {
             $z_score_Switching_Scaled_Score = ($Switching_Scaled_Score - 10.0) / 3.0;
 }
 //color naming word reading
-if (!empty($Color_Naming_Scaled_Score) && !empty($Word_Reading_Scaled_Score)) {
+if (!is_array($Color_Naming_Scaled_Score) && !is_array($Word_Reading_Scaled_Score)) {
             $sum_color_naming_word_reading = $Color_Naming_Scaled_Score + $Word_Reading_Scaled_Score;
 }
 if ($sum_color_naming_word_reading > 36) {
@@ -435,7 +435,7 @@ if ($sum_color_naming_word_reading > 36) {
             $Color_Naming_Word_Reading_Composite_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Color_Naming_Word_Reading WHERE raw_score=:raw_score", array("raw_score"=>$sum_color_naming_word_reading));
 
 //inhibition vs color naming contrast
-if (!empty($Inhibition_Scaled_Score) && !empty($Color_Naming_Scaled_Score)) {
+if (!is_array($Inhibition_Scaled_Score) && !is_array($Color_Naming_Scaled_Score)) {
             $diff_inhibition_color_naming = $Inhibition_Scaled_Score - $Color_Naming_Scaled_Score;
 }
 if ($diff_inhibition_color_naming < -8) {
@@ -446,8 +446,10 @@ if ($diff_inhibition_color_naming < -8) {
             $Inhibition_vs_Color_Naming_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Inhibition_vs_Color_Naming WHERE raw_score=:raw_score", array("raw_score"=>$diff_inhibition_color_naming));
 
 //switching vs color naming word reading contrast
-$sum_color_naming_word_reading = $Color_Naming_Scaled_Score + $Word_Reading_Scaled_Score;
-if (!empty($Switching_Scaled_Score) && !empty($sum_color_naming_word_reading)) {
+if (!is_array($Color_Naming_Scaled_Score) && !is_array($Word_Reading_Scaled_Score)) {
+            $sum_color_naming_word_reading = $Color_Naming_Scaled_Score + $Word_Reading_Scaled_Score;
+}
+if (!is_array($Switching_Scaled_Score) && !is_null($sum_color_naming_word_reading)) {
             $diff_switching_color_naming_word_reading = $Switching_Scaled_Score - $sum_color_naming_word_reading;
 }
 if ($diff_switching_color_naming_word_reading < -8) {
@@ -458,7 +460,7 @@ if ($diff_switching_color_naming_word_reading < -8) {
             $Switching_vs_Color_Naming_Word_Reading_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching_vs_Color_Naming_Word_Reading WHERE raw_score=:raw_score", array("raw_score"=>$diff_switching_color_naming_word_reading));
 
 //switching vs inhibition contrast
-if (!empty($Switching_Scaled_Score) && !empty($Inhibition_Scaled_Score)) {
+if (!is_array($Switching_Scaled_Score) && !is_array($Inhibition_Scaled_Score)) {
             $diff_switching_inhibition = $Switching_Scaled_Score - $Inhibition_Scaled_Score;
 }
 if ($diff_switching_inhibition < -7) {
@@ -469,7 +471,7 @@ if ($diff_switching_inhibition < -7) {
             $Switching_vs_Inhibition_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching_vs_Inhibition WHERE raw_score=:raw_score", array("raw_score"=>$diff_switching_inhibition));
 
 //switching vs color naming contrast
-if (!empty($Switching_Scaled_Score) && !empty($Color_Naming_Scaled_Score)) {
+if (!is_array($Switching_Scaled_Score) && !is_array($Color_Naming_Scaled_Score)) {
             $diff_switching_color_naming = $Switching_Scaled_Score - $Color_Naming_Scaled_Score;
 }
 if ($diff_switching_color_naming < -9) {
@@ -480,7 +482,7 @@ if ($diff_switching_color_naming < -9) {
             $Switching_vs_Color_Naming_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching_vs_Color_Naming WHERE raw_score=:raw_score", array("raw_score"=>$diff_switching_color_naming));
 
 //switching vs word reading contrast
-if (!empty($Switching_Scaled_Score) && !empty($Word_Reading_Scaled_Score)) {
+if (!is_array($Switching_Scaled_Score) && !is_array($Word_Reading_Scaled_Score)) {
             $diff_switching_word_reading = $Switching_Scaled_Score - $Word_Reading_Scaled_Score;
 }
 if ($diff_switching_word_reading < -8) {
@@ -493,7 +495,7 @@ if ($diff_switching_word_reading < -8) {
 //color naming total errors percentile
             $Color_Naming_Self_Corrected = $db->pselectOne("SELECT Color_Naming_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Color_Naming_Uncorrected = $db->pselectOne("SELECT Color_Naming_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-if (!empty($Color_Naming_Self_Corrected) && !empty($Color_Naming_Uncorrected)) {
+if (!is_array($Color_Naming_Self_Corrected) && !is_array($Color_Naming_Uncorrected)) {
             $total_color_naming_errors = $Color_Naming_Self_Corrected + $Color_Naming_Uncorrected;
 }
 if ($total_color_naming_errors >= 7) {
@@ -504,7 +506,7 @@ if ($total_color_naming_errors >= 7) {
 //word reading total errors percentile
             $Word_Reading_Self_Corrected = $db->pselectOne("SELECT Word_Reading_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
             $Word_Reading_Uncorrected = $db->pselectOne("SELECT Word_Reading_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-if (!empty($Word_Reading_Self_Corrected) && !empty($Word_Reading_Uncorrected)) {
+if (!is_array($Word_Reading_Self_Corrected) && !is_array($Word_Reading_Uncorrected)) {
             $total_word_reading_errors = $Word_Reading_Self_Corrected + $Word_Reading_Uncorrected;
 }
 if ($total_word_reading_errors >= 4) {
@@ -527,7 +529,7 @@ if ($Inhibition_Uncorrected >= 14) {
 //inhibition total errors scaled score
 $Inhibition_Self_Corrected = $db->pselectOne("SELECT Inhibition_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 $Inhibition_Uncorrected = $db->pselectOne("SELECT Inhibition_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-if (!empty($Inhibition_Self_Corrected) && !empty($Inhibition_Uncorrected)) {
+if (!is_array($Inhibition_Self_Corrected) && !is_array($Inhibition_Uncorrected)) {
             $total_inhibition_errors = $Inhibition_Self_Corrected + $Inhibition_Uncorrected;
 }
 if ($age == 16) {
@@ -580,7 +582,7 @@ if ($Switching_Uncorrected >= 16) {
 //switching total errors scaled score
 $Switching_Self_Corrected = $db->pselectOne("SELECT Switching_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 $Switching_Uncorrected = $db->pselectOne("SELECT Switching_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-if (!empty($Switching_Self_Corrected) && !empty($Switching_Uncorrected)) {
+if (!is_array($Switching_Self_Corrected) && !is_array($Switching_Uncorrected)) {
             $total_switching_errors = $Switching_Self_Corrected + $Switching_Uncorrected;
 }
 if ($age == 16) {
