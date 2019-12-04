@@ -208,52 +208,52 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
 //Color Naming Scoring
             $Color_Naming_Time = $db->pselectOne("SELECT Color_Naming_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 if ($age == 16) {
- if () {
-
- } elseif () {
-
+ if ($Color_Naming_Time > 46) {
+  $Color_Naming_Time = 47;
+ } elseif ($Color_Naming_Time < 10) {
+  $Color_Naming_Time = 9;
  }
 } elseif ($age == 20) {
- if () {
-
- } elseif () {
-
+ if ($Color_Naming_Time > 46) {
+  $Color_Naming_Time = 47;
+ } elseif ($Color_Naming_Time < 10) {
+  $Color_Naming_Time = 9;
  }
 } elseif ($age == 30) {
- if () {
-
- } elseif () {
-
+ if ($Color_Naming_Time > 46) {
+  $Color_Naming_Time = 47;
+ } elseif ($Color_Naming_Time < 10) {
+  $Color_Naming_Time = 9;
  }
 } elseif ($age == 40) {
- if () {
-
- } elseif () {
-
+ if ($Color_Naming_Time > 48) {
+  $Color_Naming_Time = 47;
+ } elseif ($Color_Naming_Time < 11) {
+  $Color_Naming_Time = 10;
  }
 } elseif ($age == 50) {
- if () {
-
- } elseif () {
-
+ if ($Color_Naming_Time > 49) {
+  $Color_Naming_Time = 50;
+ } elseif ($Color_Naming_Time < 11) {
+  $Color_Naming_Time = 10;
  }
 } elseif ($age == 60) {
- if () {
-
- } elseif () {
-
+ if ($Color_Naming_Time > 52) {
+  $Color_Naming_Time = 53;
+ } elseif ($Color_Naming_Time < 13) {
+  $Color_Naming_Time = 12;
  }
 } elseif ($age == 70) {
- if () {
-
- } elseif () {
-
+ if ($Color_Naming_Time > 54) {
+  $Color_Naming_Time = 55;
+ } elseif ($Color_Naming_Time < 14) {
+  $Color_Naming_Time = 13;
  }
 } elseif ($age == 80) {
- if () {
-
- } elseif () {
-
+ if ($Color_Naming_Time > 58) {
+  $Color_Naming_Time = 59;
+ } elseif ($Color_Naming_Time < 15) {
+  $Color_Naming_Time = 14;
  }
 }
             $Color_Naming_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Color_Naming WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Color_Naming_Time));
