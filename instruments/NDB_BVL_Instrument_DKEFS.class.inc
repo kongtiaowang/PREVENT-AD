@@ -446,6 +446,7 @@ if ($diff_inhibition_color_naming < -8) {
             $Inhibition_vs_Color_Naming_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Inhibition_vs_Color_Naming WHERE raw_score=:raw_score", array("raw_score"=>$diff_inhibition_color_naming));
 
 //switching vs color naming word reading contrast
+$sum_color_naming_word_reading = $Color_Naming_Scaled_Score + $Word_Reading_Scaled_Score;
 if (!empty($Switching_Scaled_Score) && !empty($sum_color_naming_word_reading)) {
             $diff_switching_color_naming_word_reading = $Switching_Scaled_Score - $sum_color_naming_word_reading;
 }
@@ -495,54 +496,8 @@ if ($diff_switching_word_reading < -8) {
 if (!empty($Color_Naming_Self_Corrected) && !empty($Color_Naming_Uncorrected)) {
             $total_color_naming_errors = $Color_Naming_Self_Corrected + $Color_Naming_Uncorrected;
 }
-if ($age == 16) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 20) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 30) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 40) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 50) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 60) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 70) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 80) {
- if () {
-
- } elseif () {
-
- }
+if ($total_color_naming_errors >= 7) {
+ $total_color_naming_errors = 7;
 }
             $Color_Naming_Total_Errors_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Color_Naming_Total_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$total_color_naming_errors));
 
@@ -552,372 +507,98 @@ if ($age == 16) {
 if (!empty($Word_Reading_Self_Corrected) && !empty($Word_Reading_Uncorrected)) {
             $total_word_reading_errors = $Word_Reading_Self_Corrected + $Word_Reading_Uncorrected;
 }
-if ($age == 16) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 20) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 30) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 40) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 50) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 60) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 70) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 80) {
- if () {
-
- } elseif () {
-
- }
+if ($total_word_reading_errors >= 4) {
+ $total_word_reading_errors = 4;
 }
             $Word_Reading_Total_Errors_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Word_Reading_Total_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$total_word_reading_errors));
 
 //inhibition corrected percentile
             $Inhibition_Self_Corrected = $db->pselectOne("SELECT Inhibition_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-if ($age == 16) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 20) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 30) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 40) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 50) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 60) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 70) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 80) {
- if () {
-
- } elseif () {
-
- }
+if ($Inhibition_Self_Corrected >= 10) {
+ $Inhibition_Self_Corrected = 10;
 }
             $Inhibition_Self_Corrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Corrected_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Self_Corrected));
 //inhibition uncorrected percentile
             $Inhibition_Uncorrected = $db->pselectOne("SELECT Inhibition_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-if ($age == 16) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 20) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 30) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 40) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 50) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 60) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 70) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 80) {
- if () {
-
- } elseif () {
-
- }
+if ($Inhibition_Uncorrected >= 14) {
+ $Inhibition_Uncorrected = 14;
 }
             $Inhibition_Uncorrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Uncorrected_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Inhibition_Uncorrected));
 //inhibition total errors scaled score
+$Inhibition_Self_Corrected = $db->pselectOne("SELECT Inhibition_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
+$Inhibition_Uncorrected = $db->pselectOne("SELECT Inhibition_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 if (!empty($Inhibition_Self_Corrected) && !empty($Inhibition_Uncorrected)) {
             $total_inhibition_errors = $Inhibition_Self_Corrected + $Inhibition_Uncorrected;
 }
 if ($age == 16) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_inhibition_errors > 7) {
+  $total_inhibition_errors = 8;
 } elseif ($age == 20) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_inhibition_errors > 7) {
+  $total_inhibition_errors = 8;
 } elseif ($age == 30) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_inhibition_errors > 6) {
+  $total_inhibition_errors = 7;
 } elseif ($age == 40) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_inhibition_errors > 6) {
+  $total_inhibition_errors = 7;
 } elseif ($age == 50) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_inhibition_errors > 7) {
+  $total_inhibition_errors = 8;
 } elseif ($age == 60) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_inhibition_errors > 9) {
+  $total_inhibition_errors = 10;
 } elseif ($age == 70) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_inhibition_errors > 11) {
+  $total_inhibition_errors = 12;
 } elseif ($age == 80) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_inhibition_errors > 14) {
+  $total_inhibition_errors = 15;
 }
             $Inhibition_Total_Errors_Scaled_Score = $db->pselectOne("SELECT percentile FROM DKEFS_Inhibition_Total_Errors WHERE raw_score=:raw_score", array("raw_score"=>$total_inhibition_errors));
 
 //switching corrected percentile
             $Switching_Self_Corrected = $db->pselectOne("SELECT Switching_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-if ($age == 16) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 20) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 30) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 40) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 50) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 60) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 70) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 80) {
- if () {
-
- } elseif () {
-
- }
+if ($Switching_Self_Corrected >= 9) {
+ $Switching_Self_Corrected = 9;
 }
             $Switching_Self_Corrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Corrected_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Self_Corrected));
 //switching uncorrected percentile
             $Switching_Uncorrected = $db->pselectOne("SELECT Switching_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
-if ($age == 16) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 20) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 30) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 40) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 50) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 60) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 70) {
- if () {
-
- } elseif () {
-
- }
-} elseif ($age == 80) {
- if () {
-
- } elseif () {
-
- }
+if ($Switching_Uncorrected >= 16) {
+ $Switching_Uncorrected = 16;
 }
             $Switching_Uncorrected_Percentile = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Uncorrected_Errors_Percentile WHERE raw_score=:raw_score", array("raw_score"=>$Switching_Uncorrected));
 //switching total errors scaled score
+$Switching_Self_Corrected = $db->pselectOne("SELECT Switching_Self_Corrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
+$Switching_Uncorrected = $db->pselectOne("SELECT Switching_Uncorrected FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 if (!empty($Switching_Self_Corrected) && !empty($Switching_Uncorrected)) {
             $total_switching_errors = $Switching_Self_Corrected + $Switching_Uncorrected;
 }
 if ($age == 16) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_switching_errors > 11) {
+  $total_switching_errors = 12;
 } elseif ($age == 20) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_switching_errors > 10) {
+  $total_switching_errors = 11;
 } elseif ($age == 30) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_switching_errors > 10) {
+  $total_switching_errors = 11;
 } elseif ($age == 40) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_switching_errors > 10) {
+  $total_switching_errors = 11;
 } elseif ($age == 50) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_switching_errors > 10) {
+  $total_switching_errors = 11;
 } elseif ($age == 60) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_switching_errors > 11) {
+  $total_switching_errors = 12;
 } elseif ($age == 70) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_switching_errors > 11) {
+  $total_switching_errors = 12;
 } elseif ($age == 80) {
- if () {
-
- } elseif () {
-
- }
+ if ($total_switching_errors > 12) {
+  $total_switching_errors = 13;
 }
             $Switching_Total_Errors_Scaled_Score = $db->pselectOne("SELECT percentile FROM DKEFS_Switching_Total_Errors WHERE raw_score=:raw_score", array("raw_score"=>$total_switching_errors));
 
