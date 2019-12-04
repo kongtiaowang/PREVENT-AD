@@ -373,52 +373,52 @@ if (!empty($Inhibition_Scaled_Score)) {
 //Switching Scoring
             $Switching_Time = $db->pselectOne("SELECT Switching_Time FROM DKEFS WHERE CommentID=:cid", array("cid"=>$this->commentID));
 if ($age == 16) {
- if () {
-
- } elseif () {
-
+ if ($Switching_Time > 99) {
+  $Switching_Time = 100;
+ } elseif ($Switching_Time < 18) {
+  $Switching_Time = 17;
  }
 } elseif ($age == 20) {
- if () {
-
- } elseif () {
-
+ if ($Switching_Time > 93) {
+  $Switching_Time = 94;
+ } elseif ($Switching_Time < 17) {
+  $Switching_Time = 16;
  }
 } elseif ($age == 30) {
- if () {
-
- } elseif () {
-
+ if ($Switching_Time > 97) {
+  $Switching_Time = 98;
+ } elseif ($Switching_Time < 18) {
+  $Switching_Time = 17;
  }
 } elseif ($age == 40) {
- if () {
-
- } elseif () {
-
+ if ($Switching_Time > 111) {
+  $Switching_Time = 112;
+ } elseif ($Switching_Time < 20) {
+  $Switching_Time = 19;
  }
 } elseif ($age == 50) {
- if () {
-
- } elseif () {
-
+ if ($Switching_Time > 129) {
+  $Switching_Time = 130;
+ } elseif ($Switching_Time < 21) {
+  $Switching_Time = 20;
  }
 } elseif ($age == 60) {
- if () {
-
- } elseif () {
-
+ if ($Switching_Time > 137) {
+  $Switching_Time = 138;
+ } elseif ($Switching_Time < 22) {
+  $Switching_Time = 21;
  }
 } elseif ($age == 70) {
- if () {
-
- } elseif () {
-
+ if ($Switching_Time > 142) {
+  $Switching_Time = 143;
+ } elseif ($Switching_Time < 23) {
+  $Switching_Time = 22;
  }
 } elseif ($age == 80) {
- if () {
-
- } elseif () {
-
+ if ($Switching_Time > 170) {
+  $Switching_Time = 171;
+ } elseif ($Switching_Time < 29) {
+  $Switching_Time = 28;
  }
 }
             $Switching_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Switching WHERE age=:age AND raw_score=:raw_score", array("age"=>$age, "raw_score"=>$Switching_Time));
