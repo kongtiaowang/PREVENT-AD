@@ -101,7 +101,7 @@ class NDB_BVL_Instrument_RAVLT extends NDB_BVL_Instrument
             $this->form->addElement("header", null, "Rey Auditory Verbal Learning Test");
             $this->form->addElement("static", null, "</br>");
 
-            $this->form->addElement("select", "Test_Version", "Test version", array(null=>"", "1"=>"1", "2"=>"2"));
+            $this->form->addElement("select", "Test_Version", "Test version", array(null=>"", "1"=>"1", "2"=>"2", "3"=>"3"));
             $this->form->addElement("select", "test_language", "Test language", array(null=>"", "eng"=>"eng", "fr"=>"fr"));
 
             $this->form->addElement("static", null, "</br>");
