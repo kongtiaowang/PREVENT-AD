@@ -101,7 +101,7 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
             $this->form->addElement("header", null, "Trail Making Test");
             $this->form->addElement("static", null, "</br>");
 
-            $this->form->addElement("select", "Test_Version", "Test version", array(null=>"", "A"=>"A"));
+            $this->form->addElement("select", "Test_Version", "Test version", array(null=>"", "N/A"=>"N/A"));
             $this->form->addElement("select", "test_language", "Test language", array(null=>"", "eng"=>"eng", "fr"=>"fr"));
 
             $this->form->addElement("static", null, "</br>");
