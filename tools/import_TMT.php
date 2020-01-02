@@ -45,29 +45,19 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 				echo "-------PSCID: " . $PSCID . "\n";
 			}
 
-			if ($key == 'SubprojectID') {
-                            if ($thisField[$key] == "Naproxen")
-				$SubprojectID = "NAP";
-                            if ($thisField[$key] == "PreventAD")
-                                $SubprojectID = "PRE";
-			}
-
 			if ($key == 'Visit_label') {
-				$timepoint = (int)filter_var($thisField[$key], FILTER_SANITIZE_NUMBER_INT);
-                                $Visit_label = $SubprojectID . "FU" . $timepoint;
+                                $Visit_label = $thisField[$key];
 			}
 
                         if ($key == 'Examiner_name') {
-                                $name = explode(' ', $thisField[$key]);
-                                $last_name = end($name);
-                                $Examiner_name = $db->pselectOne("SELECT examinerID FROM examiners WHERE full_name like '%" . $last_name . "'", array());
+                                $Examiner_name = $db->pselectOne("SELECT examinerID FROM examiners WHERE full_name='" . $thisField[$key] . "'", array());
                                 if (empty($Examiner_name)) {
-                                    echo "Could not find examinerID for: $name";
+                                    echo "Could not find examinerID for: " . $thisField[$key] . "\n";
                                 }
                         }
 
-                        if ($key == 'Candidate_Age') {
-                                $Candidate_Age = $thisField[$key];
+                        if ($key == 'Data_entry') {
+                                $Data_entry = $thisField[$key];
                         }
 
                         if ($key == 'Date_taken') {
@@ -79,31 +69,43 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                         }
 
                         if ($key == 'test_language') {
-                                $test_language = $thisField[$key];
+                                if (strtolower($thisField[$key]) == "french")
+                                    $test_language = "fr";
+                                elseif (strtolower($thisField[$key]) == "english")
+                                    $test_language = "en";
                         }
 
                         if ($key == 'TMT_A_time') {
                                 $TMT_A_time = $thisField[$key];
                         }
-
                         if ($key == 'TMT_A_errors') {
                                 $TMT_A_errors = $thisField[$key];
                         }
-
                         if ($key == 'TMT_B_time') {
                                 $TMT_B_time = $thisField[$key];
                         }
-
                         if ($key == 'TMT_B_errors') {
                                 $TMT_B_errors = $thisField[$key];
+                        }
+                        if ($key == 'TMT_Total_Time') {
+                                $TMT_Total_Time = $thisField[$key];
+                        }
+                        if ($key == 'TMT_Total_Error') {
+                                $TMT_Total_Error = $thisField[$key];
                         }
 
                 }
 
-                $setData = array("Examiner"=>$Examiner_name,"Data_entry_completion_status"=>"Complete","Candidate_Age"=>$Candidate_Age,"Date_taken"=>$Date_taken,"Test_Version"=>$Test_Version,"test_language"=>$test_language,"TMT_A_time"=>$TMT_A_time,"TMT_A_errors"=>$TMT_A_errors,"TMT_B_time"=>$TMT_B_time,"TMT_B_errors"=>$TMT_B_errors);
-
-                echo "Looking up $PSCID $Visit_label\n\n";
-                $cid = $db->pselectOne("SELECT CommentID FROM TMT JOIN flag USING (CommentID) JOIN session ON (session.ID=flag.sessionID) JOIN candidate USING (CandID) WHERE candidate.PSCID='{$PSCID}'", array());
+                $setData = array("Examiner"=>$Examiner_name,"Data_entry_completion_status"=>"Complete","Date_taken"=>$Date_taken,"Test_Version"=>$Test_Version,"test_language"=>$test_language,
+"TMT_A_time"=>$TMT_A_time,
+"TMT_A_errors"=>$TMT_A_errors,
+"TMT_B_time"=>$TMT_B_time,
+"TMT_B_errors"=>$TMT_B_errors,
+"TMT_Total_Time"=>$TMT_Total_Time,
+"TMT_Total_Error"=>$TMT_Total_Error,
+                           );
+                echo "Looking up $PSCID $Visit_label\n";
+                $cid = $db->pselectOne("SELECT TMT.CommentID FROM TMT JOIN flag USING (CommentID) JOIN session ON (session.ID=flag.sessionID) JOIN candidate USING (CandID) WHERE candidate.PSCID='{$PSCID}' AND Visit_label='{$Visit_label}' AND TMT.CommentID NOT LIKE 'DDE%'", array());
                 if (!empty($cid)) {
                     $whereData = array("CommentID"=>$cid);
                     $success = $db->update($table, $setData, $whereData);
@@ -116,11 +118,13 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                     $success = $db->update($table, $setData, $whereData);
 
                     echo "Updated DDE $PSCID $Visit_label!\n";
+                } else {
+                    echo "Could not find instrument row to update! $PSCID $Visit_label\n";
                 }
 
 	}
 }
 
-echo "\nRerun scoring for TMT!\n";
-
+echo "\n\nRun scoring for TMT and Candidate Ages!";
+echo "\nMass set Data_entry to Complete and Administration to All\n"
 ?>
