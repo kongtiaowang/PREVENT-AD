@@ -1,0 +1,1 @@
+ALTER TABLE DKEFS ADD COLUMN Comments varchar(255);
