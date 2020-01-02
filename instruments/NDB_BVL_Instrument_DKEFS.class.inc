@@ -170,6 +170,10 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
             $this->form->addElement("static", "z_score_Inhibition_Scaled_Score", "Z Score Inhibition Scaled Score:");
             $this->form->addElement("static", "z_score_Switching_Scaled_Score", "Z Score Switching Scaled Score:");
 
+            $this->form->addElement("static", null, "</br>");
+
+            $this->form->addElement("static", "Comments", "Comments:");
+
         }
 
         function score() {
