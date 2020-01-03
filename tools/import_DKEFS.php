@@ -157,6 +157,6 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
 	}
 }
 
-echo "\n\nRun scoring for DKEFS and Candidate Ages!";
+echo "\n\nRun Candidate Ages & mass scoring!";
 echo "\nMass set Data_entry to Complete and Administration to All\n"
 ?>
