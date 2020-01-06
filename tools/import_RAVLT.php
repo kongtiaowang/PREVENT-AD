@@ -162,8 +162,8 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                         if ($key == 'List_A_Recognition_Forgotten') {
                                 $List_A_Recognition_Forgotten = $thisField[$key];
                         }
-                        if ($key == 'List_A_Recognition_False_Positive') {
-                                $List_A_Recognition_False_Positive = $thisField[$key];
+                        if (trim($key) == 'List_A_Recognition_False_Positive') {
+                                $List_A_Recognition_False_Positive = trim($thisField[$key]);
                         }
 
                 }
