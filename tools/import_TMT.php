@@ -90,8 +90,8 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                         if ($key == 'TMT_Total_Time') {
                                 $TMT_Total_Time = $thisField[$key];
                         }
-                        if ($key == 'TMT_Total_Error') {
-                                $TMT_Total_Error = $thisField[$key];
+                        if (trim($key) == 'TMT_Total_Error') {
+                                $TMT_Total_Error = trim($thisField[$key]);
                         }
 
                 }
