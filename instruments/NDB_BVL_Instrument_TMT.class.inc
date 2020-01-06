@@ -143,35 +143,35 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
                     $z_score_part_a = ($part_a_time - 25.7) / 8.8;
                     $z_score_part_b = ($part_b_time - 49.8) / 15.2;
                     break;
-                case $participant_age >= 20 && $participant_age < 29:
+                case $participant_age >= 20 && $participant_age < 30:
                     $z_score_part_a = ($part_a_time - 27.4) / 9.6;
                     $z_score_part_b = ($part_b_time - 58.7) / 15.9;
                     break;
-                case $participant_age >= 30 && $participant_age < 39:
+                case $participant_age >= 30 && $participant_age < 40:
                     $z_score_part_a = ($part_a_time - 30.2) / 10.4;
                     $z_score_part_b = ($part_b_time - 64) / 23.4;
                     break;
-                case $participant_age >= 40 && $participant_age < 49:
+                case $participant_age >= 40 && $participant_age < 50:
                     $z_score_part_a = ($part_a_time - 30.7) / 8.8;
                     $z_score_part_b = ($part_b_time - 64.4) / 18.3;
                     break;
-                case $participant_age >= 50 && $participant_age < 59:
+                case $participant_age >= 50 && $participant_age < 60:
                     $z_score_part_a = ($part_a_time - 35.1) / 10.6;
                     $z_score_part_b = ($part_b_time - 77.7) / 23.8;
                     break;
-                case $participant_age >= 60 && $participant_age < 69:
+                case $participant_age >= 60 && $participant_age < 70:
                     $z_score_part_a = ($part_a_time - 35.8) / 81.2;
                     $z_score_part_b = ($part_b_time - 11.9) / 38.5;
                     break;
-                case $participant_age >= 70 && $participant_age < 74:
+                case $participant_age >= 70 && $participant_age < 75:
                     $z_score_part_a = ($part_a_time - 41.3) / 15;
                     $z_score_part_b = ($part_b_time - 111.4) / 72.2;
                     break;
-                case $participant_age >= 75 && $participant_age < 79:
+                case $participant_age >= 75 && $participant_age < 80:
                     $z_score_part_a = ($part_a_time - 47.2) / 17.9;
                     $z_score_part_b = ($part_b_time - 119.4) / 50.2;
                     break;
-                case $participant_age >= 80 && $participant_age < 89:
+                case $participant_age >= 80 && $participant_age < 90:
                     $z_score_part_a = ($part_a_time - 60.7) / 26;
                     $z_score_part_b = ($part_b_time - 152.2) / 83.1;
                     break;
