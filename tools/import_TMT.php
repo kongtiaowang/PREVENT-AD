@@ -113,7 +113,7 @@ for( $i = 0; $i < sizeof($fixedLines); $i++ )
                     echo "Updated $PSCID $Visit_label!\n";
 
                     //DDE
-                    $cid = "DDE" . $cid;
+                    $cid = "DDE_" . $cid;
                     $whereData = array("CommentID"=>$cid);
                     $success = $db->update($table, $setData, $whereData);
 
