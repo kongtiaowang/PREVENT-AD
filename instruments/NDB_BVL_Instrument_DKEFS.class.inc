@@ -450,11 +450,8 @@ if ($diff_inhibition_color_naming < -8) {
             $Inhibition_vs_Color_Naming_Contrast_Scaled_Score = $db->pselectOne("SELECT scaled_score FROM DKEFS_Inhibition_vs_Color_Naming WHERE raw_score=:raw_score", array("raw_score"=>$diff_inhibition_color_naming));
 
 //switching vs color naming word reading contrast
-if (!is_array($Color_Naming_Scaled_Score) && !is_array($Word_Reading_Scaled_Score)) {
-            $sum_color_naming_word_reading = $Color_Naming_Scaled_Score + $Word_Reading_Scaled_Score;
-}
-if (!is_array($Switching_Scaled_Score) && !is_null($sum_color_naming_word_reading)) {
-            $diff_switching_color_naming_word_reading = $Switching_Scaled_Score - $sum_color_naming_word_reading;
+if (!is_array($Switching_Scaled_Score) && !is_null($Color_Naming_Word_Reading_Composite_Scaled_Score)) {
+            $diff_switching_color_naming_word_reading = $Switching_Scaled_Score - $Color_Naming_Word_Reading_Composite_Scaled_Score;
 }
 if ($diff_switching_color_naming_word_reading < -8) {
  $diff_switching_color_naming_word_reading = -9;
