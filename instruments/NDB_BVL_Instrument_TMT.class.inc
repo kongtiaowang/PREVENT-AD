@@ -160,8 +160,8 @@ class NDB_BVL_Instrument_TMT extends NDB_BVL_Instrument
                     $z_score_part_b = ($part_b_time - 77.7) / 23.8;
                     break;
                 case $participant_age >= 60 && $participant_age < 70:
-                    $z_score_part_a = ($part_a_time - 35.8) / 81.2;
-                    $z_score_part_b = ($part_b_time - 11.9) / 38.5;
+                    $z_score_part_a = ($part_a_time - 35.8) / 11.9;
+                    $z_score_part_b = ($part_b_time - 81.2) / 38.5;
                     break;
                 case $participant_age >= 70 && $participant_age < 75:
                     $z_score_part_a = ($part_a_time - 41.3) / 15;
