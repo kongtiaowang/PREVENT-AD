@@ -87,7 +87,7 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
 	function _main(){
 
             // display test name
-            $this->form->addElement("header", null, "Delis–Kaplan Executive Function System");
+            $this->form->addElement("header", null, "DKEFS-Stroop");
             $this->form->addElement("static", null, "</br>");
 
             // automatically adds examiner & date of administration
@@ -98,7 +98,7 @@ class NDB_BVL_Instrument_DKEFS extends NDB_BVL_Instrument
         function _page1() {
 
             // display test name
-            $this->form->addElement("header", null, "Delis–Kaplan Executive Function System");
+            $this->form->addElement("header", null, "DKEFS-Stroop");
             $this->form->addElement("static", null, "</br>");
 
             $this->form->addElement("select", "Test_Version", "Test version", array(null=>"", "N/A"=>"N/A"));
