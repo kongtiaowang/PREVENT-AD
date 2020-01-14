@@ -151,7 +151,12 @@ class NDB_BVL_Instrument_RAVLT extends NDB_BVL_Instrument
 
             $this->form->addElement("static", null, "</br>");
 
-//            $this->form->addElement("static", "z_score", "Z Score:");
+            $this->form->addElement("static", "List_A_Sum_Trials_1_5", "List A Sum Trials 1-5");
+            $this->form->addElement("static", "z_score_trial_1", "Z Score Trial 1:");
+            $this->form->addElement("static", "z_score_trials_1_5", "Z Score Trials 1-5:");
+            $this->form->addElement("static", "z_score_interference_list", "Z Score Interference List:");
+            $this->form->addElement("static", "z_score_immediate_recall", "Z Score Immediate Recall:");
+            $this->form->addElement("static", "z_score_delayed_recall", "Z Score Delayed Recall:");
 
         }
 
@@ -159,6 +164,62 @@ class NDB_BVL_Instrument_RAVLT extends NDB_BVL_Instrument
 
             if ($this->_determineDataEntryCompletionStatus() == "Incomplete")
                 return;
+
+            $db =& Database::singleton();
+            $sessionid = $db->pselectOne("SELECT sessionid from flag where CommentID=:cid", array("cid"=>$this->commentID));
+            $candid = $db->pselectOne("SELECT candid from session where id=:sid", array("sid"=>$sessionid));
+            $sex = $db->pselectOne("SELECT Gender from candidate where candid=:cid", array("cid"=>$candid));
+
+            $query_candidate_age = $db->pselectOne("select Candidate_Age from RAVLT where CommentId=:cid", array('cid'=>$this->commentID));
+            if (!empty($query_candidate_age)) {
+                $age = floor(($query_candidate_age)/12);
+            }
+
+            $eligibility = $db->pselectOne("SELECT ID FROM session WHERE Visit_label='PREEL00' AND CandID=$candid", array());
+            $general_information_commentid = $db->pselectOne("SELECT commentid from flag where sessionid={$eligibility} and test_name='general_information'", array());
+            $education = $db->pselectOne("SELECT 4_education from general_information where CommentID=:cid", array("cid"=>$general_information_commentid));
+
+            $ListA_Recall1_Correct_Answers = $db->pselectOne("SELECT ListA_Recall1_Correct_Answers FROM RAVLT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $trials = $db->pselectRow("SELECT ListA_Recall1_Correct_Answers, ListA_Recall2_Correct_Answers, ListA_Recall3_Correct_Answers, ListA_Recall4_Correct_Answers, ListA_Recall5_Correct_Answers FROM RAVLT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            foreach ($trials as $trial => $value) {
+                $List_A_Sum_Trials_1_5 = $List_A_Sum_Trials_1_5 + $value;
+            }
+            $ListB_Recall_Correct_Answers = $db->pselectOne("SELECT ListB_Recall_Correct_Answers FROM RAVLT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $ListA_ImmediateRecall_Correct_Answers = $db->pselectOne("SELECT ListA_ImmediateRecall_Correct_Answers FROM RAVLT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+            $ListA_Delayed_Recall_Correct_Answer = $db->pselectOne("SELECT ListA_Delayed_Recall_Correct_Answer FROM RAVLT WHERE CommentID=:cid", array("cid"=>$this->commentID));
+
+            if ($sex == "Male") {
+                $sex_score = 1;
+            } elseif ($sex == "Female") {
+                $sex_score = 0;
+            }
+
+            $z_score_trial_1_sex_score = 1.019 * $sex_score;
+            $z_score_trial_1_age_score = 0.049 * $age;
+            $z_score_trial_1_education_score = 0.100 * $education;
+            $z_score_trial_1 = ($ListA_Recall1_Correct_Answers - 8.236 - $z_score_trial_1_sex_score - $z_score_trial_1_age_score + $z_score_trial_1_education_score) / 1.948;
+
+            $z_score_trials_1_5_sex_score = 7.081 * $sex_score;
+            $z_score_trials_1_5_age_score = 0.277 * $age;
+            $z_score_trials_1_5_education_score = 0.675 * $education;
+            $z_score_trials_1_5 = ($List_A_Sum_Trials_1_5 - 61.332 - $z_score_trials_1_5_sex_score - $z_score_trials_1_5_age_score + $z_score_trials_1_5_education_score) / 9.2;
+
+            $z_score_interference_list_sex_score = 0.699 * $sex_score;
+            $z_score_interference_list_age_score = 0.059 * $age;
+            $z_score_interference_list_education_score = 0.068 * $education;
+            $z_score_interference_list = ($ListB_Recall_Correct_Answers - (8.198 - $z_score_interference_list_sex_score - $z_score_interference_list_age_score + $z_score_interference_list_education_score)) / 1.657;
+
+            $z_score_immediate_recall_sex_score = 1.987 * $sex_score;
+            $z_score_immediate_recall_age_score = 0.047 * $age;
+            $z_score_immediate_recall_education_score = 0.188 * $education;
+            $z_score_immediate_recall = ($ListA_ImmediateRecall_Correct_Answers - (11.773 - $z_score_immediate_recall_sex_score - $z_score_immediate_recall_age_score + $z_score_immediate_recall_education_score)) / 2.724;
+
+            $z_score_delayed_recall_sex_score = 2.314 * $sex_score;
+            $z_score_delayed_recall_age_score = 0.064 * $age;
+            $z_score_delayed_recall_education_score = 0.171 * $education;
+            $z_score_delayed_recall = ($ListA_Delayed_Recall_Correct_Answer - (13.412 - $z_score_delayed_recall_sex_score - $z_score_delayed_recall_age_score + $z_score_delayed_recall_education_score)) / 2.778;
+
+            $db->update("RAVLT",array('List_A_Sum_Trials_1_5'=>$List_A_Sum_Trials_1_5, 'z_score_trial_1'=>$z_score_trial_1, 'z_score_trials_1_5'=>$z_score_trials_1_5, 'z_score_interference_list'=>$z_score_interference_list, 'z_score_immediate_recall'=>$z_score_immediate_recall, 'z_score_delayed_recall'=>$z_score_delayed_recall),array('CommentID'=>$this->commentID));
 
         }
 
