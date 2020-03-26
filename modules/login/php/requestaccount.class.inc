@@ -159,6 +159,7 @@ class RequestAccount extends \NDB_Form
                  'Last_name'        => $lastname,
                  'Pending_approval' => 'Y',
                  'Email'            => $from,
+                 'account_request_date' => date('Y-m-d'),
                 );
 
         // check email address' uniqueness
