@@ -68,7 +68,7 @@ class RequestAccount extends \NDB_Form
         $this->addBasicText(
             "orcid",
             "ORCID",
-            array("placeholder" => "ORCID iD")
+            array("placeholder" => "ORCID iD ex. https://orcid.org/0000-0002-1694-233X")
         );
 
         // Get reCATPCHA keys
@@ -111,9 +111,6 @@ class RequestAccount extends \NDB_Form
         } else if (!filter_var($_REQUEST['from'], FILTER_VALIDATE_EMAIL) ) {
             $errors['from'] = 'Please provide a valid email!';
         }
-        if (empty($values['orcid'])) {
-            $errors['orcid'] = "ORCID iD is required!";
-        }
 
         // I don't think this is required because insert uses prepared statements,
         // but I'm keeping it for now because it doesn't do any harm (unlike the
@@ -149,7 +146,7 @@ class RequestAccount extends \NDB_Form
         $lastname    = htmlspecialchars($_REQUEST["lastname"], ENT_QUOTES);
         $institution = htmlspecialchars($_REQUEST["institution"], ENT_QUOTES);
         $from        = htmlspecialchars($_REQUEST["from"], ENT_QUOTES);
-        $orcid       = htmlspecialchars($_REQUEST["orcid"], ENT_QUOTES);
+        $orcid       = htmlspecialchars($_REQUEST["orcid"] ?? '', ENT_QUOTES);
         $site        = array_search('Montreal', \Utility::getSiteList()); // the key for Montreal
         $fullname    = $name." ".$lastname;
 
@@ -186,10 +183,6 @@ class RequestAccount extends \NDB_Form
                  'CenterID' => $site,
                 )
             );
-
-            if ($_REQUEST['tpaccept'] == 'on') {
-
-            }
         }
 
         // Verify reCAPTCHA
