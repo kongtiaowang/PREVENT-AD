@@ -56,19 +56,20 @@ class RequestAccount extends \NDB_Form
             array("placeholder" => "Last Name")
         );
         $this->addBasicText(
+            "institution",
+            "Institution name",
+            array("placeholder" => "Institution Name")
+        );
+        $this->addBasicText(
             "from",
             "Email address",
-            array("placeholder" => "Email address")
+            array("placeholder" => "Institutional email address")
         );
-
-        //merging array using + sign to avoid reindexing of keys which
-        //occurs when array_merge() is used
-        $this->addSelect(
-            "site",
-            "Site",
-            array("" => "Choose your site:") + \Utility::getSiteList()
+        $this->addBasicText(
+            "orcid",
+            "ORCID",
+            array("placeholder" => "ORCID iD")
         );
-        $this->addCheckbox("tpaccept", " I accept the <a href='#' data-toggle='modal' data-target='#tModal'>terms</a>.", array());
 
         // Get reCATPCHA keys
         $reCAPTCHAPrivate = $config->getSetting('reCAPTCHAPrivate');
@@ -102,18 +103,16 @@ class RequestAccount extends \NDB_Form
         if (empty($values['lastname'])) {
             $errors['lastname'] = "Last name is required!";
         }
+        if (empty($values['institution'])) {
+            $errors['institution'] = "Institution name is required!";
+        }
         if (empty($values['from'])) {
             $errors['from'] = "Please provide a valid email!";
         } else if (!filter_var($_REQUEST['from'], FILTER_VALIDATE_EMAIL) ) {
             $errors['from'] = 'Please provide a valid email!';
         }
-
-        if (empty($values['site'])) {
-            $errors['site'] = "Please choose a site!";
-        }
-
-        if (empty($values['tpaccept'])) {
-            $errors['tpaccept'] = "Please accept the terms and policies!";
+        if (empty($values['orcid'])) {
+            $errors['orcid'] = "ORCID iD is required!";
         }
 
         // I don't think this is required because insert uses prepared statements,
@@ -145,18 +144,22 @@ class RequestAccount extends \NDB_Form
      */
     function _process($values)
     {
-        $DB       = \Database::singleton();
-        $name     = htmlspecialchars($_REQUEST["firstname"], ENT_QUOTES);
-        $lastname = htmlspecialchars($_REQUEST["lastname"], ENT_QUOTES);
-        $from     = htmlspecialchars($_REQUEST["from"], ENT_QUOTES);
-        $site     = $_REQUEST["site"];
-        $fullname = $name." ".$lastname;
+        $DB          = \Database::singleton();
+        $name        = htmlspecialchars($_REQUEST["firstname"], ENT_QUOTES);
+        $lastname    = htmlspecialchars($_REQUEST["lastname"], ENT_QUOTES);
+        $institution = htmlspecialchars($_REQUEST["institution"], ENT_QUOTES);
+        $from        = htmlspecialchars($_REQUEST["from"], ENT_QUOTES);
+        $orcid       = htmlspecialchars($_REQUEST["orcid"], ENT_QUOTES);
+        $site        = array_search('Montreal', \Utility::getSiteList()); // the key for Montreal
+        $fullname    = $name." ".$lastname;
 
         $vals = array(
                  'UserID'           => $from,
                  'Real_name'        => $fullname,
                  'First_name'       => $name,
                  'Last_name'        => $lastname,
+                 'Institution'      => $institution,
+                 'ORCID'            => $orcid,
                  'Pending_approval' => 'Y',
                  'Email'            => $from,
                  'account_request_date' => date('Y-m-d'),
