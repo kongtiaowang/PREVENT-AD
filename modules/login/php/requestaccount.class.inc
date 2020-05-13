@@ -195,7 +195,7 @@ class RequestAccount extends \NDB_Form
             );
 
             // Notify Cecile & Jennifer
-            \Email::send('intralizee@gmail.com,alizee.wickenheiser@mcgill.ca',
+            \Email::send('cecile.madjar@mcin.ca,jennifer.tremblay-mercier@douglas.mcgill.ca',
                 'notifier_custom.tpl',
                 [
                     'notified_user'  => 'Cecile and Jennifer',
