@@ -18,6 +18,8 @@ function formatColumn(column, cell, rowData, rowHeaders) {
   if (column === 'Username') {
     url = loris.BaseURL + "/user_accounts/edit_user/" + row.Username;
     return (<td><a href ={url}>{cell}</a></td>);
+  } else if (column === 'ORCID') {
+    return (<td><a href ={cell}>{cell}</a></td>);
   }
 
   return <td>{cell}</td>;
