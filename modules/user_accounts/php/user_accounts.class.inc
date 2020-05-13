@@ -64,9 +64,11 @@ class User_Accounts extends \NDB_Menu_Filter
                                 ) AS Sites",
                                'users.UserID AS Username',
                                'Real_name AS Full_name',
+                               'Institution',
                                'Email',
                                'Active',
                                'Pending_approval',
+                               'ORCID',
                                'account_request_date AS Account_request_date',
                               );
         $this->query        = $query;
@@ -76,19 +78,23 @@ class User_Accounts extends \NDB_Menu_Filter
                                'user_psc_rel.CenterID',
                                'users.UserID',
                                'users.Real_name',
+                               'users.Institution',
                                'users.Email',
+                               'users.ORCID',
                                'users.Active',
                                'users.Examiner',
                                'users.Pending_approval',
                               );
 
         $this->formToFilter = array(
-                               'centerID'  => 'user_psc_rel.CenterID',
-                               'active'    => 'users.Active',
-                               'userID'    => 'users.UserID',
-                               'real_name' => 'users.Real_name',
-                               'email'     => 'users.Email',
-                               'pending'   => 'users.Pending_approval',
+                               'centerID'    => 'user_psc_rel.CenterID',
+                               'active'      => 'users.Active',
+                               'userID'      => 'users.UserID',
+                               'real_name'   => 'users.Real_name',
+                               'email'       => 'users.Email',
+                               'institution' => 'users.Institution',
+                               'orcid'       => 'users.ORCID',
+                               'pending'     => 'users.Pending_approval',
                               );
     }
 
@@ -136,6 +142,8 @@ class User_Accounts extends \NDB_Menu_Filter
         );
         $this->addBasicText('userID', 'Username:');
         $this->addBasicText('real_name', 'Full name:');
+        $this->addBasicText('institution', 'Institution:');
+        $this->addBasicText('orcid', 'ORCID iD:');
         $this->addBasicText('email', 'Email:');
         $this->addSelect(
             'pending',

@@ -58,6 +58,22 @@
                         </div>
                         <div class="form-group col-sm-6">
                             <label class="col-sm-12 col-md-4">
+                                {$form.institution.label}
+                            </label>
+                            <div class="col-sm-12 col-md-8">
+                                {$form.institution.html}
+                            </div>
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="col-sm-12 col-md-4">
+                                {$form.orcid.label}
+                            </label>
+                            <div class="col-sm-12 col-md-8">
+                                {$form.orcid.html}
+                            </div>
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="col-sm-12 col-md-4">
                                 {$form.email.label}
                             </label>
                             <div class="col-sm-12 col-md-8">
