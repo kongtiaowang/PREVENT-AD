@@ -193,6 +193,19 @@ class RequestAccount extends \NDB_Form
                  'CenterID' => $site,
                 )
             );
+
+            // Notify Cecile & Jennifer
+            \Email::send('intralizee@gmail.com,alizee.wickenheiser@mcgill.ca',
+                'notifier_custom.tpl',
+                [
+                    'notified_user'  => 'Cecile and Jennifer',
+                    'custom_message' => "$fullname has requested an account for Prevent-AD.\n
+                      Institution: $institution \n
+                      Email: $from \n
+                      ORCID: $orcid \n\n\n Sent from...",
+                    'notifier_user'  => 'Prevent-AD System Helper'
+                ]
+            );
         }
 
         // Verify reCAPTCHA
