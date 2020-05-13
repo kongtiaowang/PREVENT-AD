@@ -111,6 +111,16 @@ class RequestAccount extends \NDB_Form
         } else if (!filter_var($_REQUEST['from'], FILTER_VALIDATE_EMAIL) ) {
             $errors['from'] = 'Please provide a valid email!';
         }
+        if (!empty($values['orcid'])) {
+            preg_match(
+                '/https:[\/][\/]orcid[.]org[\/][0-9]{4}[\-][0-9]{4}[\-][0-9]{4}[\-][0-9-X]{4}/',
+                $values['orcid'],
+                $matches
+            );
+            if (empty($matches)) {
+                $errors['orcid'] = 'Please provide a valid ORCID iD!';
+            }
+        }
 
         // I don't think this is required because insert uses prepared statements,
         // but I'm keeping it for now because it doesn't do any harm (unlike the
