@@ -203,7 +203,7 @@ class RequestAccount extends \NDB_Form
                       Institution: $institution \n
                       Email: $from \n
                       ORCID: $orcid \n\n\n Sent from...",
-                    'notifier_user'  => 'Prevent-AD System Helper'
+                    'notifier_user'  => 'PREVENT-AD System Helper'
                 ]
             );
         }
