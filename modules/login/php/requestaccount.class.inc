@@ -199,7 +199,7 @@ class RequestAccount extends \NDB_Form
                 'notifier_custom.tpl',
                 [
                     'notified_user'  => 'Cecile and Jennifer',
-                    'custom_message' => "$fullname has requested an account for Prevent-AD.\n
+                    'custom_message' => "$fullname has requested an account for PREVENT-AD.\n
                       Institution: $institution \n
                       Email: $from \n
                       ORCID: $orcid \n\n\n Sent from...",
@@ -224,4 +224,3 @@ class RequestAccount extends \NDB_Form
         $this->tpl_data['success'] = true;
     }
 }
-
