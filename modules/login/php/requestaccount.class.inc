@@ -68,7 +68,7 @@ class RequestAccount extends \NDB_Form
         $this->addBasicText(
             "orcid",
             "ORCID",
-            array("placeholder" => "ORCID iD ex. https://orcid.org/0000-0002-1694-233X")
+            array("placeholder" => "(optional) ORCID iD ex. https://orcid.org/0000-0002-1694-233X")
         );
 
         // Get reCATPCHA keys
