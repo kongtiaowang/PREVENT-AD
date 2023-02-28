@@ -396,7 +396,7 @@ class SinglePointLogin
                 return false;
             }
             if ($row['Active'] == 'N'
-                || $this->disabledDueToInactivity($username, 365)
+                || $this->disabledDueToInactivity($username, 3650)
             ) {
                 $this->_lastError = "Your account has been deactivated."
                     . " Please contact your project administrator to"
