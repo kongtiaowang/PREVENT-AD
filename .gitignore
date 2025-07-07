@@ -1,4 +1,6 @@
-config.xml
+config.xml*
 .*.swp
 *.un~
 .idea
+data_export/*
+data_import/*
