@@ -214,7 +214,7 @@ class Module extends \LORIS\Router\PrefixRouter implements RequestHandlerInterfa
     {
         $helpFile = realpath($this->dir . "/help/$page.md");
         if ($helpFile && file_exists($helpFile) &&
-            str_starts_with($helpFile, realpath($this->dir))
+            strpos($helpFile, rtrim(realpath($this->dir), "/") . "/") === 0
         ) {
             return file_get_contents($helpFile);
          }
